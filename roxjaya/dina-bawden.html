@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-coach-preview="true" data-coach-page="false">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      Dina Rosdiana (Dina Bawden) — pelatih HYROX, atlet &amp; personal
-      trainer Jakarta — Roxjaya Warriors
+      Dina Rosdiana (Dina Bawden) — pelatih HYROX, atlet &amp; personal trainer
+      Jakarta — Roxjaya Warriors
     </title>
     <meta
       name="description"
@@ -79,6 +79,8 @@
         ]
       }
     </script>
+    <link rel="stylesheet" href="/roxjaya/coach-bar.css" />
+    <script src="/roxjaya/coach-view.js"></script>
   </head>
   <body>
     <header class="masthead wrap">
@@ -100,30 +102,116 @@
       <p class="city">Jakarta</p>
     </header>
 
+    <aside
+      class="coach-view wrap"
+      data-coach-view
+      data-coach-expanded="false"
+      aria-label="The Desk coaching tools"
+    >
+      <div class="coach-view-heading">
+        <strong
+          ><a
+            class="coach-home-link"
+            data-coach-link
+            href="/roxjaya/?audience=coach"
+            aria-label="Coach homepage — The Desk"
+            >The Desk</a
+          ></strong
+        ><span>Your coaching tools</span>
+      </div>
+      <button
+        class="coach-view-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="coach-view-actions"
+      >
+        Show tools
+      </button>
+      <nav
+        class="coach-view-actions"
+        id="coach-view-actions"
+        aria-label="Coach tools"
+      >
+        <a
+          data-coach-link
+          href="/roxjaya/planner.html?view=coach&amp;audience=coach"
+          >Bookings</a
+        ><a data-coach-link href="/roxjaya/money/?audience=coach">Finance</a
+        ><a data-coach-link href="/roxjaya/campaigns.html?audience=coach"
+          >Campaigns</a
+        ><a
+          data-coach-link
+          href="/roxjaya/manage-programmes.html?audience=coach"
+          >Programmes</a
+        ><a data-coach-link href="/roxjaya/manage-videos.html?audience=coach"
+          >Content</a
+        >
+      </nav>
+      <div class="coach-view-links">
+        <a
+          class="coach-return-link"
+          data-coach-link
+          href="/roxjaya/?audience=coach"
+          >Back to Dina&#39;s homepage</a
+        ><a
+          class="coach-public-link"
+          href="/roxjaya/?audience=public"
+          target="_blank"
+          rel="noopener"
+          >Preview public site ↗</a
+        >
+      </div>
+    </aside>
     <div class="nav">
       <div class="wrap">
         <button class="nav-toggle" aria-expanded="false" aria-controls="menu">
           Menu
         </button>
         <ul class="menu" id="menu">
-          <li><a href="/roxjaya/book-dina.html" style="color:var(--pink,#b69aff);font-weight:800">Book a slot</a></li>
           <li>
-            <button aria-expanded="false" aria-haspopup="true">Coaching <span class="caret"></span></button>
+            <a
+              href="/roxjaya/book-dina.html"
+              style="color: var(--pink, #b69aff); font-weight: 800"
+              >Book a slot</a
+            >
+          </li>
+          <li>
+            <button aria-expanded="false" aria-haspopup="true">
+              Coaching <span class="caret"></span>
+            </button>
             <ul class="sub">
               <li><a href="/roxjaya/coaching/">All coaching options</a></li>
               <li><a href="/roxjaya/warrior-program/">Warrior Program</a></li>
-              <li><a href="/roxjaya/hybrid-coaching-jakarta/">Hybrid Coaching</a></li>
+              <li>
+                <a href="/roxjaya/hybrid-coaching-jakarta/">Hybrid Coaching</a>
+              </li>
               <li><a href="/roxjaya/elite-race-prep/">Elite Race Prep</a></li>
-              <li><a href="/roxjaya/events/#cohorts">12-week prep cohorts</a></li>
-              <li><a href="/roxjaya/personal-trainer-wanita-jakarta/">Women's personal training</a></li>
-              <li><a href="/roxjaya/olahraga-saat-hamil/">Training while pregnant</a></li>
+              <li>
+                <a href="/roxjaya/events/#cohorts">12-week prep cohorts</a>
+              </li>
+              <li>
+                <a href="/roxjaya/personal-trainer-wanita-jakarta/"
+                  >Women's personal training</a
+                >
+              </li>
+              <li>
+                <a href="/roxjaya/olahraga-saat-hamil/"
+                  >Training while pregnant</a
+                >
+              </li>
               <li><a href="/roxjaya/book-dina/">Book Dina</a></li>
             </ul>
           </li>
           <li><a href="/roxjaya/dina-bawden/">Meet Dina</a></li>
-          <li><a class="match-zone" href="/roxjaya/find-a-partner/">Find Your Race Mate</a></li>
           <li>
-            <button aria-expanded="false" aria-haspopup="true">Race Tools <span class="caret"></span></button>
+            <a class="match-zone" href="/roxjaya/find-a-partner/"
+              >Find Your Race Mate</a
+            >
+          </li>
+          <li>
+            <button aria-expanded="false" aria-haspopup="true">
+              Race Tools <span class="caret"></span>
+            </button>
             <ul class="sub">
               <li><a href="/roxjaya/predictor/">Race predictor</a></li>
               <li><a href="/roxjaya/splits/">Split analyser</a></li>
@@ -138,16 +226,29 @@
             </ul>
           </li>
           <li>
-            <button aria-expanded="false" aria-haspopup="true">Community <span class="caret"></span></button>
+            <button aria-expanded="false" aria-haspopup="true">
+              Community <span class="caret"></span>
+            </button>
             <ul class="sub">
               <li><a href="/roxjaya/station-9/">Station 9 meetups</a></li>
               <li><a href="/roxjaya/#wall-photos">Warriors Wall</a></li>
-              <li><a href="/roxjaya/jakarta-hybrid-scene/">Jakarta hybrid scene</a></li>
+              <li>
+                <a href="/roxjaya/jakarta-hybrid-scene/"
+                  >Jakarta hybrid scene</a
+                >
+              </li>
               <li><a href="/roxjaya/dina-jrf-2026/">Dina at JRF 2026</a></li>
               <li><a href="/roxjaya/news/">Hyrox Asia news</a></li>
               <li><a href="/roxjaya/#ask">Ask Dina</a></li>
               <li><a href="/roxjaya/#merch">Merchandise</a></li>
-              <li><a href="https://www.instagram.com/dinabawden87/" target="_blank" rel="noopener">Dina on Instagram</a></li>
+              <li>
+                <a
+                  href="https://www.instagram.com/dinabawden87/"
+                  target="_blank"
+                  rel="noopener"
+                  >Dina on Instagram</a
+                >
+              </li>
             </ul>
           </li>
           <li><a href="/roxjaya/partners/">Partners</a></li>
@@ -173,10 +274,10 @@
             >
           </p>
           <p class="lead" lang="id">
-            Personal trainer, certified HYROX Group Instructor, atlet
-            podium — dan perempuan yang lari 10K saat hamil enam bulan di
-            depan seluruh Indonesia. Kalau lo latihan sama dia, lo latihan
-            sama orang yang beneran ngelakuin.
+            Personal trainer, certified HYROX Group Instructor, atlet podium —
+            dan perempuan yang lari 10K saat hamil enam bulan di depan seluruh
+            Indonesia. Kalau lo latihan sama dia, lo latihan sama orang yang
+            beneran ngelakuin.
           </p>
         </div>
         <figure class="guide-hero-photo reveal">
@@ -194,43 +295,41 @@
       <h3>The credentials</h3>
       <ul>
         <li>
-          <strong>NASM Personal Trainer</strong> — certified, coaching
-          out of Arc Train + Recover in Jakarta
+          <strong>NASM Personal Trainer</strong> — certified, coaching out of
+          Arc Train + Recover in Jakarta
         </li>
         <li>
-          <strong>Certified HYROX Group Instructor</strong> — one of the
-          first in Indonesia, and a HYROX Team athlete
+          <strong>Certified HYROX Group Instructor</strong> — one of the first
+          in Indonesia, and a HYROX Team athlete
         </li>
         <li>
           <strong>STOTT Pilates instructor</strong> and
           <strong>Zumba® instructor</strong>
         </li>
         <li>
-          Coach and founder of <strong>Roxjaya Warriors</strong> —
-          Jakarta's HYROX community
+          Coach and founder of <strong>Roxjaya Warriors</strong> — Jakarta's
+          HYROX community
         </li>
       </ul>
 
       <h3>The results</h3>
       <ul>
         <li>
-          <strong>HYROX Jakarta 2026 — Podium 1</strong>, Doubles Women
-          Open 35–39 with partner Aiko, 1:11:20 (27 June 2026)
+          <strong>HYROX Jakarta 2026 — Podium 1</strong>, Doubles Women Open
+          35–39 with partner Aiko, 1:11:20 (27 June 2026)
         </li>
         <li>
-          <strong>NPC Showdown Singapore 2023</strong> — three medals in
-          her first ever competition: Overall Winner, Bikini True
-          Novice; 1st, Bikini True Novice Class A; 2nd, Bikini Open
-          Class A
+          <strong>NPC Showdown Singapore 2023</strong> — three medals in her
+          first ever competition: Overall Winner, Bikini True Novice; 1st,
+          Bikini True Novice Class A; 2nd, Bikini Open Class A
         </li>
         <li>
-          <strong>Jakarta Running Festival 2026</strong> — finished the
-          10K in 1:02:29 at six months pregnant, a run that made
-          national news
+          <strong>Jakarta Running Festival 2026</strong> — finished the 10K in
+          1:02:29 at six months pregnant, a run that made national news
         </li>
         <li>
-          <strong>Hybridrace Jakarta 2026</strong> — Single Woman
-          finisher, 44:41, while visibly pregnant
+          <strong>Hybridrace Jakarta 2026</strong> — Single Woman finisher,
+          44:41, while visibly pregnant
         </li>
       </ul>
 
@@ -286,54 +385,44 @@
       </figure>
       <p>
         <small
-          >Racing pregnant through late 2026 — Hybridrace Jakarta,
-          road races, and the JRF 10K that made national news. All
-          done with her doctor's blessing and at a deliberately
-          reduced effort.</small
+          >Racing pregnant through late 2026 — Hybridrace Jakarta, road races,
+          and the JRF 10K that made national news. All done with her doctor's
+          blessing and at a deliberately reduced effort.</small
         >
       </p>
 
       <h3>The run that made her famous</h3>
       <p>
-        On 25 October 2026, Dina finished the JRF 10K in 1:02:29 — six
-        months pregnant — and Indonesia spent the next week talking
-        about it. The coverage ran on detikHealth, Beritasatu, RCTI+,
-        Popmama and a dozen other outlets; her own post passed 10,000
-        likes. Her line on it:
-        <em>"Listen to your body, respect your limits, and keep
-        moving."</em>
+        On 25 October 2026, Dina finished the JRF 10K in 1:02:29 — six months
+        pregnant — and Indonesia spent the next week talking about it. The
+        coverage ran on detikHealth, Beritasatu, RCTI+, Popmama and a dozen
+        other outlets; her own post passed 10,000 likes. Her line on it:
+        <em>"Listen to your body, respect your limits, and keep moving."</em>
       </p>
       <p>
-        <a href="/roxjaya/dina-jrf-2026/"
-          >Read the full JRF 2026 story →</a
-        >
+        <a href="/roxjaya/dina-jrf-2026/">Read the full JRF 2026 story →</a>
       </p>
 
       <h3>How she coaches</h3>
       <p lang="id">
-        Dina coaches women in Jakarta and online — HYROX prep, strength
-        and conditioning, Pilates-informed movement, race strategy. The
-        philosophy is the one she ran on: <em>every body, every journey,
-        every season is different.</em> You don't need to maintain your
-        old pace, beat your previous best, or train every day. The goal
-        is to finish feeling comfortable, not exhausted.
+        Dina coaches women in Jakarta and online — HYROX prep, strength and
+        conditioning, Pilates-informed movement, race strategy. The philosophy
+        is the one she ran on:
+        <em>every body, every journey, every season is different.</em> You don't
+        need to maintain your old pace, beat your previous best, or train every
+        day. The goal is to finish feeling comfortable, not exhausted.
       </p>
       <p>
-        She is expecting her baby in late January and coaching on a
-        reduced schedule until she's back — the site, the guides and
-        the Warriors community carry on in the meantime. Details of how
-        she works are on the
-        <a href="/roxjaya/hybrid-coaching-jakarta/"
-          >hybrid coaching page</a
-        >, or
+        She is expecting her baby in late January and coaching on a reduced
+        schedule until she's back — the site, the guides and the Warriors
+        community carry on in the meantime. Details of how she works are on the
+        <a href="/roxjaya/hybrid-coaching-jakarta/">hybrid coaching page</a>, or
         <a href="/roxjaya/#ask">ask Dina directly</a>. Related:
         <a href="/roxjaya/personal-trainer-wanita-jakarta/"
           >personal trainer untuk perempuan di Jakarta</a
         >
         and
-        <a href="/roxjaya/olahraga-saat-hamil/"
-          >panduan olahraga saat hamil</a
-        >.
+        <a href="/roxjaya/olahraga-saat-hamil/">panduan olahraga saat hamil</a>.
       </p>
     </main>
 
@@ -367,10 +456,29 @@
           <a href="/roxjaya/partners/">Partners</a>
           <a href="/roxjaya/list/">Join the list</a>
           <a href="/roxjaya/advertise/">Advertise</a>
-          <a href="/roxjaya/desk/">The desk</a>
         </nav>
       </div>
-      <p class="site-credit" style="text-align:center;margin:2rem 0 0"><a href="/" rel="noopener" style="display:inline-flex;align-items:center;gap:.45em;padding:.45em .9em;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none">Built with <b style="color:#ff3b3b;font-weight:700">Station 9</b></a></p>
+      <p class="site-credit" style="text-align: center; margin: 2rem 0 0">
+        <a
+          href="/"
+          rel="noopener"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45em;
+            padding: 0.45em 0.9em;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+          "
+          >Built with
+          <b style="color: #ff3b3b; font-weight: 700">Station 9</b></a
+        >
+      </p>
     </footer>
 
     <script src="/roxjaya/app.js?v=r1794225954977" defer></script>

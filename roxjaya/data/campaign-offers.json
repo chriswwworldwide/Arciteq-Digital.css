@@ -1,0 +1,22 @@
+{
+  "offers": [
+    {
+      "id": "coaching",
+      "name": "Warrior Program",
+      "goal": "Offer enquiries",
+      "destination": "https://roxjaya.com/roxjaya/warrior-program/",
+      "image": "/roxjaya/images/dina-coaching.jpg",
+      "headline": "Dina's monthly HYROX programme: structured weekly training, station technique and run pacing, from Rp 599k a month.",
+      "actionLabel": "Explore the Warrior Program"
+    },
+    {
+      "id": "programme",
+      "name": "Hybrid Coaching",
+      "goal": "Offer enquiries",
+      "destination": "https://roxjaya.com/roxjaya/hybrid-coaching-jakarta/",
+      "image": "/roxjaya/images/dina-coach-pov.jpg",
+      "headline": "Online programming plus in-person sessions with Dina in Jakarta, built around your next race.",
+      "actionLabel": "Explore Hybrid Coaching"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-coach-preview="true" data-coach-page="false">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -82,7 +82,10 @@
           }
         ]
       }
-    </script></head>
+    </script>
+    <link rel="stylesheet" href="/roxjaya/coach-bar.css" />
+    <script src="/roxjaya/coach-view.js"></script>
+  </head>
   <body>
     <header class="masthead wrap">
       <a href="/roxjaya/" style="color: inherit; text-decoration: none">
@@ -103,6 +106,66 @@
       <p class="city">Jakarta</p>
     </header>
 
+    <aside
+      class="coach-view wrap"
+      data-coach-view
+      data-coach-expanded="false"
+      aria-label="The Desk coaching tools"
+    >
+      <div class="coach-view-heading">
+        <strong
+          ><a
+            class="coach-home-link"
+            data-coach-link
+            href="/roxjaya/?audience=coach"
+            aria-label="Coach homepage — The Desk"
+            >The Desk</a
+          ></strong
+        ><span>Your coaching tools</span>
+      </div>
+      <button
+        class="coach-view-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="coach-view-actions"
+      >
+        Show tools
+      </button>
+      <nav
+        class="coach-view-actions"
+        id="coach-view-actions"
+        aria-label="Coach tools"
+      >
+        <a
+          data-coach-link
+          href="/roxjaya/planner.html?view=coach&amp;audience=coach"
+          >Bookings</a
+        ><a data-coach-link href="/roxjaya/money/?audience=coach">Finance</a
+        ><a data-coach-link href="/roxjaya/campaigns.html?audience=coach"
+          >Campaigns</a
+        ><a
+          data-coach-link
+          href="/roxjaya/manage-programmes.html?audience=coach"
+          >Programmes</a
+        ><a data-coach-link href="/roxjaya/manage-videos.html?audience=coach"
+          >Content</a
+        >
+      </nav>
+      <div class="coach-view-links">
+        <a
+          class="coach-return-link"
+          data-coach-link
+          href="/roxjaya/?audience=coach"
+          >Back to Dina&#39;s homepage</a
+        ><a
+          class="coach-public-link"
+          href="/roxjaya/?audience=public"
+          target="_blank"
+          rel="noopener"
+          >Preview public site ↗</a
+        >
+      </div>
+    </aside>
     <div class="nav">
       <div class="wrap">
         <button class="nav-toggle" aria-expanded="false" aria-controls="menu">
@@ -110,22 +173,42 @@
         </button>
         <ul class="menu" id="menu">
           <li>
-            <button aria-expanded="false" aria-haspopup="true">Coaching <span class="caret"></span></button>
+            <button aria-expanded="false" aria-haspopup="true">
+              Coaching <span class="caret"></span>
+            </button>
             <ul class="sub">
               <li><a href="/roxjaya/coaching/">All coaching options</a></li>
               <li><a href="/roxjaya/warrior-program/">Warrior Program</a></li>
-              <li><a href="/roxjaya/hybrid-coaching-jakarta/">Hybrid Coaching</a></li>
+              <li>
+                <a href="/roxjaya/hybrid-coaching-jakarta/">Hybrid Coaching</a>
+              </li>
               <li><a href="/roxjaya/elite-race-prep/">Elite Race Prep</a></li>
-              <li><a href="/roxjaya/events/#cohorts">12-week prep cohorts</a></li>
-              <li><a href="/roxjaya/personal-trainer-wanita-jakarta/">Women's personal training</a></li>
-              <li><a href="/roxjaya/olahraga-saat-hamil/">Training while pregnant</a></li>
+              <li>
+                <a href="/roxjaya/events/#cohorts">12-week prep cohorts</a>
+              </li>
+              <li>
+                <a href="/roxjaya/personal-trainer-wanita-jakarta/"
+                  >Women's personal training</a
+                >
+              </li>
+              <li>
+                <a href="/roxjaya/olahraga-saat-hamil/"
+                  >Training while pregnant</a
+                >
+              </li>
               <li><a href="/roxjaya/book-dina/">Book Dina</a></li>
             </ul>
           </li>
           <li><a href="/roxjaya/dina-bawden/">Meet Dina</a></li>
-          <li><a class="match-zone" href="/roxjaya/find-a-partner/">Find Your Race Mate</a></li>
           <li>
-            <button aria-expanded="false" aria-haspopup="true">Race Tools <span class="caret"></span></button>
+            <a class="match-zone" href="/roxjaya/find-a-partner/"
+              >Find Your Race Mate</a
+            >
+          </li>
+          <li>
+            <button aria-expanded="false" aria-haspopup="true">
+              Race Tools <span class="caret"></span>
+            </button>
             <ul class="sub">
               <li><a href="/roxjaya/predictor/">Race predictor</a></li>
               <li><a href="/roxjaya/splits/">Split analyser</a></li>
@@ -140,16 +223,29 @@
             </ul>
           </li>
           <li>
-            <button aria-expanded="false" aria-haspopup="true">Community <span class="caret"></span></button>
+            <button aria-expanded="false" aria-haspopup="true">
+              Community <span class="caret"></span>
+            </button>
             <ul class="sub">
               <li><a href="/roxjaya/station-9/">Station 9 meetups</a></li>
               <li><a href="/roxjaya/#wall-photos">Warriors Wall</a></li>
-              <li><a href="/roxjaya/jakarta-hybrid-scene/">Jakarta hybrid scene</a></li>
+              <li>
+                <a href="/roxjaya/jakarta-hybrid-scene/"
+                  >Jakarta hybrid scene</a
+                >
+              </li>
               <li><a href="/roxjaya/dina-jrf-2026/">Dina at JRF 2026</a></li>
               <li><a href="/roxjaya/news/">Hyrox Asia news</a></li>
               <li><a href="/roxjaya/#ask">Ask Dina</a></li>
               <li><a href="/roxjaya/#merch">Merchandise</a></li>
-              <li><a href="https://www.instagram.com/dinabawden87/" target="_blank" rel="noopener">Dina on Instagram</a></li>
+              <li>
+                <a
+                  href="https://www.instagram.com/dinabawden87/"
+                  target="_blank"
+                  rel="noopener"
+                  >Dina on Instagram</a
+                >
+              </li>
             </ul>
           </li>
           <li><a href="/roxjaya/partners/">Partners</a></li>
@@ -634,10 +730,29 @@
           <a href="/roxjaya/partners/">Partners</a>
           <a href="/roxjaya/list/">Join the list</a>
           <a href="/roxjaya/advertise/">Advertise</a>
-          <a href="/roxjaya/desk/">The desk</a>
         </nav>
       </div>
-          <p class="site-credit" style="text-align:center;margin:2rem 0 0"><a href="/" rel="noopener" style="display:inline-flex;align-items:center;gap:.45em;padding:.45em .9em;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none">Built with <b style="color:#ff3b3b;font-weight:700">Station 9</b></a></p>
+      <p class="site-credit" style="text-align: center; margin: 2rem 0 0">
+        <a
+          href="/"
+          rel="noopener"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45em;
+            padding: 0.45em 0.9em;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+          "
+          >Built with
+          <b style="color: #ff3b3b; font-weight: 700">Station 9</b></a
+        >
+      </p>
     </footer>
 
     <script src="/roxjaya/app.js?v=r1794139095612" defer></script>

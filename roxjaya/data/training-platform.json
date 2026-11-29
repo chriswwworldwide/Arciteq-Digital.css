@@ -1,0 +1,11 @@
+{
+  "name": "Your coaching platform",
+  "coachURL": "",
+  "clientURL": "",
+  "programmesURL": "https://roxjaya.com/roxjaya/warrior-program/",
+  "applicationURL": "https://roxjaya.com/roxjaya/book-dina/",
+  "directCoachLink": false,
+  "offerTitle": "Warrior Program",
+  "offerDescription": "Dina's monthly HYROX programme: structured weekly training, station technique and run pacing.",
+  "note": "Add your training platform's coach and client sign-in links in Platform setup. No workout or client-data sync is connected."
+}

@@ -6,7 +6,7 @@ export const PROFILE =
         coachFull: "Your coach",
         coachFirst: "Your coach",
         city: "Your training venue",
-        timeZone: "Europe/London",
+        timeZone: "Asia/Jakarta",
         accent: "#8b5cf6",
         tagline: "Your training. Your time.",
         portrait: "",
@@ -14,7 +14,7 @@ export const PROFILE =
       }
     : JSON.parse(
         document.getElementById("booking-profile")?.textContent ||
-          '{"slug":"chassis","brand":"Your coaching platform","coachFull":"Your coach","coachFirst":"Your coach","city":"Your training venue","timeZone":"Europe/London","accent":"#8b5cf6","tagline":"Your training. Your time.","portrait":"","watermark":""}',
+          '{"slug":"chassis","brand":"Your coaching platform","coachFull":"Your coach","coachFirst":"Your coach","city":"Your training venue","timeZone":"Asia/Jakarta","accent":"#8b5cf6","tagline":"Your training. Your time.","portrait":"","watermark":""}',
       );
 export const ZONE = PROFILE.timeZone;
 
@@ -144,7 +144,7 @@ export function calendarFile(events, stamp = new Date()) {
     "VERSION:2.0",
     "PRODID:-//Station 9//Coach Planner Preview//EN",
     "CALSCALE:GREGORIAN",
-    `X-WR-CALNAME:${text(PROFILE.brand)} - DEMO sessions`,
+    `X-WR-CALNAME:${text(PROFILE.brand)} - Walkthrough sessions`,
   ];
   for (const event of events.filter((e) => e.status === "confirmed")) {
     const start = localInstant(event.date, event.hour);
@@ -154,9 +154,9 @@ export function calendarFile(events, stamp = new Date()) {
       `DTSTAMP:${utc(stamp)}`,
       `DTSTART:${utc(start)}`,
       `DTEND:${utc(new Date(start.getTime() + event.duration * 60000))}`,
-      `SUMMARY:${text(`DEMO - ${event.title}${event.kind === "group" ? "" : ` - ${event.name}`}`)}`,
+      `SUMMARY:${text(`Walkthrough — ${event.title}${event.kind === "group" ? "" : ` - ${event.name}`}`)}`,
       `LOCATION:${text(event.location)}`,
-      "DESCRIPTION:Fictional preview appointment. Not a real booking. Calendar export only - not automatic sync.",
+      "DESCRIPTION:Appointment. Calendar-file export.",
       "END:VEVENT",
     );
   }

@@ -12,7 +12,7 @@ import {
   canJoinGroup,
   calendarFile,
   isAway,
-} from "./booking-model.js?v=4310e9eb5426";
+} from "./booking-model.js";
 
 const $ = (selector) => document.querySelector(selector);
 const esc = (value) =>
@@ -122,7 +122,7 @@ document.querySelectorAll("[data-background]").forEach((button) =>
 function seedWeek() {
   if (seeded.has(dates[0])) return;
   seeded.add(dates[0]);
-  const samples = [
+  const walkthroughs = [
     [0, 9, "Alex Morgan", "HYROX coaching", "confirmed"],
     [0, 14, "Sam Ellis", "Strength + running", "confirmed"],
     [1, 8, "Jordan Blake", "Station technique", "confirmed"],
@@ -135,7 +135,7 @@ function seedWeek() {
     [4, 11, "Avery Quinn", "First conversation", "pending"],
     [4, 14, "Drew Collins", "Station technique", "confirmed"],
   ];
-  for (const [day, hour, name, title, status] of samples)
+  for (const [day, hour, name, title, status] of walkthroughs)
     events.push({
       id: crypto.randomUUID(),
       date: dates[day],
@@ -144,8 +144,8 @@ function seedWeek() {
       title,
       status,
       duration: 60,
-      location: `${profile.city} · fictional session`,
-      note: "Example appointment only. No real client details.",
+      location: `${profile.city} · walkthrough session`,
+      note: "Appointment — no client details are used.",
     });
   for (const [day, hour, title, capacity, attendees, featured] of [
     [2, 18, "HYROX Engine Club", 8, 5, true],
@@ -163,8 +163,8 @@ function seedWeek() {
       featured,
       duration: 60,
       status: "confirmed",
-      location: `${profile.brand} · sample class`,
-      note: "Fictional group class. No real athletes or reservations.",
+      location: `${profile.brand} · walkthrough class`,
+      note: "Group class — no athlete details are used.",
     });
   }
 }
@@ -192,6 +192,15 @@ function render() {
   seedWeek();
   const coach = mode === "coach";
   document.body.dataset.mode = mode;
+  const homeLink = document.querySelector("[data-planner-home]");
+  if (homeLink) {
+    const home = profile.slug === "chassis" ? "/" : `/${profile.slug}/`;
+    homeLink.href = `${home}?audience=${coach ? "coach" : "public"}`;
+    homeLink.toggleAttribute("data-coach-link", coach);
+    homeLink.textContent = coach
+      ? `Back to ${profile.coachFirst}'s homepage`
+      : "Back to platform";
+  }
   $("#headline").innerHTML = coach
     ? "Your week.<br /><em>A little more headspace.</em>"
     : "Good sessions.<br /><em>Less back-and-forth.</em>";
@@ -199,7 +208,7 @@ function render() {
     ? "All your sessions, requests and breathing space. One simple diary."
     : "Find a time that works. Make room for your next step.";
   $("#perspective-note").textContent = coach
-    ? "Coach design preview. All names and appointments are fictional."
+    ? "Your whole week: sessions, requests and protected time."
     : "The same diary. Only the details you need to see.";
   document.querySelectorAll("[data-mode]").forEach((button) => {
     if (button.tagName === "BUTTON")
@@ -217,7 +226,7 @@ function render() {
     ? "YOUR WORKING WEEK"
     : "FIND YOUR TIME";
   $("#privacy-copy").innerHTML = coach
-    ? "Coach preview uses fictional sample data only.<br /><strong>A live coach diary will require private, tenant-scoped access.</strong>"
+    ? "Your full diary, with client names.<br /><strong>Clients only ever see availability.</strong>"
     : "Your coach sees the bookings. You only see availability.<br /><strong>No client names appear in the public diary.</strong>";
   $("#duration-label").textContent = `${session().duration} minutes`;
   $("#location-label").textContent = session().location;
@@ -239,7 +248,7 @@ function render() {
   );
   const metrics = coach
     ? [
-        [weekEvents.length, "Sessions this week", "Your sample diary"],
+        [weekEvents.length, "Sessions this week", "Your working diary"],
         [
           weekEvents.filter((e) => e.status === "pending").length,
           "Request to review",
@@ -339,8 +348,8 @@ function showDialog(title, html, eyebrow = "LET’S MAKE A PLAN") {
 
 function policy(date, hour) {
   if (new Date() >= cutoffTime(date, hour))
-    return "This session starts within 24 hours. Any cancellation or reschedule needs your coach’s agreement. No fee is charged in this preview.";
-  return `Cancel or reschedule by <strong>${fullTime(cutoffTime(date, hour))} (${esc(profile.timeZone)})</strong>. Inside 24 hours, contact your coach. No fee is charged in this preview.`;
+    return "This session starts within 24 hours. Any cancellation or reschedule needs your coach’s agreement. No fee is charged here.";
+  return `Cancel or reschedule by <strong>${fullTime(cutoffTime(date, hour))} (${esc(profile.timeZone)})</strong>. Inside 24 hours, contact your coach. No fee is charged here.`;
 }
 
 function dateFields(date, hour) {
@@ -365,7 +374,7 @@ function openBooking(date, hour, manual = false, replacing = null) {
         : "Let’s start with a request.";
   showDialog(
     title,
-    `<div class="dialog-session"><strong>${esc(chosen.title)}</strong><span>${shortDate(date, { weekday: "long" })} · ${clock(hour)} · ${chosen.duration} minutes</span><span>${esc(chosen.location)}</span></div><p>${manual ? "For bookings agreed in person, by message or over the phone." : returning ? "Existing-client preview: this adds a confirmed sample session." : `New-client preview: ${esc(profile.coachFirst)} reviews the request before it is confirmed.`}</p><form id="booking-form">${manual ? dateFields(date, hour) : ""}<label class="field">${manual ? "Fictional client name" : "Your name (fictional for this preview)"}<input name="name" required maxlength="60" value="${esc(replacing?.name || "Alex Taylor (demo)")}" autocomplete="off" /></label>${manual ? '<label class="field">Private session note (sample only)<textarea name="note" maxlength="200" placeholder="For example: technique focus, sled transitions"></textarea></label>' : '<label class="field">Demo email — use an @example.test address<input name="email" type="email" value="alex@example.test" pattern="[^@\\s]+@example\\.test" required autocomplete="off" /></label>'}<p class="dialog-note">${policy(date, hour)}</p><label class="agreement"><input name="policy" type="checkbox" required /><span>I understand the 24-hour cancellation policy. This is a simulation and does not reserve a real session.</span></label><p class="form-error" id="booking-error" role="alert"></p><div class="dialog-actions"><button class="button secondary" type="button" data-close>Not now</button><button class="button primary" type="submit">${replacing ? "Move sample session" : manual ? "Add sample booking" : returning ? "Book sample session" : "Send sample request"}</button></div><p class="small-note">Nothing is sent or saved to a server. Changes reset when you refresh.</p></form>`,
+    `<div class="dialog-session"><strong>${esc(chosen.title)}</strong><span>${shortDate(date, { weekday: "long" })} · ${clock(hour)} · ${chosen.duration} minutes</span><span>${esc(chosen.location)}</span></div><p>${manual ? "For bookings agreed in person, by message or over the phone." : returning ? "Existing-client view: this adds a confirmed session." : `New-client view: ${esc(profile.coachFirst)} reviews the request before it is confirmed.`}</p><form id="booking-form">${manual ? dateFields(date, hour) : ""}<label class="field">${manual ? "Client name" : "Name"}<input name="name" required maxlength="60" value="${esc(replacing?.name || "Alex Taylor")}" autocomplete="off" /></label>${manual ? '<label class="field">Private session note<textarea name="note" maxlength="200" placeholder="For example: technique focus, sled transitions"></textarea></label>' : '<label class="field">Email — use an @example.test address<input name="email" type="email" value="alex@example.test" pattern="[^@\\s]+@example\\.test" required autocomplete="off" /></label>'}<p class="dialog-note">${policy(date, hour)}</p><label class="agreement"><input name="policy" type="checkbox" required /><span>I understand the 24-hour cancellation policy. This walkthrough does not book a live session.</span></label><p class="form-error" id="booking-error" role="alert"></p><div class="dialog-actions"><button class="button secondary" type="button" data-close>Not now</button><button class="button primary" type="submit">${replacing ? "Move session" : manual ? "Add booking" : returning ? "Book session" : "Send request"}</button></div><p class="small-note">This walkthrough stays in the browser.</p></form>`,
   );
   $("#booking-form").addEventListener("submit", (event) => {
     event.preventDefault();
@@ -386,11 +395,11 @@ function openBooking(date, hour, manual = false, replacing = null) {
       date: targetDate,
       hour: targetHour,
       duration: chosen.duration,
-      name: String(form.get("name")).trim() || "Demo client",
+      name: String(form.get("name")).trim() || "New client",
       title: chosen.title,
       location: chosen.location,
       status: manual || returning || replacing ? "confirmed" : "pending",
-      note: String(form.get("note") || "Fictional preview booking."),
+      note: String(form.get("note") || "Booking."),
     };
     if (replacing) events = events.filter((e) => e.id !== replacing.id);
     events.push(record);
@@ -399,8 +408,8 @@ function openBooking(date, hour, manual = false, replacing = null) {
     render();
     toast(
       record.status === "pending"
-        ? "Sample request added for review. No message sent."
-        : "Sample session added. No real appointment booked.",
+        ? "Request added for review."
+        : "Session added.",
     );
     if (!manual)
       $("#booking-summary").scrollIntoView({
@@ -421,11 +430,11 @@ function renderOwnBooking() {
   const cancelled = record.status === "cancelled";
   const late = new Date() >= cutoffTime(record.date, record.hour);
   $("#booking-summary").innerHTML =
-    `<span class="eyebrow">YOUR PREVIEW ${cancelled ? "CANCELLATION" : record.status === "pending" ? "REQUEST" : "BOOKING"}</span><h2>${cancelled ? "Session cancelled in this preview." : record.status === "pending" ? "Your request is with the coach." : "A little time, set aside for you."}</h2><p>${esc(record.title)} · ${shortDate(record.date, { weekday: "long" })} · ${clock(record.hour)} (${esc(profile.timeZone)})</p><p>${cancelled ? "The sample slot has been released. No messages were sent." : policy(record.date, record.hour)}</p>${cancelled ? "" : `<div class="summary-actions">${late ? '<button class="button secondary" type="button" id="contact-coach">Inside 24h — contact your coach</button>' : '<button class="button secondary" type="button" id="move-own">Reschedule preview</button><button class="button secondary" type="button" id="cancel-own">Cancel preview</button>'}</div>`}<p class="small-note">In-memory preview only. Switch to Coach preview to see the other side of the diary.</p>`;
+    `<span class="eyebrow">YOUR ${cancelled ? "CANCELLATION" : record.status === "pending" ? "REQUEST" : "BOOKING"}</span><h2>${cancelled ? "Session cancelled." : record.status === "pending" ? "Your request is with the coach." : "A little time, set aside for you."}</h2><p>${esc(record.title)} · ${shortDate(record.date, { weekday: "long" })} · ${clock(record.hour)} (${esc(profile.timeZone)})</p><p>${cancelled ? "The slot has been released. No messages were sent." : policy(record.date, record.hour)}</p>${cancelled ? "" : `<div class="summary-actions">${late ? '<button class="button secondary" type="button" id="contact-coach">Inside 24h — contact your coach</button>' : '<button class="button secondary" type="button" id="move-own">Reschedule session</button><button class="button secondary" type="button" id="cancel-own">Cancel session</button>'}</div>`}<p class="small-note">This walkthrough stays in the browser. Switch to Coach view to see the other side.</p>`;
   $("#contact-coach")?.addEventListener("click", () =>
     showDialog(
       "A quick conversation first.",
-      "<p>This session is inside the 24-hour window. Contact your coach to agree a change or exception.</p><p class='dialog-note'>This preview does not send messages, apply fees or change appointments.</p>",
+      "<p>This session is inside the 24-hour window. Contact your coach to agree a change or exception.</p><p class='dialog-note'>This walkthrough does not send messages, apply fees or change appointments.</p>",
     ),
   );
   $("#move-own")?.addEventListener("click", () => {
@@ -445,7 +454,7 @@ function renderOwnBooking() {
     );
     showDialog(
       "Choose a new time.",
-      `<p>Your existing sample session stays reserved until you confirm a new slot.</p><div class="dialog-actions">${
+      `<p>Your existing session stays reserved until you confirm a new slot.</p><div class="dialog-actions">${
         options
           .slice(0, 12)
           .map(
@@ -471,14 +480,14 @@ function renderOwnBooking() {
   });
   $("#cancel-own")?.addEventListener("click", () => {
     showDialog(
-      "Cancel this sample session?",
-      `<p>${esc(record.title)} · ${shortDate(record.date)} · ${clock(record.hour)}</p><p>${policy(record.date, record.hour)}</p><div class="dialog-actions"><button class="button secondary" data-close type="button">Keep session</button><button class="button danger" id="confirm-cancel" type="button">Cancel sample session</button></div>`,
+      "Cancel this session?",
+      `<p>${esc(record.title)} · ${shortDate(record.date)} · ${clock(record.hour)}</p><p>${policy(record.date, record.hour)}</p><div class="dialog-actions"><button class="button secondary" data-close type="button">Keep session</button><button class="button danger" id="confirm-cancel" type="button">Cancel walkthrough session</button></div>`,
     );
     $("#confirm-cancel").addEventListener("click", () => {
       record.status = "cancelled";
       dialog.close();
       render();
-      toast("Sample session cancelled. The slot is available again.");
+      toast("Session cancelled. The slot is available again.");
     });
   });
 }
@@ -492,8 +501,8 @@ function openEvent(id) {
   }
   showDialog(
     record.status === "blocked" ? "A little breathing space." : record.name,
-    `<div class="dialog-session"><strong>${esc(record.title)}</strong><span>${shortDate(record.date, { weekday: "long" })} · ${clock(record.hour)} · ${record.duration} min</span><span>${esc(record.status === "pending" ? "New-client request · awaiting approval" : record.status)}</span></div><p>${esc(record.note)}</p><p class="dialog-note">Fictional appointment. No emails, fees or real client records are involved.</p><div class="dialog-actions">${record.status === "pending" ? '<button class="button primary" data-status="confirmed" type="button">Approve sample request</button><button class="button danger" data-status="cancelled" type="button">Decline request</button>' : record.status === "blocked" ? '<button class="button primary" data-status="cancelled" type="button">Unblock this time</button>' : '<button class="button primary" data-status="completed" type="button">Mark completed</button><button class="button secondary" data-status="no-show" type="button">Mark no-show</button><button class="button danger" data-status="cancelled" type="button">Cancel as coach</button>'}</div>`,
-    "COACH PREVIEW · FICTIONAL CLIENT",
+    `<div class="dialog-session"><strong>${esc(record.title)}</strong><span>${shortDate(record.date, { weekday: "long" })} · ${clock(record.hour)} · ${record.duration} min</span><span>${esc(record.status === "pending" ? "New-client request · awaiting approval" : record.status)}</span></div><p>${esc(record.note)}</p><p class="dialog-note">Appointment. No emails, fees or real client records are involved.</p><div class="dialog-actions">${record.status === "pending" ? '<button class="button primary" data-status="confirmed" type="button">Approve walkthrough request</button><button class="button danger" data-status="cancelled" type="button">Decline request</button>' : record.status === "blocked" ? '<button class="button primary" data-status="cancelled" type="button">Unblock this time</button>' : '<button class="button primary" data-status="completed" type="button">Mark completed</button><button class="button secondary" data-status="no-show" type="button">Mark no-show</button><button class="button danger" data-status="cancelled" type="button">Cancel as coach</button>'}</div>`,
+    "COACH VIEW",
   );
   if (record.status === "confirmed") {
     const button = document.createElement("button");
@@ -509,9 +518,7 @@ function openEvent(id) {
       dialog.close();
       render();
       toast(
-        record.status === "cancelled"
-          ? "Sample slot released. No fees or messages."
-          : "Sample diary updated. No messages sent.",
+        record.status === "cancelled" ? "Slot released." : "Diary updated.",
       );
     }),
   );
@@ -528,7 +535,7 @@ function editHours() {
       )
       .join(
         "",
-      )}</select></label></div><label class="field">Breathing space between sessions<select name="buffer">${[0, 15, 30].map((m) => `<option value="${m}" ${m === schedule.buffer ? "selected" : ""}>${m ? `${m} minutes` : "No buffer"}</option>`).join("")}</select></label><p class="dialog-note">These hours repeat across the preview weeks. Existing sample bookings stay in place. Nothing is saved to a server.</p><p class="form-error" id="hours-error" role="alert"></p><div class="dialog-actions"><button class="button primary" type="submit">Use these preview hours</button></div></form>`,
+      )}</select></label></div><label class="field">Breathing space between sessions<select name="buffer">${[0, 15, 30].map((m) => `<option value="${m}" ${m === schedule.buffer ? "selected" : ""}>${m ? `${m} minutes` : "No buffer"}</option>`).join("")}</select></label><p class="dialog-note">These hours repeat across the visible weeks. Existing bookings stay in place.</p><p class="form-error" id="hours-error" role="alert"></p><div class="dialog-actions"><button class="button primary" type="submit">Use these hours</button></div></form>`,
     "YOUR AVAILABILITY",
   );
   $("#hours-form").addEventListener("submit", (event) => {
@@ -550,14 +557,14 @@ function editHours() {
     };
     dialog.close();
     render();
-    toast("Working hours updated for this preview.");
+    toast("Working hours updated.");
   });
 }
 
 function blockTime() {
   showDialog(
     "Protect a little time.",
-    `<p>Lunch, travel, training or a day off — it belongs in the same diary.</p><form id="block-form">${dateFields(selected, 13)}<label class="field">Length<select name="duration"><option value="60">1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option></select></label><label class="field">Private label (sample only)<input name="label" value="My training" maxlength="60" required /></label><p class="form-error" id="block-error" role="alert"></p><div class="dialog-actions"><button class="button primary" type="submit">Block sample time</button></div></form>`,
+    `<p>Lunch, travel, training or a day off — it belongs in the same diary.</p><form id="block-form">${dateFields(selected, 13)}<label class="field">Length<select name="duration"><option value="60">1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option></select></label><label class="field">Private label<input name="label" value="My training" maxlength="60" required /></label><p class="form-error" id="block-error" role="alert"></p><div class="dialog-actions"><button class="button primary" type="submit">Block walkthrough time</button></div></form>`,
     "COACH PREVIEW",
   );
   $("#block-form").addEventListener("submit", (event) => {
@@ -576,12 +583,12 @@ function blockTime() {
       )
     ) {
       $("#block-error").textContent =
-        "That overlaps a sample booking or block. Choose another time.";
+        "That overlaps a booking or block. Choose another time.";
       return;
     }
     if (hour + duration / 60 > 20) {
       $("#block-error").textContent =
-        "Keep this sample block within the visible day (06:00–20:00).";
+        "Keep this block within the visible day (06:00–20:00).";
       return;
     }
     events.push({
@@ -596,7 +603,7 @@ function blockTime() {
     });
     dialog.close();
     render();
-    toast("Time blocked in the sample diary.");
+    toast("Time blocked in the diary.");
   });
 }
 
@@ -617,7 +624,7 @@ function renderGroups() {
     )
     .map(
       (e) =>
-        `<article class="group-card ${e.featured ? "featured" : ""}"><span class="class-kicker">${e.featured ? "Featured · " : ""}Group class</span><h3>${esc(e.title)}</h3><p>${shortDate(e.date, { weekday: "long" })} · ${clock(e.hour)}–${clock(e.hour + e.duration / 60)}</p><p>${groupSeats(e)} spaces left · ${e.attendees}/${e.capacity} booked</p><button class="button" type="button" data-class="${e.id}" ${mode !== "coach" && (!canJoinGroup(e) || isAway(e.date, schedule) || joinedClasses.has(e.id)) ? "disabled" : ""}>${mode === "coach" ? "Manage class" : isAway(e.date, schedule) ? "Coach away" : joinedClasses.has(e.id) ? "Your sample spot is reserved" : groupSeats(e) ? "Book a class spot" : "Class full"}</button></article>`,
+        `<article class="group-card ${e.featured ? "featured" : ""}"><span class="class-kicker">${e.featured ? "Featured · " : ""}Group class</span><h3>${esc(e.title)}</h3><p>${shortDate(e.date, { weekday: "long" })} · ${clock(e.hour)}–${clock(e.hour + e.duration / 60)}</p><p>${groupSeats(e)} spaces left · ${e.attendees}/${e.capacity} booked</p><button class="button" type="button" data-class="${e.id}" ${mode !== "coach" && (!canJoinGroup(e) || isAway(e.date, schedule) || joinedClasses.has(e.id)) ? "disabled" : ""}>${mode === "coach" ? "Manage class" : isAway(e.date, schedule) ? "Coach away" : joinedClasses.has(e.id) ? "Your walkthrough spot is reserved" : groupSeats(e) ? "Book a class spot" : "Class full"}</button></article>`,
     )
     .join("");
 }
@@ -631,7 +638,7 @@ function joinGroup(record) {
     return;
   showDialog(
     "A spot with the crew.",
-    `<div class="dialog-session"><strong>${esc(record.title)}</strong><span>${shortDate(record.date, { weekday: "long" })} · ${clock(record.hour)} · ${record.duration} minutes</span><span>${esc(record.location)} · ${groupSeats(record)} spaces left</span></div><p>Group classes welcome new and existing clients in this preview.</p><form id="class-booking-form"><label class="field">Fictional attendee name<input value="Alex Taylor (demo)" required maxlength="60" autocomplete="off" /></label><p class="dialog-note">${policy(record.date, record.hour)}</p><label class="agreement"><input name="policy" type="checkbox" required /><span>I understand the cancellation policy. This reserves a fictional demo space only.</span></label><div class="dialog-actions"><button class="button primary" type="submit">Reserve sample class spot</button></div><p class="form-error" id="class-error" role="alert"></p><p class="small-note">No payment, email or real reservation.</p></form>`,
+    `<div class="dialog-session"><strong>${esc(record.title)}</strong><span>${shortDate(record.date, { weekday: "long" })} · ${clock(record.hour)} · ${record.duration} minutes</span><span>${esc(record.location)} · ${groupSeats(record)} spaces left</span></div><p>Group classes welcome new and existing clients.</p><form id="class-booking-form"><label class="field">Attendee name<input value="Alex Taylor" required maxlength="60" autocomplete="off" /></label><p class="dialog-note">${policy(record.date, record.hour)}</p><label class="agreement"><input name="policy" type="checkbox" required /><span>I understand the cancellation policy. This reserves a walkthrough space only.</span></label><div class="dialog-actions"><button class="button primary" type="submit">Reserve class spot</button></div><p class="form-error" id="class-error" role="alert"></p><p class="small-note">No payment or email is sent.</p></form>`,
     "GROUP CLASS",
   );
   $("#class-booking-form").addEventListener("submit", (event) => {
@@ -641,8 +648,7 @@ function joinGroup(record) {
       joinedClasses.has(record.id) ||
       isAway(record.date, schedule)
     ) {
-      $("#class-error").textContent =
-        "This class is no longer available in the preview.";
+      $("#class-error").textContent = "This class is no longer available.";
       return;
     }
     record.attendees += 1;
@@ -650,7 +656,7 @@ function joinGroup(record) {
     ownId = record.id;
     dialog.close();
     render();
-    toast("Sample class spot reserved. No real booking.");
+    toast("Class spot reserved.");
     $("#booking-summary").scrollIntoView({
       behavior: "smooth",
       block: "center",
@@ -663,24 +669,24 @@ function renderOwnGroup(record) {
     record.status === "cancelled" || !joinedClasses.has(record.id);
   const late = new Date() >= cutoffTime(record.date, record.hour);
   $("#booking-summary").innerHTML =
-    `<span class="eyebrow">YOUR SAMPLE CLASS SPOT</span><h2>${cancelled ? "Your sample class spot is cancelled." : "You’re in. Bring your race energy."}</h2><p>${esc(record.title)} · ${shortDate(record.date, { weekday: "long" })} · ${clock(record.hour)} (${esc(profile.timeZone)})</p><p>${cancelled ? "This is a fictional preview; no messages were sent." : policy(record.date, record.hour)}</p>${cancelled ? "" : `<div class="summary-actions">${late ? '<button class="button secondary" type="button" id="group-contact">Inside 24h — contact your coach</button>' : '<button class="button secondary" type="button" id="cancel-class-spot">Cancel sample class spot</button>'}</div>`}`;
+    `<span class="eyebrow">YOUR CLASS SPOT</span><h2>${cancelled ? "Your class spot is cancelled." : "You’re in. Bring your race energy."}</h2><p>${esc(record.title)} · ${shortDate(record.date, { weekday: "long" })} · ${clock(record.hour)} (${esc(profile.timeZone)})</p><p>${cancelled ? "No messages were sent." : policy(record.date, record.hour)}</p>${cancelled ? "" : `<div class="summary-actions">${late ? '<button class="button secondary" type="button" id="group-contact">Inside 24h — contact your coach</button>' : '<button class="button secondary" type="button" id="cancel-class-spot">Cancel class spot</button>'}</div>`}`;
   $("#cancel-class-spot")?.addEventListener("click", () => {
     showDialog(
       "Release your class spot?",
-      `<p>${esc(record.title)} · ${shortDate(record.date)} · ${clock(record.hour)}</p><p>${policy(record.date, record.hour)}</p><div class="dialog-actions"><button class="button secondary" data-close type="button">Keep my spot</button><button class="button danger" id="release-class" type="button">Release sample spot</button></div>`,
+      `<p>${esc(record.title)} · ${shortDate(record.date)} · ${clock(record.hour)}</p><p>${policy(record.date, record.hour)}</p><div class="dialog-actions"><button class="button secondary" data-close type="button">Keep my spot</button><button class="button danger" id="release-class" type="button">Release walkthrough spot</button></div>`,
     );
     $("#release-class").addEventListener("click", () => {
       joinedClasses.delete(record.id);
       record.attendees = Math.max(0, record.attendees - 1);
       dialog.close();
       render();
-      toast("Sample class spot released.");
+      toast("Class spot released.");
     });
   });
   $("#group-contact")?.addEventListener("click", () =>
     showDialog(
       "Check with your coach.",
-      "<p>This class starts within 24 hours. Agree any change with the coach. No messages or fees are processed in the preview.</p>",
+      "<p>This class starts within 24 hours. Agree any change with the coach. No messages or fees are processed here.</p>",
     ),
   );
 }
@@ -688,8 +694,8 @@ function renderOwnGroup(record) {
 function manageGroup(record) {
   showDialog(
     record.title,
-    `<div class="dialog-session"><strong>${record.attendees} of ${record.capacity} demo spaces booked</strong><span>${shortDate(record.date, { weekday: "long" })} · ${clock(record.hour)} · ${record.duration} minutes</span><span>${record.featured ? "Featured in the diary and class cards" : "Standard group-class styling"}</span></div><form id="capacity-form"><label class="field">Class capacity<input type="number" name="capacity" min="${Math.max(1, record.attendees)}" max="40" value="${record.capacity}" required /></label><button class="button secondary" type="submit">Update sample capacity</button></form><div class="dialog-actions"><button class="button primary" id="feature-class" type="button">${record.featured ? "Remove highlight" : "Highlight this class"}</button><button class="button secondary" id="export-class" type="button">Add to phone calendar</button><button class="button danger" id="cancel-class" type="button">Cancel sample class</button></div><p class="small-note">A real coach diary would require private access. This is fictional sample data.</p>`,
-    "COACH PREVIEW · GROUP CLASS",
+    `<div class="dialog-session"><strong>${record.attendees} of ${record.capacity} walkthrough spaces booked</strong><span>${shortDate(record.date, { weekday: "long" })} · ${clock(record.hour)} · ${record.duration} minutes</span><span>${record.featured ? "Featured in the diary and class cards" : "Standard group-class styling"}</span></div><form id="capacity-form"><label class="field">Class capacity<input type="number" name="capacity" min="${Math.max(1, record.attendees)}" max="40" value="${record.capacity}" required /></label><button class="button secondary" type="submit">Update walkthrough capacity</button></form><div class="dialog-actions"><button class="button primary" id="feature-class" type="button">${record.featured ? "Remove highlight" : "Highlight this class"}</button><button class="button secondary" id="export-class" type="button">Add to phone calendar</button><button class="button danger" id="cancel-class" type="button">Cancel walkthrough class</button></div><p class="small-note">This is walkthrough data for the coach diary.</p>`,
+    "COACH VIEW · GROUP CLASS",
   );
   $("#feature-class").addEventListener("click", () => {
     record.featured = !record.featured;
@@ -706,19 +712,19 @@ function manageGroup(record) {
     record.capacity = Number(new FormData(event.target).get("capacity"));
     dialog.close();
     render();
-    toast("Sample class capacity updated.");
+    toast("Class capacity updated.");
   });
   $("#export-class").addEventListener("click", () => exportCalendar([record]));
   $("#cancel-class").addEventListener("click", () => {
     showDialog(
-      "Cancel this sample class?",
-      `<p>${record.attendees} fictional spaces are booked. In a live system, these athletes would need a cancellation notice.</p><p class="dialog-note">This preview sends no messages, charges no fees and changes no real bookings.</p><button class="button danger" id="confirm-class-cancel" type="button">Confirm sample cancellation</button>`,
+      "Cancel this class?",
+      `<p>${record.attendees} spaces are booked. In a live system, these athletes would need a cancellation notice.</p><p class="dialog-note">This walkthrough sends no messages or fees.</p><button class="button danger" id="confirm-class-cancel" type="button">Confirm walkthrough cancellation</button>`,
     );
     $("#confirm-class-cancel").addEventListener("click", () => {
       record.status = "cancelled";
       dialog.close();
       render();
-      toast("Sample class cancelled. No messages sent.");
+      toast("Class cancelled.");
     });
   });
 }
@@ -726,7 +732,7 @@ function manageGroup(record) {
 function addGroup() {
   showDialog(
     "Make it a crew session.",
-    `<form id="group-form"><label class="field">Public class name<input name="title" required maxlength="60" value="HYROX lunchtime crew" /></label>${dateFields(selected, 12)}<div class="field-row"><label class="field">Length<select name="duration"><option value="60">60 minutes</option><option value="45">45 minutes</option><option value="30">30 minutes</option></select></label><label class="field">Spaces<input name="capacity" type="number" min="1" max="40" value="8" required /></label></div><label class="agreement"><input name="featured" type="checkbox" checked /><span>Highlight this class in the diary and featured cards.</span></label><p class="form-error" id="group-error" role="alert"></p><div class="dialog-actions"><button class="button primary" type="submit">Add sample group class</button></div><p class="small-note">All details are examples. No real classes are published.</p></form>`,
+    `<form id="group-form"><label class="field">Public class name<input name="title" required maxlength="60" value="HYROX lunchtime crew" /></label>${dateFields(selected, 12)}<div class="field-row"><label class="field">Length<select name="duration"><option value="60">60 minutes</option><option value="45">45 minutes</option><option value="30">30 minutes</option></select></label><label class="field">Spaces<input name="capacity" type="number" min="1" max="40" value="8" required /></label></div><label class="agreement"><input name="featured" type="checkbox" checked /><span>Highlight this class in the diary and featured cards.</span></label><p class="form-error" id="group-error" role="alert"></p><div class="dialog-actions"><button class="button primary" type="submit">Add walkthrough group class</button></div><p class="small-note">All details are examples. No real classes are published.</p></form>`,
     "COACH PREVIEW",
   );
   $("#group-form").addEventListener("submit", (event) => {
@@ -764,12 +770,12 @@ function addGroup() {
       capacity: Number(data.get("capacity")),
       attendees: 0,
       featured: data.has("featured"),
-      location: `${profile.city} · sample class`,
-      note: "Fictional class created in this preview.",
+      location: `${profile.city} · walkthrough class`,
+      note: "Class created in this browser session.",
     });
     dialog.close();
     render();
-    toast("Group class added to the sample diary.");
+    toast("Group class added to the diary.");
   });
 }
 
@@ -777,12 +783,12 @@ function exportCalendar(records) {
   if (mode !== "coach") return;
   const confirmed = records.filter((e) => e.status === "confirmed");
   if (!confirmed.length) {
-    toast("No confirmed sample sessions to export.");
+    toast("No confirmed sessions to export.");
     return;
   }
   showDialog(
     "Take this week with you.",
-    `<p>Download ${confirmed.length} fictional session${confirmed.length === 1 ? "" : "s"} as a calendar file, then open it in your phone calendar or import it into Google Calendar or Outlook.</p><p class="dialog-note">One-time import, not two-way sync. Later changes here will not update the imported events automatically. Demo events are clearly labelled DEMO.</p><button class="button primary" id="download-calendar" type="button">Download sample .ics file</button>`,
+    `<p>Download ${confirmed.length} walkthrough session${confirmed.length === 1 ? "" : "s"} as a calendar file, then open it in your phone calendar or import it into Google Calendar or Outlook.</p><p class="dialog-note">One-time import, not two-way sync. Later changes here will not update the imported events automatically. Walkthrough events are clearly labelled.</p><button class="button primary" id="download-calendar" type="button">Download walkthrough .ics file</button>`,
     "PHONE CALENDAR EXPORT",
   );
   $("#download-calendar").addEventListener("click", () => {
@@ -793,7 +799,7 @@ function exportCalendar(records) {
     );
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${profile.slug}-DEMO-${dates[0]}.ics`;
+    link.download = `${profile.slug}-week-${dates[0]}.ics`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
@@ -822,8 +828,8 @@ function editHoliday() {
   const to = schedule.away?.to || addDays(from, 6);
   showDialog(
     "Time off, properly protected.",
-    `<p>Block a holiday or date range. Clients see your return-to-working-hours notice, never your private reason.</p><form id="holiday-form"><div class="field-row"><label class="field">First day away<input type="date" name="from" value="${from}" min="${dateKey()}" required /></label><label class="field">Last day away<input type="date" name="to" value="${to}" min="${dateKey()}" required /></label></div><label class="field">Optional public message<input name="message" maxlength="140" value="${esc(schedule.away?.message || "Taking a little time to recharge. See you when I’m back.")}" /></label><p class="dialog-note" id="holiday-warning"></p><label class="agreement"><input type="checkbox" required /><span>I will review any existing sample bookings separately. Marking time away does not cancel them or notify anyone.</span></label><p class="form-error" id="holiday-error" role="alert"></p><div class="dialog-actions"><button class="button primary" type="submit">Block preview dates</button>${schedule.away ? '<button class="button danger" id="remove-away" type="button">Remove time away</button>' : ""}</div></form>`,
-    "COACH PREVIEW · HOLIDAYS",
+    `<p>Block a holiday or date range. Clients see your return-to-working-hours notice, never your private reason.</p><form id="holiday-form"><div class="field-row"><label class="field">First day away<input type="date" name="from" value="${from}" min="${dateKey()}" required /></label><label class="field">Last day away<input type="date" name="to" value="${to}" min="${dateKey()}" required /></label></div><label class="field">Optional public message<input name="message" maxlength="140" value="${esc(schedule.away?.message || "Taking a little time to recharge. See you when I’m back.")}" /></label><p class="dialog-note" id="holiday-warning"></p><label class="agreement"><input type="checkbox" required /><span>I will review any existing walkthrough bookings separately. Marking time away does not cancel them or notify anyone.</span></label><p class="form-error" id="holiday-error" role="alert"></p><div class="dialog-actions"><button class="button primary" type="submit">Block these dates</button>${schedule.away ? '<button class="button danger" id="remove-away" type="button">Remove time away</button>' : ""}</div></form>`,
+    "COACH VIEW · HOLIDAYS",
   );
   const form = $("#holiday-form");
   const warn = () => {
@@ -835,7 +841,7 @@ function editHoliday() {
         !["cancelled", "blocked"].includes(e.status),
     ).length;
     $("#holiday-warning").textContent =
-      `${count} existing sample session${count === 1 ? "" : "s"} in this range need review. No bookings are silently cancelled. New individual and group reservations will be blocked.`;
+      `${count} existing session${count === 1 ? "" : "s"} in this range need review. No bookings are silently cancelled. New individual and group reservations will be blocked.`;
   };
   form.addEventListener("input", warn);
   warn();
@@ -856,13 +862,13 @@ function editHoliday() {
     };
     dialog.close();
     render();
-    toast("Preview dates blocked. Return notice is visible to clients.");
+    toast("Time away blocked. Return notice is visible to clients.");
   });
   $("#remove-away")?.addEventListener("click", () => {
     delete schedule.away;
     dialog.close();
     render();
-    toast("Time away removed from the preview.");
+    toast("Time away removed.");
   });
 }
 
@@ -882,7 +888,7 @@ $("#export-week").addEventListener("click", () =>
 $("#calendar-connect").addEventListener("click", () =>
   showDialog(
     "Your diary, with fewer clashes.",
-    "<p><strong>Not connected in this preview.</strong></p><p>The live version will need your permission to read busy times from your calendar provider. Busy periods can then block matching coaching slots without showing clients your appointment names.</p><p>Google and Outlook need account authorisation. Apple Calendar support needs an appropriate calendar-account connection; a website cannot silently read a phone’s calendar.</p><p class='dialog-note'>No connection is made here. You can already block individual times or holidays manually, and export fictional sessions as .ics files.</p>",
+    "<p><strong>File export, not live sync.</strong></p><p>Download the week as a calendar file, or block times and holidays manually. A connected diary can later read busy periods with permission.</p>",
     "OPTIONAL CALENDAR CONNECTION",
   ),
 );
@@ -946,7 +952,7 @@ $("#reset-demo").addEventListener("click", () => {
   ownId = null;
   schedule = { days: [1, 2, 3, 4, 5], start: 6, end: 20, buffer: 0 };
   render();
-  toast("Preview reset. Back to fictional sample appointments.");
+  toast("Walkthrough reset. Back to the starting diary.");
 });
 render();
 
@@ -983,13 +989,10 @@ function applyProfile() {
     portrait.hidden = false;
   }
   document.querySelector(".coach-card .small-note").textContent =
-    "Demo schedule — not " + profile.coachFirst + "’s actual diary.";
+    "Your week at a glance.";
   document.querySelector(".timezone").textContent =
     "06:00–20:00 · " + profile.timeZone;
-  const sitePink = getComputedStyle(document.documentElement)
-    .getPropertyValue("--pink")
-    .trim();
-  const accent = /^#[0-9a-f]{6}$/i.test(sitePink) ? sitePink : profile.accent;
+  const accent = profile.accent;
   if (/^#[0-9a-f]{6}$/i.test(accent)) {
     document.body.style.setProperty("--purple", accent);
     document.body.style.setProperty(
@@ -1005,6 +1008,6 @@ function applyProfile() {
   else {
     const button = document.querySelector('[data-background="watermark"]');
     button.disabled = true;
-    button.title = "Optional planner-watermark photo slot not filled";
+    button.title = "Optional planner-watermark photo not set";
   }
 }

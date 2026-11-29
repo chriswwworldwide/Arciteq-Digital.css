@@ -3299,3 +3299,15 @@ body.home-plum .hero {
     flex-wrap: nowrap;
   }
 }
+
+/* Coach view on the plum homepage: The Desk strip and the gutter around it
+   sit on the same plum ground as the masthead and hero. */
+body.home-plum .coach-view {
+  --desk-text: #fff;
+  --desk-muted: rgba(255, 255, 255, 0.66);
+  --desk-button: var(--hero-ground);
+  --desk-hover: #3a1d30;
+  background: #2e1626;
+  box-shadow: 0 0 0 100vmax var(--hero-ground);
+  clip-path: inset(-12px -100vmax -16px);
+}

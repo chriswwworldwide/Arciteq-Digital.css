@@ -1,43 +1,60 @@
 [
   {
     "path": "",
+    "waitUntil": "domcontentloaded",
+    "startAt": {
+      "selector": ".hero--bleed",
+      "offset": 66
+    },
     "subs": [
       {
-        "text": "Faisal — this is your brand, your name, your photos, your voice.",
+        "text": "A platform built around Faisal \u2014 his brand, his name, his voice.",
         "holdMs": 5000
       },
       {
-        "text": "We just gave it somewhere to live.",
+        "text": "Not a website. A commercial engine: audience, sponsors, bookings and coaching revenue under one roof.",
+        "scrollTo": "body",
+        "align": "start",
         "holdMs": 4500
       },
       {
-        "text": "Run zone, stations prep, taper zone — your coaching, structured like a season.",
+        "text": "Training content structured like a season \u2014 the substance behind the profile.",
         "scrollTo": "#zones",
         "holdMs": 5000
       },
       {
-        "text": "Your story. Not a template with a logo swapped — your words, your wins.",
+        "text": "The profile does the talking: the Voice of HYROX, bestselling author, celebrity trainer.",
         "scrollTo": "#story",
         "holdMs": 5000
       },
       {
-        "text": "Coaching plans front and centre. One click and they're applying to train with you.",
+        "text": "Coaching offers front and centre \u2014 one click becomes an application, not a DM.",
         "scrollTo": "#plans",
         "holdMs": 5000
       },
       {
-        "text": "Your race calendar, your crew, your community — all under one roof.",
+        "text": "Race calendar, crew, community \u2014 the audience lives on his platform, not a rented bio link.",
         "scrollTo": "#events",
         "holdMs": 4500
       },
       {
-        "text": "The stuff that's not in the rulebook. Your actual race-day knowledge, in your voice.",
+        "text": "His knowledge, in his voice \u2014 content that compounds instead of disappearing into a feed.",
         "scrollTo": "#tips",
         "holdMs": 5000
       },
       {
-        "text": "Ask Faisal — questions come to you properly, not buried in DMs.",
+        "text": "Ask Faisal \u2014 enquiries arrive structured, not buried in a DM queue.",
         "scrollTo": "#ask",
+        "holdMs": 5000
+      },
+      {
+        "text": "The Warriors Wall \u2014 community proof at scale. These demo entries show the layout.",
+        "scrollTo": "#wall-photos",
+        "holdMs": 6000
+      },
+      {
+        "text": "Fans submit shots; he approves. Community content, zero moderation overhead.",
+        "scrollTo": "#send-shot-btn",
         "holdMs": 5000
       }
     ]
@@ -46,7 +63,7 @@
     "path": "coaching.html",
     "subs": [
       {
-        "text": "Click Coaching and it takes you here — applications, not a payment link.",
+        "text": "Coaching enquiries land as applications \u2014 qualified leads, not a payment link.",
         "scroll": true,
         "holdMs": 5500
       }
@@ -56,12 +73,12 @@
     "path": "find-a-partner.html",
     "subs": [
       {
-        "text": "Find a race-mate. Doubles partners pair up on your site — it keeps them coming back.",
+        "text": "Race-mate board \u2014 a reason for athletes to register and keep returning.",
         "scrollTo": "#partner-form",
         "holdMs": 5500
       },
       {
-        "text": "They post a card, find each other. Zero admin for you.",
+        "text": "They pair up on his platform. Retention without staff.",
         "scroll": true,
         "holdMs": 4500
       }
@@ -71,11 +88,11 @@
     "path": "predictor.html",
     "subs": [
       {
-        "text": "Race Tools menu — click Race predictor and it takes you here.",
+        "text": "Race predictor \u2014 a tool athletes actually bookmark.",
         "holdMs": 4000
       },
       {
-        "text": "They put in a time, it tells them their predicted finish. Your site becomes the tool they train with.",
+        "text": "They enter a time; it predicts a finish. The platform becomes part of their training week.",
         "scroll": true,
         "holdMs": 5500
       }
@@ -85,23 +102,40 @@
     "path": "splits.html",
     "subs": [
       {
-        "text": "Click Split analyser and it takes you here — paste a result, get a station-by-station breakdown.",
+        "text": "Split analyser \u2014 paste a result, get a station-by-station breakdown.",
         "scrollTo": "#splits-form",
         "holdMs": 5500
       },
       {
         "text": "",
         "actions": [
-          { "scrollTo": "#splits-form" },
-          { "selector": "input[name='name']", "fill": "Alex", "pause": 400 },
-          { "selector": "input[name='event']", "fill": "HYROX London 2026", "pause": 400 },
-          { "selector": "input[name='roxzone']", "fill": "1:12:30", "pause": 500 },
-          { "click": "#splits-form button[type='submit'], #splits-form input[type='submit'], #splits-form .btn", "pause": 1500 }
+          {
+            "scrollTo": "#splits-form"
+          },
+          {
+            "selector": "input[name='name']",
+            "fill": "Alex",
+            "pause": 400
+          },
+          {
+            "selector": "input[name='event']",
+            "fill": "HYROX London 2026",
+            "pause": 400
+          },
+          {
+            "selector": "input[name='roxzone']",
+            "fill": "1:12:30",
+            "pause": 500
+          },
+          {
+            "click": "#splits-form button[type='submit'], #splits-form input[type='submit'], #splits-form .btn",
+            "pause": 1500
+          }
         ],
         "holdMs": 1500
       },
       {
-        "text": "Instant analysis. That used to be a spreadsheet — now it's the reason people join your list.",
+        "text": "Analysis that used to live in a spreadsheet \u2014 now it feeds his mailing list.",
         "scroll": true,
         "holdMs": 5000
       }
@@ -111,7 +145,7 @@
     "path": "results.html",
     "subs": [
       {
-        "text": "Results board — your times, your crew's times, all in one place.",
+        "text": "Results board \u2014 his times, his crew's times. An asset no Instagram post can replicate.",
         "scroll": true,
         "holdMs": 5000
       }
@@ -121,7 +155,7 @@
     "path": "stations-prep/",
     "subs": [
       {
-        "text": "Stations prep — all eight stations, coached in your voice, shot with your race photos.",
+        "text": "Eight stations, coached in his voice, shot with his race photos.",
         "scroll": true,
         "holdMs": 5500
       }
@@ -131,7 +165,7 @@
     "path": "run-zone/",
     "subs": [
       {
-        "text": "Run zone — pacing, compromised running, the work between the stations.",
+        "text": "Run zone \u2014 pacing and compromised running, the work between the stations.",
         "scroll": true,
         "holdMs": 5000
       }
@@ -141,7 +175,7 @@
     "path": "taper-zone/",
     "subs": [
       {
-        "text": "Taper zone — the week before race day, done properly.",
+        "text": "Taper zone \u2014 the week before race day, done properly.",
         "scroll": true,
         "holdMs": 5000
       }
@@ -151,7 +185,7 @@
     "path": "events.html",
     "subs": [
       {
-        "text": "Race calendar — where you're competing, where the crew is heading.",
+        "text": "Race calendar \u2014 where he's competing, where the community meets.",
         "scroll": true,
         "holdMs": 5000
       }
@@ -161,7 +195,7 @@
     "path": "race-crew.html",
     "subs": [
       {
-        "text": "Race crew meetups — the ninth station. Your community, organised on your own platform.",
+        "text": "Race crew meetups \u2014 community organised on his own platform, not a group chat.",
         "scroll": true,
         "holdMs": 5000
       }
@@ -171,7 +205,7 @@
     "path": "news.html",
     "subs": [
       {
-        "text": "UK HYROX news — fresh content under your name. Google loves this part.",
+        "text": "Fresh HYROX coverage under his name \u2014 the search engine that keeps the brand findable.",
         "scroll": true,
         "holdMs": 5000
       }
@@ -181,23 +215,20 @@
     "path": "partners.html",
     "subs": [
       {
-        "text": "Partners page — Everlast, Applied Nutrition, PUMA. Affiliate codes that actually convert.",
+        "text": "Partners page \u2014 PUMA, Everlast, Applied Nutrition. Sponsor inventory with measurable clicks.",
         "scroll": true,
         "holdMs": 5000
       },
       {
-        "text": "Click Shop PUMA and it takes you straight to their store — a live door, not a screenshot.",
-        "actions": [
-          { "navClick": "a.pc-cta[href='https://uk.puma.com/']", "holdMs": 4000 }
-        ],
-        "holdMs": 2500
+        "text": "Every partner click is a reportable conversion \u2014 data he can take back to sponsors.",
+        "holdMs": 6000
       },
       {
-        "text": "Same again for Everlast, Applied Nutrition and your own PMA hub — every partner click is a conversion path, not a dead link.",
+        "text": "Affiliate codes live inside his brand \u2014 traffic and data stay his, not a Linktree's.",
         "holdMs": 5000
       },
       {
-        "text": "That's the difference from a Linktree — traffic that starts on your brand, not borrowed from it.",
+        "text": "That's the difference from a bio link \u2014 the audience, the clicks and the proof all sit on his brand.",
         "holdMs": 5000
       }
     ]
@@ -206,9 +237,29 @@
     "path": "list.html",
     "subs": [
       {
-        "text": "Join the list — every visitor becomes a contact you own, not an audience you rent.",
+        "text": "Join the list \u2014 every visitor becomes a contact his business owns outright.",
         "scroll": true,
         "holdMs": 5000
+      }
+    ]
+  },
+  {
+    "path": "campaigns.html",
+    "subs": [
+      {
+        "text": "Campaigns \u2014 social reach deployed at the tap of a button. Marketing that doesn't need a media team.",
+        "scroll": true,
+        "holdMs": 6000
+      },
+      {
+        "text": "Pick a photo, pick a moment \u2014 a race weekend, a city, an audience. The platform drafts the post and story.",
+        "scroll": true,
+        "holdMs": 6000
+      },
+      {
+        "text": "Set a spend cap, approve, done. Client results become campaigns too \u2014 with their sign-off built in.",
+        "scroll": true,
+        "holdMs": 6000
       }
     ]
   },
@@ -216,16 +267,16 @@
     "path": "desk.html",
     "subs": [
       {
-        "text": "And the bit nobody builds for coaches — the Desk.",
+        "text": "And the management layer \u2014 the Desk.",
         "holdMs": 4500
       },
       {
-        "text": "Coaching income, race costs, affiliate earnings — one view. No spreadsheet.",
+        "text": "Coaching income, bookings, affiliate revenue \u2014 one view a management team can check between calls.",
         "scrollTo": ".desk-stats",
         "holdMs": 5000
       },
       {
-        "text": "It runs itself. You coach; it keeps score.",
+        "text": "Numbers that hold up in a sponsor meeting. He coaches; the platform keeps score.",
         "scroll": true,
         "holdMs": 4500
       }
@@ -235,11 +286,15 @@
     "path": "",
     "subs": [
       {
-        "text": "Everything you sell, everything your community needs — under your name.",
+        "text": "This is a mockup \u2014 built to his spec, fast. Weeks, not months.",
         "holdMs": 5000
       },
       {
-        "text": "Have a look around, Faisal. Would love to hear what you think.",
+        "text": "Shaped in collaboration \u2014 booking requests can flag his management, not just his inbox.",
+        "holdMs": 5000
+      },
+      {
+        "text": "Worth a conversation.",
         "holdMs": 4500
       }
     ]

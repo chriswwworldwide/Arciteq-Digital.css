@@ -1,0 +1,13 @@
+{
+  "offers": [
+    {
+      "id": "coaching",
+      "name": "HYROX coaching with Michele",
+      "goal": "Offer enquiries",
+      "destination": "https://www.wilderfitnessuk.com/perform-1-1",
+      "image": "/michelewilder/images/coaching-hero.jpg",
+      "headline": "Personalised 1:1 online coaching — running, strength and race strategy built towards your first HYROX or a stronger next finish.",
+      "actionLabel": "Explore Perform 1:1"
+    }
+  ]
+}

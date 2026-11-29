@@ -3,9 +3,11 @@
 // POST /api/pitch-event records view/play/progress/cta events to Postgres
 // (pitch_events, created lazily) and emails PITCH_NOTIFY_TO on the events
 // that matter for follow-up timing (first view, play, complete).
-// GET /pitch-views?key=<ADMIN_API_KEY> returns a quick per-slug summary.
+// GET /pitch-views requires an admin header key for the per-slug summary.
 
 import express from "express";
+import { timingSafeEqual } from "node:crypto";
+import { createRateLimiter } from "../src/submissions.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { dbQuery } from "../db.js";
@@ -19,24 +21,81 @@ const pitchRoot = path.join(
 
 const VALID_EVENTS = new Set([
   "view",
+  "revisit",
   "play",
   "progress",
+  "watch",
   "complete",
   "cta_demo",
   "cta_reply",
+  "site_visit",
+  "page_view",
 ]);
-const EMAIL_EVENTS = new Set(["view", "play", "complete"]);
+// Email is a sampled alert, not the ledger: everything still logs to the
+// table, but only high-signal events hit the inbox. PITCH_EMAIL_EVENTS can
+// widen/narrow the set without a code change.
+const EMAIL_EVENTS = new Set(
+  (
+    process.env.PITCH_EMAIL_EVENTS ||
+    "view,revisit,complete,cta_reply"
+  )
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
+);
+const SELF_IPS = (
+  process.env.PITCH_SELF_IPS || "152.233.29.1,152.233.29.2,152.233.29.4,152.233.29.5"
+)
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+// Entries ending ".*" match the whole prefix — home IPs rotate inside an
+// ISP range, so "195.149.*" stays valid across DHCP churn.
+const isSelfIp = (ip) =>
+  SELF_IPS.some((s) => (s.endsWith(".*") ? ip.startsWith(s.slice(0, -1)) : s === ip));
+const isSelfVisitor = (ip, ua) =>
+  isSelfIp(ip) || /selftest|probe-check/i.test(ua);
+
+// Automation/tooling UAs get no log row and no alert — verification curls,
+// recording probes and uptime checks otherwise look like real prospect
+// activity and fire false "came back" emails.
+const BOT_UA =
+  /bot|crawler|spider|preview|headless|slurp|curl|wget|httpie|python|go-http-client|okhttp|postman|insomnia|undici|axios|node-fetch|lighthouse|pingdom|uptime|selftest|probe-check/i;
+
+// Behind Cloudflare/Railway the socket IP is the proxy edge; the real client
+// is in CF-Connecting-IP (or X-Forwarded-For first hop).
+const realIp = (req) => {
+  const cf = cleanStr(req.headers["cf-connecting-ip"], 60);
+  if (cf) return cf;
+  const fwd = cleanStr(req.headers["x-forwarded-for"], 200);
+  if (fwd) {
+    const first = fwd.split(",")[0].trim();
+    if (first) return first.slice(0, 60);
+  }
+  return cleanStr(req.ip || "", 60);
+};
+
 const VALID_SLUGS = new Set([
+  "marcdean",
   "faisalpma",
   "jadeskillen",
   "elationfitness",
+  "underdog",
+  "aceperformance",
+  "michelewilder",
+  "joshharrison",
   "coachedbyzara",
   "trainedbytr",
   "jamiebarker",
   "getfitgabby",
+  "paulgillingham",
+  "georgegrayson",
+  "coachedbykim",
+  "racetoframe",
 ]);
 
 let tableReady = false;
+let wideColumns = true; // assume path/secs exist until proven otherwise
 async function ensureTable() {
   if (tableReady) return true;
   try {
@@ -49,14 +108,50 @@ async function ensureTable() {
         session_id TEXT,
         ua TEXT,
         ip TEXT,
+        path TEXT,
+        secs INTEGER,
         created_at TIMESTAMPTZ NOT NULL DEFAULT now()
       )`,
     );
+    try {
+      await dbQuery(
+        `ALTER TABLE pitch_events
+          ADD COLUMN IF NOT EXISTS path TEXT,
+          ADD COLUMN IF NOT EXISTS secs INTEGER`,
+      );
+    } catch {
+      // Table likely owned by another role/service — writes still land
+      // without the newer optional columns.
+      wideColumns = false;
+    }
     tableReady = true;
     return true;
   } catch {
     return false;
   }
+}
+
+async function logEvent({ slug, event, pct = null, sessionId = null, ua = null, ip = null, secs = null, path = null }) {
+  const base = [slug, event, pct, sessionId, ua, ip];
+  if (wideColumns) {
+    try {
+      await dbQuery(
+        "INSERT INTO pitch_events (slug, event, pct, session_id, ua, ip, secs, path) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)",
+        [...base, secs, path],
+      );
+      return;
+    } catch (err) {
+      if (String(err?.code) === "42703" || /column .* does not exist/i.test(String(err?.message))) {
+        wideColumns = false;
+      } else {
+        return;
+      }
+    }
+  }
+  await dbQuery(
+    "INSERT INTO pitch_events (slug, event, pct, session_id, ua, ip) VALUES ($1,$2,$3,$4,$5,$6)",
+    base,
+  ).catch(() => {});
 }
 
 function cleanStr(v, max = 120) {
@@ -66,10 +161,19 @@ function cleanStr(v, max = 120) {
     .slice(0, max);
 }
 
-async function notify({ slug, event, pct }) {
+async function notify({ slug, event, pct, self = false }) {
   const to = cleanStr(process.env.PITCH_NOTIFY_TO || "chriswworldwide@outlook.com");
   if (!to) return;
-  const label = { view: "opened the pitch page", play: "started the video", complete: "watched to the end" }[event] || event;
+  const label = {
+    view: "opened the pitch page",
+    revisit: "came back to the pitch page",
+    play: "started the video",
+    progress: "video progress",
+    complete: "watched to the end",
+    site_visit: "visited your live platform",
+    cta_demo: "tapped Explore your live platform",
+    cta_reply: "tapped reply to Chris",
+  }[event] || event;
   const body = [
     `Prospect: ${slug}`,
     `Event: ${label}`,
@@ -80,20 +184,35 @@ async function notify({ slug, event, pct }) {
   ]
     .filter(Boolean)
     .join("\n");
-  await sendAlertEmail({ to, subject: `Pitch: ${slug} ${label}`, body });
+  const result = await sendAlertEmail({
+    to,
+    subject: `${self ? "TEST · " : ""}Pitch: ${slug} ${label}`,
+    body,
+  });
+  if (!result?.ok)
+    console.warn(`[pitch-alert] ${slug} ${event} send failed:`, result);
 }
 
-async function notifyViaWeb3Forms({ slug, event, pct }) {
+async function notifyViaWeb3Forms({ slug, event, pct, self = false }) {
   const key = cleanStr(process.env.PITCH_WEB3FORMS_KEY);
   if (!key) return false;
-  const label = { view: "opened the pitch page", play: "started the video", complete: "watched to the end" }[event] || event;
+  const label = {
+    view: "opened the pitch page",
+    revisit: "came back to the pitch page",
+    play: "started the video",
+    progress: "video progress",
+    complete: "watched to the end",
+    site_visit: "visited your live platform",
+    cta_demo: "tapped Explore your live platform",
+    cta_reply: "tapped reply to Chris",
+  }[event] || event;
   try {
     const r = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         access_key: key,
-        subject: `Pitch: ${slug} ${label}`,
+        subject: `${self ? "TEST · " : ""}Pitch: ${slug} ${label}`,
         from_name: "Station 9 pitch tracker",
         message: `Prospect: ${slug}\nEvent: ${label}\n${pct !== null ? `Progress: ${pct}%\n` : ""}Time: ${new Date().toISOString()}\n\nhttps://www.station9studio.co.uk/pitch/${slug}/`,
       }),
@@ -105,15 +224,24 @@ async function notifyViaWeb3Forms({ slug, event, pct }) {
   }
 }
 
-async function notifyViaNtfy({ slug, event, pct }) {
+async function notifyViaNtfy({ slug, event, pct, self = false }) {
   const topic = cleanStr(process.env.PITCH_NTFY_TOPIC, 80);
   if (!topic) return false;
-  const label = { view: "opened the pitch page", play: "started the video", complete: "watched to the end" }[event] || event;
+  const label = {
+    view: "opened the pitch page",
+    revisit: "came back to the pitch page",
+    play: "started the video",
+    progress: "video progress",
+    complete: "watched to the end",
+    site_visit: "visited your live platform",
+    cta_demo: "tapped Explore your live platform",
+    cta_reply: "tapped reply to Chris",
+  }[event] || event;
   try {
     const r = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
       method: "POST",
       headers: {
-        Title: `Pitch: ${slug} ${label}`,
+        Title: `${self ? "TEST · " : ""}Pitch: ${slug} ${label}`,
         Priority: event === "complete" ? "4" : "3",
         Tags: event === "complete" ? "eyes,fire" : "eyes",
       },
@@ -128,6 +256,114 @@ async function notifyViaNtfy({ slug, event, pct }) {
 
 export function createPitchRouter({ adminApiKey }) {
   const router = express.Router();
+  const recentSiteVisits = new Map(); // `${slug}:${ip}` -> last-pinged ms
+  const eventLimiter = createRateLimiter({ max: 90, windowMs: 600000 });
+  const notifications = new Map();
+  let quotaStart = Date.now(), notificationCount = 0;
+  router.use('/api/pitch-event', (req, res, next) => {
+    if (req.method !== 'POST') return next();
+    if (!eventLimiter.check(req.ip || req.socket.remoteAddress).ok) return res.set('Retry-After', '600').status(429).json({ ok: false });
+    const origin = req.get('origin');
+    if (req.get('sec-fetch-site') === 'cross-site') return res.status(403).json({ ok: false });
+    if (origin) {
+      try {
+        const url = new URL(origin);
+        if (url.origin !== `${req.protocol}://${req.get('host')}` || url.username || url.password) return res.status(403).json({ ok: false });
+      } catch { return res.status(403).json({ ok: false }); }
+    }
+    if (Number(req.get('content-length')) > 4096) return res.status(413).json({ ok: false });
+    return next();
+  }, express.json({ limit: '4kb', inflate: false }), (error, req, res, next) => {
+    if (!error) return next();
+    return res.status(error.status === 413 ? 413 : error.status === 415 ? 415 : 400).json({ ok: false, error: error.status === 413 ? 'Request too large' : error.status === 415 ? 'Unsupported encoding' : 'Invalid JSON' });
+  });
+
+  // Alert sends are serialised: bursts (e.g. a prospect clicking through
+  // several pages, or a batch test) otherwise hit Resend's per-second limit
+  // and fail silently — sendViaResend returns a truthy error object, so the
+  // sendmail fallback never runs on a failed API call either.
+  const alertQueue = [];
+  let alertDraining = false;
+  function enqueueAlert(send, key = '') {
+    const now = Date.now();
+    if (now - quotaStart >= 3600000) { quotaStart = now; notificationCount = 0; }
+    for (const [id, time] of notifications) if (now - time >= 3600000) notifications.delete(id);
+    if (notificationCount >= 30 || (key && notifications.has(key))) return;
+    notificationCount++;
+    if (key) notifications.set(key, now);
+    alertQueue.push(send);
+    if (alertDraining) return;
+    alertDraining = true;
+    (async () => {
+      while (alertQueue.length) {
+        try {
+          await alertQueue.shift()();
+        } catch {
+          // alert delivery is best-effort; never stall the queue
+        }
+        if (process.env.NODE_ENV !== 'test') await new Promise((r) => setTimeout(r, 600));
+      }
+      alertDraining = false;
+    })();
+  }
+
+  // Platform visit beacon: every GET /<slug>/ or /<slug>/<page>.html on a
+  // tracked coach logs an event with the path — that gives the pages-clicked
+  // count per visit. The front door pings once per IP+slug per hour (each
+  // distinct visit, not just the first ever); a returning visitor (seen >24h
+  // ago) pings as 'revisit' so you can tell fresh opens from coming back.
+  // The middleware only observes — the request falls through to the site.
+  router.use((req, res, next) => {
+    if (req.method !== "GET") return next();
+    const match = req.path.match(/^\/([a-z0-9-]+)\/?((?:index|[a-z0-9-]+)\.html)?$/);
+    if (!match || !VALID_SLUGS.has(match[1])) return next();
+    const slug = match[1];
+    const page = match[2] || null; // null = front door
+    const ua = cleanStr(req.headers["user-agent"], 200);
+    const ip = realIp(req);
+    if (BOT_UA.test(ua)) return next();
+    const self = isSelfVisitor(ip, ua);
+
+    const dedupeKey = `${slug}:${ip}`;
+    const now = Date.now();
+    const isVisit = !page || page === "index.html";
+    const firstOfVisit =
+      now - (recentSiteVisits.get(dedupeKey) || 0) > 3600000;
+    recentSiteVisits.set(dedupeKey, now);
+    if (recentSiteVisits.size > 5000) recentSiteVisits.clear();
+
+    (async () => {
+      let revisit = false;
+      if (await ensureTable()) {
+        if (isVisit && firstOfVisit) {
+          const prior = await dbQuery(
+            "SELECT 1 FROM pitch_events WHERE slug=$1 AND ip=$2 AND event IN ('site_visit','page_view') AND created_at < now() - interval '1 day' LIMIT 1",
+            [slug, ip],
+          ).catch(() => null);
+          revisit = !!(prior && prior.rows && prior.rows.length);
+        }
+        logEvent({
+          slug,
+          event: isVisit && revisit ? "revisit" : isVisit ? "site_visit" : "page_view",
+          sessionId: `site:${ip || ua.slice(0, 40)}`,
+          ua: ua || null,
+          ip: ip || null,
+          path: page,
+        });
+      }
+      if (isVisit && firstOfVisit) {
+        const evt = revisit ? "revisit" : "site_visit";
+        enqueueAlert(() =>
+          (cleanStr(process.env.PITCH_NTFY_TOPIC) &&
+            notifyViaNtfy({ slug, event: evt, pct: null, self })) ||
+          (cleanStr(process.env.PITCH_WEB3FORMS_KEY) &&
+            notifyViaWeb3Forms({ slug, event: evt, pct: null, self })) ||
+          notify({ slug, event: evt, pct: null, self }),
+        );
+      }
+    })().catch(() => {});
+    next();
+  });
 
   router.post("/api/pitch-event", async (req, res) => {
     const slug = cleanStr(req.body?.slug, 40);
@@ -137,32 +373,43 @@ export function createPitchRouter({ adminApiKey }) {
       ? Math.max(0, Math.min(100, Math.round(pctRaw)))
       : null;
     const sessionId = cleanStr(req.body?.sid, 64);
+    const secsRaw = Number(req.body?.secs);
+    const secs = Number.isFinite(secsRaw)
+      ? Math.max(0, Math.min(36000, Math.round(secsRaw)))
+      : null;
 
+    if (Buffer.byteLength(JSON.stringify(req.body || {})) > 4096) return res.status(413).json({ ok: false });
+    if (typeof req.body?.sid !== 'string' || !/^[a-zA-Z0-9_-]{8,64}$/.test(req.body.sid)) return res.status(400).json({ ok: false });
     if (!VALID_SLUGS.has(slug) || !VALID_EVENTS.has(event)) {
       return res.status(400).json({ ok: false });
     }
 
     const ua = cleanStr(req.headers["user-agent"], 200);
-    const ip = cleanStr(req.ip || "", 60);
+    const ip = realIp(req);
+    const self = isSelfVisitor(ip, ua);
+
+    if (BOT_UA.test(ua)) return res.json({ ok: true });
 
     const ok = await ensureTable();
     if (ok) {
-      dbQuery(
-        "INSERT INTO pitch_events (slug, event, pct, session_id, ua, ip) VALUES ($1,$2,$3,$4,$5,$6)",
-        [slug, event, pct, sessionId || null, ua || null, ip || null],
-      ).catch(() => {});
+      logEvent({ slug, event, pct, sessionId: sessionId || null, ua: ua || null, ip: ip || null, secs });
     }
 
-    if (EMAIL_EVENTS.has(event)) {
-      // Fire-and-forget: Web3Forms when configured (zero-setup delivery to
-      // any inbox), otherwise the Resend/sendmail path. Never block the page.
-      const task =
+    if (
+      EMAIL_EVENTS.has(event) &&
+      (event !== "progress" || (pct !== null && pct >= 50))
+    ) {
+      // Fire-and-forget via the queue: Web3Forms when configured (zero-setup
+      // delivery to any inbox), otherwise the Resend/sendmail path. Never
+      // block the page.
+      enqueueAlert(() =>
         (cleanStr(process.env.PITCH_NTFY_TOPIC) &&
-          notifyViaNtfy({ slug, event, pct })) ||
+          notifyViaNtfy({ slug, event, pct, self })) ||
         (cleanStr(process.env.PITCH_WEB3FORMS_KEY) &&
-          notifyViaWeb3Forms({ slug, event, pct })) ||
-        notify({ slug, event, pct });
-      task.catch(() => {});
+          notifyViaWeb3Forms({ slug, event, pct, self })) ||
+        notify({ slug, event, pct, self }),
+        `${slug}:${sessionId}:${event}:${event === 'progress' ? pct : ''}`,
+      );
     }
 
     return res.json({ ok: true });
@@ -177,7 +424,10 @@ export function createPitchRouter({ adminApiKey }) {
   });
 
   router.get("/pitch-views", async (req, res) => {
-    if (!adminApiKey || cleanStr(req.query.key) !== adminApiKey) {
+    res.set('Cache-Control', 'no-store, private').set('Referrer-Policy', 'no-referrer');
+    const supplied = Buffer.from(String(req.get('x-admin-key') || req.get('x-admin-api-key') || '').trim());
+    const expected = Buffer.from(String(adminApiKey || ''));
+    if (req.query.key !== undefined || !expected.length || supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) {
       return res.status(404).send("not found");
     }
     if (!(await ensureTable())) {
@@ -190,14 +440,40 @@ export function createPitchRouter({ adminApiKey }) {
        GROUP BY slug, event
        ORDER BY slug, event`,
     );
-    const latest = await dbQuery(
-      `SELECT slug, event, pct, session_id, created_at
+    let latest = await dbQuery(
+      `SELECT slug, event, pct, secs, session_id, ua, ip, path, created_at
        FROM pitch_events ORDER BY created_at DESC LIMIT 40`,
-    );
+    ).catch(() => null);
+    if (!latest || latest instanceof Error) {
+      latest = await dbQuery(
+        `SELECT slug, event, pct, session_id, ua, ip, created_at
+         FROM pitch_events ORDER BY created_at DESC LIMIT 40`,
+      ).catch(() => null);
+    }
+    // ?slug=<slug> — the full forensic trail for one prospect: every event,
+    // page path, watch position and timestamp, newest first. The emails are
+    // a sampled alert; this is the ledger behind them.
+    const slugFilter = cleanStr(req.query.slug, 40);
+    let trail = null;
+    if (slugFilter) {
+      trail = await dbQuery(
+        `SELECT slug, event, pct, secs, session_id, ua, ip, path, created_at
+         FROM pitch_events WHERE slug=$1 ORDER BY created_at DESC LIMIT 500`,
+        [slugFilter],
+      ).catch(() => null);
+      if (!trail || trail instanceof Error) {
+        trail = await dbQuery(
+          `SELECT slug, event, pct, session_id, ua, ip, created_at
+           FROM pitch_events WHERE slug=$1 ORDER BY created_at DESC LIMIT 500`,
+          [slugFilter],
+        ).catch(() => null);
+      }
+    }
     return res.json({
       ok: true,
       summary: rows?.rows || [],
       latest: latest?.rows || [],
+      trail: trail?.rows || null,
     });
   });
 

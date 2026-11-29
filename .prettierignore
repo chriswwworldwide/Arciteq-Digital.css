@@ -16,3 +16,6 @@ eslint.config.js
 # Optional archives or backups
 backups_*
 public_backup_*
+
+# Template with {{TOKENS}} filled in by scripts/reskin-tenant.js
+chassis/styles.css

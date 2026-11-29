@@ -77,7 +77,7 @@ describe("db pool creation and querying (pg mocked)", () => {
   });
 
   it("creates a pool, enables SSL for remote hosts, and caches it", () => {
-    process.env.DATABASE_URL = "postgres://user:pass@db.example.com:5432/app";
+    process.env.DATABASE_URL = "postgres://user:pass@db.example.com:5432/app"; // trufflehog:ignore
     const pool = db.getDbPool();
 
     expect(poolInstances).toHaveLength(1);
@@ -95,7 +95,7 @@ describe("db pool creation and querying (pg mocked)", () => {
     vi.stubEnv("RAILWAY_SERVICE_ID", "test-service");
     vi.stubEnv("DATABASE_SSL_CA", "");
     process.env.DATABASE_URL =
-      "postgres://user:example@postgres.railway.internal/app";
+      "postgres://user:example@postgres.railway.internal/app"; // trufflehog:ignore
     try {
       const privatePool = db.getDbPool();
       expect(privatePool.config.ssl).toBe(false);
@@ -110,19 +110,19 @@ describe("db pool creation and querying (pg mocked)", () => {
   });
 
   it("normalizes postgresql:// and disables SSL for localhost", () => {
-    process.env.DATABASE_URL = "postgresql://user:pass@localhost:5432/app";
+    process.env.DATABASE_URL = "postgresql://user:pass@localhost:5432/app"; // trufflehog:ignore
     const pool = db.getDbPool();
     expect(pool.config.connectionString).toBe(
-      "postgres://user:pass@localhost:5432/app",
+      "postgres://user:pass@localhost:5432/app", // trufflehog:ignore
     );
     expect(pool.config.ssl).toBeUndefined();
   });
 
   it("recreates the pool when the connection string changes", () => {
-    process.env.DATABASE_URL = "postgres://a@localhost:5432/one";
+    process.env.DATABASE_URL = "postgres://a@localhost:5432/one"; // trufflehog:ignore
     const first = db.getDbPool();
 
-    process.env.DATABASE_URL = "postgres://a@localhost:5432/two";
+    process.env.DATABASE_URL = "postgres://a@localhost:5432/two"; // trufflehog:ignore
     const second = db.getDbPool();
 
     expect(second).not.toBe(first);
@@ -131,7 +131,7 @@ describe("db pool creation and querying (pg mocked)", () => {
   });
 
   it("registers a pool error handler that clears the cached pool", () => {
-    process.env.DATABASE_URL = "postgres://a@localhost:5432/app";
+    process.env.DATABASE_URL = "postgres://a@localhost:5432/app"; // trufflehog:ignore
     const pool = db.getDbPool();
     expect(typeof pool.handlers.error).toBe("function");
 
@@ -142,7 +142,7 @@ describe("db pool creation and querying (pg mocked)", () => {
   });
 
   it("dbQuery forwards text/params to the pool and returns rows", async () => {
-    process.env.DATABASE_URL = "postgres://a@localhost:5432/app";
+    process.env.DATABASE_URL = "postgres://a@localhost:5432/app"; // trufflehog:ignore
     const pool = db.getDbPool();
     pool.query.mockResolvedValue({ rows: [{ id: 1 }] });
 
@@ -152,7 +152,7 @@ describe("db pool creation and querying (pg mocked)", () => {
   });
 
   it("dbQuery rethrows when the underlying query fails", async () => {
-    process.env.DATABASE_URL = "postgres://a@localhost:5432/app";
+    process.env.DATABASE_URL = "postgres://a@localhost:5432/app"; // trufflehog:ignore
     const pool = db.getDbPool();
     pool.query.mockRejectedValue(new Error("syntax error"));
 

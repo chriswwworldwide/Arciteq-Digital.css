@@ -1,12 +1,18 @@
 {
-    "urls": [
-        "http://localhost:3000"
+  "urls": [
+    "http://localhost:3000"
+  ],
+  "defaults": {
+    "timeout": 30000,
+    "ignore": [
+      "notice",
+      "warning"
     ],
-    "defaults": {
-        "timeout": 30000,
-        "ignore": [
-            "notice",
-            "warning"
-        ]
+    "chromeLaunchConfig": {
+      "args": [
+        "--no-sandbox",
+        "--disable-setuid-sandbox"
+      ]
     }
+  }
 }

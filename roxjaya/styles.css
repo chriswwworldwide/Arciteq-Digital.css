@@ -3213,3 +3213,89 @@ body[data-broadcast="locked"] .bc-lock {
     gap: 16px 26px;
   }
 }
+
+/* Homepage top (as Kim): banner, masthead and menu share the hero's ground —
+   Dina's plum, sampled from behind the hero headline. */
+body.home-plum {
+  --hero-ground: #230f1b;
+}
+body.home-plum .public-preview-banner {
+  background: #2e1626;
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+body.home-plum .masthead {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  background: var(--hero-ground);
+  color: #fff;
+}
+body.home-plum .masthead .city {
+  color: rgba(255, 255, 255, 0.62);
+}
+body.home-plum .masthead .sig {
+  color: var(--pink);
+}
+body.home-plum .nav {
+  background: rgba(35, 15, 27, 0.94);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+body.home-plum .menu > li > a:not(.match-zone),
+body.home-plum .menu > li > button,
+body.home-plum .nav-toggle {
+  color: var(--pink);
+}
+body.home-plum .menu > li > a:not(.match-zone):hover,
+body.home-plum .menu > li > button:hover,
+body.home-plum .menu > li > button[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.08);
+}
+body.home-plum .menu > li > .nav-acc {
+  color: #c4b5fd;
+  border-bottom-color: #a78bfa;
+}
+body.home-plum .menu > li > .nav-acc:hover,
+body.home-plum .menu > li > .nav-acc[aria-expanded="true"] {
+  border-color: #c4b5fd;
+  background: rgba(167, 139, 250, 0.14);
+}
+body.home-plum .sub,
+body.home-plum .menu > li:has(> .nav-acc) .sub {
+  background: #2e1626;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+body.home-plum .sub a {
+  color: rgba(255, 255, 255, 0.86);
+}
+body.home-plum .sub a:hover,
+body.home-plum .sub a:focus-visible,
+body.home-plum .menu > li:has(> .nav-acc) .sub a:hover,
+body.home-plum .menu > li:has(> .nav-acc) .sub a:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+body.home-plum .hero {
+  background: var(--hero-ground);
+}
+@media (max-width: 800px) {
+  body.home-plum .hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(35, 15, 27, 0) 55%,
+      var(--hero-ground) 100%
+    );
+  }
+  body.home-plum .hero--bleed .hero-mask::after {
+    background: linear-gradient(180deg, transparent, var(--hero-ground));
+  }
+}
+
+/* Phone menu: one column. With wrap on, a tall open drawer hits the menu's
+   max-height and pushes the last item into a second column. */
+@media (max-width: 900px) {
+  .menu,
+  .menu.open {
+    flex-wrap: nowrap;
+  }
+}

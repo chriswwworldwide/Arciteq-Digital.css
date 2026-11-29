@@ -298,6 +298,18 @@
             "priority": "0.8"
           },
           {
+            "path": "/roxjaya/coaching/",
+            "priority": "0.9"
+          },
+          {
+            "path": "/roxjaya/partners/",
+            "priority": "0.7"
+          },
+          {
+            "path": "/roxjaya/list/",
+            "priority": "0.7"
+          },
+          {
             "path": "/roxjaya/jakarta-hybrid-scene/",
             "priority": "0.9"
           },
@@ -354,7 +366,7 @@
         ]
       },
       "features": {
-        "predictor": false,
+        "predictor": true,
         "chatbot": false
       },
       "analytics": {

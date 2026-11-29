@@ -589,3 +589,27 @@
     object-position: 50% 30%;
   }
 }
+
+/* Dina's second accent: the menu violet, used sparingly as on Faisal's homepage. */
+body.home-lab {
+  --zone-accent: #a78bfa;
+}
+body.home-lab #story,
+body.home-lab #wall-photos {
+  --zone-accent: #7c3aed;
+}
+.home-lab .tips {
+  background: color-mix(in srgb, var(--zone-accent) 11%, var(--paper));
+}
+.home-lab #tips .eyebrow,
+.home-lab .tips .lead a,
+.home-lab .tips-grid summary::after,
+.home-lab .tips-grid ol li::marker {
+  color: var(--zone-accent);
+}
+.home-lab #story li::before {
+  background: var(--zone-accent);
+}
+.home-lab .gallery {
+  border-top: 3px solid var(--zone-accent);
+}

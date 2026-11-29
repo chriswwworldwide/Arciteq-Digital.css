@@ -563,7 +563,7 @@
   stroke: var(--zone-accent);
 }
 .home-lab #story .eyebrow {
-  color: var(--zone-accent);
+  color: var(--pink);
 }
 
 /* dark-tinted panel text — tips band + plan-crew are dark surfaces on every site */
@@ -577,7 +577,7 @@
   color: #f4efe9;
 }
 .home-lab #tips .lead a {
-  color: var(--zone-accent);
+  color: var(--pink);
 }
 .home-lab .tips-hairline path {
   stroke: var(--zone-accent);
@@ -590,25 +590,10 @@
   }
 }
 
-/* Dina's second accent: the menu violet, used sparingly as on Faisal's homepage. */
-body.home-lab {
-  --zone-accent: #a78bfa;
-}
+/* Dina's second accent (menu violet, --zone-accent): structure lines only. */
 body.home-lab #story,
 body.home-lab #wall-photos {
   --zone-accent: #7c3aed;
-}
-.home-lab .tips {
-  background: color-mix(in srgb, var(--zone-accent) 11%, var(--paper));
-}
-.home-lab #tips .eyebrow,
-.home-lab .tips .lead a,
-.home-lab .tips-grid summary::after,
-.home-lab .tips-grid ol li::marker {
-  color: var(--zone-accent);
-}
-.home-lab #story li::before {
-  background: var(--zone-accent);
 }
 .home-lab .gallery {
   border-top: 3px solid var(--zone-accent);

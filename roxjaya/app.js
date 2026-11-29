@@ -361,26 +361,31 @@
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  const reveals = document.querySelectorAll(".reveal");
-  if (
+  // Faisal's reveal API: window.revealScan(root) picks up .reveal elements
+  // added later by script (wall, polaroids, race cards).
+  const revealIO =
     "IntersectionObserver" in window &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            en.target.classList.add("in");
-            io.unobserve(en.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -10% 0px" },
-    );
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add("in"));
-  }
+      ? new IntersectionObserver(
+          (entries) => {
+            entries.forEach((en) => {
+              if (en.isIntersecting) {
+                en.target.classList.add("in");
+                revealIO.unobserve(en.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -10% 0px" },
+        )
+      : null;
+  window.revealScan = (root = document) => {
+    root
+      .querySelectorAll(".reveal:not(.in)")
+      .forEach((el) =>
+        revealIO ? revealIO.observe(el) : el.classList.add("in"),
+      );
+  };
+  window.revealScan();
 
   // WhatsApp: Dina's number in international format, digits only. Every
   // .chat-zone link and any a[data-whatsapp] becomes a wa.me deep-link with a
@@ -510,9 +515,7 @@
         document.getElementById("week").hidden = false;
       }
       section.hidden = false;
-      section
-        .querySelectorAll(".reveal")
-        .forEach((el) => el.classList.add("in"));
+      window.revealScan(section);
     })
     .catch(() => {});
 })();
@@ -791,9 +794,7 @@ window.roxShare = (function () {
         );
       }
       section.hidden = false;
-      section
-        .querySelectorAll(".reveal")
-        .forEach((el) => el.classList.add("in"));
+      window.revealScan(section);
     })
     .catch(() => {});
 

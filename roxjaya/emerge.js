@@ -410,8 +410,7 @@
       // solid dark panel before the wave starts, and the squares reveal
       // the finished page (text included) as they wash down. Nothing of
       // the real DOM shows through at any point.
-      const stageBg =
-        getComputedStyle(section).backgroundColor || "#06080e";
+      const stageBg = getComputedStyle(section).backgroundColor || "#06080e";
       canvas.style.cssText =
         "position:absolute;pointer-events:none;z-index:3;left:0;top:0;width:" +
         mw +
@@ -472,8 +471,7 @@
       // Blurred ambient only where the photo actually sits: its painted
       // rect plus a soft feather outward. The headline side bakes as
       // flat stage ink — no silhouette to settle on the left.
-      bctx.fillStyle =
-        getComputedStyle(section).backgroundColor || "#0b1020";
+      bctx.fillStyle = getComputedStyle(section).backgroundColor || "#0b1020";
       bctx.fillRect(0, 0, W, H);
       const feather = 48 * dpr;
       bctx.save();
@@ -497,7 +495,10 @@
         mx * dpr + feather,
         0,
       );
-      fxg.addColorStop(0, getComputedStyle(section).backgroundColor || "#0b1020");
+      fxg.addColorStop(
+        0,
+        getComputedStyle(section).backgroundColor || "#0b1020",
+      );
       fxg.addColorStop(1, "rgba(6, 8, 14, 0)");
       bctx.fillStyle = fxg;
       bctx.fillRect(mx * dpr - feather, 0, feather * 2, H);
@@ -602,6 +603,14 @@
             const rs = range.getClientRects();
             const r = rs[rs.length - 1];
             const ch = tn.textContent[i];
+            // Stamp word by word at each word's own DOM position: canvas
+            // glyph widths differ slightly from the browser's, and a whole
+            // line drawn from its first rect drifted past the column edge.
+            if (/\s/.test(ch)) {
+              if (cur.text.trim()) lines.push(cur);
+              cur = { rect: null, text: "" };
+              continue;
+            }
             // Chars with no rect (source-indent whitespace, \n) are
             // dropped ONLY until the line's first visible glyph —
             // dropping them unconditionally ate real spaces like the
@@ -678,7 +687,12 @@
         section.appendChild(tag);
       }
 
-      const NAMES = ["pixel slide", "noise melt", "random squares", "curtain wave"];
+      const NAMES = [
+        "pixel slide",
+        "noise melt",
+        "random squares",
+        "curtain wave",
+      ];
       const SHOW = 2200,
         // demo mode keeps a labelled hold between effects; the real
         // run goes wave → fade with no static beat

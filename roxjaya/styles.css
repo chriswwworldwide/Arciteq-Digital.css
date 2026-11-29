@@ -11,7 +11,8 @@
   --pink-600: color-mix(in srgb, var(--pink) 60%, #000);
   --pink-100: color-mix(in srgb, var(--pink) 11%, var(--paper));
   --radius: 14px;
-  --zone-accent: var(--pink);
+  /* Dina's second accent (menu violet): structure lines only, never text */
+  --zone-accent: #a78bfa;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
 }
@@ -1331,9 +1332,12 @@ footer a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal,
+  .guidance--field .art-photo.reveal,
+  .guidance--field .art-photo.reveal:not(.in) {
     opacity: 1;
     transform: none;
+    clip-path: none;
     transition: none;
   }
   html {
@@ -3902,4 +3906,65 @@ body.home-lab #events {
   .home-lab .pitch-tool-main.in .tool-preview strong {
     animation: none;
   }
+}
+
+/* Section labels: short violet rule before the label (30px sub-pages, 36px homepage). */
+:is(body.guidance, body.race-instrument, body.community, .page-wrap, .home-lab)
+  .eyebrow:not(li .eyebrow) {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+:is(body.guidance, body.race-instrument, body.community, .page-wrap, .home-lab)
+  .eyebrow:not(li .eyebrow)::before {
+  content: "";
+  flex: none;
+  width: 30px;
+  height: 1px;
+  background: var(--zone-accent);
+}
+.home-lab .hero .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+.home-lab .hero .kicker::before,
+body.home-lab .eyebrow:not(li .eyebrow)::before {
+  content: "";
+  flex: none;
+  width: 36px;
+  height: 2px;
+  background: var(--zone-accent);
+}
+
+/* Stations Prep: each station photo unveils from the bottom, like Meet Dina. */
+.guidance--field .art-photo.reveal {
+  transition:
+    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.guidance--field .art-photo.reveal:not(.in) {
+  opacity: 0;
+  clip-path: inset(18% 0 0 0);
+  transform: translateY(28px) scale(0.96);
+}
+.guidance--field .art-photo.reveal.in {
+  clip-path: inset(-9px);
+}
+
+/* Tool pages: inputs and calculated results never animate. */
+.race-instrument
+  :is(
+    input,
+    select,
+    textarea,
+    output,
+    .calc-out,
+    .pred-total,
+    #results,
+    #analysis-summary
+  ) {
+  animation: none;
+  transition: none;
 }

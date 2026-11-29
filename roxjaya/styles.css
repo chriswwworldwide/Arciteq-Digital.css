@@ -3160,3 +3160,56 @@ body[data-broadcast="locked"] .bc-lock {
     margin-inline: 8px;
   }
 }
+
+/* Band under the hero (as Kim/Faisal/chassis), in Dina's light palette */
+.hero-below {
+  background: var(--paper-2);
+  color: var(--ink);
+  padding: 22px 0 30px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-below .wrap {
+  width: min(1180px, 100% - 40px);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+}
+.hero-below .actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hero-below .stats {
+  display: flex;
+  gap: 34px;
+  flex-wrap: wrap;
+}
+.hero-below .stats div strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--pink-600);
+}
+.hero-below .stats div span {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.hero-below .btn-light {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+}
+@media (max-width: 700px) {
+  .hero-below .wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-below .stats {
+    gap: 16px 26px;
+  }
+}

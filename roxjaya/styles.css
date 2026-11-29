@@ -2306,8 +2306,16 @@ body.has-sticky-cta .wa-fab {
    crop. Mobile's mask stays unmasked (its own grid row + rules). */
 @media (min-width: 801px) {
   .hero--bleed .hero-mask {
-    -webkit-mask-image: linear-gradient(90deg, transparent calc(100% - 780px), #000 calc(100% - 590px));
-    mask-image: linear-gradient(90deg, transparent calc(100% - 780px), #000 calc(100% - 590px));
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent calc(100% - 780px),
+      #000 calc(100% - 590px)
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent calc(100% - 780px),
+      #000 calc(100% - 590px)
+    );
   }
 }
 
@@ -2699,14 +2707,14 @@ figure.reveal {
 }
 
 /* live demo mode: lines dim until read */
-body[data-broadcast=live] .bc-script li {
+body[data-broadcast="live"] .bc-script li {
   opacity: 0.38;
 }
-body[data-broadcast=live] .bc-script li.bc-now,
-body[data-broadcast=live] .bc-script li.bc-read {
+body[data-broadcast="live"] .bc-script li.bc-now,
+body[data-broadcast="live"] .bc-script li.bc-read {
   opacity: 1;
 }
-body[data-broadcast=live] .bc-script li.bc-now {
+body[data-broadcast="live"] .bc-script li.bc-now {
   color: var(--ink);
 }
 .bc-livebar {
@@ -2716,7 +2724,7 @@ body[data-broadcast=live] .bc-script li.bc-now {
   margin-top: 16px;
   flex-wrap: wrap;
 }
-body[data-broadcast=live] .bc-livebar {
+body[data-broadcast="live"] .bc-livebar {
   display: flex;
 }
 .bc-note {
@@ -2728,12 +2736,12 @@ body[data-broadcast=live] .bc-livebar {
 .bc-lock {
   display: none;
 }
-body[data-broadcast=locked] .bc-script li:nth-child(n + 3) {
+body[data-broadcast="locked"] .bc-script li:nth-child(n + 3) {
   filter: blur(4px);
   pointer-events: none;
   user-select: none;
 }
-body[data-broadcast=locked] .bc-lock {
+body[data-broadcast="locked"] .bc-lock {
   position: absolute;
   inset: 0;
   display: flex;
@@ -2838,4 +2846,234 @@ body[data-broadcast=locked] .bc-lock {
 .nav-toggle {
   color: var(--pink-600);
   border-color: var(--pink);
+}
+
+/* Zones race tools, event board and back-to-top (as Faisal/chassis) */
+.pitch-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.pitch-tool {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.pitch-tool h4 {
+  font-size: 1.5rem;
+  line-height: 1.15;
+  margin: 0.3rem 0;
+}
+.pitch-tool p {
+  color: var(--ink-2);
+  margin: 0 0 1rem;
+}
+.pitch-tool .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.pitch-tool-main {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  border-color: var(--pink);
+  background: linear-gradient(125deg, var(--pink-100), var(--paper-2));
+}
+.pitch-tool-main h4 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+.tool-preview {
+  display: grid;
+  gap: 0.4rem;
+  align-content: center;
+  padding: 1.2rem;
+  background: var(--paper);
+  border-radius: 12px;
+}
+.tool-preview span {
+  color: var(--pink-600);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.5rem;
+}
+.tool-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.tool-chips span {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+.pitch-guides {
+  border-block: 1px solid var(--line);
+  margin-top: 2rem;
+}
+.pitch-guides > summary {
+  cursor: pointer;
+  padding: 1rem 0;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--pink-600);
+}
+.pitch-guides[open] > .zones {
+  margin-bottom: 1.5rem;
+}
+.events-head {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 340px);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.events-head .lead {
+  max-width: 46ch;
+}
+.events-photo {
+  margin: 0;
+}
+.events-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 18px;
+}
+.event-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 190px;
+}
+.event-actions > a:not(.btn) {
+  color: var(--pink-600);
+  font-weight: 700;
+}
+.event-prep {
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+.event-prep a {
+  color: var(--pink-600);
+  font-weight: 700;
+}
+.event .date small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+}
+.events-more > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 1rem 0;
+  font-weight: 700;
+  color: var(--pink-600);
+}
+.events-local {
+  margin-top: 1rem;
+}
+.top-fab {
+  position: fixed;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.top-fab.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.top-fab:focus-visible {
+  outline: 2px solid var(--pink-600);
+  outline-offset: 3px;
+}
+.station .cue {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pink-600);
+  margin: 1.2rem 0 0.3rem;
+}
+.art-photo {
+  margin: 1.5rem 0;
+}
+.art-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.art-photo figcaption {
+  color: var(--ink-3);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+@media (max-width: 760px) {
+  .pitch-tools,
+  .pitch-tool-main,
+  .events-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pitch-tool {
+    padding: 1.1rem;
+  }
+  .event-actions {
+    min-width: 0;
+  }
+  .events-photo {
+    max-width: 320px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top-fab {
+    transition: none;
+  }
+}
+.event a[target="_blank"] {
+  color: var(--pink-600);
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .event .event-actions {
+    grid-column: 1 / -1;
+    flex-flow: row wrap;
+  }
+  .event .event-actions .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
 }

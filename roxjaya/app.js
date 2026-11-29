@@ -99,18 +99,20 @@
     if (!faqAnswer) return;
     faqAnswer.hidden = false;
     faqAnswer.innerHTML = `<strong>${item.q}</strong><p>${item.a}</p>`;
-    faqChips?.querySelectorAll("button").forEach((b) =>
-      b.classList.toggle("on", b.dataset.q === item.q)
-    );
+    faqChips
+      ?.querySelectorAll("button")
+      .forEach((b) => b.classList.toggle("on", b.dataset.q === item.q));
   };
   const matchFaq = (txt) => {
-    const t = ` ${String(txt || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ")} `;
+    const t = ` ${String(txt || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]/g, " ")} `;
     let best = null;
     let score = 0;
     for (const item of faqItems) {
       const s = (item.keywords || []).reduce(
         (n, k) => n + (t.includes(k.toLowerCase()) ? 1 : 0),
-        0
+        0,
       );
       if (s > score) {
         score = s;
@@ -776,6 +778,7 @@ window.roxShare = (function () {
     .then((json) => {
       const photos = Array.isArray(json?.photos) ? json.photos : [];
       if (!photos.length) return;
+      photos.splice(4);
       photos.forEach((p, i) => grid.appendChild(polaroid(p, i)));
       buildTabs(photos.map((p) => String(p.event || "")).filter(Boolean));
       if (options) {
@@ -1160,12 +1163,15 @@ window.roxShare = (function () {
   const city = document.querySelector(".masthead .city");
   if (!sig || !line || !wordmark || !city) return;
   const fit = () => {
-    const snug = 16, below = 2;
+    const snug = 16,
+      below = 2;
     const wb = wordmark.getBoundingClientRect();
     sig.style.transform = "rotate(-6deg)";
     const sb0 = sig.getBoundingClientRect();
     if (sb0.width > wb.width) {
-      const dx = Math.round((wb.left + wb.right) / 2 - (sb0.left + sb0.right) / 2);
+      const dx = Math.round(
+        (wb.left + wb.right) / 2 - (sb0.left + sb0.right) / 2,
+      );
       sig.style.transform = `translateX(${dx}px) rotate(-6deg)`;
     }
     city.style.marginTop = snug + "px";
@@ -1177,9 +1183,127 @@ window.roxShare = (function () {
     const xClash = lb.right > cb.left + 6 && lb.left < cb.right - 6;
     const yClash = Math.max(sb.bottom, lb.bottom) > cb.top - below;
     if (xClash && yClash) {
-      city.style.marginTop = Math.ceil(Math.max(sb.bottom, lb.bottom) - wb.bottom) + below + "px";
+      city.style.marginTop =
+        Math.ceil(Math.max(sb.bottom, lb.bottom) - wb.bottom) + below + "px";
     }
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   fit();
+})();
+
+// Homepage race board (as Faisal/chassis): confirmed races at least 14 days
+// out, from data/cities.json; first card visible, the rest fold behind
+// "+ N more races".
+{
+  const cards = document.getElementById("race-cards");
+  if (cards) {
+    const esc = (v) =>
+      String(v ?? "").replace(
+        /[&<>"']/g,
+        (c) =>
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          })[c],
+      );
+    const when = (iso) =>
+      new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+    const card = (c) => {
+      const days = Math.max(
+        0,
+        Math.ceil((new Date(`${c.race.start}T12:00:00Z`) - new Date()) / 864e5),
+      );
+      const prep =
+        days >= 84
+          ? "Time for a structured build — the Warrior Program or personal coaching."
+          : days >= 21
+            ? "Make the remaining weeks count — ask Dina which preparation fits your training."
+            : "Close to race day — pacing, race-week prep and a sensible taper.";
+      const slug = encodeURIComponent(c.slug);
+      return `<div class="event reveal in"><div class="date"><strong><time datetime="${esc(c.race.start)}">${esc(when(c.race.start))}</time></strong><span>${esc(c.name)}</span><small>${days} days to go</small></div><div><h4>${esc(c.race.name)}</h4><p>${esc(c.race.dates || when(c.race.start))} · ${esc(c.country)}</p><a href="${esc(c.race.source)}" target="_blank" rel="noopener">Official event details</a><p class="event-prep">${prep}</p></div><div class="event-actions"><a class="btn btn-primary" href="/roxjaya/coaching/?race=${slug}">Prepare for this race</a><a class="btn btn-ghost" href="/roxjaya/find-a-partner/?race=${slug}#partner-form">Find a partner for this race</a><a href="/roxjaya/race-planner/#${esc(c.slug)}">Plan the weekend →</a></div></div>`;
+    };
+    fetch("/roxjaya/data/cities.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const lead = new Date(Date.now() + 14 * 864e5)
+          .toISOString()
+          .slice(0, 10);
+        const board = (data?.cities || [])
+          .filter((c) => c.race?.start && c.race.start >= lead && c.race.source)
+          .sort((a, b) => a.race.start.localeCompare(b.race.start))
+          .slice(0, 4);
+        if (!board.length) return;
+        const extra = board.slice(1);
+        const label = (open) =>
+          open
+            ? "Show fewer races"
+            : `${extra.length} more race${extra.length > 1 ? "s" : ""}`;
+        cards.innerHTML =
+          card(board[0]) +
+          (extra.length
+            ? `<details class="events-more"><summary>${label(false)}</summary>${extra.map(card).join("")}</details>`
+            : "");
+        const more = cards.querySelector(".events-more");
+        more?.addEventListener("toggle", () => {
+          more.querySelector("summary").textContent = label(more.open);
+        });
+      })
+      .catch(() => {});
+  }
+}
+
+// Back-to-top: floating chip bottom-left (WhatsApp owns bottom-right).
+// Tap to go top; it then flips to "Back" to return to where you were.
+(function () {
+  if (document.querySelector(".top-fab")) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "top-fab";
+  const up =
+    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5l-7 7h4v7h6v-7h4z" fill="currentColor"/></svg><span>Top</span>';
+  const down =
+    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19l7-7h-4V5h-6v7H5z" fill="currentColor"/></svg><span>Back</span>';
+  let savedY = 0;
+  const render = () => {
+    const returning = savedY > 0 && window.scrollY < 120;
+    btn.innerHTML = returning ? down : up;
+    btn.setAttribute(
+      "aria-label",
+      returning ? "Back to where you were" : "Back to top",
+    );
+  };
+  btn.addEventListener("click", () => {
+    if (savedY > 0 && window.scrollY < 120) {
+      const y = savedY;
+      savedY = 0;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    } else {
+      savedY = window.scrollY;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    render();
+  });
+  let raf = 0;
+  const onScroll = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      render();
+      btn.classList.toggle(
+        "is-visible",
+        window.scrollY > 600 || (savedY > 0 && window.scrollY < 600),
+      );
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  document.body.appendChild(btn);
+  onScroll();
 })();

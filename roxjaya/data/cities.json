@@ -1,6 +1,6 @@
 {
   "note": "Asia Race Planner data. Race dates/venues: confirmed only, with the source URL and the date we checked (the 'checked' field is maintenance metadata — it is not rendered). Hotels, fares and food are pointers with approximate ranges. Set meetup to { when, where, note } to show a Warriors meet-up on that city page; null hides it. Prices are for planning only; the athlete checks live prices before booking.",
-  "checked": "2026-09",
+  "checked": "2026-11-29",
   "home": "jakarta",
   "cities": [
     {
@@ -352,8 +352,8 @@
         "start": "2027-01-07",
         "venue": "AsiaWorld-Expo",
         "address": "1 Airport Expo Boulevard, Chek Lap Kok, Lantau",
-        "source": "https://hyrox.com/events/",
-        "sourceLabel": "hyrox.com event list"
+        "source": "https://hyrox.com/event/hyrox-hong-kong/",
+        "sourceLabel": "hyrox.com event page"
       },
       "gettingThere": [
         "AsiaWorld-Expo has its own Airport Express station — one stop (2 min) from the airport, ~28 min from Hong Kong station in Central.",
@@ -425,8 +425,8 @@
         "start": "2027-02-11",
         "venue": "Bangkok International Trade & Exhibition Centre (BITEC)",
         "address": "88 Debaratna Road, Bang Na Tai, Bang Na, Bangkok 10260",
-        "source": "https://hyrox.com/events/",
-        "sourceLabel": "hyrox.com event list"
+        "source": "https://hyrox.com/event/hyrox-bangkok/",
+        "sourceLabel": "hyrox.com event page"
       },
       "gettingThere": [
         "BITEC connects directly to BTS Bang Na station (Sukhumvit line) via a covered walkway — the train beats traffic every time.",

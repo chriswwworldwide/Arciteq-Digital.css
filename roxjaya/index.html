@@ -34,7 +34,7 @@
       href="/roxjaya/images/dina-skierg-laugh.jpg"
       fetchpriority="high"
     />
-    <link rel="stylesheet" href="/roxjaya/styles.css?v=r1795980369637" />
+    <link rel="stylesheet" href="/roxjaya/styles.css?v=r1795982748" />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -203,6 +203,7 @@
               <li><a href="/roxjaya/run-zone/">Run zone</a></li>
               <li><a href="/roxjaya/fuel-zone/">Fuel zone</a></li>
               <li><a href="/roxjaya/taper-zone/">Taper zone</a></li>
+              <li><a href="/roxjaya/race-day/">Race day</a></li>
               <li><a href="/roxjaya/events/#races">Race calendar</a></li>
               <li><a href="/roxjaya/race-planner/">Asia race planner</a></li>
               <li><a href="/roxjaya/hyrox-jakarta/">Hyrox Jakarta guide</a></li>
@@ -298,53 +299,99 @@
         <p class="lead reveal">
           Pilih kelemahanmu. Kita ubah jadi split tercepatmu — tanpa drama.
         </p>
-        <div class="zones">
-          <a class="zone zone--hook reveal" href="/roxjaya/find-a-partner/">
-            <span class="num">New</span>
+        <div class="pitch-tools">
+          <article class="pitch-tool pitch-tool-main reveal">
+            <div>
+              <span class="tag">After the finish</span>
+              <h4>Your finish time tells half the story.</h4>
+              <p>
+                See where the minutes went, where you were strong and what your
+                next training block needs.
+              </p>
+              <a class="btn btn-primary" href="/roxjaya/splits/"
+                >Analyse my splits</a
+              >
+            </div>
+            <div class="tool-preview" aria-label="What the analysis covers">
+              <span>01 · Running</span><strong>Did your pace fade?</strong
+              ><span>02 · Stations</span
+              ><strong>Where did time get away?</strong
+              ><span>03 · Next steps</span
+              ><strong>Know what to work on.</strong>
+            </div>
+          </article>
+          <article class="pitch-tool reveal">
+            <span class="tag">Better together</span>
             <h4>Punya tiket, nggak punya partner?</h4>
             <p>
               Doubles, mixed, relay, or just someone to share the KL trip — post
               your card and MaDin intros you herself.
             </p>
-            <span class="more">Find a partner</span>
-          </a>
-          <a class="zone reveal" href="/roxjaya/stations-prep/">
-            <span class="num">01</span>
-            <h4>Stations Prep</h4>
+            <div class="tool-chips">
+              <span>Race</span><span>Division</span><span>Pace</span>
+            </div>
+            <a class="btn btn-ghost" href="/roxjaya/find-a-partner/"
+              >Find my race-mate</a
+            >
+          </article>
+          <article class="pitch-tool reveal">
+            <span class="tag">Before the start</span>
+            <h4>What time could you aim for?</h4>
             <p>
-              Technique, pacing and transitions for all eight stations — from
-              SkiErg to the last wall ball.
+              Put your runs and station benchmarks together for a race estimate
+              — and a clearer starting point for training.
             </p>
-            <span class="more">Open station guides</span>
-          </a>
-          <a class="zone reveal" href="/roxjaya/run-zone/">
-            <span class="num">02</span>
-            <h4>Run Zone</h4>
-            <p>
-              8 × 1 km with heavy legs. Compromised-running sessions built for
-              Jakarta humidity.
-            </p>
-            <span class="more">Run plans</span>
-          </a>
-          <a class="zone reveal" href="/roxjaya/events/">
-            <span class="num">03</span>
-            <h4>Upcoming Events</h4>
-            <p>
-              Jakarta countdown plus city planners for Singapore, Bangkok, Hong
-              Kong and Seoul — hotels, flights, food, the night after.
-            </p>
-            <span class="more">Race calendar</span>
-          </a>
-          <a class="zone reveal" href="#ask">
-            <span class="num">04</span>
-            <h4>Ask MaDin</h4>
-            <p>
-              Form checks, race strategy, training through pregnancy — ask
-              directly, get a real answer.
-            </p>
-            <span class="more">Ask a question</span>
-          </a>
+            <div class="tool-chips">
+              <span>8 runs</span><span>8 stations</span><span>One target</span>
+            </div>
+            <a class="btn btn-ghost" href="/roxjaya/predictor/"
+              >Predict my race</a
+            >
+          </article>
         </div>
+        <details class="pitch-guides">
+          <summary>
+            Explore station guides, running plans and race preparation
+          </summary>
+          <div class="zones">
+            <a class="zone reveal" href="/roxjaya/stations-prep/">
+              <span class="num">01</span>
+              <h4>Stations Prep</h4>
+              <p>
+                Technique, pacing and transitions for all eight stations — from
+                SkiErg to the last wall ball.
+              </p>
+              <span class="more">Open station guides</span>
+            </a>
+            <a class="zone reveal" href="/roxjaya/run-zone/">
+              <span class="num">02</span>
+              <h4>Run Zone</h4>
+              <p>
+                8 × 1 km with heavy legs. Compromised-running sessions built for
+                Jakarta humidity.
+              </p>
+              <span class="more">Run plans</span>
+            </a>
+            <a class="zone reveal" href="/roxjaya/events/">
+              <span class="num">03</span>
+              <h4>Upcoming Events</h4>
+              <p>
+                Jakarta countdown plus city planners for Singapore, Bangkok,
+                Hong Kong and Seoul — hotels, flights, food, the night after.
+              </p>
+              <span class="more">Race calendar</span>
+            </a>
+            <a class="zone reveal" href="#ask">
+              <span class="num">04</span>
+              <h4>Ask MaDin</h4>
+              <p>
+                Form checks, race strategy, training through pregnancy — ask
+                directly, get a real answer.
+              </p>
+              <span class="more">Ask a question</span>
+            </a>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -548,53 +595,6 @@
         <p class="eyebrow reveal">Athletes say</p>
         <h2 class="reveal">In their words.</h2>
         <div class="quotes reveal" id="testimonials"></div>
-      </div>
-    </section>
-
-    <section class="block alt" id="events">
-      <div class="wrap">
-        <p class="eyebrow reveal">Upcoming Events</p>
-        <h3 class="reveal">Put a race on the calendar.</h3>
-        <p class="lead reveal">
-          Cohorts open twelve weeks before each race. Train together, race
-          together. Belum berani race? Nonton dulu bareng crew — gratis, tetap
-          seru.
-        </p>
-        <div class="events">
-          <div class="event reveal">
-            <div class="date"><strong>TBA</strong><span>Jakarta</span></div>
-            <div>
-              <h4>HYROX Jakarta 2027</h4>
-              <p>
-                The home race. Twelve-week Warriors cohort — dates confirmed
-                when HYROX announces.
-              </p>
-            </div>
-            <a class="btn btn-ghost" href="#ask">Get notified</a>
-          </div>
-          <div class="event reveal">
-            <div class="date"><strong>TBA</strong><span>Singapore</span></div>
-            <div>
-              <h4>HYROX Singapore</h4>
-              <p>
-                Short flight, fast course. Travel cohort with pacing plans built
-                for the SG venue.
-              </p>
-            </div>
-            <a class="btn btn-ghost" href="#ask">Get notified</a>
-          </div>
-          <div class="event reveal">
-            <div class="date"><strong>Sat</strong><span>Monthly</span></div>
-            <div>
-              <h4>Warriors Sim Day — Jakarta</h4>
-              <p>
-                Full race simulation on the floor. Open to all subscribers;
-                bring a doubles partner.
-              </p>
-            </div>
-            <a class="btn btn-ghost" href="#ask">Get notified</a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1025,6 +1025,108 @@
       </div>
     </section>
 
+    <section class="block alt" id="events">
+      <div class="wrap">
+        <div class="events-head">
+          <div>
+            <p class="eyebrow reveal">Upcoming Events</p>
+            <h3 class="reveal">Pick the start line. Build towards it.</h3>
+            <p class="lead reveal">
+              Choose a confirmed race, plan the weekend and build the training
+              around it. Find a teammate, bring the crew — train together, race
+              together. Belum berani race? Nonton dulu bareng crew — gratis,
+              tetap seru.
+            </p>
+          </div>
+          <figure class="events-photo reveal">
+            <img
+              src="/roxjaya/images/dina-finish-arms.jpg"
+              alt="Dina crossing a HYROX finish line, arms up"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+        <div class="events" id="race-cards" aria-live="polite">
+          <div class="event reveal">
+            <div class="date">
+              <strong><time datetime="2027-01-07">7 Jan 2027</time></strong
+              ><span>Hong Kong</span>
+            </div>
+            <div>
+              <h4>HYROX Hong Kong</h4>
+              <p>7–10 January 2027 · Hong Kong SAR</p>
+              <a
+                href="https://hyrox.com/event/hyrox-hong-kong/"
+                target="_blank"
+                rel="noopener"
+                >Official event details</a
+              >
+            </div>
+            <div class="event-actions">
+              <a
+                class="btn btn-primary"
+                href="/roxjaya/coaching/?race=hong-kong"
+                >Prepare for this race</a
+              ><a
+                class="btn btn-ghost"
+                href="/roxjaya/find-a-partner/?race=hong-kong#partner-form"
+                >Find a partner for this race</a
+              ><a href="/roxjaya/race-planner/#hong-kong">Plan the weekend →</a>
+            </div>
+          </div>
+          <details class="events-more">
+            <summary>1 more race</summary>
+            <div class="event reveal">
+              <div class="date">
+                <strong><time datetime="2027-02-11">11 Feb 2027</time></strong
+                ><span>Bangkok</span>
+              </div>
+              <div>
+                <h4>HYROX Bangkok</h4>
+                <p>11–14 February 2027 · Thailand</p>
+                <a
+                  href="https://hyrox.com/event/hyrox-bangkok/"
+                  target="_blank"
+                  rel="noopener"
+                  >Official event details</a
+                >
+              </div>
+              <div class="event-actions">
+                <a
+                  class="btn btn-primary"
+                  href="/roxjaya/coaching/?race=bangkok"
+                  >Prepare for this race</a
+                ><a
+                  class="btn btn-ghost"
+                  href="/roxjaya/find-a-partner/?race=bangkok#partner-form"
+                  >Find a partner for this race</a
+                ><a href="/roxjaya/race-planner/#bangkok">Plan the weekend →</a>
+              </div>
+            </div>
+          </details>
+        </div>
+        <div class="events events-local">
+          <div class="event reveal">
+            <div class="date"><strong>Sat</strong><span>Monthly</span></div>
+            <div>
+              <h4>Warriors Sim Day — Jakarta</h4>
+              <p>
+                Full race simulation on the floor. Open to all subscribers;
+                bring a doubles partner.
+              </p>
+            </div>
+            <div class="event-actions">
+              <a class="btn btn-ghost" href="#ask">Ask about Sim Day</a>
+            </div>
+          </div>
+        </div>
+        <p class="event-prep reveal">
+          HYROX Jakarta 2027: dates not announced yet.
+          <a href="#ask">Get notified</a> when they land.
+        </p>
+      </div>
+    </section>
+
     <section class="block gallery" id="wall-photos" hidden>
       <div class="wrap">
         <p class="eyebrow reveal">Warriors Wall</p>
@@ -1219,6 +1321,7 @@
           <a href="/roxjaya/run-zone/">Run Zone</a>
           <a href="/roxjaya/fuel-zone/">Fuel Zone</a>
           <a href="/roxjaya/taper-zone/">Taper Zone</a>
+          <a href="/roxjaya/race-day/">Race Day</a>
           <a href="/roxjaya/events/">Events</a>
           <a href="/roxjaya/hyrox-jakarta/">Hyrox Jakarta</a>
           <a href="/roxjaya/race-planner/">Race planner</a>
@@ -1269,7 +1372,7 @@
       </p>
     </footer>
 
-    <script src="/roxjaya/app.js?v=r1794139095612" defer></script>
+    <script src="/roxjaya/app.js?v=r1795982667" defer></script>
     <script src="/roxjaya/emerge.js?v=r1794139095612" defer></script>
     <script src="/roxjaya/partners.js?v=r1794139095612" defer></script>
   </body>

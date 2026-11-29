@@ -286,6 +286,10 @@
             "priority": "0.8"
           },
           {
+            "path": "/roxjaya/race-day/",
+            "priority": "0.8"
+          },
+          {
             "path": "/roxjaya/hyrox-jakarta/",
             "priority": "0.9"
           },

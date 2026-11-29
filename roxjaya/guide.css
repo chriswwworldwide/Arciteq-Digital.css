@@ -1473,3 +1473,75 @@
     aspect-ratio: 4 / 3;
   }
 }
+
+/* Predictor: single full-width column, as Faisal/chassis race-instruments.css */
+@media (min-width: 901px) {
+  .wrap.guide:has(#predict-form) {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1040px;
+  }
+}
+.wrap.guide:has(#predict-form) .article {
+  max-width: none;
+}
+#stake {
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--pink);
+  padding: clamp(20px, 3vw, 32px);
+  background: linear-gradient(150deg, var(--paper-2), var(--paper));
+  border-radius: 3px 3px 16px 3px;
+  margin-bottom: 32px;
+}
+#predict-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 20px;
+  margin: 24px 0 0;
+  align-items: end;
+}
+#predict-form label {
+  min-width: 0;
+}
+#predict-form > .btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 0.5rem;
+}
+#predict-form .form-note {
+  grid-column: 1 / -1;
+}
+.instrument-extra {
+  grid-column: 1 / -1;
+  border-block: 1px solid var(--line);
+  padding: 0.2rem 0;
+}
+.instrument-extra > summary {
+  cursor: pointer;
+  min-height: 48px;
+  padding: 12px 0;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+#predict-form .dossier {
+  margin: 0 0 18px;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  min-width: 0;
+}
+#predict-form .dossier legend {
+  font-size: 0.75rem;
+  padding: 0;
+  color: var(--ink-3);
+}
+#predict-form .dossier .form-note {
+  grid-column: 1 / -1;
+}
+@media (max-width: 600px) {
+  #predict-form,
+  #predict-form .dossier {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

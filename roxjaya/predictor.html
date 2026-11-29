@@ -12,7 +12,7 @@
       content="Tell us what you think you'll run at your next HYROX. We'll tell you what you'll actually run — here and at your next three races."
     />
     <link rel="stylesheet" href="/roxjaya/styles.css?v=r1795983747" />
-    <link rel="stylesheet" href="/roxjaya/guide.css?v=r1795983691" />
+    <link rel="stylesheet" href="/roxjaya/guide.css?v=r1795984768" />
     <link rel="stylesheet" href="/roxjaya/coach-bar.css" />
     <script src="/roxjaya/coach-view.js"></script>
   </head>
@@ -201,117 +201,120 @@
               </select>
             </label>
 
-            <fieldset class="dossier">
-              <legend>The full dossier — optional, but scarier</legend>
-              <label>
-                <span>Age</span>
-                <input
-                  type="number"
-                  name="age"
-                  min="16"
-                  max="90"
-                  placeholder="Years"
-                />
-              </label>
-              <label>
-                <span>Male or female</span>
-                <select name="sex">
-                  <option value="">Prefer not to say</option>
-                  <option value="f">Female</option>
-                  <option value="m">Male</option>
-                </select>
-              </label>
-              <label>
-                <span>Height (cm)</span>
-                <input
-                  type="number"
-                  name="height"
-                  min="120"
-                  max="230"
-                  placeholder="e.g. 168"
-                />
-              </label>
-              <label>
-                <span>Weight now (kg)</span>
-                <input
-                  type="number"
-                  name="weight"
-                  min="35"
-                  max="200"
-                  step="0.1"
-                  placeholder="e.g. 62"
-                />
-              </label>
-              <label>
-                <span>Weight a year ago (kg)</span>
-                <input
-                  type="number"
-                  name="weight_ago"
-                  min="35"
-                  max="200"
-                  step="0.1"
-                  placeholder="The trajectory matters more than the number"
-                />
-              </label>
-              <label>
-                <span>VO2 max (if you know it)</span>
-                <input
-                  type="number"
-                  name="vo2"
-                  min="20"
-                  max="80"
-                  placeholder="ml/kg/min"
-                />
-              </label>
-              <p class="form-note">
-                No lab? Estimate it: Cooper 12-minute run test, your
-                watch&rsquo;s VO2 number, or resting HR — 15.3 × (max HR ÷
-                resting HR) is a decent shortcut. Or skip it entirely.
-              </p>
-              <label>
-                <span>Wrist circumference (cm)</span>
-                <input
-                  type="number"
-                  name="wrist"
-                  min="10"
-                  max="30"
-                  step="0.1"
-                  placeholder="Frame size — for the sled&rsquo;s benefit"
-                />
-              </label>
-              <label>
-                <span>Calf circumference (cm)</span>
-                <input
-                  type="number"
-                  name="calf"
-                  min="25"
-                  max="60"
-                  step="0.1"
-                  placeholder="Wall ball country"
-                />
-              </label>
-              <label>
-                <span>Relationship status</span>
-                <select name="status">
-                  <option value="">Prefer not to say</option>
-                  <option value="single">Single</option>
-                  <option value="married">Married</option>
-                  <option value="complicated">It&rsquo;s complicated</option>
-                </select>
-              </label>
-              <label>
-                <span>Hair colour</span>
-                <select name="hair">
-                  <option value="">Prefer not to say</option>
-                  <option value="black">Black</option>
-                  <option value="brown">Brown</option>
-                  <option value="blonde">Blonde</option>
-                  <option value="red">Red</option>
-                  <option value="grey">Grey — earned</option>
-                  <option value="none">No comment (shaved)</option>
-                </select>
-              </label>
-            </fieldset>
+            <details class="instrument-extra">
+              <summary>Additional details · optional</summary>
+              <fieldset class="dossier">
+                <legend>The full dossier — optional, but scarier</legend>
+                <label>
+                  <span>Age</span>
+                  <input
+                    type="number"
+                    name="age"
+                    min="16"
+                    max="90"
+                    placeholder="Years"
+                  />
+                </label>
+                <label>
+                  <span>Male or female</span>
+                  <select name="sex">
+                    <option value="">Prefer not to say</option>
+                    <option value="f">Female</option>
+                    <option value="m">Male</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Height (cm)</span>
+                  <input
+                    type="number"
+                    name="height"
+                    min="120"
+                    max="230"
+                    placeholder="e.g. 168"
+                  />
+                </label>
+                <label>
+                  <span>Weight now (kg)</span>
+                  <input
+                    type="number"
+                    name="weight"
+                    min="35"
+                    max="200"
+                    step="0.1"
+                    placeholder="e.g. 62"
+                  />
+                </label>
+                <label>
+                  <span>Weight a year ago (kg)</span>
+                  <input
+                    type="number"
+                    name="weight_ago"
+                    min="35"
+                    max="200"
+                    step="0.1"
+                    placeholder="The trajectory matters more than the number"
+                  />
+                </label>
+                <label>
+                  <span>VO2 max (if you know it)</span>
+                  <input
+                    type="number"
+                    name="vo2"
+                    min="20"
+                    max="80"
+                    placeholder="ml/kg/min"
+                  />
+                </label>
+                <p class="form-note">
+                  No lab? Estimate it: Cooper 12-minute run test, your
+                  watch&rsquo;s VO2 number, or resting HR — 15.3 × (max HR ÷
+                  resting HR) is a decent shortcut. Or skip it entirely.
+                </p>
+                <label>
+                  <span>Wrist circumference (cm)</span>
+                  <input
+                    type="number"
+                    name="wrist"
+                    min="10"
+                    max="30"
+                    step="0.1"
+                    placeholder="Frame size — for the sled&rsquo;s benefit"
+                  />
+                </label>
+                <label>
+                  <span>Calf circumference (cm)</span>
+                  <input
+                    type="number"
+                    name="calf"
+                    min="25"
+                    max="60"
+                    step="0.1"
+                    placeholder="Wall ball country"
+                  />
+                </label>
+                <label>
+                  <span>Relationship status</span>
+                  <select name="status">
+                    <option value="">Prefer not to say</option>
+                    <option value="single">Single</option>
+                    <option value="married">Married</option>
+                    <option value="complicated">It&rsquo;s complicated</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Hair colour</span>
+                  <select name="hair">
+                    <option value="">Prefer not to say</option>
+                    <option value="black">Black</option>
+                    <option value="brown">Brown</option>
+                    <option value="blonde">Blonde</option>
+                    <option value="red">Red</option>
+                    <option value="grey">Grey — earned</option>
+                    <option value="none">No comment (shaved)</option>
+                  </select>
+                </label>
+              </fieldset>
+            </details>
 
             <button type="submit" class="btn btn-primary">
               Judge my number

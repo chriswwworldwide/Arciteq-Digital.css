@@ -1,0 +1,138 @@
+@import url("https://fonts.googleapis.com/css2?family=Allura&display=swap");
+/* Homepage masthead for The Desk pages (from styles.css) */
+.masthead {
+  --ink: #0f0f11;
+  --ink-2: #3a3a40;
+  --ink-3: #7a7a85;
+  --pink: #ff2d95;
+  --pink-600: #e0177c;
+  --pink-100: #ffe1f0;
+  --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  font-family: var(--font);
+  color: var(--ink);
+}
+.desk-booking-page .masthead,
+.agency-page .masthead {
+  --ink: #fffdfb;
+  --ink-3: #c9c4cf;
+}
+.masthead {
+  text-align: center;
+  padding: 28px 0 14px;
+}
+.masthead h1 {
+  margin: 0;
+  font-size: clamp(26px, 6vw, 68px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 800;
+  line-height: 1;
+}
+.masthead .wordmark {
+  position: relative;
+  display: inline-block;
+}
+a.wordmark {
+  color: inherit;
+  text-decoration: none;
+}
+.masthead .sig {
+  position: absolute;
+  right: -0.35em;
+  bottom: -0.5em;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  transform: rotate(-6deg);
+  transform-origin: right top;
+  color: var(--pink-600);
+  font-family: Allura, "Brush Script MT", "Segoe Script", cursive;
+  font-weight: 400;
+  font-size: 0.46em;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.masthead .sig-line {
+  position: absolute;
+  top: 0.78em;
+  left: -0.2em;
+  width: calc(100% + 0.7em);
+  height: 0.32em;
+  overflow: visible;
+}
+.masthead .city {
+  margin: 48px 0 0;
+  font-size: clamp(14px, 1.6vw, 20px);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+@media (max-width: 560px) {
+  .masthead h1 {
+    font-size: 7.4vw;
+    letter-spacing: 0.04em;
+  }
+  .masthead .sig {
+    font-size: 5.6vw;
+    bottom: -0.85em;
+    right: 0.55em;
+  }
+  .masthead .city {
+    margin-top: 42px;
+  }
+  .masthead .city {
+    letter-spacing: 0.3em;
+  }
+}
+.masthead .sig-text {
+  background: linear-gradient(
+    105deg,
+    var(--pink-600) 42%,
+    #fff0f6 50%,
+    var(--pink-600) 58%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+  animation: sig-shine 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .masthead .sig-text,
+  .hero--bleed .hero-img,
+  .wa-fab {
+    animation: none;
+  }
+}
+.desk-booking-page .masthead h1,
+.desk-booking-page .masthead .wordmark,
+.agency-page .masthead h1,
+.agency-page .masthead .wordmark {
+  color: #fffdfb;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.masthead h1 .wordmark {
+  max-width: none;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  white-space: normal;
+  text-decoration: none;
+}
+.masthead h1 .wordmark .sig {
+  font-family: Allura, "Brush Script MT", "Segoe Script", cursive;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+.masthead .o {
+  color: var(--pink);
+}

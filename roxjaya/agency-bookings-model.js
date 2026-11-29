@@ -75,7 +75,7 @@ function brief(input) {
   if (
     !Number.isSafeInteger(value.feePence) ||
     value.feePence < 0 ||
-    value.feePence > 100000000
+    value.feePence > 100000000000
   )
     throw new Error("Use a non-negative fee with at most two decimal places.");
   return value;
@@ -89,7 +89,7 @@ export function saveBooking(previous, input, actor) {
     ...(previous || {}),
     ...value,
     id: previous?.id || globalThis.crypto.randomUUID(),
-    currency: "GBP",
+    currency: "IDR",
     timeZone: "Asia/Jakarta",
     stage: previous?.stage || "Enquiry",
     approvals: previous?.approvals || { Dina: false, Management: false },
@@ -256,8 +256,8 @@ export function seedAgency() {
       date: "2026-12-05",
       start: "09:30",
       end: "12:00",
-      venue: "Manchester studio · example",
-      feePence: 120000,
+      venue: "Jakarta studio",
+      feePence: 1500000000,
       deliverables:
         "One half-day shoot and two social clips. Creative reviewed before publication.",
       rights:
@@ -273,8 +273,8 @@ export function seedAgency() {
       date: "2026-12-12",
       start: "14:00",
       end: "15:00",
-      venue: "Event stage · example",
-      feePence: 75000,
+      venue: "Event stage, Jakarta",
+      feePence: 750000000,
       deliverables: "One 30-minute panel and a short audience Q&A.",
       rights:
         "Event recap only. No product endorsement or paid advertising rights agreed.",
@@ -289,8 +289,8 @@ export function seedAgency() {
       date: "2026-12-19",
       start: "10:00",
       end: "12:00",
-      venue: "Partner gym · example",
-      feePence: 50000,
+      venue: "Partner gym, Jakarta",
+      feePence: 500000000,
       deliverables:
         "Hosted session and meet-and-greet; participant safety arrangements to be agreed.",
       rights: "Event photography subject to participant permissions.",
@@ -302,7 +302,7 @@ export function seedAgency() {
     version: 1,
     bookings: examples.map((example) => ({
       ...example,
-      currency: "GBP",
+      currency: "IDR",
       timeZone: "Asia/Jakarta",
       approvals: { Dina: false, Management: false },
       delivered: false,
@@ -318,7 +318,7 @@ export function seedAgency() {
     blocks: [
       {
         id: "protected-training",
-        title: "Protected training · example",
+        title: "Protected training",
         date: "2026-12-05",
         start: "09:00",
         end: "11:00",
@@ -350,7 +350,7 @@ export function readAgencyState(raw) {
       return {
         ...value,
         id: b.id,
-        currency: "GBP",
+        currency: "IDR",
         timeZone: "Asia/Jakarta",
         stage: b.stage,
         approvals: {

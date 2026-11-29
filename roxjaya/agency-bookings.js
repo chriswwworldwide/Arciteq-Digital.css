@@ -31,14 +31,12 @@ const read = (key) => {
 const money = (value) =>
   new Intl.NumberFormat("en-GB", {
     style: "currency",
-    currency: "GBP",
-    maximumFractionDigits: 2,
+    currency: "IDR",
+    maximumFractionDigits: 0,
   }).format(value / 100);
 const pounds = (value) => {
   if (!/^\d+(\.\d{1,2})?$/.test(String(value)))
-    throw new Error(
-      "Use a non-negative GBP amount with at most two decimal places.",
-    );
+    throw new Error("Use a non-negative rupiah amount.");
   return Math.round(Number(value) * 100);
 };
 const inbox = () => {
@@ -214,11 +212,11 @@ if ($("agency-list")) {
         ).length,
       ],
       [
-        "Confirmed fees · example",
+        "Confirmed fees",
         money(confirmed.reduce((sum, b) => sum + b.feePence, 0)),
       ],
       [
-        "Unpaid fees · example",
+        "Unpaid fees",
         money(
           confirmed
             .filter((b) => b.invoice !== "Paid")

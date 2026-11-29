@@ -3311,3 +3311,422 @@ body.home-plum .coach-view {
   box-shadow: 0 0 0 100vmax var(--hero-ground);
   clip-path: inset(-12px -100vmax -16px);
 }
+
+/* Typography (as Faisal/Kim/Zara): the type rules from the chassis
+   home-editorial, guidance and race-instruments sheets, sizes/weights only. */
+.menu > li > a,
+.menu > li > button {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.home-lab .block > .wrap > h3 {
+  font-size: clamp(2.4rem, 5.8vw, 5.8rem);
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.home-lab .eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+}
+.home-lab #zones > .wrap::after {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+}
+.home-lab .pitch-tool h4 {
+  font-size: clamp(1.7rem, 3vw, 2.8rem);
+  letter-spacing: -0.04em;
+}
+.home-lab .pitch-tool-main h4 {
+  font-size: clamp(2.2rem, 4.3vw, 4.3rem);
+}
+.home-lab .tool-preview strong {
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  letter-spacing: -0.02em;
+}
+.home-lab .tool-chips span {
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.home-lab .coach-portrait {
+  line-height: 0;
+}
+.home-lab #story h3 {
+  font-size: clamp(2.3rem, 4.2vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.home-lab #story .quote {
+  font-family: Georgia, serif;
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  font-style: italic;
+  line-height: 1.3;
+}
+.home-lab #plans .plans > .plan h4 {
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+}
+.home-lab #race-cards .date strong {
+  font-size: 1.65rem;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+.home-lab #race-cards .date small {
+  font-family: monospace;
+}
+.home-lab #race-cards h4 {
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+.home-lab #race-cards .event-actions .btn {
+  font-size: 0.76rem;
+}
+.home-lab #race-cards .event-actions > a:last-child {
+  font-size: 0.78rem;
+}
+.home-lab #stories .showcase-card h4 {
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+@media (max-width: 760px) {
+  .home-lab .block > .wrap > h3 {
+    font-size: clamp(2.25rem, 10vw, 3.6rem);
+  }
+}
+.guidance .guide-hero h2 {
+  font-size: clamp(2.1rem, 4.3vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+.guidance .guide-hero h2 em {
+  font-style: normal;
+}
+.guidance .guide-hero .lead {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.guidance .guide-hero .eyebrow {
+  font: 700 0.7rem/1.4 monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.guidance .guide-hero .byline {
+  font-size: 0.8rem;
+}
+.guidance .toc p {
+  font: 700 0.7rem/1.4 monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.guidance .toc a {
+  font-size: 0.82rem;
+}
+.guidance .station > .num {
+  font: 700 0.7rem/1.4 monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.guidance .station h3 {
+  font-size: clamp(1.5rem, 2.7vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.guidance .station > p,
+.guidance .article > p {
+  font-size: 0.95rem;
+}
+.guidance .spec li {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.guidance .spec strong {
+  font: 700 0.68rem/1.5 monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.guidance .calc-out .spec strong {
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  font-family: inherit;
+  font-weight: 650;
+}
+.guidance .callout p {
+  font-size: 0.9rem;
+}
+.guidance .approve-note {
+  font-size: 0.8rem;
+}
+.guidance h4.cue {
+  font: 700 0.7rem/1.4 monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.guidance h4.cue + p {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.45;
+}
+.guidance h4:not(.cue) {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.guidance .art-photo figcaption {
+  font: 700 0.68rem/1.5 monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.guidance .carry li {
+  font-size: 0.9rem;
+}
+.guidance .carry strong {
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+.guidance .carry .for {
+  font: 700 0.68rem/1.6 monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.guidance .calc-form label > span:first-child {
+  font-size: 0.69rem;
+  line-height: 1.5;
+  letter-spacing: 0.07em;
+}
+.guidance .calc-form input:not([type="checkbox"]):not([type="radio"]),
+.guidance .calc-form select,
+.guidance .calc-form textarea {
+  font-size: 1rem;
+}
+.guidance .calc-form input {
+  font-family: monospace;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.guidance .calc-time input {
+  font-family: monospace;
+}
+.guidance .btn {
+  font-size: 0.85rem;
+}
+.guidance .calc-note {
+  font-size: 0.8rem !important;
+}
+.guidance .faq .eyebrow {
+  font: 700 0.7rem/1.4 monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.guidance .faq summary {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.guidance .faq details p {
+  font-size: 0.9rem;
+}
+.guidance .cta-band h3 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  letter-spacing: -0.04em;
+}
+.guidance--pace #target-trend {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.15rem;
+}
+.guidance--calm .guide-hero h2 {
+  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+  letter-spacing: -0.045em;
+}
+.guidance--calm .station h3 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.03em;
+}
+.guidance--calm .article p,
+.guidance--calm .article li {
+  line-height: 1.7;
+}
+.guidance--coach .plan .tag {
+  font: 700 0.7rem/1.4 monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.guidance--coach .plan h4 {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  letter-spacing: -0.04em;
+}
+.guidance--coach .plan .price {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.guidance--coach .plan .per {
+  font-size: 0.85rem;
+}
+.guidance--coach .plan ul li {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.guidance--coach .shop-note {
+  font-size: 0.85rem;
+}
+.guidance--raceday .dodont h4 {
+  font: 700 0.7rem/1.4 monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.guidance--raceday .dodont li {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.guidance--raceday .dodont .do li::before {
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+.guidance--raceday .dodont .dont li::before {
+  font-weight: 800;
+  font-size: 1rem;
+}
+@media (max-width: 600px) {
+  .guidance .guide-hero h2 {
+    font-size: 2.4rem;
+  }
+}
+@media (max-width: 600px) {
+  .guidance--calm .guide-hero h2 {
+    font-size: 2.1rem;
+  }
+}
+.race-instrument .guide-hero h2 {
+  font-size: clamp(2.1rem, 4.3vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+.race-instrument .guide-hero h2 em {
+  font-style: normal;
+}
+.race-instrument .guide-hero .lead {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.race-instrument .guide-hero .eyebrow {
+  font: 700 0.7rem/1.4 monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.race-instrument .guide-hero .byline {
+  font-size: 0.8rem;
+}
+.race-instrument .toc a {
+  font-size: 0.82rem;
+}
+.race-instrument .station > .num {
+  font: 700 0.7rem/1.4 monospace;
+  letter-spacing: 0.14em;
+}
+.race-instrument .station h3 {
+  font-size: clamp(1.5rem, 2.7vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.race-instrument .station > p {
+  font-size: 0.95rem;
+}
+.race-instrument .calc-form label > span:first-child {
+  font-size: 0.69rem;
+  line-height: 1.5;
+  letter-spacing: 0.07em;
+}
+.race-instrument .calc-form input:not([type="checkbox"]):not([type="radio"]),
+.race-instrument .calc-form select,
+.race-instrument .results-search input {
+  font-size: 1rem;
+}
+.race-instrument .calc-form input[name="mypred"],
+.race-instrument .calc-form input[name="benchtime"],
+.race-instrument .splits-grid input {
+  font-family: monospace;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.race-instrument .btn {
+  font-size: 0.85rem;
+}
+.race-instrument .instrument-extra > summary {
+  font-size: 0.85rem;
+}
+.race-instrument .dossier legend {
+  font-size: 0.75rem;
+}
+.race-instrument .approve-note {
+  font-size: 0.8rem;
+}
+.race-instrument .splits-grid label > span {
+  font-size: 0.65rem;
+}
+.race-instrument .calc-form .splits-consent span {
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.race-instrument .pred-total .pred-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+.race-instrument .pred-time {
+  font-size: clamp(3rem, 7vw, 5.4rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.race-instrument .pred-range {
+  line-height: 1.6;
+}
+.race-instrument .pred-eyebrow {
+  font: 700 0.72rem/1.5 monospace;
+  letter-spacing: 0.07em;
+}
+.race-instrument .pred-table,
+.race-instrument .results-table {
+  font-variant-numeric: tabular-nums;
+}
+.race-instrument .pred-table th,
+.race-instrument .results-table th {
+  font: 600 0.65rem/1.5 monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.race-instrument #analysis-summary strong {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.race-instrument #analysis-summary span {
+  font-size: 0.75rem;
+}
+.race-instrument .results-mode legend,
+.race-instrument .results-search > span {
+  font: 700 0.7rem/1.5 monospace;
+  letter-spacing: 0.08em;
+}
+.race-instrument .results-mode label {
+  font-size: 0.85rem;
+}
+.race-instrument .results-table .time {
+  font-family: monospace;
+  font-size: 1rem;
+}
+.race-instrument .cta-band h3 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  letter-spacing: -0.04em;
+}
+@media (max-width: 600px) {
+  .race-instrument .guide-hero h2 {
+    font-size: 2.4rem;
+  }
+}

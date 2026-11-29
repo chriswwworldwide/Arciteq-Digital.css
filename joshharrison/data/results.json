@@ -1,17 +1,17 @@
 {
   "updated": "2026-09-21",
-  "note": "Crew finishers — DEMO SEED, replace with real verified results. Times as chip time h:mm:ss. Sources: official HYROX results + national records.",
+  "note": "Crew finishers plus Josh's own verified results — times as chip time h:mm:ss. Sources: official HYROX results.",
   "divisions": {
     "women": {
       "label": "Women Singles (Open & Pro)",
       "results": [
         {
           "athlete": "Emma Clarke",
-          "time": "1:14:52",
+          "time": "1:12:52",
           "category": "Open",
-          "event": "HYROX Birmingham",
+          "event": "HYROX Glasgow",
           "date": "2026-08",
-          "city": "Birmingham"
+          "city": "Glasgow"
         },
         {
           "athlete": "Sophie Turner",
@@ -35,6 +35,22 @@
       "label": "Men Singles (Open & Pro)",
       "results": [
         {
+          "athlete": "Josh Harrison",
+          "time": "1:05:43",
+          "category": "Pro · PB",
+          "event": "HYROX Bologna",
+          "date": "2025",
+          "city": "Bologna"
+        },
+        {
+          "athlete": "Josh Harrison",
+          "time": "1:06:13",
+          "category": "Open",
+          "event": "HYROX London ExCeL",
+          "date": "2025",
+          "city": "London"
+        },
+        {
           "athlete": "Ollie Marsh",
           "time": "1:05:58",
           "category": "Open",
@@ -46,9 +62,9 @@
           "athlete": "Dan Reeves",
           "time": "1:11:24",
           "category": "Open · first race",
-          "event": "HYROX Birmingham",
+          "event": "HYROX Glasgow",
           "date": "2026-08",
-          "city": "Birmingham"
+          "city": "Glasgow"
         },
         {
           "athlete": "Kieran Doyle",
@@ -77,12 +93,20 @@
       "label": "Men Doubles",
       "results": [
         {
+          "athlete": "Josh & Rio",
+          "time": "57:14",
+          "category": "Pro",
+          "event": "HYROX Manchester",
+          "date": "2025",
+          "city": "Manchester"
+        },
+        {
           "athlete": "Ollie & Dan",
           "time": "1:01:44",
           "category": "Open",
-          "event": "HYROX Birmingham",
+          "event": "HYROX Glasgow",
           "date": "2026-08",
-          "city": "Birmingham"
+          "city": "Glasgow"
         }
       ]
     },

@@ -351,7 +351,7 @@
         }
         e.target.reset();
         note.textContent =
-          "Done — split card's on its way to your inbox, and Station 9 has a copy. If the number needs talking through, she'll know where to find you.";
+          "Done — split card's on its way to your inbox, and Station 9 has a copy. If the number needs talking through, they'll know where to find you.";
       } catch {
         note.textContent = "Couldn't send just now — try again in a bit.";
       }

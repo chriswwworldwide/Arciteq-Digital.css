@@ -1,4 +1,65 @@
 (function () {
+  const home = document.getElementById("zones");
+  if (home) {
+    const order = ["zones", "story", "plans", "athletes-say", "find-partner", "wall", "tips", "ask", "events", "wall-photos"];
+    const first = document.getElementById(order[0]);
+    let previous = first;
+    order.slice(1).forEach(id => {
+      const section = document.getElementById(id);
+      if (section) { previous.after(section); previous = section; }
+    });
+  }
+  const event = new URLSearchParams(location.search).get("race");
+  const question = document.querySelector('#ask-form [name="question"]');
+  if (event && question && !question.value) question.value = `I'd like help preparing for ${event.slice(0, 120)}. My current training and target are: `;
+})();
+// Signature flourish dips below the wordmark by an amount that depends on the
+// signature length (it rotates -6deg, so longer swishes drop further). Measure
+// the real tip and set the city line's gap to match — keeps spacing even and
+// tight for every signature, short or long.
+(function () {
+  const sig = document.querySelector(".masthead .sig");
+  const line = document.querySelector(".masthead .sig-line");
+  const wordmark = document.querySelector(".masthead .wordmark");
+  const city = document.querySelector(".masthead .city");
+  if (!sig || !line || !wordmark || !city) return;
+  const fit = () => {
+    const snug = 16, below = 2;
+    const wb = wordmark.getBoundingClientRect();
+    sig.style.transform = "rotate(-6deg)";
+    const sb0 = sig.getBoundingClientRect();
+    if (sb0.width > wb.width) {
+      const dx = Math.round((wb.left + wb.right) / 2 - (sb0.left + sb0.right) / 2);
+      sig.style.transform = `translateX(${dx}px) rotate(-6deg)`;
+    }
+    city.style.marginTop = snug + "px";
+    const sb = sig.getBoundingClientRect();
+    const lb = line.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(city);
+    const cb = range.getBoundingClientRect();
+    const xClash = lb.right > cb.left + 6 && lb.left < cb.right - 6;
+    const yClash = Math.max(sb.bottom, lb.bottom) > cb.top - below;
+    if (xClash && yClash) {
+      city.style.marginTop = Math.ceil(Math.max(sb.bottom, lb.bottom) - wb.bottom) + below + "px";
+    }
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
+})();
+
+// Anchors to late sections (#ask, #tips) land short because wall/photo/quote
+// sections hydrate above them after the initial jump — re-anchor once settled.
+(function () {
+  if (!location.hash) return;
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  const reanchor = () => target.scrollIntoView({ block: "start" });
+  window.addEventListener("load", () => setTimeout(reanchor, 300));
+  setTimeout(reanchor, 1200);
+})();
+
+(function () {
   const menu = document.getElementById("menu");
   const toggle = document.querySelector(".nav-toggle");
   const dropdowns = Array.from(
@@ -88,6 +149,41 @@
     if (!res.ok) throw new Error(String(res.status));
   }
 
+  const leadKey = "elationfitness-campaign-leads";
+  const pageName = document.title.split("|")[0].trim() || "Website";
+  const readLeads = () => { try { return JSON.parse(localStorage.getItem(leadKey) || "[]"); } catch { return []; } };
+  const writeLeads = leads => localStorage.setItem(leadKey, JSON.stringify(leads));
+  function queueSiteLead({ name = "Website enquiry", source, message, origin, originURL, reply }) {
+    const leads = readLeads();
+    leads.push({
+      id: `site-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      siteLead: true,
+      name,
+      source,
+      origin: origin || `${pageName} · ${source}`,
+      originURL: originURL || location.pathname + location.hash,
+      received: "Just now",
+      status: "New",
+      message,
+      reply: reply || "Thanks for reaching out through the site. Tell me a little about where you are now, what you’re aiming for and what feels hardest at the moment — then I can point you to the right route.",
+      sentReply: ""
+    });
+    writeLeads(leads);
+  }
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    const href = link.href || "";
+    const label = link.textContent.trim();
+    if (!href.includes("typeform.com")) return;
+    queueSiteLead({
+      source: "Coaching application",
+      message: `Opened the ${label || "coaching application"} route from the site.`,
+      reply: "Thanks for taking the next step. Send over your goal, current training and anything you’re unsure about — I’ll come back with the route that fits best."
+    });
+  });
+
   // FAQ receptionist — the 10 questions every gym gets asked, answered
   // instantly from data/faq.json. Anything it can't match still lands in
   // the coach's inbox via the normal capture below.
@@ -148,9 +244,16 @@
       note.textContent = "Sending…";
       try {
         leadEmail = String(data.get("email") || "").trim();
+        const question = String(data.get("question") || "").trim();
+        queueSiteLead({
+          name: leadEmail ? leadEmail.split("@")[0] : "Ask Graham enquiry",
+          source: "Ask Graham",
+          message: question || "Sent an Ask Graham enquiry.",
+          reply: "Thanks for your question. Tell me a little about where you are now and what you’re aiming at — I’ll come back with the route that fits best."
+        });
         await capture({
           email: leadEmail,
-          message: String(data.get("question") || ""),
+          message: question,
         });
         note.textContent = "Got it — Graham will reply to your inbox.";
         const hit = matchFaq(data.get("question"));
@@ -200,7 +303,7 @@
     const goal = String(p.goal || "");
     const exp = String(p.experience || "");
     const days = String(p.days_per_week || "");
-    const inHomeCity = /london|jkt|tangerang|bekasi|depok|bogor/i.test(
+    const inHomeCity = /norwich|stockport|cheltenham|london|birmingham|manchester|cardiff|glasgow|leeds|liverpool/i.test(
       String(p.city || ""),
     );
     const raced = exp === "2–4 races" || exp === "5+ races";
@@ -226,7 +329,7 @@
         key: inHomeCity ? "hybrid" : "program",
         why: inHomeCity
           ? "Training through pregnancy or a comeback is exactly where Graham's own experience counts — floor time for form checks plus weekly video review."
-          : "Graham programmes around your stage and checks your form on video each week; tell her in the notes where you are and she'll adjust.",
+          : "Graham programmes around your stage and checks your form on video each week; tell him in the notes where you are and he'll adjust.",
       };
     }
     if (inHomeCity && exp === "Never raced") {
@@ -347,7 +450,7 @@
         if (plansNote) {
           plansNote.classList.add("error");
           plansNote.textContent =
-            "Checkout isn't open yet — send Graham a message below and she'll set you up. (" +
+            "Checkout isn't open yet — send Graham a message below and he'll set you up. (" +
             String(err && err.message ? err.message : "error") +
             ")";
         }
@@ -456,7 +559,7 @@
     .catch(() => {});
 })();
 
-// Results wall + Graham's week from elationfitness/data/wall.json (consented entries only; empty lists stay hidden).
+// Results wall (consented entries only; renders placeholders when empty).
 (function () {
   const section = document.getElementById("wall");
   if (!section) return;
@@ -465,9 +568,9 @@
     .then((r) => (r.ok ? r.json() : null))
     .then((json) => {
       if (!json) return;
-      const athletes = Array.isArray(json.athletes) ? json.athletes : [];
-      const weeks = Array.isArray(json.weeks) ? json.weeks.slice(0, 3) : [];
-      if (!athletes.length && !weeks.length) return;
+      const athletes = Array.isArray(json.athletes) ? json.athletes
+        : Array.isArray(json.items) ? json.items : [];
+      if (!athletes.length) return;
       const list = document.getElementById("wall-list");
       athletes.forEach((a) => {
         const li = document.createElement("li");
@@ -494,19 +597,6 @@
         li.append(times, who);
         list.appendChild(li);
       });
-      if (weeks.length) {
-        const wl = document.getElementById("week-list");
-        weeks.forEach((w) => {
-          const li = document.createElement("li");
-          const d = document.createElement("time");
-          d.textContent = esc(w.date);
-          const p = document.createElement("p");
-          p.textContent = esc(w.text);
-          li.append(d, p);
-          wl.appendChild(li);
-        });
-        document.getElementById("week").hidden = false;
-      }
       section.hidden = false;
       section
         .querySelectorAll(".reveal")
@@ -536,7 +626,7 @@
     .then((json) => (json && json.next) || fromPlanner())
     .then((next) => {
       if (!next || !/^\d{4}-\d{2}-\d{2}$/.test(String(next.date || ""))) return;
-      const target = new Date(`${next.date}T00:00:00+07:00`).getTime();
+      const target = new Date(`${next.date}T00:00:00Z`).getTime();
       if (!Number.isFinite(target) || target < Date.now()) return;
       document.getElementById("countdown-name").textContent = String(
         next.name || "",
@@ -548,7 +638,7 @@
         day: "numeric",
         month: "long",
         year: "numeric",
-        timeZone: "the UK/Scotland",
+        timeZone: "UTC",
       });
       if (typeof next.url === "string" && /^https:\/\//.test(next.url)) {
         const link = document.getElementById("countdown-link");
@@ -559,9 +649,16 @@
       }
       const tick = () => {
         const left = Math.max(0, target - Date.now());
-        document.getElementById("cd-days").textContent = String(
-          Math.floor(left / 864e5),
-        );
+        const days = Math.ceil(left / 864e5);
+        document.getElementById("cd-days").textContent =
+          days === 0 ? "Today" : String(days);
+        const label = document.getElementById("cd-label");
+        if (label) {
+          label.textContent =
+            days === 0
+              ? "— listed race date"
+              : `${days === 1 ? "day" : "days"} to the listed race date`;
+        }
         document.getElementById("cd-hours").textContent = String(
           Math.floor((left % 864e5) / 36e5),
         );
@@ -686,6 +783,7 @@ window.roxShare = (function () {
     img.src = String(p.src || "");
     img.alt = String(p.alt || p.caption || "");
     img.loading = "lazy";
+    if (p.pos) img.style.objectPosition = p.pos;
     img.width = 600;
     img.height = 600;
     const cap = document.createElement("p");
@@ -774,7 +872,13 @@ window.roxShare = (function () {
     .then((r) => (r.ok ? r.json() : null))
     .then((json) => {
       const photos = Array.isArray(json?.photos) ? json.photos : [];
-      if (!photos.length) return;
+      if (!photos.length) {
+        const ph = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="100%" height="100%" fill="#26262d"/><text x="50%" y="50%" fill="#8a8a93" font-family="sans-serif" font-size="26" text-anchor="middle">Your photo here</text></svg>');
+        photos.push(
+          { src: ph, alt: "Placeholder — wall photo slot", caption: "Lorem ipsum — your shot lands here once wall photos arrive.", by: "Placeholder", event: "" },
+          { src: ph, alt: "Placeholder — wall photo slot", caption: "Lorem ipsum — second wall slot waiting for a real photo.", by: "Placeholder", event: "" },
+        );
+      }
       photos.forEach((p, i) => grid.appendChild(polaroid(p, i)));
       buildTabs(photos.map((p) => String(p.event || "")).filter(Boolean));
       if (options) {
@@ -869,7 +973,7 @@ window.roxShare = (function () {
     }
     if (saved) {
       note.textContent =
-        "Got it — photo and caption on Graham's desk. It goes up once she's had a look.";
+        "Got it — photo and caption on Graham's desk. It goes up once he's had a look.";
       form.querySelector("button[type=submit]").disabled = true;
       return;
     }
@@ -885,7 +989,7 @@ window.roxShare = (function () {
         "Upload didn't go through — WhatsApp is open, send the photo there instead.";
     } else {
       note.textContent =
-        "Upload didn't go through — send the photo and caption to Graham on Instagram (@elationfitnessfit) and she'll put it up.";
+        "Upload didn't go through — send the photo and caption to Graham on Instagram (@elationfitnessfit) and he'll put it up.";
     }
   });
 })();
@@ -893,7 +997,7 @@ window.roxShare = (function () {
 // Page-view beacon: cookie-free, no personal data. A random visitor id lives
 // in localStorage for 30 days so returning visitors can be counted without
 // identifying anyone. Athletes who already have a private splits token are stitched
-// onto their own record so Graham can see which pages her leads read.
+// onto their own record so Graham can see which pages his leads read.
 (function () {
   if (/\/coach\/?$/.test(location.pathname)) return;
   let visitor = "";
@@ -968,8 +1072,15 @@ window.roxShare = (function () {
   fetch("/elationfitness/data/testimonials.json", { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => {
+      const seen = new Set();
       const rows = (j?.items || [])
         .filter((q) => q && String(q.quote || "").trim() && q.name)
+        .filter((q) => {
+          const key = String(q.quote).trim().toLowerCase();
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        })
         .slice(0, 3);
       if (!rows.length) return;
       mount.innerHTML = rows
@@ -995,9 +1106,10 @@ window.roxShare = (function () {
   bar.hidden = false;
   document.body.classList.add("has-sticky-cta");
   let heroVisible = true;
+  let heroBelowVisible = true;
   let plansVisible = false;
   const update = () =>
-    bar.classList.toggle("is-visible", !heroVisible && !plansVisible);
+    bar.classList.toggle("is-visible", !heroVisible && !heroBelowVisible && !plansVisible);
   new IntersectionObserver(
     (entries) => {
       heroVisible = entries[0].isIntersecting;
@@ -1005,6 +1117,15 @@ window.roxShare = (function () {
     },
     { threshold: 0.15 },
   ).observe(hero);
+  const heroBelow = document.querySelector(".hero-below");
+  if (heroBelow)
+    new IntersectionObserver(
+      (entries) => {
+        heroBelowVisible = entries[0].isIntersecting;
+        update();
+      },
+      { threshold: 0.15 },
+    ).observe(heroBelow);
   if (plans) {
     new IntersectionObserver(
       (entries) => {
@@ -1146,4 +1267,115 @@ window.roxShare = (function () {
   };
   window.addEventListener("resize", rerun);
   wide.addEventListener("change", rerun);
+})();
+
+// Deep-link anchor fix: re-scroll to the target once everything has settled
+// (lazy content can shift the target below the initial browser scroll position)
+window.addEventListener("load", () => {
+  if (location.hash) {
+    const t = document.querySelector(location.hash);
+    if (t) setTimeout(() => t.scrollIntoView(), 60);
+  }
+});
+
+// Homepage race calendar: first card always visible, the rest fold behind a
+// "+ N more races" details toggle. No-op on tenants with a single race.
+{
+  const cards = document.getElementById("race-cards");
+  if (cards) {
+    const events = [...cards.querySelectorAll(":scope > .event")];
+    if (events.length > 1) {
+      const more = document.createElement("details");
+      more.className = "events-more";
+      const sum = document.createElement("summary");
+      const label = (open) =>
+        open
+          ? "Show fewer races"
+          : `${events.length - 1} more race${events.length - 1 > 1 ? "s" : ""}`;
+      sum.textContent = label(false);
+      more.append(sum, ...events.slice(1));
+      cards.append(more);
+      more.addEventListener("toggle", () => {
+        sum.textContent = label(more.open);
+      });
+    }
+  }
+}
+
+// Coaching plans: three cards visible — first offers plus the Prep Club /
+// crew card, which always stays in view whether it sits inside the grid or as
+// its own banner; the middle offers fold behind "+ N more plans".
+{
+  const section = document.getElementById("plans");
+  const plans = section?.querySelector(".plans");
+  if (plans) {
+    const crew = [...(section.querySelectorAll(".plan-crew") || [])];
+    const normal = [...plans.querySelectorAll(":scope > .plan")].filter(
+      (c) => !c.classList.contains("plan-crew"),
+    );
+    const keep = Math.max(0, 3 - crew.length);
+    if (normal.length > keep) {
+      const folded = normal.slice(keep);
+      const more = document.createElement("details");
+      more.className = "plans-more";
+      const sum = document.createElement("summary");
+      const label = (open) =>
+        open ? "Show fewer plans" : `${folded.length} more plan${folded.length > 1 ? "s" : ""}`;
+      sum.textContent = label(false);
+      more.append(sum, ...folded);
+      plans.append(more);
+      more.addEventListener("toggle", () => {
+        sum.textContent = label(more.open);
+      });
+    }
+  }
+}
+
+// Back-to-top: floating chip bottom-left (the social fab owns bottom-right).
+// Appears after ~600px of scroll; tap to go top, then it remembers your spot
+// and flips to "Back" — tap again to return to where you left off.
+(function () {
+  if (document.querySelector(".top-fab")) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "top-fab";
+  const up =
+    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5l-7 7h4v7h6v-7h4z" fill="currentColor"/></svg><span>Top</span>';
+  const down =
+    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19l7-7h-4V5h-6v7H5z" fill="currentColor"/></svg><span>Back</span>';
+  let savedY = 0;
+  const render = () => {
+    const returning = savedY > 0 && window.scrollY < 120;
+    btn.innerHTML = returning ? down : up;
+    btn.setAttribute(
+      "aria-label",
+      returning ? "Back to where you were" : "Back to top",
+    );
+  };
+  btn.addEventListener("click", () => {
+    if (savedY > 0 && window.scrollY < 120) {
+      const y = savedY;
+      savedY = 0;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    } else {
+      savedY = window.scrollY;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    render();
+  });
+  let raf = 0;
+  const onScroll = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      render();
+      btn.classList.toggle(
+        "is-visible",
+        window.scrollY > 600 || (savedY > 0 && window.scrollY < 600),
+      );
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  document.body.appendChild(btn);
+  onScroll();
 })();

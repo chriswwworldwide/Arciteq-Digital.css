@@ -344,6 +344,11 @@
         });
         const out = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(out.error || "save failed");
+        if (out.emailed === false) {
+          note.textContent =
+            "Saved — {{COACH_FIRST}} has your split card, but the email didn't go through. Check the address and try again.";
+          return;
+        }
         e.target.reset();
         note.textContent =
           "Done — split card's on its way to your inbox, and {{COACH_FIRST}} has a copy. If the number needs talking through, she'll know where to find you.";

@@ -185,12 +185,19 @@ export function createLeadsRouter(deps) {
           console.error("Partner candidate failed", err);
         }
       }
+      let emailed;
       if (checked.kind === "predictor") {
-        sendPredictorCard({
-          tenantId,
-          email,
-          payload: checked.payload,
-        }).catch((err) => console.error("Predictor card email failed", err));
+        try {
+          const sent = await sendPredictorCard({
+            tenantId,
+            email,
+            payload: checked.payload,
+          });
+          emailed = Boolean(sent?.ok);
+        } catch (err) {
+          console.error("Predictor card email failed", err);
+          emailed = false;
+        }
       }
       if (checked.kind === "travel_party") {
         try {
@@ -211,6 +218,7 @@ export function createLeadsRouter(deps) {
         ok: true,
         id,
         count,
+        emailed,
         token: revealToken ? token : null,
       });
     } catch (err) {

@@ -23,7 +23,7 @@ describe("database transport security", () => {
           PORT: "0",
           STRIPE_SECRET_KEY: "",
           DATABASE_URL:
-            "postgres://user:private-test-value@outside.example.test/app", // trufflehog:ignore
+            "postgres://user:private-test-value@outside.example.test/app",
         },
         encoding: "utf8",
         timeout: 5000,
@@ -40,13 +40,13 @@ describe("database transport security", () => {
   it("requires explicit opt-in for Railway private networking", () => {
     expect(
       databaseOptions(
-        "postgres://user:example@postgres.railway.internal/app", // trufflehog:ignore
+        "postgres://user:example@postgres.railway.internal/app",
         {},
       ).ssl,
     ).toEqual({ rejectUnauthorized: true });
     expect(
       databaseOptions(
-        "postgres://user:example@postgres.railway.internal/app", // trufflehog:ignore
+        "postgres://user:example@postgres.railway.internal/app",
         railway,
       ).ssl,
     ).toBe(false);
@@ -58,7 +58,6 @@ describe("database transport security", () => {
   ])("rejects private mode without %s", (missing) => {
     expect(() =>
       databaseOptions("postgres://user:example@postgres.railway.internal/app", {
-        // trufflehog:ignore
         ...railway,
         [missing]: "",
       }),
@@ -76,8 +75,8 @@ describe("database transport security", () => {
     "postgres..railway.internal",
     "-postgres.railway.internal",
   ])("rejects non-private or malformed hosts: %s", (host) => {
-    expect(
-      () => databaseOptions(`postgres://user:example@${host}/app`, railway), // trufflehog:ignore
+    expect(() =>
+      databaseOptions(`postgres://user:example@${host}/app`, railway),
     ).toThrow(
       "Railway-private transport requires a valid railway.internal hostname",
     );
@@ -87,7 +86,7 @@ describe("database transport security", () => {
     (field) => {
       expect(() =>
         databaseOptions(
-          `postgres://user:example@postgres.railway.internal/app?${field}=outside.example.test`, // trufflehog:ignore
+          `postgres://user:example@postgres.railway.internal/app?${field}=outside.example.test`,
           railway,
         ),
       ).toThrow(
@@ -98,7 +97,6 @@ describe("database transport security", () => {
   it("rejects unknown modes rather than silently changing transport", () => {
     expect(() =>
       databaseOptions("postgres://user:example@db.example.test/app", {
-        // trufflehog:ignore
         DATABASE_TRANSPORT: "no-verify",
       }),
     ).toThrow("Unsupported DATABASE_TRANSPORT");
@@ -114,7 +112,7 @@ describe("database transport security", () => {
   ])("rejects contradictory private TLS settings: %s", (query) => {
     expect(() =>
       databaseOptions(
-        `postgres://user:example@postgres.railway.internal/app?${query}`, // trufflehog:ignore
+        `postgres://user:example@postgres.railway.internal/app?${query}`,
         railway,
       ),
     ).toThrow("Railway-private transport conflicts with TLS settings");
@@ -122,7 +120,6 @@ describe("database transport security", () => {
   it("rejects a CA in private mode instead of silently ignoring it", () => {
     expect(() =>
       databaseOptions("postgres://user:example@postgres.railway.internal/app", {
-        // trufflehog:ignore
         ...railway,
         DATABASE_SSL_CA: "example-ca",
       }),
@@ -130,7 +127,7 @@ describe("database transport security", () => {
   });
   it("explicitly disables driver TLS only for the opted-in private connection", () => {
     const result = databaseOptions(
-      "postgres://user:example@postgres.railway.internal/app?sslmode=disable&application_name=coach", // trufflehog:ignore
+      "postgres://user:example@postgres.railway.internal/app?sslmode=disable&application_name=coach",
       { ...railway, PGSSLMODE: "require" },
     );
     expect(result.ssl).toBe(false);
@@ -138,7 +135,6 @@ describe("database transport security", () => {
     expect(result.connectionString).toContain("application_name=coach");
     expect(
       databaseOptions("postgres://user:example@db.example.test/app", {
-        // trufflehog:ignore
         DATABASE_TRANSPORT: "verify-full",
       }).ssl,
     ).toEqual({ rejectUnauthorized: true });
@@ -154,25 +150,25 @@ describe("database transport security", () => {
   it("honours an explicit local TLS request but never skips verification", () => {
     expect(
       databaseOptions(
-        "postgres://user:example@localhost/app?sslmode=require", // trufflehog:ignore
+        "postgres://user:example@localhost/app?sslmode=require",
         {},
       ).ssl,
     ).toEqual({ rejectUnauthorized: true });
   });
   it("verifies certificates for remote databases", () => {
     expect(
-      databaseOptions("postgres://user:example@db.example.test/app", {}).ssl, // trufflehog:ignore
+      databaseOptions("postgres://user:example@db.example.test/app", {}).ssl,
     ).toEqual({ rejectUnauthorized: true });
   });
   it("uses hostname parsing, not credential or query substrings, for local exceptions", () => {
     expect(
       databaseOptions(
-        "postgres://localhost:example@remote.example.test/app?name=127.0.0.1", // trufflehog:ignore
+        "postgres://localhost:example@remote.example.test/app?name=127.0.0.1",
         {},
       ).ssl.rejectUnauthorized,
     ).toBe(true);
     expect(
-      databaseOptions("postgres://user:example@localhost.evil.test/app", {}).ssl // trufflehog:ignore
+      databaseOptions("postgres://user:example@localhost.evil.test/app", {}).ssl
         .rejectUnauthorized,
     ).toBe(true);
   });
@@ -180,13 +176,13 @@ describe("database transport security", () => {
     "permits plain local PostgreSQL on %s",
     (host) => {
       expect(
-        databaseOptions(`postgres://user:example@${host}/app`, {}).ssl, // trufflehog:ignore
+        databaseOptions(`postgres://user:example@${host}/app`, {}).ssl,
       ).toBeUndefined();
     },
   );
   it("removes URL parameters that could override certificate verification", () => {
     const result = databaseOptions(
-      "postgres://user:example@db.example.test/app?sslmode=no-verify&sslrootcert=anything&application_name=coach", // trufflehog:ignore
+      "postgres://user:example@db.example.test/app?sslmode=no-verify&sslrootcert=anything&application_name=coach",
       {},
     );
     expect(result.ssl.rejectUnauthorized).toBe(true);
@@ -197,7 +193,6 @@ describe("database transport security", () => {
   it("accepts an explicitly configured provider CA without disabling verification", () => {
     expect(
       databaseOptions("postgres://user:example@db.example.test/app", {
-        // trufflehog:ignore
         DATABASE_SSL_CA: "CERT\\nLINE",
       }).ssl,
     ).toEqual({ rejectUnauthorized: true, ca: "CERT\nLINE" });

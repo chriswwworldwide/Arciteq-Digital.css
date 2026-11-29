@@ -493,18 +493,18 @@ concierge 15%, tier upgrades, predictor-pro drip).
 
 | Month | Clients | One-offs £ | MRR £ |
 | ----- | ------- | ---------- | ----- | ----------- |
-| Nov   | 1       | 700        | 55    |
-| Dec   | 3       | 1,010      | 165   |
-| Jan   | 4       | 580        | 220   |
-| Feb   | 5       | 630        | 275   | ← kill gate |
-| Mar   | 5       | 320        | 295   |
-| Apr   | 6       | 370        | 335   |
-| May   | 6       | 320        | 382   |
-| Jun   | 6       | 0          | 395   |
-| Jul   | 7       | 450        | 450   |
-| Aug   | 7       | 400        | 463   |
-| Sep   | 8       | 650        | 518   |
-| Oct   | 9       | 700        | 586   |
+| Nov | 1 | 700 | 55 |
+| Dec | 3 | 1,010 | 165 |
+| Jan | 4 | 580 | 220 |
+| Feb | 5 | 630 | 275 | ← kill gate |
+| Mar | 5 | 320 | 295 |
+| Apr | 6 | 370 | 335 |
+| May | 6 | 320 | 382 |
+| Jun | 6 | 0 | 395 |
+| Jul | 7 | 450 | 450 |
+| Aug | 7 | 400 | 463 |
+| Sep | 8 | 650 | 518 |
+| Oct | 9 | 700 | 586 |
 
 Year 1 ≈ £10,600 (one-offs ~60%). Exit ~£586/mo run-rate, ARPU ~£65.
 Two humps: warm-list peak Nov–Jan, dip Mar–Aug, referral engine Sep+.

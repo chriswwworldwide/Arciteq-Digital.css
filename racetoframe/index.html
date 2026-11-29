@@ -48,8 +48,8 @@
           ? navEntry.type === "back_forward"
           : Boolean(
               performance.navigation &&
-                performance.navigation.type ===
-                  performance.navigation.TYPE_BACK_FORWARD,
+              performance.navigation.type ===
+                performance.navigation.TYPE_BACK_FORWARD,
             );
         const auto = () => {
           if ("scrollRestoration" in history)

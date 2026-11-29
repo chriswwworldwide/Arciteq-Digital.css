@@ -61,13 +61,11 @@ const extras = extra.map((name) => {
   return n;
 });
 for (const n of block) {
-  if (
-    !(
-      isRoute(n) ||
-      n.type === "FunctionDeclaration" ||
-      n.type === "VariableDeclaration"
-    )
-  ) {
+  if (!(
+    isRoute(n) ||
+    n.type === "FunctionDeclaration" ||
+    n.type === "VariableDeclaration"
+  )) {
     throw new Error(
       `line ${n.loc.start.line}: unsupported statement ${n.type} inside block`,
     );

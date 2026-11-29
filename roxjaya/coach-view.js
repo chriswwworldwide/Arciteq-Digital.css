@@ -3,8 +3,37 @@
   const html = document.documentElement;
   const enabled = html.dataset.coachPreview === "true";
   const params = new URLSearchParams(location.search);
+  const asked = params.get("audience");
+  const remember = (key, value) => {
+    try {
+      if (value) sessionStorage.setItem(key, "1");
+      else sessionStorage.removeItem(key);
+    } catch {
+      return;
+    }
+  };
+  const recalled = (key) => {
+    try {
+      return sessionStorage.getItem(key) === "1";
+    } catch {
+      return false;
+    }
+  };
+  if (asked === "coach") {
+    remember("roxjaya-coach", true);
+    remember("roxjaya-preview", false);
+  } else if (asked === "public") remember("roxjaya-preview", true);
+  // Logged-out visitors (no coach session in this tab) always get the
+  // public site: no Desk, no preview banner, no rewritten links.
   const audience =
-    !enabled || params.get("audience") === "public" ? "public" : "coach";
+    enabled &&
+    asked !== "public" &&
+    (asked === "coach" ||
+      (recalled("roxjaya-coach") && !recalled("roxjaya-preview")))
+      ? "coach"
+      : "public";
+  const previewing =
+    enabled && audience === "public" && recalled("roxjaya-preview");
   html.dataset.previewAudience = audience;
   // Coach landing = the public homepage with The Desk toolbar above it —
   // the pitch needs the shopfront first, tools one click away. Today is
@@ -24,11 +53,7 @@
     return;
   }
   const publicLink = (anchor) => {
-    if (
-      audience !== "public" ||
-      !anchor ||
-      anchor.hasAttribute("data-coach-link")
-    )
+    if (!previewing || !anchor || anchor.hasAttribute("data-coach-link"))
       return;
     const raw = anchor.getAttribute("href");
     if (!raw || raw.startsWith("#")) return;
@@ -47,11 +72,7 @@
   const ready = () => {
     // Coach-homepage links stay on /?audience=coach — that IS the coach
     // landing now (homepage + toolbar). Nothing rewrites to today.html.
-    if (
-      enabled &&
-      audience === "public" &&
-      !document.querySelector("[data-public-preview]")
-    ) {
+    if (previewing && !document.querySelector("[data-public-preview]")) {
       const banner = document.createElement("aside"),
         text = document.createElement("span"),
         back = document.createElement("a");

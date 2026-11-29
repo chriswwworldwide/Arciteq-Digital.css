@@ -1,17 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Allura&display=swap");
 
 :root {
-  --ink: #0f0f11;
-  --ink-2: #3a3a40;
-  --ink-3: #7a7a85;
-  --paper: #fffdfb;
-  --paper-2: #fbf3ee;
-  --line: #efe3e3;
+  --ink: #f4efe9;
+  --ink-2: #d6ccd0;
+  --ink-3: #a89ca2;
+  --paper: #120d10;
+  --paper-2: #1c1519;
+  --line: #33272d;
   --pink: #ff2d95;
-  --pink-600: #e0177c;
-  --pink-100: #ffe1f0;
+  --pink-600: color-mix(in srgb, var(--pink) 60%, #000);
+  --pink-100: color-mix(in srgb, var(--pink) 11%, var(--paper));
   --radius: 14px;
-  --shadow: 0 10px 30px rgba(40, 14, 30, 0.08);
+  --zone-accent: var(--pink);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
 }
 
@@ -93,7 +94,7 @@ a.wordmark {
   align-items: flex-end;
   transform: rotate(-6deg);
   transform-origin: right top;
-  color: var(--pink-600);
+  color: var(--pink);
   font-family: Allura, "Brush Script MT", "Segoe Script", cursive;
   font-weight: 400;
   font-size: 0.46em;
@@ -127,7 +128,7 @@ a.wordmark {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(18, 13, 16, 0.92);
   backdrop-filter: blur(8px);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -246,8 +247,8 @@ a.wordmark {
 
 .chat-zone {
   margin-left: 8px;
-  background: var(--ink) !important;
-  color: var(--paper) !important;
+  background: var(--paper-2) !important;
+  color: var(--ink) !important;
   padding: 10px 18px !important;
 }
 
@@ -329,7 +330,7 @@ a.wordmark {
 
 /* Station 9 — last menu item, pink text to pull the eye */
 .s9-zone {
-  color: var(--pink-600) !important;
+  color: var(--pink) !important;
 }
 
 .s9-zone:hover {
@@ -383,7 +384,7 @@ button.btn {
   margin: 0 0 12px;
   padding: 10px 12px;
   border-left: 3px solid var(--pink);
-  background: var(--pink-soft, #fff0f6);
+  background: var(--pink-100);
   font-size: 13px;
   line-height: 1.5;
   color: var(--ink-2, #444);
@@ -405,7 +406,7 @@ button.btn {
   padding: 18px 22px;
   border: 1px solid var(--line, #e6e6ea);
   border-radius: 14px;
-  background: #fff;
+  background: var(--paper-2);
 }
 
 .wall-times {
@@ -440,7 +441,7 @@ button.btn {
   margin-top: 40px;
   padding: 24px 26px;
   border-radius: 14px;
-  background: var(--pink-soft, #fff0f6);
+  background: var(--pink-100);
 }
 
 .week ul {
@@ -496,7 +497,7 @@ button.btn {
 }
 
 .plans-note.error {
-  color: var(--pink-600);
+  color: var(--pink);
 }
 
 .btn-primary {
@@ -507,11 +508,11 @@ button.btn {
 
 .btn-primary:hover {
   background: var(--pink-600);
-  border-color: var(--pink-600);
+  border-color: var(--pink);
 }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(28, 21, 25, 0.88);
   color: var(--ink);
 }
 
@@ -522,7 +523,7 @@ button.btn {
 }
 
 .btn-light:hover {
-  background: #fff;
+  background: var(--paper-2);
   color: var(--ink);
 }
 
@@ -534,7 +535,7 @@ button.btn {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: stretch;
   color: #fff;
-  background: var(--ink);
+  background: var(--paper);
   overflow: hidden;
   isolation: isolate;
 }
@@ -767,7 +768,7 @@ section.block.alt {
 .zone--hook {
   grid-column: 1 / -1;
   border-color: var(--pink);
-  background: linear-gradient(180deg, var(--paper), #fff5f8);
+  background: linear-gradient(180deg, var(--paper), var(--paper-2));
 }
 
 .zone:hover {
@@ -904,7 +905,7 @@ section.block.alt {
   padding: 5px 10px;
   border-radius: 999px;
   background: var(--pink-100);
-  color: var(--pink-600);
+  color: var(--pink);
   margin-bottom: 14px;
 }
 
@@ -1046,7 +1047,7 @@ section.block.alt {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--ink);
+  background: var(--paper-2);
   color: #fff;
   padding: 72px 0;
 }
@@ -1383,7 +1384,7 @@ footer a:hover {
     background: linear-gradient(
       180deg,
       rgba(40, 14, 30, 0) 55%,
-      var(--ink) 100%
+      var(--paper) 100%
     );
   }
   .hero .wrap {
@@ -1433,7 +1434,7 @@ footer a:hover {
     right: 0;
     bottom: 0;
     height: 15%;
-    background: linear-gradient(180deg, transparent, var(--ink));
+    background: linear-gradient(180deg, transparent, var(--paper));
     pointer-events: none;
   }
   .hero--bleed .hero-img {
@@ -1448,7 +1449,7 @@ footer a:hover {
     background: linear-gradient(
       180deg,
       rgba(40, 14, 30, 0) 55%,
-      var(--ink) 100%
+      var(--paper) 100%
     );
   }
   .hero--bleed .wrap {
@@ -1516,7 +1517,7 @@ footer a:hover {
   background: var(--pink-100);
 }
 .tips .lead a {
-  color: var(--pink-600);
+  color: var(--pink);
   font-weight: 700;
 }
 .tips-grid {
@@ -1526,7 +1527,7 @@ footer a:hover {
   margin-top: 28px;
 }
 .tips-grid details {
-  background: #fff;
+  background: var(--paper-2);
   border-radius: 14px;
   border: 1px solid rgba(0, 0, 0, 0.06);
 }
@@ -1556,7 +1557,7 @@ footer a:hover {
 .tips-grid ol {
   margin: 0;
   padding: 0 20px 20px 40px;
-  color: #333;
+  color: var(--ink-2);
   line-height: 1.55;
 }
 .tips-grid ol li + li {
@@ -1686,7 +1687,7 @@ footer a:hover {
   position: relative;
   width: clamp(190px, 22vw, 260px);
   padding: 12px 12px 14px;
-  background: #fff;
+  background: var(--paper-2);
   border: 0;
   border-radius: 3px;
   box-shadow:
@@ -1761,7 +1762,7 @@ footer a:hover {
 }
 
 .polaroid .by b {
-  color: var(--pink-600);
+  color: var(--pink);
   font-weight: 700;
 }
 
@@ -1774,7 +1775,7 @@ footer a:hover {
 .shot-form {
   margin-top: 22px;
   padding: 22px;
-  background: #fff;
+  background: var(--paper-2);
   border-radius: 20px;
   border: 1px solid rgba(0, 0, 0, 0.06);
   text-align: left;
@@ -1874,7 +1875,7 @@ footer a:hover {
 
 .lightbox figure {
   margin: 0;
-  background: #fff;
+  background: var(--paper-2);
   padding: 14px 14px 18px;
   border-radius: 4px;
 }
@@ -1912,7 +1913,7 @@ footer a:hover {
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: #fff;
+  background: var(--paper-2);
   color: var(--ink);
   font-size: 26px;
   line-height: 1;
@@ -1958,7 +1959,7 @@ footer a:hover {
   flex-direction: column;
   min-width: 180px;
   padding: 6px;
-  background: #fff;
+  background: var(--paper-2);
   border: 1.5px solid var(--ink);
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
@@ -2013,7 +2014,7 @@ footer a:hover {
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(0, 0, 0, 0.14);
-  background: #fff;
+  background: var(--paper-2);
   color: var(--ink-2);
   font: inherit;
   font-size: 13px;
@@ -2023,7 +2024,7 @@ footer a:hover {
 }
 
 .event-tabs button[aria-selected="true"] {
-  background: var(--ink);
+  background: var(--pink);
   border-color: var(--ink);
   color: #fff;
 }
@@ -2100,7 +2101,7 @@ footer a:hover {
   padding: 24px 26px;
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: #fff;
+  background: var(--paper-2);
 }
 .quote p {
   margin: 0 0 14px;
@@ -2438,7 +2439,7 @@ figure.reveal {
   padding: 3px 12px;
   border: 1.5px solid var(--pink-600);
   border-radius: 999px;
-  color: var(--pink-600);
+  color: var(--pink);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -2473,7 +2474,7 @@ figure.reveal {
   padding: 16px 18px;
   border: 1px solid rgba(15, 15, 17, 0.1);
   border-radius: 12px;
-  background: #fff;
+  background: var(--paper-2);
 }
 
 .roundup-meta {
@@ -2492,7 +2493,7 @@ figure.reveal {
 }
 
 .roundup-take strong {
-  color: var(--pink-600);
+  color: var(--pink);
   font-style: normal;
 }
 
@@ -2502,7 +2503,7 @@ figure.reveal {
   background: none;
   font: inherit;
   font-weight: inherit;
-  color: var(--pink-600);
+  color: var(--pink);
   text-decoration: underline;
   text-decoration-style: dotted;
   text-underline-offset: 3px;
@@ -2688,7 +2689,7 @@ figure.reveal {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--pink-600);
+  color: var(--pink);
   background: var(--pink-100);
   border-radius: 20px;
   padding: 2px 9px;
@@ -2783,7 +2784,7 @@ body[data-broadcast="locked"] .bc-lock {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--pink-600);
+  color: var(--pink);
   flex: none;
 }
 .bc-fu-text {
@@ -2806,7 +2807,7 @@ body[data-broadcast="locked"] .bc-lock {
   font-size: 0.88rem;
 }
 .diary-today time {
-  color: var(--pink-600);
+  color: var(--pink);
   font-weight: 800;
 }
 
@@ -2814,7 +2815,7 @@ body[data-broadcast="locked"] .bc-lock {
    visitor drawers (nav-acc) use Dina's violet zone colour with a bottom edge. */
 .menu > li > a:not(.match-zone),
 .menu > li > button {
-  color: var(--pink-600);
+  color: var(--pink);
 }
 .menu > li > .nav-sell {
   font-weight: 700;
@@ -2829,7 +2830,7 @@ body[data-broadcast="locked"] .bc-lock {
 .menu > li > .nav-acc:hover,
 .menu > li > .nav-acc[aria-expanded="true"] {
   border-color: #7c3aed;
-  background: #f5f0ff;
+  background: rgba(167, 139, 250, 0.14);
 }
 .menu > li > .nav-acc:focus-visible {
   outline: 2px solid currentColor;
@@ -2840,11 +2841,11 @@ body[data-broadcast="locked"] .bc-lock {
 }
 .menu > li:has(> .nav-acc) .sub a:hover,
 .menu > li:has(> .nav-acc) .sub a:focus-visible {
-  background: #f5f0ff;
-  color: #4c1d95;
+  background: rgba(167, 139, 250, 0.14);
+  color: var(--ink);
 }
 .nav-toggle {
-  color: var(--pink-600);
+  color: var(--pink);
   border-color: var(--pink);
 }
 
@@ -2898,7 +2899,7 @@ body[data-broadcast="locked"] .bc-lock {
   border-radius: 12px;
 }
 .tool-preview span {
-  color: var(--pink-600);
+  color: var(--pink);
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -2925,7 +2926,7 @@ body[data-broadcast="locked"] .bc-lock {
   padding: 1rem 0;
   min-height: 44px;
   font-weight: 700;
-  color: var(--pink-600);
+  color: var(--pink);
 }
 .pitch-guides[open] > .zones {
   margin-bottom: 1.5rem;
@@ -2958,7 +2959,7 @@ body[data-broadcast="locked"] .bc-lock {
   min-width: 190px;
 }
 .event-actions > a:not(.btn) {
-  color: var(--pink-600);
+  color: var(--pink);
   font-weight: 700;
 }
 .event-prep {
@@ -2966,7 +2967,7 @@ body[data-broadcast="locked"] .bc-lock {
   font-size: 0.9rem;
 }
 .event-prep a {
-  color: var(--pink-600);
+  color: var(--pink);
   font-weight: 700;
 }
 .event .date small {
@@ -2980,7 +2981,7 @@ body[data-broadcast="locked"] .bc-lock {
   min-height: 44px;
   padding: 1rem 0;
   font-weight: 700;
-  color: var(--pink-600);
+  color: var(--pink);
 }
 .events-local {
   margin-top: 1rem;
@@ -3025,7 +3026,7 @@ body[data-broadcast="locked"] .bc-lock {
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--pink-600);
+  color: var(--pink);
   margin: 1.2rem 0 0.3rem;
 }
 .art-photo {
@@ -3064,7 +3065,7 @@ body[data-broadcast="locked"] .bc-lock {
   }
 }
 .event a[target="_blank"] {
-  color: var(--pink-600);
+  color: var(--pink);
   font-weight: 600;
 }
 @media (max-width: 760px) {
@@ -3191,7 +3192,7 @@ body[data-broadcast="locked"] .bc-lock {
   display: block;
   font-size: 22px;
   font-weight: 800;
-  color: var(--pink-600);
+  color: var(--pink);
 }
 .hero-below .stats div span {
   font-size: 12px;
@@ -3729,4 +3730,75 @@ body.home-plum .coach-view {
   .race-instrument .guide-hero h2 {
     font-size: 2.4rem;
   }
+}
+
+/* Dark base (Faisal home-editorial): cream only for Meet Dina and the photo wall. */
+.block.alt {
+  background: var(--paper-2);
+}
+body.home-lab #story,
+body.home-lab #wall-photos {
+  --ink: #120d10;
+  --ink-2: #3a3a40;
+  --ink-3: #5e5458;
+  --line: #cfc4b6;
+  background: #ece4d8;
+  color: var(--ink);
+}
+body.home-lab #wall-photos {
+  --paper: #faf7ef;
+  --paper-2: #e6dfd3;
+}
+body.home-lab #story li,
+body.home-lab #story p,
+body.home-lab #wall-photos .lead,
+body.home-lab #wall-photos .fine {
+  color: var(--ink-2);
+}
+body.home-lab #story .quote {
+  background: transparent;
+  color: var(--ink);
+}
+body.home-lab #wall-photos .polaroid {
+  background: #faf7ef;
+  color: #120d10;
+  box-shadow: 0 12px 24px #1b17151c;
+}
+body.home-lab #wall-photos .polaroid small,
+body.home-lab #wall-photos .polaroid p,
+body.home-lab #wall-photos .caption {
+  color: #3a3a40;
+}
+body.home-lab #wall-photos #event-tabs button {
+  color: var(--ink);
+  border-color: var(--line);
+  background: transparent;
+}
+body.home-lab #wall-photos #event-tabs button[aria-selected="true"] {
+  color: #fff;
+  background: var(--pink);
+}
+body.home-lab #wall-photos .shot-form {
+  background: #faf7ef;
+}
+body.home-lab #events {
+  background: #1a1317;
+}
+.menu > li > .nav-acc {
+  color: #c4b5fd;
+  border-bottom-color: #a78bfa;
+}
+.menu > li > .nav-acc:hover,
+.menu > li > .nav-acc[aria-expanded="true"] {
+  border-color: #c4b5fd;
+}
+.menu > li:has(> .nav-acc) .sub {
+  border-color: #a78bfa;
+}
+.sub {
+  background: var(--paper-2);
+}
+.wa-fab .wa-label {
+  background: var(--paper-2);
+  color: var(--ink);
 }

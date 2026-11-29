@@ -230,7 +230,7 @@
 
 .cta-band {
   padding: 64px 0;
-  background: var(--ink);
+  background: var(--paper-2);
   color: #fff;
   text-align: center;
 }
@@ -248,7 +248,7 @@
 }
 
 .cta-band .btn-light {
-  background: #fff;
+  background: var(--paper-2);
   color: var(--ink);
 }
 
@@ -277,7 +277,7 @@
   font-weight: 900;
   font-size: 15px;
   line-height: 1.2;
-  color: var(--pink-600);
+  color: var(--pink);
 }
 
 .event h4 {
@@ -438,8 +438,10 @@
   max-width: 420px;
   min-height: 48px;
   padding: 10px 16px;
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--line);
   border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
   font: inherit;
   font-size: 1rem;
 }
@@ -460,7 +462,7 @@
 .results-table td {
   text-align: left;
   padding: 12px 10px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid var(--line);
   white-space: nowrap;
 }
 .results-table th {
@@ -519,7 +521,7 @@
   border-radius: 12px;
   font: inherit;
   font-size: 1rem;
-  background: #fff;
+  background: var(--paper);
 }
 .calc-form input:focus,
 .calc-form select:focus {
@@ -582,7 +584,7 @@
   margin: 0 0 24px;
   padding: 12px 16px;
   border-left: 3px solid var(--pink);
-  background: var(--pink-soft, #fff0f6);
+  background: var(--pink-100);
   font-size: 14px;
   color: var(--ink-2, #444);
 }
@@ -622,8 +624,8 @@
   margin: 0 0 32px;
   padding: 26px 28px;
   border-radius: 16px;
-  background: var(--ink, #111);
-  color: #fff;
+  background: var(--paper-2);
+  color: var(--ink);
 }
 
 .countdown .eyebrow {
@@ -654,7 +656,7 @@
   font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--ink-2);
 }
 
 .countdown-meta {
@@ -667,7 +669,7 @@
 }
 
 .countdown-meta time {
-  color: #fff;
+  color: var(--ink);
 }
 
 .countdown-meta a {
@@ -824,7 +826,7 @@
 }
 
 .city-tab.is-active {
-  background: var(--ink);
+  background: var(--pink);
   border-color: var(--ink);
   color: #fff;
 }
@@ -834,7 +836,7 @@
   border-radius: var(--radius);
   overflow: hidden;
   aspect-ratio: 21 / 9;
-  background: var(--ink);
+  background: var(--paper-2);
   position: relative;
 }
 
@@ -939,7 +941,7 @@
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--pink-100);
-  color: var(--pink-600);
+  color: var(--pink);
   font-size: 13px;
   font-weight: 800;
 }
@@ -1015,7 +1017,7 @@
 
 .plan-range {
   font-weight: 800;
-  color: var(--pink-600);
+  color: var(--pink);
 }
 
 .plan-table-wrap {
@@ -1065,7 +1067,7 @@
   margin: 0 0 28px;
   padding: 22px;
   border-radius: var(--radius);
-  background: var(--ink);
+  background: var(--paper-2);
   color: #fff;
 }
 
@@ -1112,7 +1114,7 @@
   margin-top: 8px !important;
   padding: 10px 12px;
   border-left: 3px solid var(--pink-600);
-  background: #fff;
+  background: var(--paper-2);
   border-radius: 6px;
 }
 
@@ -1132,7 +1134,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--pink-600);
+  color: var(--pink);
   margin-bottom: 4px;
 }
 
@@ -1171,7 +1173,7 @@
 }
 
 .scene-links a {
-  color: var(--pink-600);
+  color: var(--pink);
   font-weight: 700;
   text-decoration: none;
   min-height: 44px;
@@ -1232,7 +1234,7 @@
   border-radius: 12px;
   font: inherit;
   font-size: 1rem;
-  background: #fff;
+  background: var(--paper);
   resize: vertical;
 }
 .calc-form textarea:focus {
@@ -1276,7 +1278,7 @@
   padding: 6px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--paper-2);
   color: var(--ink-2);
   font: inherit;
   font-size: 13px;
@@ -1343,8 +1345,8 @@
   white-space: nowrap;
 }
 .chip-accent {
-  border-color: var(--pink-600);
-  color: var(--pink-600);
+  border-color: var(--pink);
+  color: var(--pink);
 }
 .match-note {
   margin: 8px 0 0;
@@ -1413,7 +1415,7 @@
   object-fit: cover;
   object-position: 50% 15%;
   border-radius: 0 0 48% 8% / 0 0 7% 2%;
-  box-shadow: 1px 0 0 rgba(21, 21, 24, 0.55);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.7);
 }
 .guide-hero-photo.pair img {
   object-position: 50% 0%;
@@ -1544,4 +1546,39 @@
   #predict-form .dossier {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Dark base: race tools and guides. */
+.calc-form input,
+.calc-form select,
+.calc-form textarea {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.calc-form input:focus-visible,
+.calc-form select:focus-visible,
+.calc-form textarea:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+  border-color: var(--pink);
+}
+.results-table td,
+.splits-table td {
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--line);
+}
+.station h4 + p {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--pink);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--ink);
+}
+.spec li {
+  border: 1px solid var(--line);
+}
+.art-photo img {
+  width: 100%;
 }

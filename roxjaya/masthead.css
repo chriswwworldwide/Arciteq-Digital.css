@@ -1,12 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Allura&display=swap");
 /* Homepage masthead for The Desk pages (from styles.css) */
 .masthead {
-  --ink: #0f0f11;
-  --ink-2: #3a3a40;
-  --ink-3: #7a7a85;
+  --ink: #f4efe9;
+  --ink-2: #d6ccd0;
+  --ink-3: #a89ca2;
   --pink: #ff2d95;
-  --pink-600: #e0177c;
-  --pink-100: #ffe1f0;
+  --pink-600: color-mix(in srgb, var(--pink) 60%, #000);
+  --pink-100: color-mix(in srgb, var(--pink) 11%, #120d10);
   --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
   font-family: var(--font);
   color: var(--ink);

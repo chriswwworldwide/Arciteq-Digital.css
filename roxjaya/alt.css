@@ -222,7 +222,7 @@
 }
 
 .alt-page .capture input {
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   border-color: var(--line);
 }

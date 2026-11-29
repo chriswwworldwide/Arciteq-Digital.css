@@ -22,6 +22,7 @@ import {
 import { rangeDays } from "./http-utils.js";
 import { ROOT_DIR } from "./data-files.js";
 import express from "express";
+import { sendPredictorCard } from "./email.js";
 
 // Live values still owned by server.js, linked in when the router mounts.
 const ctx = {};
@@ -183,6 +184,13 @@ export function createLeadsRouter(deps) {
         } catch (err) {
           console.error("Partner candidate failed", err);
         }
+      }
+      if (checked.kind === "predictor") {
+        sendPredictorCard({
+          tenantId,
+          email,
+          payload: checked.payload,
+        }).catch((err) => console.error("Predictor card email failed", err));
       }
       if (checked.kind === "travel_party") {
         try {

@@ -10,6 +10,7 @@ import { spawn } from "node:child_process";
 import { dbQuery } from "../db.js";
 import { normalizeEmail } from "../src/data-stitch.js";
 import { loadTenantsData } from "./data-files.js";
+import { buildPredictorCardEmail } from "../src/predictor-email.js";
 
 // Transactional mail. Prefers the Resend HTTP API when RESEND_API_KEY is set
 // (Railway has no local MTA); otherwise pipes through /usr/sbin/sendmail.
@@ -194,6 +195,38 @@ export async function sendBrandedOrderEmail({
       address,
       evtType,
       oid,
+      JSON.stringify({
+        ok: Boolean(result?.ok),
+        provider: result?.provider || "sendmail",
+        error: result?.error || null,
+      }),
+    ],
+  );
+  return result;
+}
+
+// Race predictor split card, emailed to the athlete who asked for it.
+export async function sendPredictorCard({ tenantId, email, payload }) {
+  const address = normalizeEmail(email);
+  const tid = String(tenantId || "");
+  if (!address || !tid) return { ok: false, error: "missing recipient" };
+  const tenant = (loadTenantsData().list || []).find(
+    (t) => String(t?.tenant_id || "") === tid,
+  );
+  const brand = String(tenant?.seo?.brandName || tid);
+  const baseFrom = String(
+    process.env.ALERT_EMAIL_FROM || "Roxjaya <desk@roxjaya.com>",
+  ).trim();
+  const mailbox = baseFrom.match(/<([^>]+)>/);
+  const from = mailbox ? `${brand} <${mailbox[1]}>` : baseFrom;
+  const { subject, body } = buildPredictorCardEmail({ payload, brand });
+  const result = await sendAlertEmail({ to: address, subject, body, from });
+  await dbQuery(
+    "INSERT INTO email_events (tenant_id, email, type, data) VALUES ($1, $2, $3, $4::jsonb)",
+    [
+      tid,
+      address,
+      "predictor_card",
       JSON.stringify({
         ok: Boolean(result?.ok),
         provider: result?.provider || "sendmail",

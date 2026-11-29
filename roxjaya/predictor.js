@@ -283,11 +283,11 @@
         run_s: Math.round(runS),
         station_s: Math.round(stationS),
         roxzone_s: Math.round(roxS),
-        predictions: predictions.map((p) => ({
-          race: p.name,
-          dates: p.dates || "",
-          predicted_s: p.secs,
-        })),
+        predicted_s: Math.round(ours),
+        verdict,
+        predictions: predictions.map(
+          (p) => `${p.name}${p.dates ? ` (${p.dates})` : ""}: ${fmt(p.secs)}`,
+        ),
       };
 
       $("result-card").innerHTML = `
@@ -332,7 +332,7 @@
       const note = $("send-note");
       const email = String(new FormData(e.target).get("email") || "").trim();
       if (!email) {
-        note.textContent = "Pop an email in — it only reaches Dina's desk.";
+        note.textContent = "Pop an email in and we'll send you the card. Dina gets a copy too.";
         return;
       }
       if (!last) return;
@@ -347,7 +347,7 @@
         if (!res.ok) throw new Error(out.error || "save failed");
         e.target.reset();
         note.textContent =
-          "Done — split card's with Dina. If the number needs talking through, she'll know where to find you.";
+          "Done — split card's on its way to your inbox, and Dina has a copy. If the number needs talking through, she'll know where to find you.";
       } catch {
         note.textContent = "Couldn't send just now — try again in a bit.";
       }

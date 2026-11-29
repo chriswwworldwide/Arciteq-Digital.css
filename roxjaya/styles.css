@@ -2801,3 +2801,41 @@ body[data-broadcast=locked] .bc-lock {
   color: var(--pink-600);
   font-weight: 800;
 }
+
+/* Menu edging (as Faisal/chassis): signature-pink menu text; the shared
+   visitor drawers (nav-acc) use Dina's violet zone colour with a bottom edge. */
+.menu > li > a:not(.match-zone),
+.menu > li > button {
+  color: var(--pink-600);
+}
+.menu > li > .nav-sell {
+  font-weight: 700;
+}
+.menu > li > .nav-acc {
+  min-height: 44px;
+  border: 0;
+  border-bottom: 2px solid #5b21b6;
+  box-shadow: none;
+  color: #7c3aed;
+}
+.menu > li > .nav-acc:hover,
+.menu > li > .nav-acc[aria-expanded="true"] {
+  border-color: #7c3aed;
+  background: #f5f0ff;
+}
+.menu > li > .nav-acc:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.menu > li:has(> .nav-acc) .sub {
+  border-color: #5b21b6;
+}
+.menu > li:has(> .nav-acc) .sub a:hover,
+.menu > li:has(> .nav-acc) .sub a:focus-visible {
+  background: #f5f0ff;
+  color: #4c1d95;
+}
+.nav-toggle {
+  color: var(--pink-600);
+  border-color: var(--pink);
+}

@@ -3077,3 +3077,86 @@ body[data-broadcast="locked"] .bc-lock {
     text-align: center;
   }
 }
+
+/* Homepage profile arch + Ask Dina portrait — Faisal/chassis home-editorial
+   rules, same frame size as Faisal; Dina's photo is cropped a third tighter. */
+#story figure::before {
+  display: none;
+}
+#story figure img {
+  border-radius: 48% 48% 0 0;
+  width: 100%;
+  display: block;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.profile-hairline {
+  position: absolute;
+  inset: -7px;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  overflow: visible;
+  z-index: 2;
+  pointer-events: none;
+}
+.profile-hairline path,
+.portrait-hairline path {
+  fill: none;
+  stroke: var(--pink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.profile-hairline path {
+  stroke: #7c3aed;
+}
+.portrait-hairline path {
+  stroke-width: 1.5;
+}
+.coach-portrait {
+  position: relative;
+  display: block;
+  flex: none;
+  width: max-content;
+  line-height: 0;
+}
+.coach-portrait .bio {
+  display: block;
+  border: 0;
+  box-shadow: none;
+}
+.portrait-hairline {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  overflow: visible;
+  pointer-events: none;
+}
+@media (max-width: 800px) {
+  .portrait-hairline {
+    transform: rotate(180deg);
+  }
+  .coach {
+    position: relative;
+  }
+  .coach .coach-portrait {
+    position: absolute;
+    top: -30px;
+    right: 44px;
+  }
+  .coach-portrait .bio {
+    width: 88px;
+    height: 88px;
+  }
+  .coach h3 {
+    padding-right: 140px;
+  }
+}
+@media (max-width: 760px) {
+  #story figure {
+    max-width: 420px;
+    margin-inline: 8px;
+  }
+}

@@ -45,7 +45,10 @@ describe("validateGymInput", () => {
     [{ name: "x", score: 500 }, "score must be 0-100"],
     [{ name: "x", tenant_id: "nosuch" }, "unknown tenant_id"],
     [{ name: "x", monthly_minor: -5 }, "monthly_minor must be a whole number"],
-    [{ name: "x", next_action_at: "tomorrow" }, "next_action_at must be YYYY-MM-DD"],
+    [
+      { name: "x", next_action_at: "tomorrow" },
+      "next_action_at must be YYYY-MM-DD",
+    ],
     [{ name: "x", currency: "pounds" }, "currency must be 3 letters"],
   ])("rejects %j", (body, message) => {
     expect(validateGymInput(body, { requireName: true, tenantIds }).error).toBe(
@@ -63,7 +66,13 @@ describe("validateGymInput", () => {
 
   it("clears optional values with empty strings", () => {
     const { fields } = validateGymInput(
-      { tenant_id: "", lane: "", score: "", monthly_minor: "", next_action_at: "" },
+      {
+        tenant_id: "",
+        lane: "",
+        score: "",
+        monthly_minor: "",
+        next_action_at: "",
+      },
       { requireName: false, tenantIds },
     );
     expect(fields).toEqual({

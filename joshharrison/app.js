@@ -1,17 +1,32 @@
 (function () {
   const home = document.getElementById("zones");
   if (home) {
-    const order = ["zones", "story", "plans", "athletes-say", "find-partner", "wall", "tips", "ask", "events", "wall-photos"];
+    const order = [
+      "zones",
+      "story",
+      "plans",
+      "athletes-say",
+      "find-partner",
+      "wall",
+      "tips",
+      "ask",
+      "events",
+      "wall-photos",
+    ];
     const first = document.getElementById(order[0]);
     let previous = first;
-    order.slice(1).forEach(id => {
+    order.slice(1).forEach((id) => {
       const section = document.getElementById(id);
-      if (section) { previous.after(section); previous = section; }
+      if (section) {
+        previous.after(section);
+        previous = section;
+      }
     });
   }
   const event = new URLSearchParams(location.search).get("race");
   const question = document.querySelector('#ask-form [name="question"]');
-  if (event && question && !question.value) question.value = `I'd like help preparing for ${event.slice(0, 120)}. My current training and target are: `;
+  if (event && question && !question.value)
+    question.value = `I'd like help preparing for ${event.slice(0, 120)}. My current training and target are: `;
 })();
 // Signature flourish dips below the wordmark by an amount that depends on the
 // signature length (it rotates -6deg, so longer swishes drop further). Measure
@@ -24,12 +39,15 @@
   const city = document.querySelector(".masthead .city");
   if (!sig || !line || !wordmark || !city) return;
   const fit = () => {
-    const snug = 16, below = 2;
+    const snug = 16,
+      below = 2;
     const wb = wordmark.getBoundingClientRect();
     sig.style.transform = "rotate(-6deg)";
     const sb0 = sig.getBoundingClientRect();
     if (sb0.width > wb.width) {
-      const dx = Math.round((wb.left + wb.right) / 2 - (sb0.left + sb0.right) / 2);
+      const dx = Math.round(
+        (wb.left + wb.right) / 2 - (sb0.left + sb0.right) / 2,
+      );
       sig.style.transform = `translateX(${dx}px) rotate(-6deg)`;
     }
     city.style.marginTop = snug + "px";
@@ -41,7 +59,8 @@
     const xClash = lb.right > cb.left + 6 && lb.left < cb.right - 6;
     const yClash = Math.max(sb.bottom, lb.bottom) > cb.top - below;
     if (xClash && yClash) {
-      city.style.marginTop = Math.ceil(Math.max(sb.bottom, lb.bottom) - wb.bottom) + below + "px";
+      city.style.marginTop =
+        Math.ceil(Math.max(sb.bottom, lb.bottom) - wb.bottom) + below + "px";
     }
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
@@ -151,9 +170,23 @@
 
   const leadKey = "joshharrison-campaign-leads";
   const pageName = document.title.split("|")[0].trim() || "Website";
-  const readLeads = () => { try { return JSON.parse(localStorage.getItem(leadKey) || "[]"); } catch { return []; } };
-  const writeLeads = leads => localStorage.setItem(leadKey, JSON.stringify(leads));
-  function queueSiteLead({ name = "Website enquiry", source, message, origin, originURL, reply }) {
+  const readLeads = () => {
+    try {
+      return JSON.parse(localStorage.getItem(leadKey) || "[]");
+    } catch {
+      return [];
+    }
+  };
+  const writeLeads = (leads) =>
+    localStorage.setItem(leadKey, JSON.stringify(leads));
+  function queueSiteLead({
+    name = "Website enquiry",
+    source,
+    message,
+    origin,
+    originURL,
+    reply,
+  }) {
     const leads = readLeads();
     leads.push({
       id: `site-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -165,13 +198,15 @@
       received: "Just now",
       status: "New",
       message,
-      reply: reply || "Thanks for reaching out through the site. Tell me a little about where you are now, what you’re aiming for and what feels hardest at the moment — then I can point you to the right route.",
-      sentReply: ""
+      reply:
+        reply ||
+        "Thanks for reaching out through the site. Tell me a little about where you are now, what you’re aiming for and what feels hardest at the moment — then I can point you to the right route.",
+      sentReply: "",
     });
     writeLeads(leads);
   }
 
-  document.addEventListener("click", event => {
+  document.addEventListener("click", (event) => {
     const link = event.target.closest("a[href]");
     if (!link) return;
     const href = link.href || "";
@@ -180,7 +215,8 @@
     queueSiteLead({
       source: "Coaching application",
       message: `Opened the ${label || "coaching application"} route from the site.`,
-      reply: "Thanks for taking the next step. Send over your goal, current training and anything you’re unsure about — I’ll come back with the route that fits best."
+      reply:
+        "Thanks for taking the next step. Send over your goal, current training and anything you’re unsure about — I’ll come back with the route that fits best.",
     });
   });
 
@@ -195,18 +231,20 @@
     if (!faqAnswer) return;
     faqAnswer.hidden = false;
     faqAnswer.innerHTML = `<strong>${item.q}</strong><p>${item.a}</p>`;
-    faqChips?.querySelectorAll("button").forEach((b) =>
-      b.classList.toggle("on", b.dataset.q === item.q)
-    );
+    faqChips
+      ?.querySelectorAll("button")
+      .forEach((b) => b.classList.toggle("on", b.dataset.q === item.q));
   };
   const matchFaq = (txt) => {
-    const t = ` ${String(txt || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ")} `;
+    const t = ` ${String(txt || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]/g, " ")} `;
     let best = null;
     let score = 0;
     for (const item of faqItems) {
       const s = (item.keywords || []).reduce(
         (n, k) => n + (t.includes(k.toLowerCase()) ? 1 : 0),
-        0
+        0,
       );
       if (s > score) {
         score = s;
@@ -249,7 +287,8 @@
           name: leadEmail ? leadEmail.split("@")[0] : "Ask Josh enquiry",
           source: "Ask Josh",
           message: question || "Sent an Ask Josh enquiry.",
-          reply: "Thanks for your question. Tell me a little about where you are now and what you’re aiming at — I’ll come back with the route that fits best."
+          reply:
+            "Thanks for your question. Tell me a little about where you are now and what you’re aiming at — I’ll come back with the route that fits best.",
         });
         await capture({
           email: leadEmail,
@@ -303,9 +342,10 @@
     const goal = String(p.goal || "");
     const exp = String(p.experience || "");
     const days = String(p.days_per_week || "");
-    const inHomeCity = /norwich|stockport|cheltenham|london|birmingham|manchester|cardiff|glasgow|leeds|liverpool/i.test(
-      String(p.city || ""),
-    );
+    const inHomeCity =
+      /norwich|stockport|cheltenham|london|birmingham|manchester|cardiff|glasgow|leeds|liverpool/i.test(
+        String(p.city || ""),
+      );
     const raced = exp === "2–4 races" || exp === "5+ races";
     let weeksOut = null;
     if (p.race_date) {
@@ -568,8 +608,11 @@
     .then((r) => (r.ok ? r.json() : null))
     .then((json) => {
       if (!json) return;
-      const athletes = Array.isArray(json.athletes) ? json.athletes
-        : Array.isArray(json.items) ? json.items : [];
+      const athletes = Array.isArray(json.athletes)
+        ? json.athletes
+        : Array.isArray(json.items)
+          ? json.items
+          : [];
       if (!athletes.length) return;
       const list = document.getElementById("wall-list");
       athletes.forEach((a) => {
@@ -877,10 +920,27 @@ window.roxShare = (function () {
     .then((json) => {
       const photos = Array.isArray(json?.photos) ? json.photos : [];
       if (!photos.length) {
-        const ph = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="100%" height="100%" fill="#26262d"/><text x="50%" y="50%" fill="#8a8a93" font-family="sans-serif" font-size="26" text-anchor="middle">Your photo here</text></svg>');
+        const ph =
+          "data:image/svg+xml;charset=utf-8," +
+          encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="100%" height="100%" fill="#26262d"/><text x="50%" y="50%" fill="#8a8a93" font-family="sans-serif" font-size="26" text-anchor="middle">Your photo here</text></svg>',
+          );
         photos.push(
-          { src: ph, alt: "Placeholder — wall photo slot", caption: "Lorem ipsum — your shot lands here once wall photos arrive.", by: "Placeholder", event: "" },
-          { src: ph, alt: "Placeholder — wall photo slot", caption: "Lorem ipsum — second wall slot waiting for a real photo.", by: "Placeholder", event: "" },
+          {
+            src: ph,
+            alt: "Placeholder — wall photo slot",
+            caption:
+              "Lorem ipsum — your shot lands here once wall photos arrive.",
+            by: "Placeholder",
+            event: "",
+          },
+          {
+            src: ph,
+            alt: "Placeholder — wall photo slot",
+            caption: "Lorem ipsum — second wall slot waiting for a real photo.",
+            by: "Placeholder",
+            event: "",
+          },
         );
       }
       photos.forEach((p, i) => grid.appendChild(polaroid(p, i)));
@@ -994,7 +1054,9 @@ window.roxShare = (function () {
   let visitor = "";
   try {
     const now = Date.now();
-    const raw = JSON.parse(localStorage.getItem("joshharrison.visitor") || "null");
+    const raw = JSON.parse(
+      localStorage.getItem("joshharrison.visitor") || "null",
+    );
     if (raw && Number(raw.exp) > now && /^[a-f0-9]{16}$/.test(raw.id)) {
       visitor = raw.id;
     } else {
@@ -1077,8 +1139,17 @@ window.roxShare = (function () {
       mount.innerHTML = rows
         .map((q) => {
           let source;
-          try { source = new URL(q.sourceURL); } catch { /* noop */ }
-          const link = source?.protocol === "https:" && !source.username && !source.password ? `<a class="quote-source" href="${esc(source.href)}" target="_blank" rel="noopener">Read the original testimonial →</a>` : "";
+          try {
+            source = new URL(q.sourceURL);
+          } catch {
+            /* noop */
+          }
+          const link =
+            source?.protocol === "https:" &&
+            !source.username &&
+            !source.password
+              ? `<a class="quote-source" href="${esc(source.href)}" target="_blank" rel="noopener">Read the original testimonial →</a>`
+              : "";
           return `<blockquote class="quote"><p>${esc(q.quote)}</p><footer><strong>${esc(q.name)}</strong>${q.detail ? " · " + esc(q.detail) : ""}${q.plan ? " · " + esc(q.plan) : ""}${link}</footer></blockquote>`;
         })
         .join("");
@@ -1100,7 +1171,10 @@ window.roxShare = (function () {
   let heroBelowVisible = true;
   let plansVisible = false;
   const update = () =>
-    bar.classList.toggle("is-visible", !heroVisible && !heroBelowVisible && !plansVisible);
+    bar.classList.toggle(
+      "is-visible",
+      !heroVisible && !heroBelowVisible && !plansVisible,
+    );
   new IntersectionObserver(
     (entries) => {
       heroVisible = entries[0].isIntersecting;
@@ -1310,7 +1384,9 @@ window.addEventListener("load", () => {
       more.className = "plans-more";
       const sum = document.createElement("summary");
       const label = (open) =>
-        open ? "Show fewer plans" : `${folded.length} more plan${folded.length > 1 ? "s" : ""}`;
+        open
+          ? "Show fewer plans"
+          : `${folded.length} more plan${folded.length > 1 ? "s" : ""}`;
       sum.textContent = label(false);
       more.append(sum, ...folded);
       plans.append(more);

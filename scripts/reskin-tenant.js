@@ -11,7 +11,11 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { installBookingPlanner } from "./booking-planner.js";
 import { overrideReplacement } from "../src/reskin-overrides.js";
-import { assertTemplateBuild, prepareShowcase, wireCoachView } from "../src/template-showcase.js";
+import {
+  assertTemplateBuild,
+  prepareShowcase,
+  wireCoachView,
+} from "../src/template-showcase.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -21,9 +25,23 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function runVerify(dir, label) {
   if (process.env.SKIP_VERIFY) return;
   try {
-    const r = spawnSync(process.execPath, [path.join(root, "scripts/verify-build.mjs"), dir, "--pages=index.html", `--slug=${label}`], { stdio: "inherit", cwd: root });
-    if (r.status !== 0) console.log(`verify-build: FAILs on ${label} — review before shipping. Full sweep: node scripts/verify-build.mjs ${dir}`);
-  } catch (e) { console.log("verify-build skipped:", e.message); }
+    const r = spawnSync(
+      process.execPath,
+      [
+        path.join(root, "scripts/verify-build.mjs"),
+        dir,
+        "--pages=index.html",
+        `--slug=${label}`,
+      ],
+      { stdio: "inherit", cwd: root },
+    );
+    if (r.status !== 0)
+      console.log(
+        `verify-build: FAILs on ${label} — review before shipping. Full sweep: node scripts/verify-build.mjs ${dir}`,
+      );
+  } catch (e) {
+    console.log("verify-build skipped:", e.message);
+  }
 }
 
 // tenants.json is shared state — parallel builds must serialize the
@@ -69,26 +87,59 @@ if (!cfgPath) {
   console.error("usage: node scripts/reskin-tenant.js <config.json>");
   process.exit(1);
 }
-const outputArg = process.argv.slice(3).find((arg) => arg.startsWith("--output-dir="));
-const outputDir = outputArg ? path.resolve(root, outputArg.slice("--output-dir=".length)) : null;
+const outputArg = process.argv
+  .slice(3)
+  .find((arg) => arg.startsWith("--output-dir="));
+const outputDir = outputArg
+  ? path.resolve(root, outputArg.slice("--output-dir=".length))
+  : null;
 const templateDonor = process.argv.includes("--template-donor");
-if (outputArg && (!outputArg.slice("--output-dir=".length) || fs.existsSync(outputDir))) throw new Error("Staged output directory must be new and nonempty");
-if (templateDonor && !outputDir) throw new Error("Template donor builds require an isolated --output-dir");
-if (templateDonor) throw new Error("Historical donor builds are retired. Validate the canonical chassis and build new sites from it.");
+if (
+  outputArg &&
+  (!outputArg.slice("--output-dir=".length) || fs.existsSync(outputDir))
+)
+  throw new Error("Staged output directory must be new and nonempty");
+if (templateDonor && !outputDir)
+  throw new Error("Template donor builds require an isolated --output-dir");
+if (templateDonor)
+  throw new Error(
+    "Historical donor builds are retired. Validate the canonical chassis and build new sites from it.",
+  );
 const cfg = JSON.parse(fs.readFileSync(cfgPath, "utf8"));
 assertTemplateBuild(cfg, {
-  existing: typeof cfg.slug === "string" && fs.existsSync(path.join(root, cfg.slug, "index.html")),
+  existing:
+    typeof cfg.slug === "string" &&
+    fs.existsSync(path.join(root, cfg.slug, "index.html")),
   legacyMaintenance: process.argv.includes("--legacy-maintenance"),
 });
-if (!/^[a-z][a-z0-9-]{1,48}$/.test(cfg.slug || "")) throw new Error("Invalid tenant slug");
-if (cfg.tokens?.SLUG && cfg.tokens.SLUG !== cfg.slug) throw new Error("SLUG token must match the new tenant slug");
-if (!outputDir && fs.existsSync(path.join(root, cfg.slug)) && !process.argv.includes("--replace-existing")) throw new Error("Existing sites are protected. Use an isolated --output-dir; replacing an existing site requires explicit approval and --replace-existing.");
+if (!/^[a-z][a-z0-9-]{1,48}$/.test(cfg.slug || ""))
+  throw new Error("Invalid tenant slug");
+if (cfg.tokens?.SLUG && cfg.tokens.SLUG !== cfg.slug)
+  throw new Error("SLUG token must match the new tenant slug");
+if (
+  !outputDir &&
+  fs.existsSync(path.join(root, cfg.slug)) &&
+  !process.argv.includes("--replace-existing")
+)
+  throw new Error(
+    "Existing sites are protected. Use an isolated --output-dir; replacing an existing site requires explicit approval and --replace-existing.",
+  );
 for (const assets of [cfg.assets].flat().filter(Boolean)) {
   const assetPath = path.resolve(root, assets);
-  if (path.dirname(assetPath) === root && fs.existsSync(path.join(assetPath, "index.html"))) throw new Error("A generated tenant cannot be used as an asset pack or alternate build source.");
+  if (
+    path.dirname(assetPath) === root &&
+    fs.existsSync(path.join(assetPath, "index.html"))
+  )
+    throw new Error(
+      "A generated tenant cannot be used as an asset pack or alternate build source.",
+    );
 }
-if (cfg.templateDonor && !templateDonor) throw new Error("Template donor configurations require --template-donor and an isolated output");
-if (templateDonor && cfg.mode === "chassis") throw new Error("A chassis consumer cannot be used as the template donor");
+if (cfg.templateDonor && !templateDonor)
+  throw new Error(
+    "Template donor configurations require --template-donor and an isolated output",
+  );
+if (templateDonor && cfg.mode === "chassis")
+  throw new Error("A chassis consumer cannot be used as the template donor");
 // optional shared market pack — pairs/overrides/seeds every tenant in the
 // market needs (e.g. source-language cleanup). Tenant config wins conflicts.
 if (cfg.sharedPack) {
@@ -147,8 +198,12 @@ cfg.tokens.PB_HALF_LABEL ??= "Recorded benchmark";
 // SIG: masthead ownership stamp. Choose per the non-duplication rule in
 // scripts/reskin/CHASSIS.md (never restate what the wordmark already says).
 if (!cfg.tokens.SIG) {
-  cfg.tokens.SIG = cfg.coachFirst ? `by ${cfg.coachFirst}` : `by ${cfg.tokens.BRAND || "the coach"}`;
-  console.warn(`[reskin] SIG token unset — defaulted to "${cfg.tokens.SIG}". Review against the signature rule in CHASSIS.md and set tokens.SIG in the config.`);
+  cfg.tokens.SIG = cfg.coachFirst
+    ? `by ${cfg.coachFirst}`
+    : `by ${cfg.tokens.BRAND || "the coach"}`;
+  console.warn(
+    `[reskin] SIG token unset — defaulted to "${cfg.tokens.SIG}". Review against the signature rule in CHASSIS.md and set tokens.SIG in the config.`,
+  );
 }
 cfg.tokens.ZONE_ACCENT ??= colors.zoneAccent || "#b45309";
 // Mobile wordmark scale: short marks (PMA, GG) need a far larger vw than long
@@ -199,7 +254,9 @@ cfg.tokens.RACE_CARDS ??= (() => {
         Date.parse(`${c.race.start}T00:00:00Z`) >= cutoff,
     )
     .sort(
-      (a, b) => Date.parse(`${a.race.start}T00:00:00Z`) - Date.parse(`${b.race.start}T00:00:00Z`),
+      (a, b) =>
+        Date.parse(`${a.race.start}T00:00:00Z`) -
+        Date.parse(`${b.race.start}T00:00:00Z`),
     );
   if (cities.length && !eligible.length)
     console.warn(
@@ -219,7 +276,8 @@ cfg.tokens.RACE_CARDS ??= (() => {
 })();
 cfg.tokens.RACE_RECORD ??= "Experience earned on the start line";
 cfg.tokens.RACE_COUNT ??= "Raced";
-cfg.tokens.RACE_COUNT_LABEL ??= "on the start line — real experience, real times";
+cfg.tokens.RACE_COUNT_LABEL ??=
+  "on the start line — real experience, real times";
 cfg.tokens.PROG_ONE ??= "Race Ready";
 cfg.tokens.PROG_ONE_TAG ??= "structured programme";
 cfg.tokens.PROG_TWO ??= "Foundations";
@@ -253,45 +311,118 @@ function overridePattern(pattern) {
   );
 }
 function applyVerifiedOffers(s, file) {
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
-  const checkedURL = value => {
+  const esc = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (char) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[char],
+    );
+  const checkedURL = (value) => {
     let url;
-    try { url = new URL(value); } catch { throw new Error(`Offer URLs must be absolute HTTPS URLs for ${slug}`); }
-    if (url.protocol !== "https:" || url.username || url.password) throw new Error(`Offer URLs must use HTTPS without credentials for ${slug}`);
+    try {
+      url = new URL(value);
+    } catch {
+      throw new Error(`Offer URLs must be absolute HTTPS URLs for ${slug}`);
+    }
+    if (url.protocol !== "https:" || url.username || url.password)
+      throw new Error(
+        `Offer URLs must use HTTPS without credentials for ${slug}`,
+      );
     return url.href;
   };
-  const validate = offer => {
-    if (["title", "type", "description", "action", "sourceURL", "url"].some(key => typeof offer[key] !== "string" || !offer[key].trim())) throw new Error(`Incomplete sourced offer for ${slug}`);
-    if (offer.price && typeof offer.price !== "string") throw new Error(`Offer price must include its display terms for ${slug}`);
+  const validate = (offer) => {
+    if (
+      ["title", "type", "description", "action", "sourceURL", "url"].some(
+        (key) => typeof offer[key] !== "string" || !offer[key].trim(),
+      )
+    )
+      throw new Error(`Incomplete sourced offer for ${slug}`);
+    if (offer.price && typeof offer.price !== "string")
+      throw new Error(`Offer price must include its display terms for ${slug}`);
     checkedURL(offer.sourceURL);
     return checkedURL(offer.url);
   };
-  if (Array.isArray(cfg.coachingOffers) && /(?:index|coaching)\.html$/.test(file)) {
-    if (!cfg.coachingOffers.length) throw new Error(`No coaching offers supplied for ${slug}`);
-    const cards = cfg.coachingOffers.map((offer, i) => `<article class="plan${i ? "" : " featured"} reveal" data-offer-id="${i}"><span class="tag">${esc(offer.type)}</span><h4>${esc(offer.title)}</h4>${offer.price ? `<div class="price">${esc(offer.price)}</div>` : ""}<p class="per">${esc(offer.description)}</p>${offer.features?.length ? `<ul>${offer.features.map(text => `<li>${esc(text)}</li>`).join("")}</ul>` : ""}<a class="btn ${i ? "btn-ghost" : "btn-primary"}" href="${esc(validate(offer))}" target="_blank" rel="noopener">${esc(offer.action)}</a></article>`).join("");
+  if (
+    Array.isArray(cfg.coachingOffers) &&
+    /(?:index|coaching)\.html$/.test(file)
+  ) {
+    if (!cfg.coachingOffers.length)
+      throw new Error(`No coaching offers supplied for ${slug}`);
+    const cards = cfg.coachingOffers
+      .map(
+        (offer, i) =>
+          `<article class="plan${i ? "" : " featured"} reveal" data-offer-id="${i}"><span class="tag">${esc(offer.type)}</span><h4>${esc(offer.title)}</h4>${offer.price ? `<div class="price">${esc(offer.price)}</div>` : ""}<p class="per">${esc(offer.description)}</p>${offer.features?.length ? `<ul>${offer.features.map((text) => `<li>${esc(text)}</li>`).join("")}</ul>` : ""}<a class="btn ${i ? "btn-ghost" : "btn-primary"}" href="${esc(validate(offer))}" target="_blank" rel="noopener">${esc(offer.action)}</a></article>`,
+      )
+      .join("");
     const home = file.endsWith("index.html");
-    const pattern = home ? /<div class="plans">[\s\S]*?(?=<p class="plans-note">)/ : /<div class="plans coach-plans" data-training-platform>[\s\S]*?(?=<p class="shop-note">)/;
-    if (!pattern.test(s)) throw new Error(`Coaching offer mount missing: ${file}`);
-    const stories = !home && cfg.seedFiles?.["testimonials.json"]?.items?.length >= 3 ? `<section class="coaching-testimonials" id="athletes-say" hidden><p class="eyebrow">${esc(cfg.testimonialLabel || "Client experiences")}</p><h3>${esc(cfg.testimonialHeading || "In their words.")}</h3><div class="quotes" id="testimonials"></div></section>` : "";
-    if (home && cfg.testimonialLabel) s = s.replace('<p class="eyebrow reveal">Athletes say</p>', () => `<p class="eyebrow reveal">${esc(cfg.testimonialLabel)}</p>`);
-    s = s.replace(pattern, () => `<div class="plans coach-plans verified-offers">${cards}</div><p class="offer-terms">Offer details and prices are set by the provider. Check the linked page for current terms.</p>${stories}`);
-    const intro = esc(cfg.coachingIntro || `Explore the coaching and training options from ${cfg.tokens.BRAND}. Choose the support that fits your next goal.`);
-    if (home) s = s.replace(/(<section class="block" id="plans">[\s\S]*?<p class="lead reveal">)[\s\S]*?(<\/p>)/, (_match, start, end) => start + intro + end);
-    else s = s.replace(/<p class="lead">[\s\S]*?<\/p>/, () => `<p class="lead">${intro}</p>`);
+    const pattern = home
+      ? /<div class="plans">[\s\S]*?(?=<p class="plans-note">)/
+      : /<div class="plans coach-plans" data-training-platform>[\s\S]*?(?=<p class="shop-note">)/;
+    if (!pattern.test(s))
+      throw new Error(`Coaching offer mount missing: ${file}`);
+    const stories =
+      !home && cfg.seedFiles?.["testimonials.json"]?.items?.length >= 3
+        ? `<section class="coaching-testimonials" id="athletes-say" hidden><p class="eyebrow">${esc(cfg.testimonialLabel || "Client experiences")}</p><h3>${esc(cfg.testimonialHeading || "In their words.")}</h3><div class="quotes" id="testimonials"></div></section>`
+        : "";
+    if (home && cfg.testimonialLabel)
+      s = s.replace(
+        '<p class="eyebrow reveal">Athletes say</p>',
+        () => `<p class="eyebrow reveal">${esc(cfg.testimonialLabel)}</p>`,
+      );
+    s = s.replace(
+      pattern,
+      () =>
+        `<div class="plans coach-plans verified-offers">${cards}</div><p class="offer-terms">Offer details and prices are set by the provider. Check the linked page for current terms.</p>${stories}`,
+    );
+    const intro = esc(
+      cfg.coachingIntro ||
+        `Explore the coaching and training options from ${cfg.tokens.BRAND}. Choose the support that fits your next goal.`,
+    );
+    if (home)
+      s = s.replace(
+        /(<section class="block" id="plans">[\s\S]*?<p class="lead reveal">)[\s\S]*?(<\/p>)/,
+        (_match, start, end) => start + intro + end,
+      );
+    else
+      s = s.replace(
+        /<p class="lead">[\s\S]*?<\/p>/,
+        () => `<p class="lead">${intro}</p>`,
+      );
   }
   if (Array.isArray(cfg.partnerOffers) && file.endsWith("partners.html")) {
-    const cards = cfg.partnerOffers.map(offer => `<article class="partner-card"><span class="pc-tag">${esc(offer.type || "Official destination")}</span><h4>${esc(offer.title)}</h4><p>${esc(offer.description)}</p>${offer.code ? `<span class="code">${esc(offer.code)}</span>` : ""}<a class="pc-cta" href="${esc(validate(offer))}" target="_blank" rel="${offer.affiliate ? "sponsored " : ""}noopener">${esc(offer.action)}</a></article>`).join("");
-    const pattern = /<div class="partner-list">[\s\S]*?(?=<p class="shop-note">)/;
-    if (!pattern.test(s)) throw new Error(`Partner offer mount missing: ${file}`);
+    const cards = cfg.partnerOffers
+      .map(
+        (offer) =>
+          `<article class="partner-card"><span class="pc-tag">${esc(offer.type || "Official destination")}</span><h4>${esc(offer.title)}</h4><p>${esc(offer.description)}</p>${offer.code ? `<span class="code">${esc(offer.code)}</span>` : ""}<a class="pc-cta" href="${esc(validate(offer))}" target="_blank" rel="${offer.affiliate ? "sponsored " : ""}noopener">${esc(offer.action)}</a></article>`,
+      )
+      .join("");
+    const pattern =
+      /<div class="partner-list">[\s\S]*?(?=<p class="shop-note">)/;
+    if (!pattern.test(s))
+      throw new Error(`Partner offer mount missing: ${file}`);
     s = s.replace(pattern, () => `<div class="partner-list">${cards}</div>`);
-    s = s.replace(/<p class="shop-note">[\s\S]*?<\/p>/, '<p class="shop-note">Partner offers may earn a commission. Discounts, eligibility and availability are set by the provider; check the destination before purchasing.</p>');
+    s = s.replace(
+      /<p class="shop-note">[\s\S]*?<\/p>/,
+      '<p class="shop-note">Partner offers may earn a commission. Discounts, eligibility and availability are set by the provider; check the destination before purchasing.</p>',
+    );
   }
   return s;
 }
 
 function applyCopyOverrides(s) {
   for (const o of copyOverrides) {
-    if (cfg.partnerOffers && o.pattern.includes("shop-note") && o.replace.includes("partner-card")) continue;
+    if (
+      cfg.partnerOffers &&
+      o.pattern.includes("shop-note") &&
+      o.replace.includes("partner-card")
+    )
+      continue;
     // {{TOKEN}} values escape literal dollars while authored capture
     // references keep String.replace's normal substitution syntax.
     const replacement = overrideReplacement(o.replace, cfg.tokens);
@@ -306,10 +437,7 @@ function applyCopyOverrides(s) {
 // Remove any element carrying data-strip="<id>" — matched with tag-depth
 // awareness so nested divs don't truncate the cut early.
 function stripMarkedBlocks(s, id) {
-  const open = new RegExp(
-    `<(\\w+)([^>]*?)data-strip="${id}"[^>]*>`,
-    "g",
-  );
+  const open = new RegExp(`<(\\w+)([^>]*?)data-strip="${id}"[^>]*>`, "g");
   let m;
   while ((m = open.exec(s))) {
     const tag = m[1];
@@ -460,10 +588,7 @@ if (cfg.mode === "chassis") {
   // VOICE_ATHLETE_QUOTE defaults to the quoted tagline so existing configs
   // keep working unchanged.
   if (cfg.tokens && !cfg.tokens.VOICE_ATHLETE_QUOTE && cfg.tokens.TAGLINE) {
-    tokenPairs.push([
-      "{{VOICE_ATHLETE_QUOTE}}",
-      `"${cfg.tokens.TAGLINE}."`,
-    ]);
+    tokenPairs.push(["{{VOICE_ATHLETE_QUOTE}}", `"${cfg.tokens.TAGLINE}."`]);
   }
   const heroMode = cfg.heroMode || "full"; // "full" | "ambient";
   const sharedBenefitPages = new Set([
@@ -533,8 +658,7 @@ if (cfg.mode === "chassis") {
       );
       // the whole hero contract is this one attribute — CSS + JS both key off it
       s = s.replace('data-hero-mode="full"', `data-hero-mode="${heroMode}"`);
-      if (heroMode !== "full")
-        s = s.replace(' data-hero-roll="full"', "");
+      if (heroMode !== "full") s = s.replace(' data-hero-roll="full"', "");
     }
     if (file.endsWith("styles.css")) {
       s += `\n${DEMO_NAV_CSS}\n`;
@@ -555,10 +679,15 @@ if (cfg.mode === "chassis") {
   // assets: cfg.assets = dir(s) mirrored onto <slug>/ (photos, media)
   for (const dir of [cfg.assets].flat().filter(Boolean)) {
     const a = path.join(root, dir);
-    if (fs.existsSync(a)) fs.cpSync(a, dst, {
-      recursive: true,
-      filter: file => fs.statSync(file).isDirectory() || /\.(?:jpe?g|png|webp|avif|gif|svg|mp4|webm|woff2?|ttf|otf|pdf)$/i.test(file),
-    });
+    if (fs.existsSync(a))
+      fs.cpSync(a, dst, {
+        recursive: true,
+        filter: (file) =>
+          fs.statSync(file).isDirectory() ||
+          /\.(?:jpe?g|png|webp|avif|gif|svg|mp4|webm|woff2?|ttf|otf|pdf)$/i.test(
+            file,
+          ),
+      });
   }
   const crewDefaults = path.join(
     root,
@@ -579,7 +708,12 @@ if (cfg.mode === "chassis") {
         for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
           if (f.isDirectory()) walkImg(path.join(dir, f.name));
           else if (/\.(jpe?g|png|webp)$/i.test(f.name))
-            existingHashes.add(crypto.createHash("md5").update(fs.readFileSync(path.join(dir, f.name))).digest("hex"));
+            existingHashes.add(
+              crypto
+                .createHash("md5")
+                .update(fs.readFileSync(path.join(dir, f.name)))
+                .digest("hex"),
+            );
         }
       };
       walkImg(path.join(dst, "images"));
@@ -589,13 +723,30 @@ if (cfg.mode === "chassis") {
         s.startsWith("images/") ? s : `images/${s}`,
       ),
     );
-    for (const file of ["restaurant.jpg", "dinner-template.jpg", "dance.jpg", "stock-arena.jpg", "stock-barbell.jpg", "stock-rower.jpg", "stock-burpee.jpg", "stock-finish.jpg", "stock-sled-push.jpg"]) {
+    for (const file of [
+      "restaurant.jpg",
+      "dinner-template.jpg",
+      "dance.jpg",
+      "stock-arena.jpg",
+      "stock-barbell.jpg",
+      "stock-rower.jpg",
+      "stock-burpee.jpg",
+      "stock-finish.jpg",
+      "stock-sled-push.jpg",
+    ]) {
       if (waivedSlots.has(`images/gallery/${file}`)) continue;
       const src = path.join(crewDefaults, file);
       if (!fs.existsSync(src)) continue;
       if (cfg.strictImages) {
-        const h = crypto.createHash("md5").update(fs.readFileSync(src)).digest("hex");
-        if (existingHashes.has(h)) { console.log(`  gallery skip: ${file} (duplicate of tenant image)`); skippedGallery.add(file); continue; }
+        const h = crypto
+          .createHash("md5")
+          .update(fs.readFileSync(src))
+          .digest("hex");
+        if (existingHashes.has(h)) {
+          console.log(`  gallery skip: ${file} (duplicate of tenant image)`);
+          skippedGallery.add(file);
+          continue;
+        }
       }
       fs.copyFileSync(src, path.join(dst, "images", "gallery", file));
     }
@@ -603,7 +754,12 @@ if (cfg.mode === "chassis") {
 
   // Tenant-specific gallery: copy images from <slug>-assets/images/gallery/
   // and merge gallery entries from tenantGallery config array into gallery.json
-  const tenantGalleryDir = path.join(root, [cfg.assets].flat().filter(Boolean)[0] || "", "images", "gallery");
+  const tenantGalleryDir = path.join(
+    root,
+    [cfg.assets].flat().filter(Boolean)[0] || "",
+    "images",
+    "gallery",
+  );
   if (fs.existsSync(tenantGalleryDir)) {
     fs.mkdirSync(path.join(dst, "images", "gallery"), { recursive: true });
     for (const file of fs.readdirSync(tenantGalleryDir)) {
@@ -621,7 +777,8 @@ if (cfg.mode === "chassis") {
     for (const entry of cfg.tenantGallery) {
       let gallerySrc = entry.src.replace("{{SLUG}}", cfg.slug);
       // Prefix relative gallery paths with the tenant image root
-      if (!gallerySrc.startsWith("/")) gallerySrc = `/${cfg.slug}/images/${gallerySrc}`;
+      if (!gallerySrc.startsWith("/"))
+        gallerySrc = `/${cfg.slug}/images/${gallerySrc}`;
       gd.photos.push({ ...entry, src: gallerySrc });
     }
     fs.writeFileSync(gp, JSON.stringify(gd, null, 2) + "\n");
@@ -631,7 +788,9 @@ if (cfg.mode === "chassis") {
     if (fs.existsSync(gp) && skippedGallery.size) {
       const gd = JSON.parse(fs.readFileSync(gp, "utf8"));
       if (Array.isArray(gd.photos)) {
-        gd.photos = gd.photos.filter((p) => !skippedGallery.has(path.basename(String(p.src || ""))));
+        gd.photos = gd.photos.filter(
+          (p) => !skippedGallery.has(path.basename(String(p.src || ""))),
+        );
         fs.writeFileSync(gp, JSON.stringify(gd, null, 2) + "\n");
       }
     }
@@ -644,8 +803,14 @@ if (cfg.mode === "chassis") {
       const gd = JSON.parse(fs.readFileSync(gp, "utf8"));
       const photos = Array.isArray(gd.photos) ? gd.photos : [];
       const events = new Set(photos.map((p) => p.event).filter(Boolean));
-      if (photos.length !== 4) console.log(`  WARNING: gallery has ${photos.length} photos (want exactly 4)`);
-      if (events.size < 2) console.log(`  WARNING: gallery has ${events.size} event category (need 2 for filter tabs)`);
+      if (photos.length !== 4)
+        console.log(
+          `  WARNING: gallery has ${photos.length} photos (want exactly 4)`,
+        );
+      if (events.size < 2)
+        console.log(
+          `  WARNING: gallery has ${events.size} event category (need 2 for filter tabs)`,
+        );
     }
   }
 
@@ -687,17 +852,28 @@ if (cfg.mode === "chassis") {
   // batch. {"hero.jpg": "coach-finish-01.jpg"} copies that source onto the slot.
   // Slot-named files still work; the map wins on conflict. Missing sources fail.
   {
-    const assetsDirs = [cfg.assets].flat().filter(Boolean).map((d) => path.join(root, d));
+    const assetsDirs = [cfg.assets]
+      .flat()
+      .filter(Boolean)
+      .map((d) => path.join(root, d));
     for (const [slot, srcName] of Object.entries(cfg.imageMap || {})) {
       let src = null;
       for (const dir of assetsDirs) {
-        for (const c of [path.join(dir, "images", srcName), path.join(dir, srcName)]) {
-          if (fs.existsSync(c)) { src = c; break; }
+        for (const c of [
+          path.join(dir, "images", srcName),
+          path.join(dir, srcName),
+        ]) {
+          if (fs.existsSync(c)) {
+            src = c;
+            break;
+          }
         }
         if (src) break;
       }
       if (!src) {
-        console.error(`  imageMap: no source found for images/${slot} -> ${srcName} (check the filename in the assets folder)`);
+        console.error(
+          `  imageMap: no source found for images/${slot} -> ${srcName} (check the filename in the assets folder)`,
+        );
         process.exit(1);
       }
       fs.copyFileSync(src, path.join(dst, "images", slot));
@@ -753,7 +929,10 @@ if (cfg.mode === "chassis") {
       // 2. Remove standalone <img> tags referencing omitted images
       for (const slotName of omitSlots) {
         const escapedSlot = slotName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const figureRe = new RegExp(`\\s*<figure\\b[^>]*>(?:(?!<\\/figure>)[\\s\\S])*?images/${escapedSlot}\\.(?:jpe?g|png|webp)(?:(?!<\\/figure>)[\\s\\S])*?<\\/figure>`, "g");
+        const figureRe = new RegExp(
+          `\\s*<figure\\b[^>]*>(?:(?!<\\/figure>)[\\s\\S])*?images/${escapedSlot}\\.(?:jpe?g|png|webp)(?:(?!<\\/figure>)[\\s\\S])*?<\\/figure>`,
+          "g",
+        );
         s = s.replace(figureRe, "");
         const imgRe = new RegExp(
           `\\s*<img[^>]*src="[^"]*images/${slotName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.(?:jpe?g|png|webp)[^"]*"[^>]*/?>`,
@@ -790,28 +969,75 @@ if (cfg.mode === "chassis") {
         ? JSON.parse(fs.readFileSync(path.join(root, content.slice(1)), "utf8"))
         : content;
     let seeded = JSON.stringify(data, null, 2);
-    for (const [token, value] of tokenPairs) seeded = seeded.split(token).join(JSON.stringify(String(value)).slice(1, -1));
-    fs.writeFileSync(
-      path.join(dst, "data", f),
-      seeded + "\n",
-    );
+    for (const [token, value] of tokenPairs)
+      seeded = seeded
+        .split(token)
+        .join(JSON.stringify(String(value)).slice(1, -1));
+    fs.writeFileSync(path.join(dst, "data", f), seeded + "\n");
   }
 
   if (Array.isArray(cfg.coachingOffers)) {
     const faqPath = path.join(dst, "data", "faq.json");
     const faq = JSON.parse(fs.readFileSync(faqPath, "utf8"));
-    const summary = cfg.coachingOffers.map(offer => `${offer.title}${offer.price ? ` — ${offer.price}` : " — enquire for current terms"}`).join("; ");
-    faq.items = (faq.items || []).filter(item => !/cost|price|programme|program|discount|code|how do i get started/i.test(item.q || ""));
-    faq.items.push({ q: "What training options and prices are available?", keywords: ["price", "cost", "fee", "programme", "program", "coaching"], a: `${summary}. Read the Coaching page for each offer's format and its official link. The provider sets current prices and terms.` });
-    faq.items.push({ q: "How do I get started?", keywords: ["start", "book", "sign up", "join"], a: "Choose the offer that fits your goal on the Coaching page, then follow its own official button. Use Ask if you want to discuss your starting point first." });
-    if (cfg.partnerOffers) faq.items.push({ q: "Where are the partner links and codes?", keywords: ["discount", "code", "affiliate", "partner brand"], a: `The Partners page lists ${cfg.partnerOffers.map(offer => `${offer.title}${offer.code ? ` (code ${offer.code})` : ""}`).join(", ")}. Check the linked provider for current eligibility and terms.` });
+    const summary = cfg.coachingOffers
+      .map(
+        (offer) =>
+          `${offer.title}${offer.price ? ` — ${offer.price}` : " — enquire for current terms"}`,
+      )
+      .join("; ");
+    faq.items = (faq.items || []).filter(
+      (item) =>
+        !/cost|price|programme|program|discount|code|how do i get started/i.test(
+          item.q || "",
+        ),
+    );
+    faq.items.push({
+      q: "What training options and prices are available?",
+      keywords: ["price", "cost", "fee", "programme", "program", "coaching"],
+      a: `${summary}. Read the Coaching page for each offer's format and its official link. The provider sets current prices and terms.`,
+    });
+    faq.items.push({
+      q: "How do I get started?",
+      keywords: ["start", "book", "sign up", "join"],
+      a: "Choose the offer that fits your goal on the Coaching page, then follow its own official button. Use Ask if you want to discuss your starting point first.",
+    });
+    if (cfg.partnerOffers)
+      faq.items.push({
+        q: "Where are the partner links and codes?",
+        keywords: ["discount", "code", "affiliate", "partner brand"],
+        a: `The Partners page lists ${cfg.partnerOffers.map((offer) => `${offer.title}${offer.code ? ` (code ${offer.code})` : ""}`).join(", ")}. Check the linked provider for current eligibility and terms.`,
+      });
     fs.writeFileSync(faqPath, JSON.stringify(faq, null, 2) + "\n");
     const campaignPath = path.join(dst, "data", "campaign-offers.json");
     if (fs.existsSync(campaignPath)) {
       const campaigns = JSON.parse(fs.readFileSync(campaignPath, "utf8"));
-      const carried = (campaigns.offers || []).filter(offer => !["coaching", "programme", "foundations"].includes(offer.id));
-      campaigns.offers = cfg.coachingOffers.map((offer, i) => ({ id: i === 0 ? "coaching" : i === 1 ? "programme" : `programme-${i + 1}`, name: offer.title, goal: "Offer enquiries", destination: offer.url, image: `/${slug}/images/coaching-hero.jpg`, headline: offer.description, actionLabel: offer.action })).concat(carried.map(offer => offer.id === "shop" ? { ...offer, destination: cfg.tokens.STORE_URL } : offer));
-      if (cfg.primaryCampaignOffer) campaigns.offers.sort((a, b) => Number(b.id === cfg.primaryCampaignOffer) - Number(a.id === cfg.primaryCampaignOffer));
+      const carried = (campaigns.offers || []).filter(
+        (offer) => !["coaching", "programme", "foundations"].includes(offer.id),
+      );
+      campaigns.offers = cfg.coachingOffers
+        .map((offer, i) => ({
+          id:
+            i === 0 ? "coaching" : i === 1 ? "programme" : `programme-${i + 1}`,
+          name: offer.title,
+          goal: "Offer enquiries",
+          destination: offer.url,
+          image: `/${slug}/images/coaching-hero.jpg`,
+          headline: offer.description,
+          actionLabel: offer.action,
+        }))
+        .concat(
+          carried.map((offer) =>
+            offer.id === "shop"
+              ? { ...offer, destination: cfg.tokens.STORE_URL }
+              : offer,
+          ),
+        );
+      if (cfg.primaryCampaignOffer)
+        campaigns.offers.sort(
+          (a, b) =>
+            Number(b.id === cfg.primaryCampaignOffer) -
+            Number(a.id === cfg.primaryCampaignOffer),
+        );
       fs.writeFileSync(campaignPath, JSON.stringify(campaigns, null, 2) + "\n");
     }
   }
@@ -833,9 +1059,9 @@ if (cfg.mode === "chassis") {
             .filter(
               (item) =>
                 !omitSlots.some((slot) =>
-                  new RegExp(`images/${slot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.(?:jpe?g|png|webp)`).test(
-                    JSON.stringify(item),
-                  ),
+                  new RegExp(
+                    `images/${slot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.(?:jpe?g|png|webp)`,
+                  ).test(JSON.stringify(item)),
                 ),
             )
             .map(prune);
@@ -893,7 +1119,12 @@ if (cfg.mode === "chassis") {
       const gd = JSON.parse(fs.readFileSync(gp, "utf8"));
       if (Array.isArray(gd.photos)) {
         gd.photos = gd.photos.filter(
-          (p) => !skippedGallery.has(String(p.src || "").split("/").pop()),
+          (p) =>
+            !skippedGallery.has(
+              String(p.src || "")
+                .split("/")
+                .pop(),
+            ),
         );
         fs.writeFileSync(gp, JSON.stringify(gd, null, 2) + "\n");
       }
@@ -953,10 +1184,7 @@ if (cfg.mode === "chassis") {
     try {
       return (
         fs
-          .readFileSync(
-            path.join(root, "chassis/images/REQUIRED.md"),
-            "utf8",
-          )
+          .readFileSync(path.join(root, "chassis/images/REQUIRED.md"), "utf8")
           .match(/images\/[a-z0-9/_-]+\.(?:jpe?g|png|webp)/g) || []
       );
     } catch {
@@ -986,9 +1214,7 @@ if (cfg.mode === "chassis") {
     const enforced = requiredSlots.filter(
       (r) => r !== "images/planner-watermark.jpg",
     );
-    const gaps = enforced.filter(
-      (r) => !rendered.has(r) && !waived.has(r),
-    );
+    const gaps = enforced.filter((r) => !rendered.has(r) && !waived.has(r));
     if (gaps.length) {
       console.error(
         "\nSLOT GAPS — required chassis images render nothing and are not waived:",
@@ -1000,9 +1226,7 @@ if (cfg.mode === "chassis") {
       process.exit(1);
     }
     const stale = [...waived].filter(
-      (w) =>
-        enforced.includes(w) &&
-        fs.existsSync(path.join(dst, w)),
+      (w) => enforced.includes(w) && fs.existsSync(path.join(dst, w)),
     );
     if (stale.length) {
       console.warn(
@@ -1029,7 +1253,9 @@ if (cfg.mode === "chassis") {
       (f) => !rendered.has(f) && !f.startsWith("images/gallery/"),
     );
     if (unused.length) {
-      console.log("  UNUSED (not referenced by any slot — safe to remove or map):");
+      console.log(
+        "  UNUSED (not referenced by any slot — safe to remove or map):",
+      );
       for (const u of unused.sort()) console.log("    " + u);
     }
   }
@@ -1057,11 +1283,15 @@ if (cfg.mode === "chassis") {
       byHash.set(hash, matches);
     }
     // Allow deliberate duplicates listed in config (e.g. bio + coaching-hero same headshot)
-    const allowedDups = new Set((cfg.allowDuplicateSlots || []).map((s) => s.replace(/^images\//, "")));
+    const allowedDups = new Set(
+      (cfg.allowDuplicateSlots || []).map((s) => s.replace(/^images\//, "")),
+    );
     const duplicates = [...byHash.values()]
       .map((matches) => matches.filter((m) => !m.startsWith("images/gallery/")))
       .filter((matches) => matches.length > 1)
-      .filter((matches) => !matches.every((m) => allowedDups.has(path.basename(m))));
+      .filter(
+        (matches) => !matches.every((m) => allowedDups.has(path.basename(m))),
+      );
     if (duplicates.length) {
       console.error(
         "\nDUPLICATE IMAGES — strict builds require a unique photo per slot:",
@@ -1097,10 +1327,11 @@ if (cfg.mode === "chassis") {
   t.canonicalHost = `${slug}.localhost`;
   t.currency = cfg.currency || "gbp";
   t.demo = true;
-  if (!outputDir) withTenantsLock((tenants) => {
-    tenants.tenants = tenants.tenants.filter((x) => x.tenant_id !== slug);
-    tenants.tenants.push(t);
-  });
+  if (!outputDir)
+    withTenantsLock((tenants) => {
+      tenants.tenants = tenants.tenants.filter((x) => x.tenant_id !== slug);
+      tenants.tenants.push(t);
+    });
 
   installBookingPlanner({ root, slug, config: cfg, tenant: t, outputDir: dst });
   wireCoachView({ outputDir: dst, config: cfg });
@@ -1114,7 +1345,9 @@ if (cfg.mode === "chassis") {
     `chassis build done → ${slug}/  (hero: ${heroMode}; ${nutritionState})`,
   );
   console.log(
-    outputDir ? `staged "${slug}" at ${dst}; live registry unchanged` : `tenant "${slug}" registered — hostnames: ${t.hostnames.join(", ")}`,
+    outputDir
+      ? `staged "${slug}" at ${dst}; live registry unchanged`
+      : `tenant "${slug}" registered — hostnames: ${t.hostnames.join(", ")}`,
   );
   console.log(`open http://localhost:3000/${slug}/`);
   runVerify(dst, slug);
@@ -1525,15 +1758,18 @@ if (t.guides && t.guides.headerHtml) {
 t.features = features;
 t.channels = channels;
 t.demo = true;
-if (!outputDir) withTenantsLock((tenants) => {
-  tenants.tenants = tenants.tenants.filter((x) => x.tenant_id !== slug);
-  tenants.tenants.push(t);
-});
+if (!outputDir)
+  withTenantsLock((tenants) => {
+    tenants.tenants = tenants.tenants.filter((x) => x.tenant_id !== slug);
+    tenants.tenants.push(t);
+  });
 
 installBookingPlanner({ root, slug, config: cfg, tenant: t, outputDir: dst });
 console.log(`reskin done → ${slug}/  (${touched} files touched)`);
 console.log(
-  outputDir ? `staged "${slug}" at ${dst}; live registry unchanged` : `tenant "${slug}" registered — hostnames: ${t.hostnames.join(", ")}`,
+  outputDir
+    ? `staged "${slug}" at ${dst}; live registry unchanged`
+    : `tenant "${slug}" registered — hostnames: ${t.hostnames.join(", ")}`,
 );
 console.log(`open http://localhost:3000/${slug}/`);
 runVerify(dst, slug);

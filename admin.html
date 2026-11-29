@@ -106,8 +106,9 @@
       }
 
       .mono {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-          "Courier New", monospace;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
         word-break: break-all;
       }
 
@@ -139,12 +140,22 @@
         <div class="controls">
           <label>
             Admin key
-            <input id="admin-key" type="password" autocomplete="off" placeholder="Paste ADMIN_API_KEY" />
+            <input
+              id="admin-key"
+              type="password"
+              autocomplete="off"
+              placeholder="Paste ADMIN_API_KEY"
+            />
           </label>
 
           <label>
             Filter
-            <input id="admin-filter" type="text" autocomplete="off" placeholder="Type: paid, pending, abandoned, an email, order id…" />
+            <input
+              id="admin-filter"
+              type="text"
+              autocomplete="off"
+              placeholder="Type: paid, pending, abandoned, an email, order id…"
+            />
           </label>
 
           <label>
@@ -188,9 +199,16 @@
           <button id="admin-refresh" type="button">Refresh</button>
           <button id="admin-save" type="button">Save key</button>
           <button id="admin-clear" type="button">Clear saved key</button>
-          <label style="display:inline-flex;align-items:center;gap:8px;">
-            <span style="font-size:0.95rem;">Cleanup pending older than</span>
-            <select id="admin-cleanup-minutes" style="padding:10px 12px;border-radius:8px;border:1px solid #ddd;">
+          <label style="display: inline-flex; align-items: center; gap: 8px">
+            <span style="font-size: 0.95rem">Cleanup pending older than</span>
+            <select
+              id="admin-cleanup-minutes"
+              style="
+                padding: 10px 12px;
+                border-radius: 8px;
+                border: 1px solid #ddd;
+              "
+            >
               <option value="30">30 min</option>
               <option value="60" selected>60 min</option>
               <option value="120">2 hours</option>
@@ -204,17 +222,25 @@
         <p id="admin-status-text" style="margin: 12px 0 0"></p>
       </div>
 
-      <div id="admin-alerts" class="panel" style="margin-top:16px;"></div>
+      <div id="admin-alerts" class="panel" style="margin-top: 16px"></div>
 
-      <div id="admin-ops-health" class="panel" style="margin-top:16px;"></div>
+      <div id="admin-ops-health" class="panel" style="margin-top: 16px"></div>
 
-      <div id="admin-ops-trends" class="panel" style="margin-top:16px;"></div>
+      <div id="admin-ops-trends" class="panel" style="margin-top: 16px"></div>
 
-      <div id="admin-needs-attention" class="panel" style="margin-top:16px;"></div>
+      <div
+        id="admin-needs-attention"
+        class="panel"
+        style="margin-top: 16px"
+      ></div>
 
-      <div id="admin-attribution" class="panel" style="margin-top:16px;"></div>
+      <div id="admin-attribution" class="panel" style="margin-top: 16px"></div>
 
-      <div id="admin-ad-guardrails" class="panel" style="margin-top:16px;"></div>
+      <div
+        id="admin-ad-guardrails"
+        class="panel"
+        style="margin-top: 16px"
+      ></div>
 
       <div id="admin-orders" class="orders" aria-live="polite"></div>
     </main>

@@ -25,10 +25,7 @@
       "Exec(pkill)",
       "Exec(lsof)"
     ],
-    "ask": [
-      "Exec(rm -rf)",
-      "Exec(git push --force-with-lease)"
-    ],
+    "ask": ["Exec(rm -rf)", "Exec(git push --force-with-lease)"],
     "deny": [
       "Write(.env)",
       "Write(.env.*)",

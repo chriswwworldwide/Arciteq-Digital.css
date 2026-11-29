@@ -330,17 +330,19 @@ AR-anchored stories. Grief-tech already exists but nobody has won the
 category.
 
 **Psychology, both sides of the debate:**
-- *For:* continuing-bonds research says maintaining a bond with the dead
+
+- _For:_ continuing-bonds research says maintaining a bond with the dead
   is normal and often healthy — this is a richer photo album, not a new
   risk. Strongest case = unfinished business (sudden death, or long
   illness with no last real conversation). Descendants who never met
-  them get to *ask*, not just hear.
-- *Against:* prolonged-grief risk if the sim substitutes for acceptance;
+  them get to _ask_, not just hear.
+- _Against:_ prolonged-grief risk if the sim substitutes for acceptance;
   near-real avatars can land uncanny and worse than nothing; consent of
   the dead (the sim could "say" things they never said); family
   asymmetry — one sibling comforted, another horrified.
 
 **Design answer — guardrails ARE the product:**
+
 - Retrieval over impersonation: only ever plays/selects what they
   actually said/wrote. "I never talked about that" is an honest answer,
   not a failure. The horror stories are all generation bots.
@@ -360,6 +362,7 @@ category.
   relatives ("what's the wedding-car story?") beats a camera crew.
 
 **Market reality check:**
+
 - Umbrella "digital legacy" numbers (£22–24B → £47–79B 2034) are mostly
   estate/password vaults — not our niche. The memorialisation slice is
   ~$2.2B → ~$3.4B 2030, ~6% CAGR.
@@ -371,6 +374,7 @@ category.
   natives are now burying digital-native parents.
 
 **Profit arc (modelled, assumptions flagged):**
+
 - M1–2 pilot £0 → M3–4 D2C trickle £200–500/mo → M5–8 first funeral-
   director partners £1–2k → M9–12 £3–5k → Y2 £6–18k/mo → M24 ~£15–20k
   steady state (500–800 hosted archives, churn ≈ 0 — nobody cancels Mum).
@@ -400,7 +404,7 @@ network them.
 
 **Verdict:** portfolio sites for artists are commodity (Squarespace,
 Bandcamp, Linktree, Wix — free/cheap, low ARPU, high churn). Do not
-compete there. But the *networked* version maps directly onto the
+compete there. But the _networked_ version maps directly onto the
 chassis pattern: gig listings = race calendar, releases/credits =
 results board, find-a-bandmate = find-a-race-mate, scene community =
 race crew, booking desk = The Desk. The product would be a **scene or
@@ -710,15 +714,15 @@ estimates do not overwrite the decided pricing or the full-arc figures above
   solo practitioners without a location "may not be the best fit". That is
   most of our coach list. Gyms (e.g. Elation) are its natural customers.
 
-| | Mindbody | Station 9 |
-|---|---|---|
-| Price | From $79/mo per location; more via sales | £1,000 setup + £129/mo (£178 with Desk) |
-| Website | Done-for-you site + booking widgets | Full branded platform from the coach's own photos, shown before paying |
-| HYROX tools | None | Predictor, splits, results, station/run/taper guides, race-mate, race-trip planner, crew |
-| Booking/payments | Production | Demo/preview stage |
-| Client discovery | Mindbody app, ClassPass | None yet — coach's audience + SEO |
-| Marketing | Email/SMS, pipeline, AI front desk (top plan) | Weekly digest, auto news feed |
-| Money tools | Reporting | The Desk |
+|                  | Mindbody                                      | Station 9                                                                                |
+| ---------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Price            | From $79/mo per location; more via sales      | £1,000 setup + £129/mo (£178 with Desk)                                                  |
+| Website          | Done-for-you site + booking widgets           | Full branded platform from the coach's own photos, shown before paying                   |
+| HYROX tools      | None                                          | Predictor, splits, results, station/run/taper guides, race-mate, race-trip planner, crew |
+| Booking/payments | Production                                    | Demo/preview stage                                                                       |
+| Client discovery | Mindbody app, ClassPass                       | None yet — coach's audience + SEO                                                        |
+| Marketing        | Email/SMS, pipeline, AI front desk (top plan) | Weekly digest, auto news feed                                                            |
+| Money tools      | Reporting                                     | The Desk                                                                                 |
 
 ### How the business is doing
 
@@ -757,11 +761,11 @@ video); the £1,000 decision pulls the other way.
 
 **Estimate per 100 well-chosen coaches:**
 
-| | Bear | Central | Bull |
-|---|---|---|---|
-| Watch video | 25 | 40 | 60 |
-| Reply | 8 | 15 | 25 |
-| Buy | 2 | 5 | 10 |
+|             | Bear | Central | Bull |
+| ----------- | ---- | ------- | ---- |
+| Watch video | 25   | 40      | 60   |
+| Reply       | 8    | 15      | 25   |
+| Buy         | 2    | 5       | 10   |
 
 No closed-sale data yet. The first 30–50 sends after the mailbox gate set
 the real figure — track watched / replied / bought for every send.
@@ -776,11 +780,11 @@ coaches (endurance.biz, 2026).
 Coach revenue ~£1,550–2,140/yr + £1,000 setup. Gym price not decided —
 **estimate £399/mo (~£4,800/yr)**; needs Chris's decision.
 
-| Scenario (**estimates**) | Coaches | Gyms | Recurring/yr | Value at 3–6x |
-|---|---|---|---|---|
-| UK sensible (~5 yrs) | 500 (~2% UK PT businesses) | 200 (~12% UK HYROX gyms) | ~£1.9M | ~£6–11M |
-| Global HYROX | 2,250 (3% of 75k) | 750 (5% of 15k) | ~£7.6M | ~£25–45M |
-| Global + network fees | as above | as above | ~£10–15M | ~£50–100M (premium multiple) |
+| Scenario (**estimates**) | Coaches                    | Gyms                     | Recurring/yr | Value at 3–6x                |
+| ------------------------ | -------------------------- | ------------------------ | ------------ | ---------------------------- |
+| UK sensible (~5 yrs)     | 500 (~2% UK PT businesses) | 200 (~12% UK HYROX gyms) | ~£1.9M       | ~£6–11M                      |
+| Global HYROX             | 2,250 (3% of 75k)          | 750 (5% of 15k)          | ~£7.6M       | ~£25–45M                     |
+| Global + network fees    | as above                   | as above                 | ~£10–15M     | ~£50–100M (premium multiple) |
 
 Multiples: small private vertical SaaS under $10M recurring revenue sells
 for 3–8x (CT Acquisitions 2026); founder-dependent micro-SaaS nearer 2x
@@ -1012,6 +1016,7 @@ they sell themselves.
 **Base — £1,000 setup + £129/mo**
 
 Everything that makes a coach look professional and their athletes come back:
+
 - Full branded site (homepage, coaching page, about/bio)
 - Stations prep, run zone, taper zone (the content library)
 - Race tools: splits analyser, race predictor, results/PB dashboard
@@ -1033,8 +1038,8 @@ and scattered payment links with this alone.
 
 **Premium add-on (visible in every demo)**
 
-| Add-on | What it does | Monthly |
-|---|---|---|
+| Add-on   | What it does                                                | Monthly |
+| -------- | ----------------------------------------------------------- | ------- |
 | The Desk | Money in/out, tax set-aside, affiliate tracking, CSV import | +£49/mo |
 
 Simple offer: £1,000 setup + £129/mo. With Desk: £1,000 setup + £178/mo.
@@ -1047,20 +1052,20 @@ race tools, same community features. The only two without Desk (HTC Fisher
 and Burgon Fitness) are older legacy-mode builds that predate the chassis;
 they can be brought level with a rebuild. No reason to tier differently.
 
-| Tenant | Desk | Gallery | Status | Notes |
-|---|---|---|---|---|
-| racetoframe | YES | 8 | Not pitched by email | Was quoted £995+£129 pre-chassis — superseded |
-| joshharrison | YES | 8 | IG pitched | Creator-commerce shape |
-| jadeskillen | YES | 8 | IG pitched | Established coach, PERFORM programme |
-| htcfisher | NO | 10 | IG pitched | Legacy build — add Desk on rebuild |
-| burgonfitness | NO | 9 | Not pitched | Legacy build — add Desk on rebuild |
-| faisalpma | YES | 8 | Not pitched | Authority/creator, big following |
-| georgegrayson | YES | 8 | Not pitched | GG Coaching |
-| coachedbyzara | YES | 8 | Not pitched | No verified email yet |
-| jamiebarker | YES | 8 | Not pitched | Edge app founder |
-| getfitgabby | YES | 3 | Just built | Creator-commerce, E15 pro |
-| trainedbytr | YES | 1 | Just built | Coach greenfield |
-| elationfitness | YES | 2 | Just built | Gym bolt-on, Glasgow |
+| Tenant         | Desk | Gallery | Status               | Notes                                         |
+| -------------- | ---- | ------- | -------------------- | --------------------------------------------- |
+| racetoframe    | YES  | 8       | Not pitched by email | Was quoted £995+£129 pre-chassis — superseded |
+| joshharrison   | YES  | 8       | IG pitched           | Creator-commerce shape                        |
+| jadeskillen    | YES  | 8       | IG pitched           | Established coach, PERFORM programme          |
+| htcfisher      | NO   | 10      | IG pitched           | Legacy build — add Desk on rebuild            |
+| burgonfitness  | NO   | 9       | Not pitched          | Legacy build — add Desk on rebuild            |
+| faisalpma      | YES  | 8       | Not pitched          | Authority/creator, big following              |
+| georgegrayson  | YES  | 8       | Not pitched          | GG Coaching                                   |
+| coachedbyzara  | YES  | 8       | Not pitched          | No verified email yet                         |
+| jamiebarker    | YES  | 8       | Not pitched          | Edge app founder                              |
+| getfitgabby    | YES  | 3       | Just built           | Creator-commerce, E15 pro                     |
+| trainedbytr    | YES  | 1       | Just built           | Coach greenfield                              |
+| elationfitness | YES  | 2       | Just built           | Gym bolt-on, Glasgow                          |
 
 ### Pricing rules
 
@@ -1132,17 +1137,17 @@ follow-up email or objections after the coach has seen the full platform.
 A coach trying to recreate the platform elsewhere would usually stitch
 together several tools and services:
 
-| Need | Typical alternative | Rough cost |
-|---|---|---:|
-| Website / landing pages | Web designer, Squarespace, Wix | £500–£5,000 setup |
-| Booking | Calendly, Acuity, TeamUp, Momence | £10–£200/mo |
-| Programme delivery | Trainerize, FITR, TrueCoach | £10–£150/mo |
-| CRM / client records | HubSpot, Notion, spreadsheets | £0–£100+/mo |
-| Email/SMS reminders | Mailchimp, Twilio, Zapier | £10–£150/mo |
-| Payments/subscriptions | Stripe, GoCardless, gym software | fees + admin |
-| Automation glue | Zapier/Make | £10–£50+/mo |
-| Reporting/dashboards | Custom analytics or spreadsheets | £0–£100/mo |
-| Admin help | VA chasing bookings/check-ins/renewals | £10–£25/hr |
+| Need                    | Typical alternative                    |        Rough cost |
+| ----------------------- | -------------------------------------- | ----------------: |
+| Website / landing pages | Web designer, Squarespace, Wix         | £500–£5,000 setup |
+| Booking                 | Calendly, Acuity, TeamUp, Momence      |       £10–£200/mo |
+| Programme delivery      | Trainerize, FITR, TrueCoach            |       £10–£150/mo |
+| CRM / client records    | HubSpot, Notion, spreadsheets          |       £0–£100+/mo |
+| Email/SMS reminders     | Mailchimp, Twilio, Zapier              |       £10–£150/mo |
+| Payments/subscriptions  | Stripe, GoCardless, gym software       |      fees + admin |
+| Automation glue         | Zapier/Make                            |       £10–£50+/mo |
+| Reporting/dashboards    | Custom analytics or spreadsheets       |        £0–£100/mo |
+| Admin help              | VA chasing bookings/check-ins/renewals |        £10–£25/hr |
 
 A functional stack can easily cost **£100–£300/month** before anyone has
 made it coherent, branded or genuinely useful day to day. The hidden cost
@@ -1180,6 +1185,7 @@ the open, not explain the product.
 **Option 1 — Curiosity gap with a personal detail (recommended)**
 Short, lowercase-feeling, references something real about them. Impossible
 to categorise as spam without opening.
+
 - "Saw your Manchester splits — quick question"
 - "Your athletes are going to ask about this"
 - "Something came up when I was looking at your programme"
@@ -1187,12 +1193,14 @@ to categorise as spam without opening.
 
 **Option 2 — Pattern interrupt**
 Breaks the template. Agency emails never say these things.
+
 - "This isn't a pitch"
 - "Probably a weird email"
 - "Delete this if you want, but look at the link first"
 
 **Option 3 — Specificity / social proof**
 Proves you actually looked at their stuff, not a mail merge.
+
 - "Glasgow HYROX coaches and a gap I noticed"
 - "Your Elation floor vs. what your website says about you"
 - "Saw what you're doing with [their programme name]"
@@ -1206,12 +1214,14 @@ These read like a potential client asking about training. Coaches open
 these instantly because they look like money walking in the door. 80–90%
 open rate — but if the first line feels like bait-and-switch, you've
 burned the prospect. The opener must land value immediately and honestly.
+
 - "Quick question about your coaching"
 - "Looking at your programme — one question"
 - "Do you have space for new clients?"
 - "Saw your results, wanted to ask something"
 
 Mandatory opener if using Option 4 (no throat-clearing, no company intro):
+
 > "I'm not looking to train — but I did build this for you. [link].
 > 60 seconds of your time, then delete this if it's not for you."
 
@@ -1268,20 +1278,20 @@ Verified race-weekend hooks from the public boards/IG checks:
 
 **The sequence:**
 
-| Day | Action | Expected result |
-|-----|--------|-----------------|
-| Tue–Thu, 7am | **Email 1** — personalised subject, Loom + demo link | 35–45% open, 15–25% watch (higher with Option 4 subject) |
-| Day 2–3 | **IG nudge** — story view, like a recent post, maybe a comment. No DM, no pitch. Just be visible. | Primes name recognition for email 2 (+5–10% on second open) |
-| Day 4–5 | **Email 2** — short follow-up. "Did you get a chance to look at the link? Happy to walk through it live if easier." | 50–60% cumulative open, another 5–10% reply rate |
+| Day          | Action                                                                                                              | Expected result                                             |
+| ------------ | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Tue–Thu, 7am | **Email 1** — personalised subject, Loom + demo link                                                                | 35–45% open, 15–25% watch (higher with Option 4 subject)    |
+| Day 2–3      | **IG nudge** — story view, like a recent post, maybe a comment. No DM, no pitch. Just be visible.                   | Primes name recognition for email 2 (+5–10% on second open) |
+| Day 4–5      | **Email 2** — short follow-up. "Did you get a chance to look at the link? Happy to walk through it live if easier." | 50–60% cumulative open, another 5–10% reply rate            |
 
 **Expected combined rates (realistic for 3 high-quality prospects):**
 
-| Metric | Range | Notes |
-|--------|-------|-------|
-| Cumulative open | 50–65% | Upper end with personalised subject + Outlook business account |
-| Demo actually viewed | 20–35% | Loom + live site combo is unusually strong for cold |
-| Reply rate | 8–15% | "I built this for you" with proof is rare |
-| Conversation started | ~1 of 3 | Statistically likely; with 3 prospects, variance is high |
+| Metric               | Range   | Notes                                                          |
+| -------------------- | ------- | -------------------------------------------------------------- |
+| Cumulative open      | 50–65%  | Upper end with personalised subject + Outlook business account |
+| Demo actually viewed | 20–35%  | Loom + live site combo is unusually strong for cold            |
+| Reply rate           | 8–15%   | "I built this for you" with proof is rare                      |
+| Conversation started | ~1 of 3 | Statistically likely; with 3 prospects, variance is high       |
 
 With 3 prospects, statistics barely apply. The personalised demo does
 the heavy lifting — most cold outreach has nothing close to "here's your

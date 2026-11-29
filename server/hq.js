@@ -90,7 +90,9 @@ export function validateGymInput(body, { requireName, tenantIds }) {
     }
   }
   if ("currency" in input) {
-    const c = String(input.currency || "").trim().toLowerCase();
+    const c = String(input.currency || "")
+      .trim()
+      .toLowerCase();
     if (!/^[a-z]{3}$/.test(c)) return { error: "currency must be 3 letters" };
     fields.currency = c;
   }
@@ -220,7 +222,9 @@ export function createHqRouter({
         params.push(stage);
         where.push(`g.stage = $${params.length}`);
       }
-      const q = String(req.query?.q || "").trim().slice(0, 80);
+      const q = String(req.query?.q || "")
+        .trim()
+        .slice(0, 80);
       if (q) {
         params.push(`%${q}%`);
         where.push(
@@ -277,7 +281,8 @@ export function createHqRouter({
   router.get("/admin/hq/gyms/:id", async (req, res) => {
     try {
       const id = Number(req.params.id);
-      if (!Number.isInteger(id)) return res.status(400).json({ error: "bad id" });
+      if (!Number.isInteger(id))
+        return res.status(400).json({ error: "bad id" });
       const g = await dbQuery(`${gymRollupSql} WHERE g.id = $1`, [id]);
       const gym = g.rows?.[0];
       if (!gym) return res.status(404).json({ error: "Gym not found" });
@@ -315,17 +320,22 @@ export function createHqRouter({
   router.patch("/admin/hq/gyms/:id", async (req, res) => {
     try {
       const id = Number(req.params.id);
-      if (!Number.isInteger(id)) return res.status(400).json({ error: "bad id" });
+      if (!Number.isInteger(id))
+        return res.status(400).json({ error: "bad id" });
       const checked = validateGymInput(req.body, {
         requireName: false,
         tenantIds: tenantIdSet(),
       });
       if (checked.error) return res.status(400).json({ error: checked.error });
       const cols = Object.keys(checked.fields);
-      if (cols.length === 0) return res.status(400).json({ error: "nothing to update" });
+      if (cols.length === 0)
+        return res.status(400).json({ error: "nothing to update" });
 
-      const before = await dbQuery("SELECT stage FROM hq_gyms WHERE id = $1", [id]);
-      if (!before.rows?.[0]) return res.status(404).json({ error: "Gym not found" });
+      const before = await dbQuery("SELECT stage FROM hq_gyms WHERE id = $1", [
+        id,
+      ]);
+      if (!before.rows?.[0])
+        return res.status(404).json({ error: "Gym not found" });
 
       await dbQuery(
         `UPDATE hq_gyms SET ${cols.map((c, i) => `${c} = $${i + 1}`).join(", ")}, updated_at = now()
@@ -353,17 +363,21 @@ export function createHqRouter({
   router.post("/admin/hq/gyms/:id/activity", async (req, res) => {
     try {
       const id = Number(req.params.id);
-      if (!Number.isInteger(id)) return res.status(400).json({ error: "bad id" });
+      if (!Number.isInteger(id))
+        return res.status(400).json({ error: "bad id" });
       const kind = ACTIVITY_KINDS.has(req.body?.kind) ? req.body.kind : "note";
       const body = cleanText(req.body?.body, 5000);
       if (!body) return res.status(400).json({ error: "body is required" });
       const exists = await dbQuery("SELECT 1 FROM hq_gyms WHERE id = $1", [id]);
-      if (!exists.rows?.[0]) return res.status(404).json({ error: "Gym not found" });
+      if (!exists.rows?.[0])
+        return res.status(404).json({ error: "Gym not found" });
       await dbQuery(
         "INSERT INTO hq_activity (gym_id, kind, body) VALUES ($1, $2, $3)",
         [id, kind, body],
       );
-      await dbQuery("UPDATE hq_gyms SET updated_at = now() WHERE id = $1", [id]);
+      await dbQuery("UPDATE hq_gyms SET updated_at = now() WHERE id = $1", [
+        id,
+      ]);
       return res.json({ ok: true });
     } catch (err) {
       return fail(res, "add activity", err);
@@ -375,7 +389,8 @@ export function createHqRouter({
   router.post("/admin/hq/gyms/:id/payments", async (req, res) => {
     try {
       const id = Number(req.params.id);
-      if (!Number.isInteger(id)) return res.status(400).json({ error: "bad id" });
+      if (!Number.isInteger(id))
+        return res.status(400).json({ error: "bad id" });
       const g = await dbQuery(
         "SELECT tenant_id, currency FROM hq_gyms WHERE id = $1",
         [id],
@@ -383,9 +398,9 @@ export function createHqRouter({
       const gym = g.rows?.[0];
       if (!gym) return res.status(404).json({ error: "Gym not found" });
       if (!gym.tenant_id) {
-        return res
-          .status(400)
-          .json({ error: "Link this gym to its site before recording payments" });
+        return res.status(400).json({
+          error: "Link this gym to its site before recording payments",
+        });
       }
       const amount = cleanMinor(req.body?.amount);
       if (!amount) {
@@ -405,7 +420,16 @@ export function createHqRouter({
         `INSERT INTO platform_payments
            (tenant_id, kind, status, method, amount, currency, period_start, period_end, note)
          VALUES ($1, $2, 'paid', $3, $4, $5, $6, $7, $8)`,
-        [gym.tenant_id, kind, method, amount, currency, periodStart, periodEnd, note],
+        [
+          gym.tenant_id,
+          kind,
+          method,
+          amount,
+          currency,
+          periodStart,
+          periodEnd,
+          note,
+        ],
       );
       await dbQuery(
         "INSERT INTO hq_activity (gym_id, kind, body) VALUES ($1, 'payment', $2)",
@@ -425,12 +449,17 @@ export function createHqRouter({
   router.post("/admin/hq/gyms/:id/desk-key", async (req, res) => {
     try {
       const id = Number(req.params.id);
-      if (!Number.isInteger(id)) return res.status(400).json({ error: "bad id" });
-      const g = await dbQuery("SELECT tenant_id FROM hq_gyms WHERE id = $1", [id]);
+      if (!Number.isInteger(id))
+        return res.status(400).json({ error: "bad id" });
+      const g = await dbQuery("SELECT tenant_id FROM hq_gyms WHERE id = $1", [
+        id,
+      ]);
       const tenantId = g.rows?.[0]?.tenant_id;
       if (!g.rows?.[0]) return res.status(404).json({ error: "Gym not found" });
       if (!tenantId) {
-        return res.status(400).json({ error: "Link this gym to its site first" });
+        return res
+          .status(400)
+          .json({ error: "Link this gym to its site first" });
       }
       await dbQuery(
         "UPDATE desk_keys SET revoked_at = now() WHERE tenant_id = $1 AND revoked_at IS NULL",

@@ -76,7 +76,8 @@ async function api(pathname, init = {}) {
   });
   const text = await response.text();
   const json = JSON.parse(text);
-  if (!response.ok) throw new Error(`${pathname} ${response.status}: ${text.slice(0, 200)}`);
+  if (!response.ok)
+    throw new Error(`${pathname} ${response.status}: ${text.slice(0, 200)}`);
   return json;
 }
 
@@ -95,7 +96,9 @@ async function draft(topic, existingTitles) {
     }),
   });
   if (!response.ok)
-    throw new Error(`anthropic ${response.status}: ${(await response.text()).slice(0, 300)}`);
+    throw new Error(
+      `anthropic ${response.status}: ${(await response.text()).slice(0, 300)}`,
+    );
   const data = await response.json();
   const text = (data.content || []).map((item) => item.text || "").join("");
   const start = text.indexOf("{");
@@ -177,7 +180,9 @@ function publishStatic(guide, topic, state) {
   fs.writeFileSync(tenantsFile, `${JSON.stringify(tenants, null, 2)}\n`);
   const staticGuides = fs
     .readdirSync(path.join(root, "content"))
-    .filter((file) => file.endsWith(".html") && file !== "pet-safety-guides.html")
+    .filter(
+      (file) => file.endsWith(".html") && file !== "pet-safety-guides.html",
+    )
     .map((file) => {
       const html = fs.readFileSync(path.join(root, "content", file), "utf8");
       const title = html.match(/<title>(.*?)\s*[|—]/i)?.[1] || file;
@@ -249,7 +254,10 @@ async function main() {
   throw new Error("no acceptable PawVigil draft after 2 attempts");
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
+if (
+  process.argv[1] &&
+  import.meta.url.endsWith(process.argv[1].split("/").pop())
+) {
   main().catch((error) => {
     console.error(`PawVigil guide autopilot failed: ${error.message}`);
     process.exit(1);

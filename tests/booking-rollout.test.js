@@ -38,7 +38,7 @@ describe("Booking planner rollout", () => {
     expect(twice).toBe(once);
     expect(twice.match(/data-booking-navigation(?=>)/g)).toHaveLength(1);
     expect(twice).not.toContain('class="booking-entry"');
-    expect(twice).toContain('Photo</section>');
+    expect(twice).toContain("Photo</section>");
   });
   it("keeps editorial booking buttons below the photograph", () => {
     const html =

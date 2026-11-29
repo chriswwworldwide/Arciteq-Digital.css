@@ -320,11 +320,9 @@ export function createAdminOpsRouter(deps) {
       });
     } catch (err) {
       console.error("/admin/ad-guardrails failed", err);
-      return res
-        .status(500)
-        .json({
-          error: String(err?.message || "Failed to load ad guardrails"),
-        });
+      return res.status(500).json({
+        error: String(err?.message || "Failed to load ad guardrails"),
+      });
     }
   });
 
@@ -426,11 +424,9 @@ export function createAdminOpsRouter(deps) {
       return res.json({ ok: true, saved: next });
     } catch (err) {
       console.error("POST /admin/ad-guardrails failed", err);
-      return res
-        .status(500)
-        .json({
-          error: String(err?.message || "Failed to save ad guardrails"),
-        });
+      return res.status(500).json({
+        error: String(err?.message || "Failed to save ad guardrails"),
+      });
     }
   });
 

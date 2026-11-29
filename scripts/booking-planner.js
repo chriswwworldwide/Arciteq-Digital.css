@@ -120,7 +120,10 @@ export function prepareBookingTemplate(root) {
       '"TransFit Widnes · walkthrough class"',
       "`${profile.brand} · sample class`",
     )
-    .replaceAll('"Widnes · walkthrough class"', "`${profile.city} · sample class`");
+    .replaceAll(
+      '"Widnes · walkthrough class"',
+      "`${profile.city} · sample class`",
+    );
   js = js
     .replaceAll("UK<br>TIME", "LOCAL<br>TIME")
     .replaceAll("(UK time)", "(${esc(profile.timeZone)})");
@@ -274,7 +277,9 @@ export function installBookingPlanner({
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error("Invalid planner site");
   const dir = outputDir || path.join(root, slug);
   if (!fs.existsSync(path.join(dir, "index.html"))) return null;
-  const profile = template ? defaults : profileFor(root, slug, config, tenant, dir);
+  const profile = template
+    ? defaults
+    : profileFor(root, slug, config, tenant, dir);
   const source = sourceDir(root);
   const hash = createHash("sha256");
   for (const asset of BOOKING_FILES)

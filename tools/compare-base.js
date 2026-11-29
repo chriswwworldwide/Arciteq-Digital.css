@@ -14,9 +14,16 @@ const NEW = process.env.BASE_NEW || "http://localhost:3000";
 const KEY = String(process.env.ADMIN_API_KEY || "");
 
 const scrub = (s) =>
-  s.replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z/g, "~ts")
-    .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, "~uuid")
-    .replace(/"(startedAt|lastRunAt|now|updatedAt|generatedAt)":"[^"]*"/g, '"$1":"~"');
+  s
+    .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z/g, "~ts")
+    .replace(
+      /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g,
+      "~uuid",
+    )
+    .replace(
+      /"(startedAt|lastRunAt|now|updatedAt|generatedAt)":"[^"]*"/g,
+      '"$1":"~"',
+    );
 
 const A = { "x-admin-key": KEY };
 const J = { "content-type": "application/json" };
@@ -28,7 +35,12 @@ const cases = [
   ["POST", "/api/submissions", J, { kind: "nope" }],
   ["POST", "/api/pageview", J, {}],
   ["POST", "/admin/inbox", { ...A, ...J }, {}],
-  ["POST", "/admin/inbox/does-not-exist", { ...A, ...J, referer: `${NEW}/roxjaya/coach/` }, { action: "approve" }],
+  [
+    "POST",
+    "/admin/inbox/does-not-exist",
+    { ...A, ...J, referer: `${NEW}/roxjaya/coach/` },
+    { action: "approve" },
+  ],
   ["GET", "/admin/digest", A],
   ["POST", "/admin/orders/cleanup-stale", A],
   ["GET", "/admin/reconcile?order_id=nope", A],
@@ -41,8 +53,18 @@ const cases = [
   ["POST", "/admin/platform-payments", { ...A, ...J }, {}],
   ["POST", "/checkout/cancel", J, {}],
   ["GET", "/checkout/cancel"],
-  ["POST", "/create-checkout-session", { ...J, referer: `${NEW}/roxjaya/` }, { tenant_id: "roxjaya", items: [] }],
-  ["POST", "/create-checkout-session", J, { items: [{ productId: "x", quantity: 1 }] }],
+  [
+    "POST",
+    "/create-checkout-session",
+    { ...J, referer: `${NEW}/roxjaya/` },
+    { tenant_id: "roxjaya", items: [] },
+  ],
+  [
+    "POST",
+    "/create-checkout-session",
+    J,
+    { items: [{ productId: "x", quantity: 1 }] },
+  ],
   ["POST", "/api/account/link", J, { email: "" }],
   ["GET", "/api/stock?ids=a,b"],
   ["GET", "/api/shipping-estimate?productId=x"],
@@ -66,21 +88,45 @@ const cases = [
 
 let diffs = 0;
 for (const [method, path, headers = {}, body] of cases) {
-  const opts = { method, headers, body: body === undefined ? undefined : JSON.stringify(body), redirect: "manual" };
-  const fix = (base) => ({ ...opts, headers: Object.fromEntries(Object.entries(headers).map(([k, v]) => [k, String(v).replace(NEW, base)])) });
-  const [a, b] = await Promise.all([OLD, NEW].map(async (base) => {
-    try {
-      const r = await fetch(base + path, fix(base));
-      return `${r.status} ${scrub(await r.text()).slice(0, 2000)}`;
-    } catch (e) {
-      return `ERR ${e.message}`;
-    }
-  }));
+  const opts = {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+    redirect: "manual",
+  };
+  const fix = (base) => ({
+    ...opts,
+    headers: Object.fromEntries(
+      Object.entries(headers).map(([k, v]) => [
+        k,
+        String(v).replace(NEW, base),
+      ]),
+    ),
+  });
+  const [a, b] = await Promise.all(
+    [OLD, NEW].map(async (base) => {
+      try {
+        const r = await fetch(base + path, fix(base));
+        return `${r.status} ${scrub(await r.text()).slice(0, 2000)}`;
+      } catch (e) {
+        return `ERR ${e.message}`;
+      }
+    }),
+  );
   if (a !== b) {
     diffs += 1;
-    console.log(`❌ ${method} ${path}\n   old: ${a.slice(0, 200)}\n   new: ${b.slice(0, 200)}`);
+    console.log(
+      `❌ ${method} ${path}\n   old: ${a.slice(0, 200)}\n   new: ${b.slice(0, 200)}`,
+    );
   }
 }
-fs.writeFileSync("/tmp/compare-base.txt", `${cases.length} requests, ${diffs} differences\n`);
-console.log(diffs ? `❌ ${diffs} of ${cases.length} requests differ` : `✅ old vs new: ${cases.length} POST/admin requests identical`);
+fs.writeFileSync(
+  "/tmp/compare-base.txt",
+  `${cases.length} requests, ${diffs} differences\n`,
+);
+console.log(
+  diffs
+    ? `❌ ${diffs} of ${cases.length} requests differ`
+    : `✅ old vs new: ${cases.length} POST/admin requests identical`,
+);
 process.exit(diffs ? 1 : 0);

@@ -36,7 +36,8 @@ export function registerSiteRoutes(app) {
       if (!/^[a-z0-9-]+$/.test(slug)) return next();
       const file = path.join(ROOT_DIR, site, `${slug}.html`);
       if (!fs.existsSync(file)) return next();
-      if (!req.path.endsWith("/")) return res.redirect(301, `/${site}/${slug}/`);
+      if (!req.path.endsWith("/"))
+        return res.redirect(301, `/${site}/${slug}/`);
       res.sendFile(file);
     });
   }

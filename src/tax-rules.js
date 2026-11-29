@@ -52,7 +52,9 @@ export const GB_RULES = {
 export const RETENTION_RULES = {
   GB: {
     years: 5,
-    sources: ["https://www.gov.uk/self-employed-records/how-long-to-keep-your-records"],
+    sources: [
+      "https://www.gov.uk/self-employed-records/how-long-to-keep-your-records",
+    ],
   },
   ID: {
     years: 10,
@@ -82,7 +84,9 @@ export function accountingProfile(tenant) {
     tenant?.accounting && typeof tenant.accounting === "object"
       ? tenant.accounting
       : {};
-  const currency = String(cfg.currency || tenant?.currency || "gbp").toLowerCase();
+  const currency = String(
+    cfg.currency || tenant?.currency || "gbp",
+  ).toLowerCase();
   const country = String(
     cfg.country || COUNTRY_BY_CURRENCY[currency] || "",
   ).toUpperCase();
@@ -100,7 +104,11 @@ const pad = (n) => String(n).padStart(2, "0");
 
 // Indonesia monthly PPh Final estimate for one calendar year.
 // monthlyGrossMinor: 12 numbers (Jan..Dec) of gross business income.
-export function idPphFinal({ year, monthlyGrossMinor, taxpayer = "individual" }) {
+export function idPphFinal({
+  year,
+  monthlyGrossMinor,
+  taxpayer = "individual",
+}) {
   const allowance =
     taxpayer === "individual" ? ID_RULES.individualAllowanceMinor : 0;
   let cumulative = 0;
@@ -183,6 +191,8 @@ export function gbVatStatus(rolling12Minor) {
 
 // MTD threshold in force for a tax year starting on `taxYearStart`.
 export function mtdThresholdFor(taxYearStart) {
-  const applicable = GB_RULES.mtdThresholds.filter((t) => t.from <= taxYearStart);
+  const applicable = GB_RULES.mtdThresholds.filter(
+    (t) => t.from <= taxYearStart,
+  );
   return applicable.at(-1)?.overMinor ?? null;
 }

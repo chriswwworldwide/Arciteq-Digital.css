@@ -11,7 +11,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const ROOT_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+export const ROOT_DIR = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
 export const dataPath = (...parts) => path.join(ROOT_DIR, "data", ...parts);
 
 const cache = new Map();

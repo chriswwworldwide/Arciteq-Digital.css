@@ -17,5 +17,7 @@ eslint.config.js
 backups_*
 public_backup_*
 
-# Template with {{TOKENS}} filled in by scripts/reskin-tenant.js
-chassis/styles.css
+# Template sources: scripts/reskin-tenant.js fills {{TOKENS}} and patches exact strings,
+# so reformatting them would silently break new builds.
+chassis/
+scripts/reskin/

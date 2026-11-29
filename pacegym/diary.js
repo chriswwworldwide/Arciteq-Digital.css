@@ -13,12 +13,16 @@
   });
 
   const esc = (s) =>
-    String(s).replace(/[&<>"]/g, (c) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-    })[c]);
+    String(s).replace(
+      /[&<>"]/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+        })[c],
+    );
 
   fetch(src)
     .then((r) => (r.ok ? r.json() : Promise.reject()))
@@ -49,7 +53,9 @@
                 `<time>${esc(s.time || "")}</time>` +
                 `<div><p><strong>${esc(s.type || "Session")}</strong>` +
                 (s.who ? ` — ${esc(s.who)}` : "") +
-                (s.note ? `<br><span class="diary-note">${esc(s.note)}</span>` : "") +
+                (s.note
+                  ? `<br><span class="diary-note">${esc(s.note)}</span>`
+                  : "") +
                 `</p></div></li>`,
             )
             .join("");

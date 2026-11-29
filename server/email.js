@@ -253,7 +253,13 @@ export function moneyLabel(amountTotal, currency) {
     : "";
 }
 
-export function sendOrderConfirmation({ tenantId, orderId, email, amountTotal, currency }) {
+export function sendOrderConfirmation({
+  tenantId,
+  orderId,
+  email,
+  amountTotal,
+  currency,
+}) {
   const amount = moneyLabel(amountTotal, currency);
   return sendBrandedOrderEmail({
     tenantId,
@@ -273,7 +279,13 @@ export function sendOrderConfirmation({ tenantId, orderId, email, amountTotal, c
   });
 }
 
-export function sendRefundNotice({ tenantId, orderId, email, amountTotal, currency }) {
+export function sendRefundNotice({
+  tenantId,
+  orderId,
+  email,
+  amountTotal,
+  currency,
+}) {
   const amount = moneyLabel(amountTotal, currency);
   return sendBrandedOrderEmail({
     tenantId,

@@ -354,7 +354,10 @@
 }
 
 /* Pin the hero photo's top to the text block — centred looks like it's sinking */
-.guide-hero .guide-hero-photo { align-self: start; padding-top: 8px; }
+.guide-hero .guide-hero-photo {
+  align-self: start;
+  padding-top: 8px;
+}
 
 .guide-hero-photo img,
 .art-photo img {

@@ -11,7 +11,9 @@ import {
 
 describe("parseCsv", () => {
   it("handles quotes, escaped quotes, newlines in quotes, BOM and blank lines", () => {
-    const rows = parseCsv('\uFEFFa,b,c\n"x, y","say ""hi""","line1\nline2"\n\n1,2,3\n');
+    const rows = parseCsv(
+      '\uFEFFa,b,c\n"x, y","say ""hi""","line1\nline2"\n\n1,2,3\n',
+    );
     expect(rows).toEqual([
       ["a", "b", "c"],
       ["x, y", 'say "hi"', "line1\nline2"],
@@ -19,8 +21,14 @@ describe("parseCsv", () => {
     ]);
   });
   it("detects semicolon and tab delimiters", () => {
-    expect(parseCsv("a;b\n1;2")).toEqual([["a", "b"], ["1", "2"]]);
-    expect(parseCsv("a\tb\n1\t2")).toEqual([["a", "b"], ["1", "2"]]);
+    expect(parseCsv("a;b\n1;2")).toEqual([
+      ["a", "b"],
+      ["1", "2"],
+    ]);
+    expect(parseCsv("a\tb\n1\t2")).toEqual([
+      ["a", "b"],
+      ["1", "2"],
+    ]);
   });
 });
 
@@ -78,8 +86,20 @@ describe("parseAmount", () => {
 
 describe("guessMapping", () => {
   it("maps a UK money-in/money-out export", () => {
-    const m = guessMapping(["Date", "Description", "Money In", "Money Out", "Balance"]);
-    expect(m).toMatchObject({ date: 0, description: 1, credit: 2, debit: 3, amount: -1 });
+    const m = guessMapping([
+      "Date",
+      "Description",
+      "Money In",
+      "Money Out",
+      "Balance",
+    ]);
+    expect(m).toMatchObject({
+      date: 0,
+      description: 1,
+      credit: 2,
+      debit: 3,
+      amount: -1,
+    });
   });
   it("spots an unlabelled CR/DB flow column", () => {
     const m = guessMapping(
@@ -113,7 +133,9 @@ describe("buildImportRows", () => {
     ].join("\n");
     const r = buildImportRows(csv, { today: "2026-10-14" });
     expect(r.skipped).toEqual([]);
-    expect(r.rows.map((x) => [x.date, x.direction, x.amount_minor, x.category])).toEqual([
+    expect(
+      r.rows.map((x) => [x.date, x.direction, x.amount_minor, x.category]),
+    ).toEqual([
       ["2026-10-01", "income", 125000, "membership"],
       ["2026-10-02", "expense", 8999, "equipment"],
       ["2026-10-03", "income", 30000, "site_payout"],
@@ -135,7 +157,9 @@ describe("buildImportRows", () => {
       "Credit,=,1449000.00",
     ].join("\n");
     const r = buildImportRows(csv, { today: "2027-01-06" });
-    expect(r.rows.map((x) => [x.date, x.direction, x.amount_minor, x.category])).toEqual([
+    expect(
+      r.rows.map((x) => [x.date, x.direction, x.amount_minor, x.category]),
+    ).toEqual([
       ["2026-12-28", "income", 85000000, "membership"],
       ["2026-12-30", "expense", 150000000, "venue"],
       ["2027-01-02", "income", 59900000, "membership"],
@@ -148,22 +172,35 @@ describe("buildImportRows", () => {
   });
 
   it("imports a signed single-amount export and counts identical rows separately", () => {
-    const csv = "Date,Name,Amount\n2026-10-01,Cash class,10.00\n2026-10-01,Cash class,10.00\n2026-10-02,Venue,-200";
+    const csv =
+      "Date,Name,Amount\n2026-10-01,Cash class,10.00\n2026-10-01,Cash class,10.00\n2026-10-02,Venue,-200";
     const r = buildImportRows(csv);
     expect(r.rows.map((x) => x.occurrence)).toEqual([1, 2, 1]);
-    expect(r.rows[2]).toMatchObject({ direction: "expense", amount_minor: 20000 });
+    expect(r.rows[2]).toMatchObject({
+      direction: "expense",
+      amount_minor: 20000,
+    });
   });
 
   it("explains files it can't read", () => {
-    expect(buildImportRows("hello,world\nfoo,bar").error).toMatch(/date and amount/);
+    expect(buildImportRows("hello,world\nfoo,bar").error).toMatch(
+      /date and amount/,
+    );
   });
 });
 
 describe("importFingerprint", () => {
   it("is stable per tenant and occurrence", () => {
-    const row = { date: "2026-10-01", direction: "income", amount_minor: 1000, description: "A  B" };
+    const row = {
+      date: "2026-10-01",
+      direction: "income",
+      amount_minor: 1000,
+      description: "A  B",
+    };
     const a = importFingerprint("pacegym", row, 1);
-    expect(importFingerprint("pacegym", { ...row, description: "a b" }, 1)).toBe(a);
+    expect(
+      importFingerprint("pacegym", { ...row, description: "a b" }, 1),
+    ).toBe(a);
     expect(importFingerprint("pacegym", row, 2)).not.toBe(a);
     expect(importFingerprint("roxjaya", row, 1)).not.toBe(a);
   });

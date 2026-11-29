@@ -6,7 +6,9 @@
 
   async function postCapture(payload) {
     try {
-      const utm = Object.fromEntries(new URLSearchParams(location.search).entries());
+      const utm = Object.fromEntries(
+        new URLSearchParams(location.search).entries(),
+      );
       await fetch("/api/capture-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -15,16 +17,27 @@
           utm_source: utm.utm_source || "prep-club",
           utm_medium: utm.utm_medium || "",
           utm_campaign: utm.utm_campaign || "",
-          ...payload
-        })
+          ...payload,
+        }),
       });
-    } catch { /* offline walkthrough — the local record is the source */ }
+    } catch {
+      /* offline walkthrough — the local record is the source */
+    }
   }
 
   window.Integrations = {
     // Someone joins, enquires or applies. Returns the contact record.
-    async captureLead({ name, email, source, message, origin, originURL, reply }) {
-      const templates = (window.DeskConfig && DeskConfig.get("templates")) || {};
+    async captureLead({
+      name,
+      email,
+      source,
+      message,
+      origin,
+      originURL,
+      reply,
+    }) {
+      const templates =
+        (window.DeskConfig && DeskConfig.get("templates")) || {};
       const contact = ContactStore.upsertLead({
         id: `site-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         siteLead: true,
@@ -37,7 +50,7 @@
         status: "New",
         message,
         reply: reply || templates.defaultLeadReply,
-        sentReply: ""
+        sentReply: "",
       });
       if (email) await postCapture({ email, name, source, message });
       return contact;
@@ -46,7 +59,12 @@
     // A lead becomes a paying client — links the same person record.
     convertToClient(contact, clientFields) {
       ContactStore.promote(contact, "client", "converted from lead");
-      contact.client = { id: contact.id, name: contact.name, email: contact.email, ...clientFields };
+      contact.client = {
+        id: contact.id,
+        name: contact.name,
+        email: contact.email,
+        ...clientFields,
+      };
       ContactStore.save();
       return contact;
     },
@@ -54,6 +72,6 @@
     // Every meaningful thing that happens to a person lands here.
     track(contactRef, type, detail) {
       ContactStore.logEvent(contactRef, type, detail);
-    }
+    },
   };
 })();

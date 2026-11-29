@@ -23,18 +23,29 @@ const recipe = JSON.parse(
   ),
 );
 
-if (recipe.canonical !== true) throw new Error("Donor-based template regeneration is retired. Maintain chassis/ directly and set canonical: true.");
+if (recipe.canonical !== true)
+  throw new Error(
+    "Donor-based template regeneration is retired. Maintain chassis/ directly and set canonical: true.",
+  );
 console.log(validateCanonicalTemplate(root));
 process.exit(0);
 
-const donorDir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "s9-chassis-donor-")), recipe.donorSlug);
+const donorDir = path.join(
+  fs.mkdtempSync(path.join(os.tmpdir(), "s9-chassis-donor-")),
+  recipe.donorSlug,
+);
 const outDir = path.join(root, recipe.outDir);
 
 // ---- 1. regenerate the donor so the chassis tracks its latest state --------
 console.log(`regenerating ${recipe.donorSlug} from ${recipe.donorConfig}…`);
 execFileSync(
   "node",
-  [path.join(root, "scripts/reskin-tenant.js"), recipe.donorConfig, "--template-donor", `--output-dir=${donorDir}`],
+  [
+    path.join(root, "scripts/reskin-tenant.js"),
+    recipe.donorConfig,
+    "--template-donor",
+    `--output-dir=${donorDir}`,
+  ],
   {
     cwd: root,
     stdio: "inherit",
@@ -158,7 +169,9 @@ for (const [fileName, replacements] of Object.entries(imageSlotRemaps)) {
   for (const [from, to] of replacements) content = content.split(from).join(to);
   fs.writeFileSync(file, content);
 }
-for (const file of walk(outDir).filter((candidate) => candidate.endsWith(".html"))) {
+for (const file of walk(outDir).filter((candidate) =>
+  candidate.endsWith(".html"),
+)) {
   let content = fs
     .readFileSync(file, "utf8")
     .replace(/\s*<p class="site-credit"[\s\S]*?<\/p>/g, "");
@@ -265,7 +278,10 @@ fs.writeFileSync(
     )}\n\nOptional extras (gallery/, lifestyle) can be added per tenant; filenames\nin pages are the contract — rename files to match, not the other way round.\n`,
 );
 
-fs.appendFileSync(path.join(outDir, "images", "REQUIRED.md"), "\nOptional booking photo slot: `images/planner-watermark.jpg` — approved coach portrait; blank in the neutral template. Missing is allowed. Existing sites may reuse bio.jpg. Override using booking.watermark and booking.timeZone in the tenant config.\n");
+fs.appendFileSync(
+  path.join(outDir, "images", "REQUIRED.md"),
+  "\nOptional booking photo slot: `images/planner-watermark.jpg` — approved coach portrait; blank in the neutral template. Missing is allowed. Existing sites may reuse bio.jpg. Override using booking.watermark and booking.timeZone in the tenant config.\n",
+);
 
 console.log(
   `\nchassis built → ${recipe.outDir}/  (${tokenised} files tokenised, ${imgRefs.size} image slots, 0 leaks)`,

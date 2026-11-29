@@ -5,24 +5,24 @@ catalogued in `SOURCE_NOTES.md`).
 
 ## Verified facts (with source)
 
-| Fact | Source |
-|------|--------|
-| IG @joshharrisonfit, verified, ~96.4k followers, ~892 posts | Picnob mirror + pack screenshots |
-| Threads: @joshharrisonfit — "Do I have to be serious on here or what?" | Threads search result |
-| YouTube: @Joshharrisonfit, active vlogs (Katowice race vlog, "new video out 6pm Thursday") | YouTube + captions |
-| HYROX Pro Solo PB 1:05:43, Bologna (post 6 April) | IMG_9978/9979 |
-| Open solo PB 1:06:13, ExCeL London (Dec 2025, "PB in the Capital") | IMG_9967 |
-| Season arc: started 1:14 → ended 1:05 | IMG_9979 caption |
-| Pro Doubles 57:14 with Rio Quarry, HYROX Manchester | IMG_9987 |
-| Raced/planned: Katowice (@hyroxpoland), Poznan pro solo, Glasgow @hyroxuk pro solo, hyrox.hun | IMG_9982/9989/9990 + Threads |
-| Birmingham Half Marathon 1:32:13 | IMG_9966 |
-| Based Bewdley, Worcestershire; Bali content/training trip | IMG_9964/9965 |
-| Coaching arm: @hybrid.hub — 1:1 coaching + group programs on FITR (the-hybrid-hub.fitr.training) | Captions + Linktree |
-| Clothing: thehybridhubclothing.com (Shopify, "HYBRID HUB 365") — currently password-gated | Linktree + site fetch |
-| Affiliates: Gymshark — code appears as both JHARRISON10 (IG caption, "(Ad)") and JOSHH (Threads, "@gymshark / @myprotein Code JOSHH") — **discrepancy, verify live code before publishing** | IMG_9979 + Threads |
-| Myprotein association also implied by Threads caption | Threads |
-| Adidas Training: attends Adidas events, wears kit; tagged @adidastraining | IMG_9959 |
-| Photographer credits: jkvisuals.media, rfmedia___ | Screenshot overlays |
+| Fact                                                                                                                                                                                        | Source                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| IG @joshharrisonfit, verified, ~96.4k followers, ~892 posts                                                                                                                                 | Picnob mirror + pack screenshots |
+| Threads: @joshharrisonfit — "Do I have to be serious on here or what?"                                                                                                                      | Threads search result            |
+| YouTube: @Joshharrisonfit, active vlogs (Katowice race vlog, "new video out 6pm Thursday")                                                                                                  | YouTube + captions               |
+| HYROX Pro Solo PB 1:05:43, Bologna (post 6 April)                                                                                                                                           | IMG_9978/9979                    |
+| Open solo PB 1:06:13, ExCeL London (Dec 2025, "PB in the Capital")                                                                                                                          | IMG_9967                         |
+| Season arc: started 1:14 → ended 1:05                                                                                                                                                       | IMG_9979 caption                 |
+| Pro Doubles 57:14 with Rio Quarry, HYROX Manchester                                                                                                                                         | IMG_9987                         |
+| Raced/planned: Katowice (@hyroxpoland), Poznan pro solo, Glasgow @hyroxuk pro solo, hyrox.hun                                                                                               | IMG_9982/9989/9990 + Threads     |
+| Birmingham Half Marathon 1:32:13                                                                                                                                                            | IMG_9966                         |
+| Based Bewdley, Worcestershire; Bali content/training trip                                                                                                                                   | IMG_9964/9965                    |
+| Coaching arm: @hybrid.hub — 1:1 coaching + group programs on FITR (the-hybrid-hub.fitr.training)                                                                                            | Captions + Linktree              |
+| Clothing: thehybridhubclothing.com (Shopify, "HYBRID HUB 365") — currently password-gated                                                                                                   | Linktree + site fetch            |
+| Affiliates: Gymshark — code appears as both JHARRISON10 (IG caption, "(Ad)") and JOSHH (Threads, "@gymshark / @myprotein Code JOSHH") — **discrepancy, verify live code before publishing** | IMG_9979 + Threads               |
+| Myprotein association also implied by Threads caption                                                                                                                                       | Threads                          |
+| Adidas Training: attends Adidas events, wears kit; tagged @adidastraining                                                                                                                   | IMG_9959                         |
+| Photographer credits: jkvisuals.media, rfmedia\_\_\_                                                                                                                                        | Screenshot overlays              |
 
 ## No website — evidence
 

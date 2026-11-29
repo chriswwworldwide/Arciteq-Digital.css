@@ -15,7 +15,9 @@
     const count = document.createElement("p");
     count.className = "desk-count";
     count.textContent =
-      total > limit ? `${total} ${noun} — first ${limit} shown` : `${total} ${noun}`;
+      total > limit
+        ? `${total} ${noun} — first ${limit} shown`
+        : `${total} ${noun}`;
     list.prepend(count);
 
     if (total <= limit) return;
@@ -27,7 +29,10 @@
     rest.className = "desk-more-items";
     det.append(sum, rest);
     list.appendChild(det);
-    while (list.children[limit + 1] && !list.children[limit + 1].matches(".desk-more")) {
+    while (
+      list.children[limit + 1] &&
+      !list.children[limit + 1].matches(".desk-more")
+    ) {
       rest.appendChild(list.children[limit + 1]);
     }
   };

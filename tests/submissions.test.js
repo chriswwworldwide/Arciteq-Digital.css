@@ -89,7 +89,8 @@ describe("spam and abuse guards", () => {
     expect(spam).toEqual({ error: "Submission rejected", reason: "honeypot" });
 
     const big = {};
-    for (let i = 0; i < 24; i += 1) big[`f_${i}`] = "sled push row ski erg ".repeat(25);
+    for (let i = 0; i < 24; i += 1)
+      big[`f_${i}`] = "sled push row ski erg ".repeat(25);
     expect(JSON.stringify(big).length).toBeGreaterThan(SUBMISSION_MAX_BYTES);
     expect(
       validateSubmission(tenant, { kind: "race_splits", payload: big }),

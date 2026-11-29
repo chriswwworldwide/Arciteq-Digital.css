@@ -208,11 +208,9 @@ export function createShopRouter(deps) {
         ? req.body.adjust
         : null;
       if (!productId || (!Number.isInteger(stock) && adjust === null)) {
-        return res
-          .status(400)
-          .json({
-            error: "Provide product_id plus stock (absolute) or adjust",
-          });
+        return res.status(400).json({
+          error: "Provide product_id plus stock (absolute) or adjust",
+        });
       }
       await ensureCommerceTables();
       if (Number.isInteger(stock)) {

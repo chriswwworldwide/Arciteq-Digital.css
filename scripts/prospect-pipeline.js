@@ -160,19 +160,33 @@ function prepare() {
   let brightRecords;
   try {
     brightRecords = JSON.parse(fs.readFileSync(records, "utf8"));
-  } catch { brightRecords = []; }
+  } catch {
+    brightRecords = [];
+  }
   const igFallbackHandles = new Set();
   for (const handle of finalists) {
-    const ownerPosts = (Array.isArray(brightRecords) ? brightRecords : []).filter((r) => {
-      const owner = (r.user_posted || r.account || "").toString().toLowerCase()
-        || (r.profile_url || "").split("instagram.com/")[1]?.split("/")[0]?.toLowerCase() || "";
+    const ownerPosts = (
+      Array.isArray(brightRecords) ? brightRecords : []
+    ).filter((r) => {
+      const owner =
+        (r.user_posted || r.account || "").toString().toLowerCase() ||
+        (r.profile_url || "")
+          .split("instagram.com/")[1]
+          ?.split("/")[0]
+          ?.toLowerCase() ||
+        "";
       return owner === handle;
     });
-    const carousels = ownerPosts.filter((r) => (r.post_content || []).length > 1);
-    if (ownerPosts.length < posts * 0.25 || (ownerPosts.length > 0 && carousels.length === 0)) {
+    const carousels = ownerPosts.filter(
+      (r) => (r.post_content || []).length > 1,
+    );
+    if (
+      ownerPosts.length < posts * 0.25 ||
+      (ownerPosts.length > 0 && carousels.length === 0)
+    ) {
       console.log(
         `  IG-FIRST FALLBACK: ${handle} — Bright Data returned ${ownerPosts.length} posts (${carousels.length} carousels). ` +
-        `Falling through to ig-triage.py for full carousel expansion.`
+          `Falling through to ig-triage.py for full carousel expansion.`,
       );
       igFallbackHandles.add(handle);
     }
@@ -193,9 +207,17 @@ function prepare() {
       ]);
       writeJson(path.join(prospectDir, "ig-fallback.json"), {
         reason: "bright_data_shallow",
-        bright_data_posts: (Array.isArray(brightRecords) ? brightRecords : []).filter((r) => {
-          const owner = (r.user_posted || r.account || "").toString().toLowerCase()
-            || (r.profile_url || "").split("instagram.com/")[1]?.split("/")[0]?.toLowerCase() || "";
+        bright_data_posts: (Array.isArray(brightRecords)
+          ? brightRecords
+          : []
+        ).filter((r) => {
+          const owner =
+            (r.user_posted || r.account || "").toString().toLowerCase() ||
+            (r.profile_url || "")
+              .split("instagram.com/")[1]
+              ?.split("/")[0]
+              ?.toLowerCase() ||
+            "";
           return owner === handle;
         }).length,
         requested_posts: posts,
@@ -528,7 +550,10 @@ function resume(runId) {
     const stockDir = path.join(root, "scripts", "reskin", "stock");
     const stockFor = (slot) => {
       const base = path.basename(slot, ".jpg");
-      for (const name of [`${base}.jpg`, `stock-${base.replace(/^station-/, "")}.jpg`]) {
+      for (const name of [
+        `${base}.jpg`,
+        `stock-${base.replace(/^station-/, "")}.jpg`,
+      ]) {
         const p = path.join(stockDir, name);
         if (fs.existsSync(p)) return p;
       }
@@ -539,13 +564,17 @@ function resume(runId) {
       if (approvedSlotNames.has(slot)) continue;
       const stock = stockFor(slot);
       if (stock) {
-        console.log(`  STOCK FALLBACK: ${handle} — ${path.basename(slot)} filled from stock (no IG image found after deeper pull)`);
+        console.log(
+          `  STOCK FALLBACK: ${handle} — ${path.basename(slot)} filled from stock (no IG image found after deeper pull)`,
+        );
         slotEntries.push([slot, path.relative(sourceDir, stock)]);
         autoFilled.push(path.basename(slot));
       }
     }
     const missingSlots = requiredImageSlots.filter(
-      (slot) => !approvedSlotNames.has(slot) && !autoFilled.includes(path.basename(slot)),
+      (slot) =>
+        !approvedSlotNames.has(slot) &&
+        !autoFilled.includes(path.basename(slot)),
     );
     const unknownSlots = slotEntries
       .map(([slot]) => slot)

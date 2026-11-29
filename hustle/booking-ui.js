@@ -641,8 +641,7 @@ function joinGroup(record) {
       joinedClasses.has(record.id) ||
       isAway(record.date, schedule)
     ) {
-      $("#class-error").textContent =
-        "This class is no longer available.";
+      $("#class-error").textContent = "This class is no longer available.";
       return;
     }
     record.attendees += 1;

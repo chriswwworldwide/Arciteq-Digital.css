@@ -78,7 +78,9 @@
   function waLink(card) {
     const fmt = FORMATS[card.format] || card.format;
     const msg = `Halo Graham! I saw ${card.name}'s card on Find a Partner — ${fmt}${card.event ? ` for ${card.event}` : ""}. Can you intro us?`;
-    return WA && !previewMode ? `https://wa.me/${WA}?text=${encodeURIComponent(msg)}` : "/elationfitness/#ask";
+    return WA && !previewMode
+      ? `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`
+      : "/elationfitness/#ask";
   }
 
   function renderBoard(items) {
@@ -94,7 +96,9 @@
       box.innerHTML = "";
       return;
     }
-    intro.textContent = previewMode ? `${live.length} walkthrough race-mate cards — post yours to start the board.` : `${live.length} athlete${live.length === 1 ? "" : "s"} looking right now. First name, pace, what they're after — that's all anyone sees.`;
+    intro.textContent = previewMode
+      ? `${live.length} walkthrough race-mate cards — post yours to start the board.`
+      : `${live.length} athlete${live.length === 1 ? "" : "s"} looking right now. First name, pace, what they're after — that's all anyone sees.`;
     const byEvent = new Map();
     for (const c of live) {
       const k = c.event || "Any race";
@@ -130,7 +134,10 @@
   }
 
   async function loadBoard() {
-    if (previewMode && previewCards) { renderBoard(previewCards); return; }
+    if (previewMode && previewCards) {
+      renderBoard(previewCards);
+      return;
+    }
     try {
       const res = await fetch("/elationfitness/data/matchboard.json", {
         cache: "no-store",
@@ -169,10 +176,22 @@
     };
     if (previewMode) {
       if (payload.consent === "yes") {
-        previewCards = [...(previewCards || []), { name: payload.name, event: payload.event, format: payload.format, pace: String(data.get("total") || "Target to discuss"), note: payload.note, posted: "Just now", until: payload.until }];
+        previewCards = [
+          ...(previewCards || []),
+          {
+            name: payload.name,
+            event: payload.event,
+            format: payload.format,
+            pace: String(data.get("total") || "Target to discuss"),
+            note: payload.note,
+            posted: "Just now",
+            until: payload.until,
+          },
+        ];
         renderBoard(previewCards);
       }
-      note.textContent = "For demo purposes only — your card stays on this device.";
+      note.textContent =
+        "For demo purposes only — your card stays on this device.";
       return;
     }
     note.textContent = "Sending your card to Graham's desk…";
@@ -209,7 +228,9 @@
 
   function waTravel(card) {
     const msg = `Halo Graham! I saw ${card.name}'s trip on the travel board — ${card.race}${card.hotel ? `, staying around ${card.hotel}` : ""}. Can you intro us?`;
-    return WA && !previewMode ? `https://wa.me/${WA}?text=${encodeURIComponent(msg)}` : "/elationfitness/#ask";
+    return WA && !previewMode
+      ? `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`
+      : "/elationfitness/#ask";
   }
 
   function renderTravel(items) {
@@ -226,7 +247,9 @@
       box.innerHTML = "";
       return;
     }
-    intro.textContent = previewMode ? `${live.length} walkthrough travel plans — post yours to start the convoy.` : `${live.length} trip${live.length === 1 ? "" : "s"} on the board. Name, race, rough plans — that's all anyone sees.`;
+    intro.textContent = previewMode
+      ? `${live.length} walkthrough travel plans — post yours to start the convoy.`
+      : `${live.length} trip${live.length === 1 ? "" : "s"} on the board. Name, race, rough plans — that's all anyone sees.`;
     const byRace = new Map();
     for (const c of live) {
       const k = c.race || "Any race";
@@ -262,7 +285,10 @@
   }
 
   async function loadTravel() {
-    if (previewMode && previewTrips) { renderTravel(previewTrips); return; }
+    if (previewMode && previewTrips) {
+      renderTravel(previewTrips);
+      return;
+    }
     try {
       const res = await fetch("/elationfitness/data/travelboard.json", {
         cache: "no-store",
@@ -332,10 +358,23 @@
       };
       if (previewMode) {
         if (payload.consent === "yes") {
-          previewTrips = [...(previewTrips || []), { name: payload.name, race: payload.race, mode: payload.mode, dates: payload.dates, hotel: payload.hotel, note: payload.note, until: payload.until, posted: "Just now" }];
+          previewTrips = [
+            ...(previewTrips || []),
+            {
+              name: payload.name,
+              race: payload.race,
+              mode: payload.mode,
+              dates: payload.dates,
+              hotel: payload.hotel,
+              note: payload.note,
+              until: payload.until,
+              posted: "Just now",
+            },
+          ];
           renderTravel(previewTrips);
         }
-        travelNote.textContent = "For demo purposes only — your trip stays on this device.";
+        travelNote.textContent =
+          "For demo purposes only — your trip stays on this device.";
         return;
       }
       travelNote.textContent = "Sending your trip to Graham's desk…";

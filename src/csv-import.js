@@ -20,8 +20,12 @@ export const MAX_IMPORT_ROWS = 3000;
 export function parseCsv(text) {
   const src = String(text || "").replace(/^\uFEFF/, "");
   const firstLines = src.split(/\r?\n/).slice(0, 15).join("\n");
-  const count = (ch) => (firstLines.match(new RegExp(`\\${ch}`, "g")) || []).length;
-  const delim = [",", ";", "\t"].reduce((best, ch) => (count(ch) > count(best) ? ch : best), ",");
+  const count = (ch) =>
+    (firstLines.match(new RegExp(`\\${ch}`, "g")) || []).length;
+  const delim = [",", ";", "\t"].reduce(
+    (best, ch) => (count(ch) > count(best) ? ch : best),
+    ",",
+  );
 
   const rows = [];
   let row = [];
@@ -63,18 +67,45 @@ export function parseCsv(text) {
 }
 
 const MONTHS = {
-  jan: 1, january: 1, januari: 1,
-  feb: 2, february: 2, februari: 2, peb: 2,
-  mar: 3, march: 3, maret: 3,
-  apr: 4, april: 4,
-  may: 5, mei: 5,
-  jun: 6, june: 6, juni: 6,
-  jul: 7, july: 7, juli: 7,
-  aug: 8, august: 8, agu: 8, agt: 8, agustus: 8,
-  sep: 9, sept: 9, september: 9,
-  oct: 10, october: 10, okt: 10, oktober: 10,
-  nov: 11, november: 11, nop: 11,
-  dec: 12, december: 12, des: 12, desember: 12,
+  jan: 1,
+  january: 1,
+  januari: 1,
+  feb: 2,
+  february: 2,
+  februari: 2,
+  peb: 2,
+  mar: 3,
+  march: 3,
+  maret: 3,
+  apr: 4,
+  april: 4,
+  may: 5,
+  mei: 5,
+  jun: 6,
+  june: 6,
+  juni: 6,
+  jul: 7,
+  july: 7,
+  juli: 7,
+  aug: 8,
+  august: 8,
+  agu: 8,
+  agt: 8,
+  agustus: 8,
+  sep: 9,
+  sept: 9,
+  september: 9,
+  oct: 10,
+  october: 10,
+  okt: 10,
+  oktober: 10,
+  nov: 11,
+  november: 11,
+  nop: 11,
+  dec: 12,
+  december: 12,
+  des: 12,
+  desember: 12,
 };
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -90,7 +121,10 @@ function validDate(y, m, d) {
 // "mdy". Day/month-only dates (BCA) take their year from `inferYear(m, d)`.
 export function parseDate(raw, { order = "dmy", inferYear } = {}) {
   // A leading apostrophe is Excel's "keep as text" marker (KlikBCA uses it).
-  const s = String(raw || "").trim().replace(/^'/, "").toLowerCase();
+  const s = String(raw || "")
+    .trim()
+    .replace(/^'/, "")
+    .toLowerCase();
   if (!s || s === "pend") return null;
   let m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
   if (m) return validDate(+m[1], +m[2], +m[3]);
@@ -124,7 +158,9 @@ export function parseDate(raw, { order = "dmy", inferYear } = {}) {
 // null. Handles £/Rp/IDR/GBP, "1,234.56", "1.234.567,00", "(12.00)",
 // trailing/leading minus, and CR/DB / credit/debit markers.
 export function parseAmount(raw) {
-  let s = String(raw || "").trim().replace(/^'/, "");
+  let s = String(raw || "")
+    .trim()
+    .replace(/^'/, "");
   if (!s) return null;
   let sign = 1;
   const flow = s.match(/\b(cr|db|dr|credit|debit|kredit|debet)\.?$/i);
@@ -166,7 +202,8 @@ export function parseAmount(raw) {
 
 const HEADER_RULES = {
   date: /^(date|tanggal|tgl|transaction date|posted|posting date|value date|created|charge date|payment date|paid at)\b|date$/,
-  description: /desc|keterangan|details?|narrative|memo|payee|particulars|counterparty|customer|member|name|reference|transaction$/,
+  description:
+    /desc|keterangan|details?|narrative|memo|payee|particulars|counterparty|customer|member|name|reference|transaction$/,
   credit: /money in|paid in|^in$|credit|kredit|deposit|receipts?/,
   debit: /money out|paid out|^out$|debit|debet|withdraw|payments? out|spent/,
   amount: /amount|jumlah|value|nominal|mutasi|total|net|gross/,
@@ -175,22 +212,36 @@ const HEADER_RULES = {
 // Picks column indexes from a header row (+ a few data rows to spot a
 // CR/DB flow column, which BCA often leaves without a header).
 export function guessMapping(header, sampleRows = []) {
-  const h = header.map((c) => String(c || "").toLowerCase().trim());
+  const h = header.map((c) =>
+    String(c || "")
+      .toLowerCase()
+      .trim(),
+  );
   const pick = (rule, avoid = []) =>
     h.findIndex((c, i) => c && !avoid.includes(i) && rule.test(c));
   const date = pick(HEADER_RULES.date);
   const credit = pick(HEADER_RULES.credit, [date]);
   const debit = pick(HEADER_RULES.debit, [date, credit]);
   const used = [date, credit, debit].filter((i) => i >= 0);
-  const amount = credit >= 0 && debit >= 0 ? -1 : pick(HEADER_RULES.amount, used);
+  const amount =
+    credit >= 0 && debit >= 0 ? -1 : pick(HEADER_RULES.amount, used);
   const description = pick(HEADER_RULES.description, [...used, amount]);
 
   const width = Math.max(h.length, ...sampleRows.map((r) => r.length));
   let flow = -1;
   for (let i = 0; i < width; i += 1) {
     if ([date, credit, debit, amount, description].includes(i)) continue;
-    const vals = sampleRows.map((r) => String(r[i] || "").trim().toUpperCase()).filter(Boolean);
-    if (vals.length && vals.every((v) => ["CR", "DB", "DR", "D", "C"].includes(v))) {
+    const vals = sampleRows
+      .map((r) =>
+        String(r[i] || "")
+          .trim()
+          .toUpperCase(),
+      )
+      .filter(Boolean);
+    if (
+      vals.length &&
+      vals.every((v) => ["CR", "DB", "DR", "D", "C"].includes(v))
+    ) {
       flow = i;
       break;
     }
@@ -198,7 +249,8 @@ export function guessMapping(header, sampleRows = []) {
   return { date, description, amount, credit, debit, flow };
 }
 
-const isUsable = (m) => m.date >= 0 && (m.amount >= 0 || m.credit >= 0 || m.debit >= 0);
+const isUsable = (m) =>
+  m.date >= 0 && (m.amount >= 0 || m.credit >= 0 || m.debit >= 0);
 
 // Finds the header row (BCA puts account details above it).
 export function findHeader(rows) {
@@ -211,10 +263,13 @@ export function findHeader(rows) {
 
 // Statement period from preamble lines, e.g. "Period : 01/09/2026 - 30/09/2026".
 export function findPeriod(rows, headerIndex) {
-  const text = rows.slice(0, Math.max(0, headerIndex)).map((r) => r.join(" ")).join(" ");
-  const dates = [...text.matchAll(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g)].map((m) =>
-    validDate(+m[3], +m[2], +m[1]),
-  ).filter(Boolean);
+  const text = rows
+    .slice(0, Math.max(0, headerIndex))
+    .map((r) => r.join(" "))
+    .join(" ");
+  const dates = [...text.matchAll(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g)]
+    .map((m) => validDate(+m[3], +m[2], +m[1]))
+    .filter(Boolean);
   if (!dates.length) return null;
   dates.sort();
   return { start: dates[0], end: dates.at(-1) };
@@ -223,29 +278,54 @@ export function findPeriod(rows, headerIndex) {
 const RULES = [
   [/stripe/i, "income", "site_payout"],
   [/sponsor/i, "income", "sponsorship"],
-  [/\b(pt|personal train|coaching|1:1|1-1|private session)/i, "income", "coaching"],
+  [
+    /\b(pt|personal train|coaching|1:1|1-1|private session)/i,
+    "income",
+    "coaching",
+  ],
   [/drop.?in|class pass|day pass|casual/i, "income", "class_pass"],
   [/merch|t-?shirt|hoodie|kaos/i, "income", "merch"],
   [/event|race trip|camp|workshop|simulation/i, "income", "event"],
   [/sewa|rent|studio hire|venue|lease|landlord/i, "expense", "venue"],
   [/hyrox|race entry|registration/i, "expense", "race_fees"],
-  [/tokopedia|shopee|lazada|amazon|decathlon|rogue|concept2|equipment|alat/i, "expense", "equipment"],
-  [/grab|gojek|uber|trainline|lner|rail|airasia|garuda|lion air|citilink|easyjet|ryanair|hotel|agoda|booking\.com|airbnb|parking|fuel|bensin|pertamina|shell/i, "expense", "travel"],
-  [/meta|facebook|instagram|google ads|tiktok ads|ads\b|iklan/i, "expense", "marketing"],
-  [/truecoach|trainheroic|canva|google workspace|g suite|apple\.com|microsoft|dropbox|zoom|software|subscription|glofox|teamup|mindbody|gocardless fee/i, "expense", "software"],
+  [
+    /tokopedia|shopee|lazada|amazon|decathlon|rogue|concept2|equipment|alat/i,
+    "expense",
+    "equipment",
+  ],
+  [
+    /grab|gojek|uber|trainline|lner|rail|airasia|garuda|lion air|citilink|easyjet|ryanair|hotel|agoda|booking\.com|airbnb|parking|fuel|bensin|pertamina|shell/i,
+    "expense",
+    "travel",
+  ],
+  [
+    /meta|facebook|instagram|google ads|tiktok ads|ads\b|iklan/i,
+    "expense",
+    "marketing",
+  ],
+  [
+    /truecoach|trainheroic|canva|google workspace|g suite|apple\.com|microsoft|dropbox|zoom|software|subscription|glofox|teamup|mindbody|gocardless fee/i,
+    "expense",
+    "software",
+  ],
   [/salary|wages|gaji|honor|coach fee|assistant/i, "expense", "staff"],
 ];
 
 // Suggests a category for an imported row. "site_payout" means a Stripe
 // payout — those are website sales already counted from orders.
 export function categorise(description, direction) {
-  const hit = RULES.find(([re, dir]) => dir === direction && re.test(String(description || "")));
+  const hit = RULES.find(
+    ([re, dir]) => dir === direction && re.test(String(description || "")),
+  );
   if (hit) return hit[2];
   return direction === "income" ? "membership" : "other_expense";
 }
 
 export function normaliseDescription(s) {
-  return String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
+  return String(s || "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 // Stable fingerprint so re-importing an overlapping statement never
@@ -254,7 +334,14 @@ export function importFingerprint(tenantId, row, occurrence) {
   return crypto
     .createHash("sha256")
     .update(
-      [tenantId, row.date, row.direction, row.amount_minor, normaliseDescription(row.description), occurrence].join("|"),
+      [
+        tenantId,
+        row.date,
+        row.direction,
+        row.amount_minor,
+        normaliseDescription(row.description),
+        occurrence,
+      ].join("|"),
     )
     .digest("hex");
 }
@@ -273,7 +360,9 @@ export function buildImportRows(text, { mapping: forced, order, today } = {}) {
   const mapping = forced || found.mapping;
   const data = rows.slice(headerIndex + 1);
   if (data.length > MAX_IMPORT_ROWS) {
-    return { error: `That file has ${data.length} rows — import up to ${MAX_IMPORT_ROWS} at a time.` };
+    return {
+      error: `That file has ${data.length} rows — import up to ${MAX_IMPORT_ROWS} at a time.`,
+    };
   }
 
   const nowIso = today || new Date().toISOString().slice(0, 10);
@@ -303,13 +392,23 @@ export function buildImportRows(text, { mapping: forced, order, today } = {}) {
     const rawDate = String(r[mapping.date] || "").trim();
     const date = parseDate(rawDate, { order: dateOrder, inferYear });
     if (!date) {
-      skipped.push({ line, reason: /^pend$/i.test(rawDate) ? "pending (not cleared yet)" : "no date" });
+      skipped.push({
+        line,
+        reason: /^pend$/i.test(rawDate)
+          ? "pending (not cleared yet)"
+          : "no date",
+      });
       return;
     }
     let amt = null;
     if (mapping.amount >= 0) {
       amt = parseAmount(r[mapping.amount]);
-      const flowCell = mapping.flow >= 0 ? String(r[mapping.flow] || "").trim().toUpperCase() : "";
+      const flowCell =
+        mapping.flow >= 0
+          ? String(r[mapping.flow] || "")
+              .trim()
+              .toUpperCase()
+          : "";
       if (amt && ["DB", "DR", "D"].includes(flowCell)) amt.sign = -1;
       if (amt && ["CR", "C"].includes(flowCell)) amt.sign = 1;
     } else {
@@ -323,9 +422,13 @@ export function buildImportRows(text, { mapping: forced, order, today } = {}) {
       return;
     }
     const direction = amt.sign < 0 ? "expense" : "income";
-    const description = mapping.description >= 0
-      ? String(r[mapping.description] || "").replace(/\s+/g, " ").trim().slice(0, 300)
-      : "";
+    const description =
+      mapping.description >= 0
+        ? String(r[mapping.description] || "")
+            .replace(/\s+/g, " ")
+            .trim()
+            .slice(0, 300)
+        : "";
     const row = {
       line,
       date,
@@ -334,12 +437,24 @@ export function buildImportRows(text, { mapping: forced, order, today } = {}) {
       amount_minor: Math.abs(amt.minor),
       category: categorise(description, direction),
     };
-    const key = [row.date, row.direction, row.amount_minor, normaliseDescription(row.description)].join("|");
+    const key = [
+      row.date,
+      row.direction,
+      row.amount_minor,
+      normaliseDescription(row.description),
+    ].join("|");
     const occurrence = (seen.get(key) || 0) + 1;
     seen.set(key, occurrence);
     row.occurrence = occurrence;
     out.push(row);
   });
 
-  return { headers: header, mapping, order: dateOrder, period, rows: out, skipped };
+  return {
+    headers: header,
+    mapping,
+    order: dateOrder,
+    period,
+    rows: out,
+    skipped,
+  };
 }

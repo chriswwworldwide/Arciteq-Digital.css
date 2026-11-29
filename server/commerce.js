@@ -149,7 +149,8 @@ export async function releaseReservation(tenantId, orderId, reason) {
   );
   for (const row of r?.rows || []) {
     const held = Number(row.held) || 0;
-    if (held > 0) await moveStock(tenantId, row.product_id, held, reason, orderId);
+    if (held > 0)
+      await moveStock(tenantId, row.product_id, held, reason, orderId);
   }
 }
 
@@ -217,7 +218,8 @@ export async function ensureAccountToken(tenantId, email) {
     [tenantId, email],
   );
   const token =
-    existing?.rows?.[0]?.account_token || crypto.randomBytes(24).toString("hex");
+    existing?.rows?.[0]?.account_token ||
+    crypto.randomBytes(24).toString("hex");
   await dbQuery(
     "UPDATE customers SET account_token = $1, updated_at = now() WHERE tenant_id = $2 AND email = $3",
     [token, tenantId, email],

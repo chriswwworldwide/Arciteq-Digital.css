@@ -32,12 +32,12 @@ Traffic is ~83% direct/typed — mostly Dina's Instagram, not Google.
 
 ## The Dina silo (built 24 Nov, all live)
 
-| Page | Targets |
-|---|---|
-| `/roxjaya/dina-bawden/` | "Dina Bawden" / "Dina Rosdiana" name searches; Person schema (both names + "Dina Ida Rosdiana"); credentials, results, photo montage |
-| `/roxjaya/dina-jrf-2026/` | JRF 2026 viral story, press collage, honest debate framing |
-| `/roxjaya/personal-trainer-wanita-jakarta/` | "PT wanita Jakarta" searches; FAQ schema |
-| `/roxjaya/olahraga-saat-hamil/` | "olahraga saat hamil" searches; doctor-first, human-edited |
+| Page                                        | Targets                                                                                                                              |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `/roxjaya/dina-bawden/`                     | "Dina Bawden" / "Dina Rosdiana" name searches; Person schema (both names + "Dina Ida Rosdiana"); credentials, results, photo montage |
+| `/roxjaya/dina-jrf-2026/`                   | JRF 2026 viral story, press collage, honest debate framing                                                                           |
+| `/roxjaya/personal-trainer-wanita-jakarta/` | "PT wanita Jakarta" searches; FAQ schema                                                                                             |
+| `/roxjaya/olahraga-saat-hamil/`             | "olahraga saat hamil" searches; doctor-first, human-edited                                                                           |
 
 Wiring: "Meet Dina" nav item on all 27 site pages; homepage #story +
 #pelatih link the silo; hybrid-coaching links both new pages; every

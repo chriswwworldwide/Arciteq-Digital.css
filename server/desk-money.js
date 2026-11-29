@@ -19,7 +19,9 @@ export const escapeHtml = (v) =>
   String(v).replace(
     /[&<>"']/g,
     (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
   );
 
 export function renderDeskMoney(tenant) {
@@ -27,9 +29,13 @@ export function renderDeskMoney(tenant) {
   const profile = accountingProfile(tenant);
   let masthead = "";
   try {
-    const coach = fs.readFileSync(path.join(ROOT_DIR, site, "coach.html"), "utf8");
-    masthead = (coach.match(/<header class="masthead[\s\S]*?<\/header>/) || [""])[0]
-      .replace(/Coach(?:&#39;|')s desk/g, "Money");
+    const coach = fs.readFileSync(
+      path.join(ROOT_DIR, site, "coach.html"),
+      "utf8",
+    );
+    masthead = (coach.match(/<header class="masthead[\s\S]*?<\/header>/) || [
+      "",
+    ])[0].replace(/Coach(?:&#39;|')s desk/g, "Money");
   } catch {
     masthead = "";
   }
@@ -53,5 +59,7 @@ export function renderDeskMoney(tenant) {
     .replaceAll("__BRAND__", escapeHtml(brand))
     .replaceAll("__CURSYMBOL__", symbol)
     .replace("__MASTHEAD__", () => masthead)
-    .replace("__CONFIG__", () => JSON.stringify(config).replace(/</g, "\\u003c"));
+    .replace("__CONFIG__", () =>
+      JSON.stringify(config).replace(/</g, "\\u003c"),
+    );
 }

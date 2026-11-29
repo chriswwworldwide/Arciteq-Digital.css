@@ -4,16 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>
-      HYROX race-time predictor — commit your number | Station 9
-    </title>
+    <title>HYROX race-time predictor — commit your number | Station 9</title>
     <style>
-      .guide-hero-photo img { max-height: 560px; }
-      .wrap.guide { grid-template-columns: minmax(0, 1fr); }
-      .wrap.guide .article { max-width: none; }
-      .wrap.guide .article p { max-width: 72ch; }
-      .wrap.guide .calc-form { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-      .wrap.guide .dossier { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+      .guide-hero-photo img {
+        max-height: 560px;
+      }
+      .wrap.guide {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .wrap.guide .article {
+        max-width: none;
+      }
+      .wrap.guide .article p {
+        max-width: 72ch;
+      }
+      .wrap.guide .calc-form {
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      }
+      .wrap.guide .dossier {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+      }
     </style>
     <meta
       name="description"
@@ -21,7 +34,22 @@
     />
     <link rel="stylesheet" href="/station9/styles.css?v=1792661956154" />
     <link rel="stylesheet" href="/station9/guide.css?v=1792661956154" />
-  <style id="booking-navigation-style">@media(min-width:901px){[data-booking-navigation]{display:flex!important;flex-wrap:wrap;justify-content:center;gap:0 3px}[data-booking-navigation]>li>a,[data-booking-navigation]>li>button{padding:8px 9px;font-size:13px}}</style></head>
+    <style id="booking-navigation-style">
+      @media (min-width: 901px) {
+        [data-booking-navigation] {
+          display: flex !important;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 0 3px;
+        }
+        [data-booking-navigation] > li > a,
+        [data-booking-navigation] > li > button {
+          padding: 8px 9px;
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
   <body>
     <header class="masthead wrap">
       <a href="/station9/" style="color: inherit; text-decoration: none">
@@ -47,14 +75,37 @@
         <button class="nav-toggle" aria-expanded="false" aria-controls="menu">
           Menu
         </button>
-        <style>@media(min-width:901px){.menu{grid-template-columns:repeat(7,max-content)}.menu>li>a,.menu>li>button{padding:8px 11px;font-size:13.5px}}</style>        <ul class="menu" id="menu" data-booking-navigation><li><a href="/station9/planner.html" style="color:var(--pink,#b69aff);font-weight:800">Book a slot</a></li>
+        <style>
+          @media (min-width: 901px) {
+            .menu {
+              grid-template-columns: repeat(7, max-content);
+            }
+            .menu > li > a,
+            .menu > li > button {
+              padding: 8px 11px;
+              font-size: 13.5px;
+            }
+          }
+        </style>
+        <ul class="menu" id="menu" data-booking-navigation>
+          <li>
+            <a
+              href="/station9/planner.html"
+              style="color: var(--pink, #b69aff); font-weight: 800"
+              >Book a slot</a
+            >
+          </li>
           <li><a href="/station9/">Home</a></li>
           <li>
-            <button aria-expanded="false" aria-haspopup="true">The Platform <span class="caret"></span></button>
+            <button aria-expanded="false" aria-haspopup="true">
+              The Platform <span class="caret"></span>
+            </button>
             <ul class="sub">
               <li><a href="/station9/predictor.html">Race predictor</a></li>
               <li><a href="/station9/splits.html">Split analyser</a></li>
-              <li><a href="/station9/find-a-partner.html">Race-mate board</a></li>
+              <li>
+                <a href="/station9/find-a-partner.html">Race-mate board</a>
+              </li>
               <li><a href="/station9/results.html">Results board</a></li>
               <li><a href="/station9/stations-prep.html">Stations prep</a></li>
               <li><a href="/station9/events.html">Race calendar</a></li>
@@ -78,13 +129,14 @@
           <p class="eyebrow">Put your number on the line</p>
           <h2>You say your time. We say the truth.</h2>
           <p class="lead">
-            Commit your predicted finish for your next race — then we&rsquo;ll tell
-            you what you&rsquo;ll actually run there and at your next three. Fill in
-            the full dossier for a scarier answer. Hair colour is mandatory.
-            (It isn&rsquo;t. But tell us anyway.)
+            Commit your predicted finish for your next race — then we&rsquo;ll
+            tell you what you&rsquo;ll actually run there and at your next
+            three. Fill in the full dossier for a scarier answer. Hair colour is
+            mandatory. (It isn&rsquo;t. But tell us anyway.)
           </p>
           <p class="byline">
-            By Station 9 — HYROX Pro athlete, coach, part-time metronome.</p>
+            By Station 9 — HYROX Pro athlete, coach, part-time metronome.
+          </p>
         </div>
         <figure class="guide-hero-photo">
           <img
@@ -136,7 +188,9 @@
                 <option value="">Pick one…</option>
                 <option value="5k">5K time</option>
                 <option value="10k">10K time</option>
-                <option value="none">No recent race — guess from fitness</option>
+                <option value="none">
+                  No recent race — guess from fitness
+                </option>
               </select>
             </label>
             <label id="bench-time-row">
@@ -163,7 +217,9 @@
               <select name="stations" required>
                 <option value="">Pick one…</option>
                 <option value="weak">The stations scare me</option>
-                <option value="balanced">I&rsquo;m balanced — no heroics, no disasters</option>
+                <option value="balanced">
+                  I&rsquo;m balanced — no heroics, no disasters
+                </option>
                 <option value="strong">Stations are my strength</option>
               </select>
             </label>
@@ -172,7 +228,13 @@
               <legend>The full dossier — optional, but scarier</legend>
               <label>
                 <span>Age</span>
-                <input type="number" name="age" min="16" max="90" placeholder="Years" />
+                <input
+                  type="number"
+                  name="age"
+                  min="16"
+                  max="90"
+                  placeholder="Years"
+                />
               </label>
               <label>
                 <span>Male or female</span>
@@ -184,32 +246,72 @@
               </label>
               <label>
                 <span>Height (cm)</span>
-                <input type="number" name="height" min="120" max="230" placeholder="e.g. 168" />
+                <input
+                  type="number"
+                  name="height"
+                  min="120"
+                  max="230"
+                  placeholder="e.g. 168"
+                />
               </label>
               <label>
                 <span>Weight now (kg)</span>
-                <input type="number" name="weight" min="35" max="200" step="0.1" placeholder="e.g. 62" />
+                <input
+                  type="number"
+                  name="weight"
+                  min="35"
+                  max="200"
+                  step="0.1"
+                  placeholder="e.g. 62"
+                />
               </label>
               <label>
                 <span>Weight a year ago (kg)</span>
-                <input type="number" name="weight_ago" min="35" max="200" step="0.1" placeholder="The trajectory matters more than the number" />
+                <input
+                  type="number"
+                  name="weight_ago"
+                  min="35"
+                  max="200"
+                  step="0.1"
+                  placeholder="The trajectory matters more than the number"
+                />
               </label>
               <label>
                 <span>VO2 max (if you know it)</span>
-                <input type="number" name="vo2" min="20" max="80" placeholder="ml/kg/min" />
+                <input
+                  type="number"
+                  name="vo2"
+                  min="20"
+                  max="80"
+                  placeholder="ml/kg/min"
+                />
               </label>
               <p class="form-note">
-                No lab? Estimate it: Cooper 12-minute run test, your watch&rsquo;s
-                VO2 number, or resting HR — 15.3 × (max HR ÷ resting HR) is a
-                decent shortcut. Or skip it entirely.
+                No lab? Estimate it: Cooper 12-minute run test, your
+                watch&rsquo;s VO2 number, or resting HR — 15.3 × (max HR ÷
+                resting HR) is a decent shortcut. Or skip it entirely.
               </p>
               <label>
                 <span>Wrist circumference (cm)</span>
-                <input type="number" name="wrist" min="10" max="30" step="0.1" placeholder="Frame size — for the sled&rsquo;s benefit" />
+                <input
+                  type="number"
+                  name="wrist"
+                  min="10"
+                  max="30"
+                  step="0.1"
+                  placeholder="Frame size — for the sled&rsquo;s benefit"
+                />
               </label>
               <label>
                 <span>Calf circumference (cm)</span>
-                <input type="number" name="calf" min="25" max="60" step="0.1" placeholder="Wall ball country" />
+                <input
+                  type="number"
+                  name="calf"
+                  min="25"
+                  max="60"
+                  step="0.1"
+                  placeholder="Wall ball country"
+                />
               </label>
               <label>
                 <span>Relationship status</span>
@@ -276,8 +378,8 @@
               anyway, for science.
             </li>
             <li>
-              Your email only ever reaches Station 9&rsquo;s desk. No lists, no spam —
-              a split card and maybe a hello.
+              Your email only ever reaches Station 9&rsquo;s desk. No lists, no
+              spam — a split card and maybe a hello.
             </li>
           </ul>
           <p>
@@ -297,7 +399,9 @@
           A prediction is a vibe. A coached plan is a number built from your
           real splits — and re-checked after every race.
         </p>
-        <a class="btn btn-light" href="/station9/coaching.html">Coach with Station 9</a>
+        <a class="btn btn-light" href="/station9/coaching.html"
+          >Coach with Station 9</a
+        >
         <a class="btn btn-primary" href="/station9/#ask">Ask Station 9</a>
       </div>
     </section>
@@ -306,7 +410,27 @@
       <div class="wrap">
         <div>© <span id="year"></span> Station 9</div>
       </div>
-      <p class="site-credit" style="text-align:center;margin:2rem 0 0"><a href="/" rel="noopener" style="display:inline-flex;align-items:center;gap:.45em;padding:.45em .9em;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none">Built with <b style="color:#ff3b3b;font-weight:700">Station 9</b></a></p>
+      <p class="site-credit" style="text-align: center; margin: 2rem 0 0">
+        <a
+          href="/"
+          rel="noopener"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45em;
+            padding: 0.45em 0.9em;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+          "
+          >Built with
+          <b style="color: #ff3b3b; font-weight: 700">Station 9</b></a
+        >
+      </p>
     </footer>
 
     <script src="/station9/app.js?v=1792661956154" defer></script>

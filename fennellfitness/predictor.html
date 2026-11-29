@@ -44,10 +44,10 @@
           <p class="eyebrow">Put your number on the line</p>
           <h2>You say your time. We say the truth.</h2>
           <p class="lead">
-            Commit your predicted finish for your next race — then we&rsquo;ll tell
-            you what you&rsquo;ll actually run there and at your next three. Fill in
-            the full dossier for a scarier answer. Hair colour is mandatory.
-            (It isn&rsquo;t. But tell us anyway.)
+            Commit your predicted finish for your next race — then we&rsquo;ll
+            tell you what you&rsquo;ll actually run there and at your next
+            three. Fill in the full dossier for a scarier answer. Hair colour is
+            mandatory. (It isn&rsquo;t. But tell us anyway.)
           </p>
           <p class="byline">
             By Dan — HYROX Certified Coach, podium athlete, part-time oracle.
@@ -94,7 +94,9 @@
                 <option value="">Pick one…</option>
                 <option value="5k">5K time</option>
                 <option value="10k">10K time</option>
-                <option value="none">No recent race — guess from fitness</option>
+                <option value="none">
+                  No recent race — guess from fitness
+                </option>
               </select>
             </label>
             <label id="bench-time-row">
@@ -121,7 +123,9 @@
               <select name="stations" required>
                 <option value="">Pick one…</option>
                 <option value="weak">The stations scare me</option>
-                <option value="balanced">I&rsquo;m balanced — no heroics, no disasters</option>
+                <option value="balanced">
+                  I&rsquo;m balanced — no heroics, no disasters
+                </option>
                 <option value="strong">Stations are my strength</option>
               </select>
             </label>
@@ -130,7 +134,13 @@
               <legend>The full dossier — optional, but scarier</legend>
               <label>
                 <span>Age</span>
-                <input type="number" name="age" min="16" max="90" placeholder="Years" />
+                <input
+                  type="number"
+                  name="age"
+                  min="16"
+                  max="90"
+                  placeholder="Years"
+                />
               </label>
               <label>
                 <span>Male or female</span>
@@ -142,32 +152,72 @@
               </label>
               <label>
                 <span>Height (cm)</span>
-                <input type="number" name="height" min="120" max="230" placeholder="e.g. 168" />
+                <input
+                  type="number"
+                  name="height"
+                  min="120"
+                  max="230"
+                  placeholder="e.g. 168"
+                />
               </label>
               <label>
                 <span>Weight now (kg)</span>
-                <input type="number" name="weight" min="35" max="200" step="0.1" placeholder="e.g. 62" />
+                <input
+                  type="number"
+                  name="weight"
+                  min="35"
+                  max="200"
+                  step="0.1"
+                  placeholder="e.g. 62"
+                />
               </label>
               <label>
                 <span>Weight a year ago (kg)</span>
-                <input type="number" name="weight_ago" min="35" max="200" step="0.1" placeholder="The trajectory matters more than the number" />
+                <input
+                  type="number"
+                  name="weight_ago"
+                  min="35"
+                  max="200"
+                  step="0.1"
+                  placeholder="The trajectory matters more than the number"
+                />
               </label>
               <label>
                 <span>VO2 max (if you know it)</span>
-                <input type="number" name="vo2" min="20" max="80" placeholder="ml/kg/min" />
+                <input
+                  type="number"
+                  name="vo2"
+                  min="20"
+                  max="80"
+                  placeholder="ml/kg/min"
+                />
               </label>
               <p class="form-note">
-                No lab? Estimate it: Cooper 12-minute run test, your watch&rsquo;s
-                VO2 number, or resting HR — 15.3 × (max HR ÷ resting HR) is a
-                decent shortcut. Or skip it entirely.
+                No lab? Estimate it: Cooper 12-minute run test, your
+                watch&rsquo;s VO2 number, or resting HR — 15.3 × (max HR ÷
+                resting HR) is a decent shortcut. Or skip it entirely.
               </p>
               <label>
                 <span>Wrist circumference (cm)</span>
-                <input type="number" name="wrist" min="10" max="30" step="0.1" placeholder="Frame size — for the sled&rsquo;s benefit" />
+                <input
+                  type="number"
+                  name="wrist"
+                  min="10"
+                  max="30"
+                  step="0.1"
+                  placeholder="Frame size — for the sled&rsquo;s benefit"
+                />
               </label>
               <label>
                 <span>Calf circumference (cm)</span>
-                <input type="number" name="calf" min="25" max="60" step="0.1" placeholder="Wall ball country" />
+                <input
+                  type="number"
+                  name="calf"
+                  min="25"
+                  max="60"
+                  step="0.1"
+                  placeholder="Wall ball country"
+                />
               </label>
               <label>
                 <span>Relationship status</span>
@@ -252,7 +302,27 @@
       <div class="wrap">
         <div>© <span id="year"></span> Fennell Fitness</div>
       </div>
-          <p class="site-credit" style="text-align:center;margin:2rem 0 0"><a href="/" rel="noopener" style="display:inline-flex;align-items:center;gap:.45em;padding:.45em .9em;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none">Built with <b style="color:#ff3b3b;font-weight:700">Station 9</b></a></p>
+      <p class="site-credit" style="text-align: center; margin: 2rem 0 0">
+        <a
+          href="/"
+          rel="noopener"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45em;
+            padding: 0.45em 0.9em;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+          "
+          >Built with
+          <b style="color: #ff3b3b; font-weight: 700">Station 9</b></a
+        >
+      </p>
     </footer>
 
     <script src="/fennellfitness/app.js?v=1792613358719" defer></script>

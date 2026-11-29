@@ -35,16 +35,14 @@ const VALID_EVENTS = new Set([
 // table, but only high-signal events hit the inbox. PITCH_EMAIL_EVENTS can
 // widen/narrow the set without a code change.
 const EMAIL_EVENTS = new Set(
-  (
-    process.env.PITCH_EMAIL_EVENTS ||
-    "view,revisit,complete,cta_reply"
-  )
+  (process.env.PITCH_EMAIL_EVENTS || "view,revisit,complete,cta_reply")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean),
 );
 const SELF_IPS = (
-  process.env.PITCH_SELF_IPS || "152.233.29.1,152.233.29.2,152.233.29.4,152.233.29.5"
+  process.env.PITCH_SELF_IPS ||
+  "152.233.29.1,152.233.29.2,152.233.29.4,152.233.29.5"
 )
   .split(",")
   .map((s) => s.trim())
@@ -52,7 +50,9 @@ const SELF_IPS = (
 // Entries ending ".*" match the whole prefix — home IPs rotate inside an
 // ISP range, so "195.149.*" stays valid across DHCP churn.
 const isSelfIp = (ip) =>
-  SELF_IPS.some((s) => (s.endsWith(".*") ? ip.startsWith(s.slice(0, -1)) : s === ip));
+  SELF_IPS.some((s) =>
+    s.endsWith(".*") ? ip.startsWith(s.slice(0, -1)) : s === ip,
+  );
 const isSelfVisitor = (ip, ua) =>
   isSelfIp(ip) || /selftest|probe-check/i.test(ua);
 
@@ -131,7 +131,16 @@ async function ensureTable() {
   }
 }
 
-async function logEvent({ slug, event, pct = null, sessionId = null, ua = null, ip = null, secs = null, path = null }) {
+async function logEvent({
+  slug,
+  event,
+  pct = null,
+  sessionId = null,
+  ua = null,
+  ip = null,
+  secs = null,
+  path = null,
+}) {
   const base = [slug, event, pct, sessionId, ua, ip];
   if (wideColumns) {
     try {
@@ -141,7 +150,10 @@ async function logEvent({ slug, event, pct = null, sessionId = null, ua = null, 
       );
       return;
     } catch (err) {
-      if (String(err?.code) === "42703" || /column .* does not exist/i.test(String(err?.message))) {
+      if (
+        String(err?.code) === "42703" ||
+        /column .* does not exist/i.test(String(err?.message))
+      ) {
         wideColumns = false;
       } else {
         return;
@@ -162,18 +174,21 @@ function cleanStr(v, max = 120) {
 }
 
 async function notify({ slug, event, pct, self = false }) {
-  const to = cleanStr(process.env.PITCH_NOTIFY_TO || "chriswworldwide@outlook.com");
+  const to = cleanStr(
+    process.env.PITCH_NOTIFY_TO || "chriswworldwide@outlook.com",
+  );
   if (!to) return;
-  const label = {
-    view: "opened the pitch page",
-    revisit: "came back to the pitch page",
-    play: "started the video",
-    progress: "video progress",
-    complete: "watched to the end",
-    site_visit: "visited your live platform",
-    cta_demo: "tapped Explore your live platform",
-    cta_reply: "tapped reply to Chris",
-  }[event] || event;
+  const label =
+    {
+      view: "opened the pitch page",
+      revisit: "came back to the pitch page",
+      play: "started the video",
+      progress: "video progress",
+      complete: "watched to the end",
+      site_visit: "visited your live platform",
+      cta_demo: "tapped Explore your live platform",
+      cta_reply: "tapped reply to Chris",
+    }[event] || event;
   const body = [
     `Prospect: ${slug}`,
     `Event: ${label}`,
@@ -196,16 +211,17 @@ async function notify({ slug, event, pct, self = false }) {
 async function notifyViaWeb3Forms({ slug, event, pct, self = false }) {
   const key = cleanStr(process.env.PITCH_WEB3FORMS_KEY);
   if (!key) return false;
-  const label = {
-    view: "opened the pitch page",
-    revisit: "came back to the pitch page",
-    play: "started the video",
-    progress: "video progress",
-    complete: "watched to the end",
-    site_visit: "visited your live platform",
-    cta_demo: "tapped Explore your live platform",
-    cta_reply: "tapped reply to Chris",
-  }[event] || event;
+  const label =
+    {
+      view: "opened the pitch page",
+      revisit: "came back to the pitch page",
+      play: "started the video",
+      progress: "video progress",
+      complete: "watched to the end",
+      site_visit: "visited your live platform",
+      cta_demo: "tapped Explore your live platform",
+      cta_reply: "tapped reply to Chris",
+    }[event] || event;
   try {
     const r = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -227,16 +243,17 @@ async function notifyViaWeb3Forms({ slug, event, pct, self = false }) {
 async function notifyViaNtfy({ slug, event, pct, self = false }) {
   const topic = cleanStr(process.env.PITCH_NTFY_TOPIC, 80);
   if (!topic) return false;
-  const label = {
-    view: "opened the pitch page",
-    revisit: "came back to the pitch page",
-    play: "started the video",
-    progress: "video progress",
-    complete: "watched to the end",
-    site_visit: "visited your live platform",
-    cta_demo: "tapped Explore your live platform",
-    cta_reply: "tapped reply to Chris",
-  }[event] || event;
+  const label =
+    {
+      view: "opened the pitch page",
+      revisit: "came back to the pitch page",
+      play: "started the video",
+      progress: "video progress",
+      complete: "watched to the end",
+      site_visit: "visited your live platform",
+      cta_demo: "tapped Explore your live platform",
+      cta_reply: "tapped reply to Chris",
+    }[event] || event;
   try {
     const r = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
       method: "POST",
@@ -259,24 +276,50 @@ export function createPitchRouter({ adminApiKey }) {
   const recentSiteVisits = new Map(); // `${slug}:${ip}` -> last-pinged ms
   const eventLimiter = createRateLimiter({ max: 90, windowMs: 600000 });
   const notifications = new Map();
-  let quotaStart = Date.now(), notificationCount = 0;
-  router.use('/api/pitch-event', (req, res, next) => {
-    if (req.method !== 'POST') return next();
-    if (!eventLimiter.check(req.ip || req.socket.remoteAddress).ok) return res.set('Retry-After', '600').status(429).json({ ok: false });
-    const origin = req.get('origin');
-    if (req.get('sec-fetch-site') === 'cross-site') return res.status(403).json({ ok: false });
-    if (origin) {
-      try {
-        const url = new URL(origin);
-        if (url.origin !== `${req.protocol}://${req.get('host')}` || url.username || url.password) return res.status(403).json({ ok: false });
-      } catch { return res.status(403).json({ ok: false }); }
-    }
-    if (Number(req.get('content-length')) > 4096) return res.status(413).json({ ok: false });
-    return next();
-  }, express.json({ limit: '4kb', inflate: false }), (error, req, res, next) => {
-    if (!error) return next();
-    return res.status(error.status === 413 ? 413 : error.status === 415 ? 415 : 400).json({ ok: false, error: error.status === 413 ? 'Request too large' : error.status === 415 ? 'Unsupported encoding' : 'Invalid JSON' });
-  });
+  let quotaStart = Date.now(),
+    notificationCount = 0;
+  router.use(
+    "/api/pitch-event",
+    (req, res, next) => {
+      if (req.method !== "POST") return next();
+      if (!eventLimiter.check(req.ip || req.socket.remoteAddress).ok)
+        return res.set("Retry-After", "600").status(429).json({ ok: false });
+      const origin = req.get("origin");
+      if (req.get("sec-fetch-site") === "cross-site")
+        return res.status(403).json({ ok: false });
+      if (origin) {
+        try {
+          const url = new URL(origin);
+          if (
+            url.origin !== `${req.protocol}://${req.get("host")}` ||
+            url.username ||
+            url.password
+          )
+            return res.status(403).json({ ok: false });
+        } catch {
+          return res.status(403).json({ ok: false });
+        }
+      }
+      if (Number(req.get("content-length")) > 4096)
+        return res.status(413).json({ ok: false });
+      return next();
+    },
+    express.json({ limit: "4kb", inflate: false }),
+    (error, req, res, next) => {
+      if (!error) return next();
+      return res
+        .status(error.status === 413 ? 413 : error.status === 415 ? 415 : 400)
+        .json({
+          ok: false,
+          error:
+            error.status === 413
+              ? "Request too large"
+              : error.status === 415
+                ? "Unsupported encoding"
+                : "Invalid JSON",
+        });
+    },
+  );
 
   // Alert sends are serialised: bursts (e.g. a prospect clicking through
   // several pages, or a batch test) otherwise hit Resend's per-second limit
@@ -284,10 +327,14 @@ export function createPitchRouter({ adminApiKey }) {
   // sendmail fallback never runs on a failed API call either.
   const alertQueue = [];
   let alertDraining = false;
-  function enqueueAlert(send, key = '') {
+  function enqueueAlert(send, key = "") {
     const now = Date.now();
-    if (now - quotaStart >= 3600000) { quotaStart = now; notificationCount = 0; }
-    for (const [id, time] of notifications) if (now - time >= 3600000) notifications.delete(id);
+    if (now - quotaStart >= 3600000) {
+      quotaStart = now;
+      notificationCount = 0;
+    }
+    for (const [id, time] of notifications)
+      if (now - time >= 3600000) notifications.delete(id);
     if (notificationCount >= 30 || (key && notifications.has(key))) return;
     notificationCount++;
     if (key) notifications.set(key, now);
@@ -301,7 +348,8 @@ export function createPitchRouter({ adminApiKey }) {
         } catch {
           // alert delivery is best-effort; never stall the queue
         }
-        if (process.env.NODE_ENV !== 'test') await new Promise((r) => setTimeout(r, 600));
+        if (process.env.NODE_ENV !== "test")
+          await new Promise((r) => setTimeout(r, 600));
       }
       alertDraining = false;
     })();
@@ -315,7 +363,9 @@ export function createPitchRouter({ adminApiKey }) {
   // The middleware only observes — the request falls through to the site.
   router.use((req, res, next) => {
     if (req.method !== "GET") return next();
-    const match = req.path.match(/^\/([a-z0-9-]+)\/?((?:index|[a-z0-9-]+)\.html)?$/);
+    const match = req.path.match(
+      /^\/([a-z0-9-]+)\/?((?:index|[a-z0-9-]+)\.html)?$/,
+    );
     if (!match || !VALID_SLUGS.has(match[1])) return next();
     const slug = match[1];
     const page = match[2] || null; // null = front door
@@ -327,8 +377,7 @@ export function createPitchRouter({ adminApiKey }) {
     const dedupeKey = `${slug}:${ip}`;
     const now = Date.now();
     const isVisit = !page || page === "index.html";
-    const firstOfVisit =
-      now - (recentSiteVisits.get(dedupeKey) || 0) > 3600000;
+    const firstOfVisit = now - (recentSiteVisits.get(dedupeKey) || 0) > 3600000;
     recentSiteVisits.set(dedupeKey, now);
     if (recentSiteVisits.size > 5000) recentSiteVisits.clear();
 
@@ -344,7 +393,12 @@ export function createPitchRouter({ adminApiKey }) {
         }
         logEvent({
           slug,
-          event: isVisit && revisit ? "revisit" : isVisit ? "site_visit" : "page_view",
+          event:
+            isVisit && revisit
+              ? "revisit"
+              : isVisit
+                ? "site_visit"
+                : "page_view",
           sessionId: `site:${ip || ua.slice(0, 40)}`,
           ua: ua || null,
           ip: ip || null,
@@ -353,12 +407,13 @@ export function createPitchRouter({ adminApiKey }) {
       }
       if (isVisit && firstOfVisit) {
         const evt = revisit ? "revisit" : "site_visit";
-        enqueueAlert(() =>
-          (cleanStr(process.env.PITCH_NTFY_TOPIC) &&
-            notifyViaNtfy({ slug, event: evt, pct: null, self })) ||
-          (cleanStr(process.env.PITCH_WEB3FORMS_KEY) &&
-            notifyViaWeb3Forms({ slug, event: evt, pct: null, self })) ||
-          notify({ slug, event: evt, pct: null, self }),
+        enqueueAlert(
+          () =>
+            (cleanStr(process.env.PITCH_NTFY_TOPIC) &&
+              notifyViaNtfy({ slug, event: evt, pct: null, self })) ||
+            (cleanStr(process.env.PITCH_WEB3FORMS_KEY) &&
+              notifyViaWeb3Forms({ slug, event: evt, pct: null, self })) ||
+            notify({ slug, event: evt, pct: null, self }),
         );
       }
     })().catch(() => {});
@@ -378,8 +433,13 @@ export function createPitchRouter({ adminApiKey }) {
       ? Math.max(0, Math.min(36000, Math.round(secsRaw)))
       : null;
 
-    if (Buffer.byteLength(JSON.stringify(req.body || {})) > 4096) return res.status(413).json({ ok: false });
-    if (typeof req.body?.sid !== 'string' || !/^[a-zA-Z0-9_-]{8,64}$/.test(req.body.sid)) return res.status(400).json({ ok: false });
+    if (Buffer.byteLength(JSON.stringify(req.body || {})) > 4096)
+      return res.status(413).json({ ok: false });
+    if (
+      typeof req.body?.sid !== "string" ||
+      !/^[a-zA-Z0-9_-]{8,64}$/.test(req.body.sid)
+    )
+      return res.status(400).json({ ok: false });
     if (!VALID_SLUGS.has(slug) || !VALID_EVENTS.has(event)) {
       return res.status(400).json({ ok: false });
     }
@@ -392,7 +452,15 @@ export function createPitchRouter({ adminApiKey }) {
 
     const ok = await ensureTable();
     if (ok) {
-      logEvent({ slug, event, pct, sessionId: sessionId || null, ua: ua || null, ip: ip || null, secs });
+      logEvent({
+        slug,
+        event,
+        pct,
+        sessionId: sessionId || null,
+        ua: ua || null,
+        ip: ip || null,
+        secs,
+      });
     }
 
     if (
@@ -402,13 +470,14 @@ export function createPitchRouter({ adminApiKey }) {
       // Fire-and-forget via the queue: Web3Forms when configured (zero-setup
       // delivery to any inbox), otherwise the Resend/sendmail path. Never
       // block the page.
-      enqueueAlert(() =>
-        (cleanStr(process.env.PITCH_NTFY_TOPIC) &&
-          notifyViaNtfy({ slug, event, pct, self })) ||
-        (cleanStr(process.env.PITCH_WEB3FORMS_KEY) &&
-          notifyViaWeb3Forms({ slug, event, pct, self })) ||
-        notify({ slug, event, pct, self }),
-        `${slug}:${sessionId}:${event}:${event === 'progress' ? pct : ''}`,
+      enqueueAlert(
+        () =>
+          (cleanStr(process.env.PITCH_NTFY_TOPIC) &&
+            notifyViaNtfy({ slug, event, pct, self })) ||
+          (cleanStr(process.env.PITCH_WEB3FORMS_KEY) &&
+            notifyViaWeb3Forms({ slug, event, pct, self })) ||
+          notify({ slug, event, pct, self }),
+        `${slug}:${sessionId}:${event}:${event === "progress" ? pct : ""}`,
       );
     }
 
@@ -424,10 +493,19 @@ export function createPitchRouter({ adminApiKey }) {
   });
 
   router.get("/pitch-views", async (req, res) => {
-    res.set('Cache-Control', 'no-store, private').set('Referrer-Policy', 'no-referrer');
-    const supplied = Buffer.from(String(req.get('x-admin-key') || req.get('x-admin-api-key') || '').trim());
-    const expected = Buffer.from(String(adminApiKey || ''));
-    if (req.query.key !== undefined || !expected.length || supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) {
+    res
+      .set("Cache-Control", "no-store, private")
+      .set("Referrer-Policy", "no-referrer");
+    const supplied = Buffer.from(
+      String(req.get("x-admin-key") || req.get("x-admin-api-key") || "").trim(),
+    );
+    const expected = Buffer.from(String(adminApiKey || ""));
+    if (
+      req.query.key !== undefined ||
+      !expected.length ||
+      supplied.length !== expected.length ||
+      !timingSafeEqual(supplied, expected)
+    ) {
       return res.status(404).send("not found");
     }
     if (!(await ensureTable())) {

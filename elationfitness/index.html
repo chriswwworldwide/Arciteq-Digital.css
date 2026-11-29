@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Graham Halliday — HYROX Pro athlete, coach & creator | ELATION FITNESS</title>
+    <title>
+      Graham Halliday — HYROX Pro athlete, coach & creator | ELATION FITNESS
+    </title>
     <meta
       name="description"
       content="Graham Halliday's home on the web: Elation 1:1 coaching and group programmes, free race tools, the race-mate finder, vlogs and partner codes — all in one place."
@@ -14,7 +16,10 @@
     />
     <meta name="geo.region" content="GB-WOR" />
     <meta name="geo.placename" content="Scotland" />
-    <link rel="canonical" href="https://elationfitness.localhost/elationfitness/" />
+    <link
+      rel="canonical"
+      href="https://elationfitness.localhost/elationfitness/"
+    />
     <link
       rel="alternate"
       hreflang="en-GB"
@@ -42,67 +47,186 @@
         : performance.navigation?.type === performance.navigation?.TYPE_RELOAD;
       (() => {
         const key = "__s9HomeScroll";
-        const returning = navEntry ? navEntry.type === "back_forward" : Boolean(performance.navigation && performance.navigation.type === performance.navigation.TYPE_BACK_FORWARD);
-        const auto = () => { if ("scrollRestoration" in history) history.scrollRestoration = "auto"; };
-        let restoring = false, stopRestore = () => {}, lastAnchor = null, activationEvent = null;
-        const findHomeAnchor = anchor => {
-          if (!anchor || !Number.isInteger(anchor.index) || anchor.index < 0 || typeof anchor.href !== "string" || !Number.isFinite(anchor.top)) return null;
-          const root = anchor.section ? document.getElementById(anchor.section) : anchor.footer ? document.querySelector("body > footer") : null;
-          const node = root && Array.from(root.querySelectorAll("a[href]")).filter(link => link.href === anchor.href)[anchor.index];
+        const returning = navEntry
+          ? navEntry.type === "back_forward"
+          : Boolean(
+              performance.navigation &&
+                performance.navigation.type ===
+                  performance.navigation.TYPE_BACK_FORWARD,
+            );
+        const auto = () => {
+          if ("scrollRestoration" in history)
+            history.scrollRestoration = "auto";
+        };
+        let restoring = false,
+          stopRestore = () => {},
+          lastAnchor = null,
+          activationEvent = null;
+        const findHomeAnchor = (anchor) => {
+          if (
+            !anchor ||
+            !Number.isInteger(anchor.index) ||
+            anchor.index < 0 ||
+            typeof anchor.href !== "string" ||
+            !Number.isFinite(anchor.top)
+          )
+            return null;
+          const root = anchor.section
+            ? document.getElementById(anchor.section)
+            : anchor.footer
+              ? document.querySelector("body > footer")
+              : null;
+          const node =
+            root &&
+            Array.from(root.querySelectorAll("a[href]")).filter(
+              (link) => link.href === anchor.href,
+            )[anchor.index];
           return node?.getClientRects().length ? node : null;
         };
         const remember = (link, event) => {
           if (restoring) return;
           if (link) {
-            const section = link.closest("section[id]"), footer = link.closest("footer");
-            const root = section || (footer?.parentElement === document.body ? footer : null);
-            lastAnchor = root ? { href: link.href, section: section?.id || "", footer: root === footer, index: Array.from(root.querySelectorAll("a[href]")).filter(node => node.href === link.href).indexOf(link), top: link.getBoundingClientRect().top } : null;
+            const section = link.closest("section[id]"),
+              footer = link.closest("footer");
+            const root =
+              section ||
+              (footer?.parentElement === document.body ? footer : null);
+            lastAnchor = root
+              ? {
+                  href: link.href,
+                  section: section?.id || "",
+                  footer: root === footer,
+                  index: Array.from(root.querySelectorAll("a[href]"))
+                    .filter((node) => node.href === link.href)
+                    .indexOf(link),
+                  top: link.getBoundingClientRect().top,
+                }
+              : null;
             activationEvent = event;
           } else if (!activationEvent || activationEvent.defaultPrevented) {
             const node = findHomeAnchor(lastAnchor);
-            if (!node || Math.abs(node.getBoundingClientRect().top - lastAnchor.top) > 12) lastAnchor = null;
+            if (
+              !node ||
+              Math.abs(node.getBoundingClientRect().top - lastAnchor.top) > 12
+            )
+              lastAnchor = null;
           }
-          try { history.replaceState({ ...history.state, [key]: { x: scrollX, y: scrollY, anchor: lastAnchor } }, ""); } catch {}
+          try {
+            history.replaceState(
+              {
+                ...history.state,
+                [key]: { x: scrollX, y: scrollY, anchor: lastAnchor },
+              },
+              "",
+            );
+          } catch {}
         };
-        const holdScroll = (target, duration = 2500, delays = [200, 600, 1200]) => {
+        const holdScroll = (
+          target,
+          duration = 2500,
+          delays = [200, 600, 1200],
+        ) => {
           restoring = true;
-          if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+          if ("scrollRestoration" in history)
+            history.scrollRestoration = "manual";
           const inputs = ["wheel", "touchstart", "pointerdown", "keydown"];
           const restore = () => {
             if (!restoring) return;
             const point = target();
-            window.scrollTo({ left: point.x, top: point.y, behavior: "instant" });
+            window.scrollTo({
+              left: point.x,
+              top: point.y,
+              behavior: "instant",
+            });
           };
-          let observer, frame, deadline, retries = [];
+          let observer,
+            frame,
+            deadline,
+            retries = [];
           const stop = () => {
-            restoring = false; observer?.disconnect(); cancelAnimationFrame(frame); clearTimeout(deadline); retries.forEach(clearTimeout);
-            inputs.forEach(type => removeEventListener(type, stop, true)); auto(); stopRestore = () => {};
+            restoring = false;
+            observer?.disconnect();
+            cancelAnimationFrame(frame);
+            clearTimeout(deadline);
+            retries.forEach(clearTimeout);
+            inputs.forEach((type) => removeEventListener(type, stop, true));
+            auto();
+            stopRestore = () => {};
           };
           stopRestore = stop;
-          inputs.forEach(type => addEventListener(type, stop, { capture: true, passive: true, once: true }));
-          if (typeof ResizeObserver === "function") { observer = new ResizeObserver(restore); observer.observe(document.body); }
+          inputs.forEach((type) =>
+            addEventListener(type, stop, {
+              capture: true,
+              passive: true,
+              once: true,
+            }),
+          );
+          if (typeof ResizeObserver === "function") {
+            observer = new ResizeObserver(restore);
+            observer.observe(document.body);
+          }
           frame = requestAnimationFrame(restore);
-          retries = delays.map(delay => setTimeout(restore, delay));
+          retries = delays.map((delay) => setTimeout(restore, delay));
           deadline = setTimeout(stop, duration);
         };
-        if ("scrollRestoration" in history) history.scrollRestoration = reloaded || (returning && history.state?.[key]) ? "manual" : "auto";
-        if (reloaded && location.hash) history.replaceState(history.state, "", location.pathname + location.search);
-        addEventListener("pagehide", () => { remember(); stopRestore(); auto(); });
-        document.addEventListener("click", event => {
-          const link = event.target?.closest?.("a[href]");
-          if (link && (!link.target || link.target === "_self") && ["http:", "https:"].includes(link.protocol) && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { stopRestore(); remember(link, event); }
-        }, true);
-        addEventListener("pageshow", event => {
+        if ("scrollRestoration" in history)
+          history.scrollRestoration =
+            reloaded || (returning && history.state?.[key]) ? "manual" : "auto";
+        if (reloaded && location.hash)
+          history.replaceState(
+            history.state,
+            "",
+            location.pathname + location.search,
+          );
+        addEventListener("pagehide", () => {
+          remember();
+          stopRestore();
+          auto();
+        });
+        document.addEventListener(
+          "click",
+          (event) => {
+            const link = event.target?.closest?.("a[href]");
+            if (
+              link &&
+              (!link.target || link.target === "_self") &&
+              ["http:", "https:"].includes(link.protocol) &&
+              event.button === 0 &&
+              !event.metaKey &&
+              !event.ctrlKey &&
+              !event.shiftKey &&
+              !event.altKey
+            ) {
+              stopRestore();
+              remember(link, event);
+            }
+          },
+          true,
+        );
+        addEventListener("pageshow", (event) => {
           stopRestore();
           const point = history.state?.[key];
-          lastAnchor = null; activationEvent = null;
-          if ((event.persisted || returning) && Number.isFinite(point?.x) && Number.isFinite(point?.y)) {
+          lastAnchor = null;
+          activationEvent = null;
+          if (
+            (event.persisted || returning) &&
+            Number.isFinite(point?.x) &&
+            Number.isFinite(point?.y)
+          ) {
             lastAnchor = point.anchor || null;
             holdScroll(() => {
               const node = findHomeAnchor(point.anchor);
-              return { x: point.x, y: node ? node.getBoundingClientRect().top + scrollY - point.anchor.top : point.y };
+              return {
+                x: point.x,
+                y: node
+                  ? node.getBoundingClientRect().top +
+                    scrollY -
+                    point.anchor.top
+                  : point.y,
+              };
             });
-          } else if (reloaded && !event.persisted) holdScroll(() => ({ x: 0, y: 0 }), 500, [50, 150, 350]);
+          } else if (reloaded && !event.persisted)
+            holdScroll(() => ({ x: 0, y: 0 }), 500, [50, 150, 350]);
           else auto();
         });
       })();
@@ -121,29 +245,146 @@
           "@type": "Person",
           "name": "Graham Halliday",
           "jobTitle": "HYROX Pro athlete, coach & creator",
-          "sameAs": ["https://www.instagram.com/grahamhalliday_/", "https://www.instagram.com/elationgymglasgow/", "https://www.instagram.com/elationgymglasgow/", "https://www.instagram.com/elationgymglasgow/"]
+          "sameAs": [
+            "https://www.instagram.com/grahamhalliday_/",
+            "https://www.instagram.com/elationgymglasgow/",
+            "https://www.instagram.com/elationgymglasgow/",
+            "https://www.instagram.com/elationgymglasgow/"
+          ]
         }
       }
     </script>
-  <style>
-    .pitch-tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.5rem 0; }
-    .pitch-tool { padding:1.5rem; border:1px solid var(--line); border-radius:18px; background:var(--paper-2); display:flex; flex-direction:column; gap:.8rem; min-width:0; }
-    .pitch-tool h4 { font-size:1.5rem; line-height:1.15; margin:.3rem 0; }
-    .pitch-tool p { color:var(--ink-2); margin:0 0 1rem; }
-    .pitch-tool .btn { align-self:flex-start; margin-top:auto; }
-    .pitch-tool-main { grid-column:1/-1; display:grid; grid-template-columns:1.2fr 1fr; gap:2rem; border-color:var(--pink); background:linear-gradient(125deg,color-mix(in srgb,var(--pink) 12%,var(--paper)),var(--paper-2)); }
-    .pitch-tool-main h4 { font-size:clamp(1.7rem,3vw,2.5rem); }
-    .tool-preview { display:grid; gap:.4rem; align-content:center; padding:1.2rem; background:var(--paper); border-radius:12px; }
-    .tool-preview span { color:var(--pink); font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; margin-top:.5rem; }
-    .tool-chips { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.5rem; }
-    .tool-chips span { padding:.35rem .7rem; border:1px solid var(--line); border-radius:999px; font-size:.8rem; }
-    .pitch-start { color:var(--ink-2); } .pitch-start a { color:var(--pink); }
-    .pitch-guides > summary { cursor:pointer; padding:1rem 0; min-height:44px; }
-    .event-actions { display:flex; flex-direction:column; gap:.6rem; min-width:190px; }
-    .event-prep { color:var(--ink-2); font-size:.85rem; }
-    @media(max-width:760px) { .pitch-tools,.pitch-tool-main { grid-template-columns:minmax(0,1fr); } .pitch-tool { padding:1.1rem; } .event-actions { min-width:0; } }
-  </style>
-  <style id="booking-navigation-style">@media(min-width:901px){[data-booking-navigation]{display:flex!important;flex-wrap:wrap;justify-content:center;gap:0 3px}[data-booking-navigation]>li>a,[data-booking-navigation]>li>button{padding:8px 9px;font-size:13px}}</style><link rel="stylesheet" href="/elationfitness/showcase.css?v=r1794225953601" /><link rel="stylesheet" href="/elationfitness/home-editorial.css?v=r1794225953601" /><script src="/elationfitness/coach-view.js?v=r1794225953601"></script></head>
+    <style>
+      .pitch-tools {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0;
+      }
+      .pitch-tool {
+        padding: 1.5rem;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--paper-2);
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        min-width: 0;
+      }
+      .pitch-tool h4 {
+        font-size: 1.5rem;
+        line-height: 1.15;
+        margin: 0.3rem 0;
+      }
+      .pitch-tool p {
+        color: var(--ink-2);
+        margin: 0 0 1rem;
+      }
+      .pitch-tool .btn {
+        align-self: flex-start;
+        margin-top: auto;
+      }
+      .pitch-tool-main {
+        grid-column: 1/-1;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 2rem;
+        border-color: var(--pink);
+        background: linear-gradient(
+          125deg,
+          color-mix(in srgb, var(--pink) 12%, var(--paper)),
+          var(--paper-2)
+        );
+      }
+      .pitch-tool-main h4 {
+        font-size: clamp(1.7rem, 3vw, 2.5rem);
+      }
+      .tool-preview {
+        display: grid;
+        gap: 0.4rem;
+        align-content: center;
+        padding: 1.2rem;
+        background: var(--paper);
+        border-radius: 12px;
+      }
+      .tool-preview span {
+        color: var(--pink);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-top: 0.5rem;
+      }
+      .tool-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .tool-chips span {
+        padding: 0.35rem 0.7rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-size: 0.8rem;
+      }
+      .pitch-start {
+        color: var(--ink-2);
+      }
+      .pitch-start a {
+        color: var(--pink);
+      }
+      .pitch-guides > summary {
+        cursor: pointer;
+        padding: 1rem 0;
+        min-height: 44px;
+      }
+      .event-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        min-width: 190px;
+      }
+      .event-prep {
+        color: var(--ink-2);
+        font-size: 0.85rem;
+      }
+      @media (max-width: 760px) {
+        .pitch-tools,
+        .pitch-tool-main {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .pitch-tool {
+          padding: 1.1rem;
+        }
+        .event-actions {
+          min-width: 0;
+        }
+      }
+    </style>
+    <style id="booking-navigation-style">
+      @media (min-width: 901px) {
+        [data-booking-navigation] {
+          display: flex !important;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 0 3px;
+        }
+        [data-booking-navigation] > li > a,
+        [data-booking-navigation] > li > button {
+          padding: 8px 9px;
+          font-size: 13px;
+        }
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="/elationfitness/showcase.css?v=r1794225953601"
+    />
+    <link
+      rel="stylesheet"
+      href="/elationfitness/home-editorial.css?v=r1794225953601"
+    />
+    <script src="/elationfitness/coach-view.js?v=r1794225953601"></script>
+  </head>
   <body class="home-lab">
     <header class="masthead wrap">
       <h1>
@@ -162,58 +403,172 @@
       <p class="city">Scotland</p>
     </header>
 
-    
-<aside class="coach-view wrap" data-coach-view data-coach-expanded="false" aria-label="The Desk coaching tools"><div class="coach-view-heading"><strong><a class="coach-home-link" data-coach-link href="/elationfitness/?audience=coach" aria-label="Coach homepage — The Desk">The Desk</a></strong><span>Your coaching tools</span></div><button class="coach-view-toggle" type="button" aria-expanded="false" aria-controls="coach-view-actions">Show tools</button><nav class="coach-view-actions" id="coach-view-actions" aria-label="Coach tools"><a data-coach-link href="/elationfitness/planner.html?view=coach&amp;audience=coach">Bookings</a><a data-coach-link href="/elationfitness/leads.html?audience=coach">Leads</a><a data-coach-link href="/elationfitness/desk.html?audience=coach">Finance</a><a data-coach-link href="/elationfitness/campaigns.html?audience=coach">Campaigns</a><a data-coach-link href="/elationfitness/manage-programmes.html?audience=coach">Programmes</a><a data-coach-link href="/elationfitness/manage-videos.html?audience=coach">Content</a></nav><a class="coach-public-link" href="/elationfitness/?audience=public" target="_blank" rel="noopener">Preview public site ↗</a></aside>
-<div class="nav">
+    <aside
+      class="coach-view wrap"
+      data-coach-view
+      data-coach-expanded="false"
+      aria-label="The Desk coaching tools"
+    >
+      <div class="coach-view-heading">
+        <strong
+          ><a
+            class="coach-home-link"
+            data-coach-link
+            href="/elationfitness/?audience=coach"
+            aria-label="Coach homepage — The Desk"
+            >The Desk</a
+          ></strong
+        ><span>Your coaching tools</span>
+      </div>
+      <button
+        class="coach-view-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="coach-view-actions"
+      >
+        Show tools
+      </button>
+      <nav
+        class="coach-view-actions"
+        id="coach-view-actions"
+        aria-label="Coach tools"
+      >
+        <a
+          data-coach-link
+          href="/elationfitness/planner.html?view=coach&amp;audience=coach"
+          >Bookings</a
+        ><a data-coach-link href="/elationfitness/leads.html?audience=coach"
+          >Leads</a
+        ><a data-coach-link href="/elationfitness/desk.html?audience=coach"
+          >Finance</a
+        ><a data-coach-link href="/elationfitness/campaigns.html?audience=coach"
+          >Campaigns</a
+        ><a
+          data-coach-link
+          href="/elationfitness/manage-programmes.html?audience=coach"
+          >Programmes</a
+        ><a
+          data-coach-link
+          href="/elationfitness/manage-videos.html?audience=coach"
+          >Content</a
+        >
+      </nav>
+      <a
+        class="coach-public-link"
+        href="/elationfitness/?audience=public"
+        target="_blank"
+        rel="noopener"
+        >Preview public site ↗</a
+      >
+    </aside>
+    <div class="nav">
       <div class="wrap">
         <button class="nav-toggle" aria-expanded="false" aria-controls="menu">
           Menu
         </button>
-        <style>@media(min-width:901px){.menu{grid-template-columns:repeat(7,max-content)}.menu>li>a,.menu>li>button{padding:8px 11px;font-size:13.5px}}</style><ul class="menu" id="menu" data-booking-navigation><li><a href="/elationfitness/planner.html?view=client">Book a session</a></li>
-          <li><a href="/elationfitness/find-a-partner.html">Find a race-mate</a></li>
+        <style>
+          @media (min-width: 901px) {
+            .menu {
+              grid-template-columns: repeat(7, max-content);
+            }
+            .menu > li > a,
+            .menu > li > button {
+              padding: 8px 11px;
+              font-size: 13.5px;
+            }
+          }
+        </style>
+        <ul class="menu" id="menu" data-booking-navigation>
           <li>
-            <button aria-expanded="false" aria-haspopup="true" class="nav-sell">Coaching <span class="caret"></span></button>
+            <a href="/elationfitness/planner.html?view=client"
+              >Book a session</a
+            >
+          </li>
+          <li>
+            <a href="/elationfitness/find-a-partner.html">Find a race-mate</a>
+          </li>
+          <li>
+            <button aria-expanded="false" aria-haspopup="true" class="nav-sell">
+              Coaching <span class="caret"></span>
+            </button>
             <ul class="sub">
-              <li><a href="/elationfitness/coaching.html">Coaching &amp; programmes</a></li>
-              <li><a href="/elationfitness/training.html">Access your training</a></li>
-              <li><a href="/elationfitness/watch.html">Watch &amp; Learn</a></li>
-              <li><a href="/elationfitness/prep-club.html">HYROX Prep Club</a></li>
+              <li>
+                <a href="/elationfitness/coaching.html"
+                  >Coaching &amp; programmes</a
+                >
+              </li>
+              <li>
+                <a href="/elationfitness/training.html">Access your training</a>
+              </li>
+              <li>
+                <a href="/elationfitness/watch.html">Watch &amp; Learn</a>
+              </li>
+              <li>
+                <a href="/elationfitness/prep-club.html">HYROX Prep Club</a>
+              </li>
             </ul>
           </li>
           <li>
-            <button aria-expanded="false" aria-haspopup="true" class="nav-acc">Race Tools <span class="caret"></span></button>
+            <button aria-expanded="false" aria-haspopup="true" class="nav-acc">
+              Race Tools <span class="caret"></span>
+            </button>
             <ul class="sub">
-              <li><a href="/elationfitness/predictor.html">Race predictor</a></li>
+              <li>
+                <a href="/elationfitness/predictor.html">Race predictor</a>
+              </li>
               <li><a href="/elationfitness/splits.html">Split analyser</a></li>
               <li><a href="/elationfitness/results.html">Results board</a></li>
-              <li><a href="/elationfitness/stations-prep/">Stations prep</a></li>
+              <li>
+                <a href="/elationfitness/stations-prep/">Stations prep</a>
+              </li>
               <li><a href="/elationfitness/run-zone/">Run zone</a></li>
               <li><a href="/elationfitness/taper-zone/">Taper zone</a></li>
               <li><a href="/elationfitness/race-day/">Race day</a></li>
-              <li><a href="/elationfitness/events.html">Race Calendar &amp; Travel</a></li>
+              <li>
+                <a href="/elationfitness/events.html"
+                  >Race Calendar &amp; Travel</a
+                >
+              </li>
             </ul>
           </li>
           <li>
-            <button aria-expanded="false" aria-haspopup="true" class="nav-acc">Community <span class="caret"></span></button>
+            <button aria-expanded="false" aria-haspopup="true" class="nav-acc">
+              Community <span class="caret"></span>
+            </button>
             <ul class="sub">
-              <li><a href="/elationfitness/race-crew.html">Race crew meetups</a></li>
-              <li><a href="https://www.instagram.com/elationgymglasgow/" target="_blank" rel="noopener">Elation IG</a></li>
+              <li>
+                <a href="/elationfitness/race-crew.html">Race crew meetups</a>
+              </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/elationgymglasgow/"
+                  target="_blank"
+                  rel="noopener"
+                  >Elation IG</a
+                >
+              </li>
               <li><a href="/elationfitness/#ask">Ask Graham</a></li>
               <li><a href="/elationfitness/news.html">The Hybrid Brief</a></li>
               <li><a href="/elationfitness/list.html">Join the list</a></li>
             </ul>
           </li>
           <li>
-            <button aria-expanded="false" aria-haspopup="true" class="nav-acc">More <span class="caret"></span></button>
+            <button aria-expanded="false" aria-haspopup="true" class="nav-acc">
+              More <span class="caret"></span>
+            </button>
             <ul class="sub">
               <li><a href="/elationfitness/partners.html">Partners</a></li>
-                          </ul>
+            </ul>
           </li>
         </ul>
       </div>
     </div>
 
-    <section class="hero hero--bleed" data-hero-mode="full" data-hero-roll="full">
+    <section
+      class="hero hero--bleed"
+      data-hero-mode="full"
+      data-hero-roll="full"
+    >
       <img
         class="hero-amb"
         src="/elationfitness/images/hero.jpg?v=r1794225953601"
@@ -233,76 +588,138 @@
         />
       </div>
       <div class="wrap">
-        <h2>
-          Train together.<br /><em>Go further.</em>
-        </h2>
+        <h2>Train together.<br /><em>Go further.</em></h2>
         <p>
-          Elation Fitness co-owner. From the Elation floor to a 54:09 pro solo in one season.
+          Elation Fitness co-owner. From the Elation floor to a 54:09 pro solo
+          in one season.
         </p>
       </div>
     </section>
-    <div class="hero-below"><div class="wrap"><div class="actions">
-          <a class="btn btn-primary" href="/elationfitness/coaching.html">Coach with Graham</a>
+    <div class="hero-below">
+      <div class="wrap">
+        <div class="actions">
+          <a class="btn btn-primary" href="/elationfitness/coaching.html"
+            >Coach with Graham</a
+          >
           <a class="btn btn-light" href="#ask">Ask Graham</a>
-        </div><div class="stats">
+        </div>
+        <div class="stats">
           <div>
             <strong>54:09</strong><span>HYROX Pro Solo PB — Warsaw</span>
           </div>
           <div>
-            <strong>50:54</strong><span>Pro Doubles — Manchester, with Liam McCroary</span>
+            <strong>50:54</strong
+            ><span>Pro Doubles — Manchester, with Liam McCroary</span>
           </div>
-          <div><strong>Elite 15</strong><span>AJ Bell Birmingham Half</span></div>
-        </div></div></div>
+          <div>
+            <strong>Elite 15</strong><span>AJ Bell Birmingham Half</span>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <section class="block" id="zones">
       <div class="wrap">
         <p class="eyebrow reveal">More than a finish time</p>
         <h3 class="reveal">Know your race. Find your people.</h3>
-        <p class="lead reveal">Your first start line or your next personal best — useful tools to turn a race idea into a plan.</p>
+        <p class="lead reveal">
+          Your first start line or your next personal best — useful tools to
+          turn a race idea into a plan.
+        </p>
         <div class="pitch-tools">
-          <article class="pitch-tool pitch-tool-main reveal"><div><span class="tag">After the finish</span><h4>Your finish time tells half the story.</h4><p>See where the minutes went, where you were strong and what deserves your next training block.</p><a class="btn btn-primary" href="/elationfitness/splits.html">Analyse my splits</a></div><div class="tool-preview" aria-label="What the analysis covers"><span>01 · Running</span><strong>Did your pace fade?</strong><span>02 · Stations</span><strong>Where did time get away?</strong><span>03 · Next steps</span><strong>Know what to work on.</strong></div></article>
-          <article class="pitch-tool reveal"><span class="tag">Better together</span><h4>Got the ticket. Missing the partner?</h4><p>Find someone aiming for your race, your format and a pace that fits. Doubles, relay or company for the race trip.</p><div class="tool-chips"><span>Race</span><span>Division</span><span>Pace</span></div><a class="btn btn-ghost" href="/elationfitness/find-a-partner.html">Find my race-mate</a></article>
-          <article class="pitch-tool reveal"><span class="tag">Before the start</span><h4>What time could you aim for?</h4><p>Bring your running and station benchmarks together for a race estimate — and a clearer starting point for training.</p><div class="tool-chips"><span>8 runs</span><span>8 stations</span><span>One target</span></div><a class="btn btn-ghost" href="/elationfitness/predictor.html">Predict my race</a></article>
+          <article class="pitch-tool pitch-tool-main reveal">
+            <div>
+              <span class="tag">After the finish</span>
+              <h4>Your finish time tells half the story.</h4>
+              <p>
+                See where the minutes went, where you were strong and what
+                deserves your next training block.
+              </p>
+              <a class="btn btn-primary" href="/elationfitness/splits.html"
+                >Analyse my splits</a
+              >
+            </div>
+            <div class="tool-preview" aria-label="What the analysis covers">
+              <span>01 · Running</span><strong>Did your pace fade?</strong
+              ><span>02 · Stations</span
+              ><strong>Where did time get away?</strong
+              ><span>03 · Next steps</span
+              ><strong>Know what to work on.</strong>
+            </div>
+          </article>
+          <article class="pitch-tool reveal">
+            <span class="tag">Better together</span>
+            <h4>Got the ticket. Missing the partner?</h4>
+            <p>
+              Find someone aiming for your race, your format and a pace that
+              fits. Doubles, relay or company for the race trip.
+            </p>
+            <div class="tool-chips">
+              <span>Race</span><span>Division</span><span>Pace</span>
+            </div>
+            <a class="btn btn-ghost" href="/elationfitness/find-a-partner.html"
+              >Find my race-mate</a
+            >
+          </article>
+          <article class="pitch-tool reveal">
+            <span class="tag">Before the start</span>
+            <h4>What time could you aim for?</h4>
+            <p>
+              Bring your running and station benchmarks together for a race
+              estimate — and a clearer starting point for training.
+            </p>
+            <div class="tool-chips">
+              <span>8 runs</span><span>8 stations</span><span>One target</span>
+            </div>
+            <a class="btn btn-ghost" href="/elationfitness/predictor.html"
+              >Predict my race</a
+            >
+          </article>
         </div>
-        <details class="pitch-guides"><summary>Explore station guides, running plans and race preparation</summary>
-        <div class="zones">
-          <a class="zone reveal" href="/elationfitness/stations-prep.html">
-            <span class="num">01</span>
-            <h4>Stations Prep</h4>
-            <p>
-              Technique, pacing and transitions for all eight stations — from
-              SkiErg to the last wall ball.
-            </p>
-            <span class="more">Open station guides</span>
-          </a>
-          <a class="zone reveal" href="/elationfitness/run-zone.html">
-            <span class="num">02</span>
-            <h4>Run Zone</h4>
-            <p>
-              8 × 1 km with heavy legs. Compromised-running sessions built for
-              HYROX halls get warm.
-            </p>
-            <span class="more">Run plans</span>
-          </a>
-          <a class="zone reveal" href="/elationfitness/events.html">
-            <span class="num">03</span>
-            <h4>Upcoming Events</h4>
-            <p>
-              Confirmed start lines in the region and around the world — dates,
-              travel guidance, the crew and the weekend around the race.
-            </p>
-            <span class="more">Race Calendar &amp; Travel</span>
-          </a>
-          <a class="zone reveal" href="#ask">
-            <span class="num">04</span>
-            <h4>Ask Graham</h4>
-            <p>
-              Form checks, race strategy, training around real life — ask
-              directly, get a real answer.
-            </p>
-            <span class="more">Ask a question</span>
-          </a>
-        </div></details>
+        <details class="pitch-guides">
+          <summary>
+            Explore station guides, running plans and race preparation
+          </summary>
+          <div class="zones">
+            <a class="zone reveal" href="/elationfitness/stations-prep.html">
+              <span class="num">01</span>
+              <h4>Stations Prep</h4>
+              <p>
+                Technique, pacing and transitions for all eight stations — from
+                SkiErg to the last wall ball.
+              </p>
+              <span class="more">Open station guides</span>
+            </a>
+            <a class="zone reveal" href="/elationfitness/run-zone.html">
+              <span class="num">02</span>
+              <h4>Run Zone</h4>
+              <p>
+                8 × 1 km with heavy legs. Compromised-running sessions built for
+                HYROX halls get warm.
+              </p>
+              <span class="more">Run plans</span>
+            </a>
+            <a class="zone reveal" href="/elationfitness/events.html">
+              <span class="num">03</span>
+              <h4>Upcoming Events</h4>
+              <p>
+                Confirmed start lines in the region and around the world —
+                dates, travel guidance, the crew and the weekend around the
+                race.
+              </p>
+              <span class="more">Race Calendar &amp; Travel</span>
+            </a>
+            <a class="zone reveal" href="#ask">
+              <span class="num">04</span>
+              <h4>Ask Graham</h4>
+              <p>
+                Form checks, race strategy, training around real life — ask
+                directly, get a real answer.
+              </p>
+              <span class="more">Ask a question</span>
+            </a>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -316,33 +733,46 @@
             height="1150"
             loading="lazy"
           />
-          <svg class="profile-hairline" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60 A48 60 0 0 1 48 0 H50" /></svg>
+          <svg
+            class="profile-hairline"
+            viewBox="0 0 100 125"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M0 60 A48 60 0 0 1 48 0 H50" />
+          </svg>
         </figure>
         <div class="reveal">
           <p class="eyebrow">The athlete</p>
-          <h3>Graham Halliday. Elite-level experience, brought back to the Elation floor.</h3>
+          <h3>
+            Graham Halliday. Elite-level experience, brought back to the Elation
+            floor.
+          </h3>
           <p class="lead">
             Glasgow, Scotland. Elation co-owner, coach and Elite 15 athlete —
             building Elation between race blocks. Open solo Worlds 2026 at
-            Stockholm, pro solo 54:09 in Warsaw, a 50:54 pro doubles
-            with Liam McCroary in Manchester. The training blocks, the race
-            weekends and the honest debriefs all go on the channel.
+            Stockholm, pro solo 54:09 in Warsaw, a 50:54 pro doubles with Liam
+            McCroary in Manchester. The training blocks, the race weekends and
+            the honest debriefs all go on the channel.
           </p>
           <p class="quote">
-            "You can do everything right and still fall short. But if you keep showing up, day after day, year after year, the lessons compound. Same in life."
+            "You can do everything right and still fall short. But if you keep
+            showing up, day after day, year after year, the lessons compound.
+            Same in life."
           </p>
           <ul>
             <li>
-              HYROX Pro Solo 54:09 — Warsaw. Started the season at the Elation floor.
+              HYROX Pro Solo 54:09 — Warsaw. Started the season at the Elation
+              floor.
             </li>
             <li>
               Open solo Worlds 2026 — Stockholm. The benchmark that started it.
             </li>
+            <li>Pro Doubles 50:54 with Liam McCroary — HYROX Manchester.</li>
             <li>
-              Pro Doubles 50:54 with Liam McCroary — HYROX Manchester.
-            </li>
-            <li>
-              Elation: Small Group PT, unlimited classes and a 60-plus-session weekly timetable.
+              Elation: Small Group PT, unlimited classes and a 60-plus-session
+              weekly timetable.
             </li>
           </ul>
         </div>
@@ -354,9 +784,9 @@
           <p class="lead">
             The other half of Elation. Matt co-owns the gym and runs the
             business end — growth, operations, the day-to-day that keeps a
-            60-session timetable on the rails. He races too: 57:17 pro
-            doubles at Abu Dhabi, 58:25 solo in London — but he'll tell you
-            himself: business owner and coach first.
+            60-session timetable on the rails. He races too: 57:17 pro doubles
+            at Abu Dhabi, 58:25 solo in London — but he'll tell you himself:
+            business owner and coach first.
           </p>
           <p class="quote">
             "All in isn't forever. It's a block — 8, 10, 12 weeks of one thing
@@ -367,14 +797,11 @@
               Co-owner &amp; CEO — Elation's growth and day-to-day are his desk.
             </li>
             <li>
-              Pro doubles 57:17 at Abu Dhabi with Paul Callander — 1st in age group.
+              Pro doubles 57:17 at Abu Dhabi with Paul Callander — 1st in age
+              group.
             </li>
-            <li>
-              Solo 58:25 at HYROX London — under the hour.
-            </li>
-            <li>
-              200-plus Elation members raced Glasgow on home turf.
-            </li>
+            <li>Solo 58:25 at HYROX London — under the hour.</li>
+            <li>200-plus Elation members raced Glasgow on home turf.</li>
           </ul>
         </div>
         <figure class="reveal">
@@ -386,7 +813,15 @@
             loading="lazy"
             style="object-position: 50% 24%"
           />
-          <svg class="profile-hairline profile-hairline--flip" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60 A48 60 0 0 1 48 0 H50" /></svg>
+          <svg
+            class="profile-hairline profile-hairline--flip"
+            viewBox="0 0 100 125"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M0 60 A48 60 0 0 1 48 0 H50" />
+          </svg>
         </figure>
       </div>
     </section>
@@ -397,8 +832,8 @@
         <h3 class="reveal">The coaching arm.</h3>
         <p class="lead reveal">
           What Graham sells: 1:1 coaching, group programmes in Glasgow, and the
-          Elation community member community. Applications go through the existing
-          forms — no new inbox to check.
+          Elation community member community. Applications go through the
+          existing forms — no new inbox to check.
         </p>
         <div class="plan plan-crew reveal">
           <img
@@ -411,13 +846,13 @@
             <span class="tag">New here?</span>
             <h4>Start with the free stuff</h4>
             <p class="crew-line">
-              Not ready for coaching? The race tools are free — predictor,
-              split analyser, stations prep. Use them, race better, and the
-              Hub is here when you want the structured version.
+              Not ready for coaching? The race tools are free — predictor, split
+              analyser, stations prep. Use them, race better, and the Hub is
+              here when you want the structured version.
             </p>
             <p class="crew-note">
-              Race predictor · split analyser · stations prep · race-mate
-              finder — free, always.
+              Race predictor · split analyser · stations prep · race-mate finder
+              — free, always.
             </p>
           </div>
           <div class="crew-side">
@@ -431,7 +866,9 @@
             <span class="tag">Application only</span>
             <h4>1:1 Coaching</h4>
             <div class="price">Elation</div>
-            <div class="per">Spots limited — Graham reviews every application</div>
+            <div class="per">
+              Spots limited — Graham reviews every application
+            </div>
             <ul>
               <li>Programme built around your life and your race calendar</li>
               <li>Weekly check-ins and video form review</li>
@@ -468,7 +905,10 @@
           <div class="plan reveal" data-strip="store-card">
             <span class="tag">Glasgow training community</span>
             <h4>Elation Fitness Training</h4>
-            <div class="per">Small Group PT, unlimited classes and more than 60 sessions every week at our Balmore Road home.</div>
+            <div class="per">
+              Small Group PT, unlimited classes and more than 60 sessions every
+              week at our Balmore Road home.
+            </div>
             <a
               class="btn btn-ghost"
               href="https://elationfitnesstraining.co.uk/schedule"
@@ -479,7 +919,8 @@
           </div>
         </div>
         <p class="plans-note">
-          Every route is Graham's official one — applications, programmes and the store. One tap out, nothing in between.
+          Every route is Graham's official one — applications, programmes and
+          the store. One tap out, nothing in between.
         </p>
       </div>
     </section>
@@ -492,21 +933,80 @@
       </div>
     </section>
 
-
-
     <section class="block alt" id="events">
       <div class="wrap">
         <p class="eyebrow reveal">Upcoming Events</p>
         <h3 class="reveal">Put a race on the calendar.</h3>
         <p class="lead reveal">
           Cohorts open twelve weeks before each race. Train together, race
-          together. Not racing yet? Watch the vlogs first — you'll want a start line by the end.
+          together. Not racing yet? Watch the vlogs first — you'll want a start
+          line by the end.
         </p>
-        <div class="events" id="race-cards"><div class="event"><div class="date"><strong><time datetime="2026-11-11">11 Nov 2026</time></strong><span>Dublin</span></div><div><h4>HYROX Dublin</h4><p>11 Nov 2026 – 15 Nov 2026 · Ireland</p><a href="https://hyrox.com/event/hyrox-dublin/" target="_blank" rel="noopener">Official event details</a></div><a class="btn btn-ghost" href="/elationfitness/events.html#dublin">Plan the weekend</a></div>
-<div class="event"><div class="date"><strong><time datetime="2026-11-26">26 Nov 2026</time></strong><span>Singapore</span></div><div><h4>AIA HYROX Singapore</h4><p>26 Nov 2026 – 29 Nov 2026 · Singapore</p><a href="https://hyrox.com/event/aia-hyrox-singapore/" target="_blank" rel="noopener">Official event details</a></div><a class="btn btn-ghost" href="/elationfitness/events.html#singapore">Plan the weekend</a></div>
-<div class="event"><div class="date"><strong><time datetime="2026-12-02">2 Dec 2026</time></strong><span>London</span></div><div><h4>Amazon HYROX London</h4><p>2 Dec 2026 – 6 Dec 2026 · United Kingdom</p><a href="https://hyrox.com/event/hyrox-london-excel/" target="_blank" rel="noopener">Official event details</a></div><a class="btn btn-ghost" href="/elationfitness/events.html#london">Plan the weekend</a></div></div></div></section>
+        <div class="events" id="race-cards">
+          <div class="event">
+            <div class="date">
+              <strong><time datetime="2026-11-11">11 Nov 2026</time></strong
+              ><span>Dublin</span>
+            </div>
+            <div>
+              <h4>HYROX Dublin</h4>
+              <p>11 Nov 2026 – 15 Nov 2026 · Ireland</p>
+              <a
+                href="https://hyrox.com/event/hyrox-dublin/"
+                target="_blank"
+                rel="noopener"
+                >Official event details</a
+              >
+            </div>
+            <a class="btn btn-ghost" href="/elationfitness/events.html#dublin"
+              >Plan the weekend</a
+            >
+          </div>
+          <div class="event">
+            <div class="date">
+              <strong><time datetime="2026-11-26">26 Nov 2026</time></strong
+              ><span>Singapore</span>
+            </div>
+            <div>
+              <h4>AIA HYROX Singapore</h4>
+              <p>26 Nov 2026 – 29 Nov 2026 · Singapore</p>
+              <a
+                href="https://hyrox.com/event/aia-hyrox-singapore/"
+                target="_blank"
+                rel="noopener"
+                >Official event details</a
+              >
+            </div>
+            <a
+              class="btn btn-ghost"
+              href="/elationfitness/events.html#singapore"
+              >Plan the weekend</a
+            >
+          </div>
+          <div class="event">
+            <div class="date">
+              <strong><time datetime="2026-12-02">2 Dec 2026</time></strong
+              ><span>London</span>
+            </div>
+            <div>
+              <h4>Amazon HYROX London</h4>
+              <p>2 Dec 2026 – 6 Dec 2026 · United Kingdom</p>
+              <a
+                href="https://hyrox.com/event/hyrox-london-excel/"
+                target="_blank"
+                rel="noopener"
+                >Official event details</a
+              >
+            </div>
+            <a class="btn btn-ghost" href="/elationfitness/events.html#london"
+              >Plan the weekend</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="cta-band" id="find-partner">
+    <section class="cta-band" id="find-partner">
       <div class="wrap">
         <h3>Got the ticket. Missing the partner.</h3>
         <p>
@@ -536,7 +1036,9 @@
         <p class="eyebrow reveal">Graham says</p>
         <h3 class="reveal">The stuff that's not in the rulebook.</h3>
         <p class="lead reveal">
-          Three things per station that Graham actually does on race day — including the embarrassing ones. Spot a gap? <a href="#ask">Ask Graham</a> — it might make the list.
+          Three things per station that Graham actually does on race day —
+          including the embarrassing ones. Spot a gap?
+          <a href="#ask">Ask Graham</a> — it might make the list.
         </p>
         <figure class="tips-photo reveal">
           <img
@@ -546,7 +1048,15 @@
             height="1024"
             loading="lazy"
           />
-          <svg class="tips-hairline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 65 V5 Q0 0 5 0 H62" /></svg>
+          <svg
+            class="tips-hairline"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M0 65 V5 Q0 0 5 0 H62" />
+          </svg>
         </figure>
         <div class="tips-grid reveal">
           <details open>
@@ -607,7 +1117,8 @@
             <summary>Sled Push</summary>
             <ol>
               <li>
-                Test the carpet in the warm-up area — every venue is different — some carpets just never let go. If it's slow, drop the shoulder,
+                Test the carpet in the warm-up area — every venue is different —
+                some carpets just never let go. If it's slow, drop the shoulder,
                 push from lower, and add 10–15 s to your target so you don't
                 blow the next run chasing a number.
               </li>
@@ -753,13 +1264,13 @@
             <summary>Coming back from a layoff</summary>
             <ol>
               <li>
-                Drop intensity before volume — keep the sessions, cut the
-                load. The habit is the hard part; the fitness comes back.
+                Drop intensity before volume — keep the sessions, cut the load.
+                The habit is the hard part; the fitness comes back.
               </li>
               <li>
-                Race doubles first. Splitting the stations means you can go
-                hard for 30 seconds and recover — banking confidence instead
-                of a blow-up.
+                Race doubles first. Splitting the stations means you can go hard
+                for 30 seconds and recover — banking confidence instead of a
+                blow-up.
               </li>
               <li>
                 A plan beats guesswork. Ask Graham — that's what the coaching
@@ -782,24 +1293,37 @@
       />
       <div class="wrap">
         <div class="reveal coach">
-          <span class="coach-portrait"><img
-            class="bio"
-            src="/elationfitness/images/bio.jpg?v=r1794225953601"
-            alt="Graham Halliday — HYROX Pro athlete and coach"
-            width="120"
-            height="120"
-            loading="lazy"
-          /><svg class="portrait-hairline" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M33 3 A50 50 0 0 0 33 97" /></svg></span>
+          <span class="coach-portrait"
+            ><img
+              class="bio"
+              src="/elationfitness/images/bio.jpg?v=r1794225953601"
+              alt="Graham Halliday — HYROX Pro athlete and coach"
+              width="120"
+              height="120"
+              loading="lazy" /><svg
+              class="portrait-hairline"
+              viewBox="0 0 100 100"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M33 3 A50 50 0 0 0 33 97" /></svg
+          ></span>
           <div>
             <p class="eyebrow">Ask Graham · Chat Zone</p>
             <h3>Got a race, a station or a target? Just ask.</h3>
             <p>
-              Leave your email and your question. Graham reads them personally — and
-              you'll be first to hear when cohorts open.
+              Leave your email and your question. Graham reads them personally —
+              and you'll be first to hear when cohorts open.
             </p>
             <p class="chat-line">
               Prefer chat? Find Graham on
-              <a class="chat-zone chat-zone-inline" href="https://www.instagram.com/grahamhalliday_/" target="_blank" rel="noopener"><span class="dot"></span> Instagram</a>
+              <a
+                class="chat-zone chat-zone-inline"
+                href="https://www.instagram.com/grahamhalliday_/"
+                target="_blank"
+                rel="noopener"
+                ><span class="dot"></span> Instagram</a
+              >
             </p>
           </div>
         </div>
@@ -915,8 +1439,8 @@
               <a class="btn btn-ghost" href="#plans">Compare all plans</a>
             </div>
             <p class="fine">
-              A starting point, not a verdict — Graham reads every answer and will
-              say if a different zone fits better.
+              A starting point, not a verdict — Graham reads every answer and
+              will say if a different zone fits better.
             </p>
           </div>
         </div>
@@ -994,16 +1518,16 @@
               <input name="consent" type="checkbox" required />
               <span
                 >I'm in the photo (or everyone in it is happy), and Graham can
-                show it on this page and on @elationfitness. Ask Graham any time to take
-                it down.</span
+                show it on this page and on @elationfitness. Ask Graham any time
+                to take it down.</span
               >
             </label>
             <div class="shot-actions">
               <button class="btn btn-primary" type="submit">Send it</button>
               <p class="fine" id="shot-note">
                 Already posted it on IG? Same photo works — pick it here and it
-                lands on Graham's desk with your caption. Nothing goes live until
-                Graham approves it.
+                lands on Graham's desk with your caption. Nothing goes live
+                until Graham approves it.
               </p>
             </div>
           </form>
@@ -1023,10 +1547,6 @@
       </dialog>
     </section>
 
-
-
-
-
     <div
       class="wrap partners"
       data-partners="partner"
@@ -1035,8 +1555,12 @@
     ></div>
 
     <div class="sticky-cta" id="sticky-cta" hidden>
-      <a class="btn btn-primary" href="/elationfitness/coaching.html">Coach with Graham</a>
-      <a class="btn btn-light" href="/elationfitness/splits/">Free split analysis</a>
+      <a class="btn btn-primary" href="/elationfitness/coaching.html"
+        >Coach with Graham</a
+      >
+      <a class="btn btn-light" href="/elationfitness/splits/"
+        >Free split analysis</a
+      >
     </div>
 
     <footer>
@@ -1049,7 +1573,9 @@
           <a href="/elationfitness/taper-zone/">Taper Zone</a>
           <a href="/elationfitness/race-day/">Race Day</a>
           <a href="/elationfitness/events/">Events</a>
-          <a href="https://hyrox.com" target="_blank" rel="noopener">Hyrox UK</a>
+          <a href="https://hyrox.com" target="_blank" rel="noopener"
+            >Hyrox UK</a
+          >
           <a href="/elationfitness/events.html#cities">Race planner</a>
           <a href="/elationfitness/news/">News</a>
           <a href="/elationfitness/race-crew/">the ninth station</a>
@@ -1067,23 +1593,60 @@
             rel="noopener"
             >Instagram @elationfitnessfit</a
           >
-          
-          
-          <a href="https://elationfitnesstraining.co.uk/" target="_blank" rel="noopener">Elation Fitness Training</a>
-          <a href="https://linktr.ee/ElationFT" target="_blank" rel="noopener">All links</a>
+
+          <a
+            href="https://elationfitnesstraining.co.uk/"
+            target="_blank"
+            rel="noopener"
+            >Elation Fitness Training</a
+          >
+          <a href="https://linktr.ee/ElationFT" target="_blank" rel="noopener"
+            >All links</a
+          >
 
           <a href="/elationfitness/coaching.html">Book Graham</a>
           <a href="/elationfitness/partners.html">Partners</a>
-          
         </nav>
       </div>
-      <p class="site-credit" style="text-align:center;margin:2rem 0 0"><a href="/" rel="noopener" style="display:inline-flex;align-items:center;gap:.45em;padding:.45em .9em;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none">Built with <b style="color:#ff3b3b;font-weight:700">Station 9</b></a></p>
+      <p class="site-credit" style="text-align: center; margin: 2rem 0 0">
+        <a
+          href="/"
+          rel="noopener"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45em;
+            padding: 0.45em 0.9em;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+          "
+          >Built with
+          <b style="color: #ff3b3b; font-weight: 700">Station 9</b></a
+        >
+      </p>
     </footer>
 
     <script src="/elationfitness/app.js?v=r1794225953601" defer></script>
     <script src="/elationfitness/emerge.js?v=r1794225953601" defer></script>
-    <script src="/elationfitness/home-editorial.js?v=r1794225953601" defer></script>
+    <script
+      src="/elationfitness/home-editorial.js?v=r1794225953601"
+      defer
+    ></script>
     <script src="/elationfitness/partners.js?v=r1794225953601" defer></script>
-  <script>(()=>{const h=document.querySelector(".hero--bleed");if(!h||!("IntersectionObserver" in window))return;new IntersectionObserver(([e])=>document.body.classList.toggle("hero-in-view",e.isIntersecting)).observe(h);})();</script>
-  <script src="/elationfitness/planner.js" defer></script></body>
+    <script>
+      (() => {
+        const h = document.querySelector(".hero--bleed");
+        if (!h || !("IntersectionObserver" in window)) return;
+        new IntersectionObserver(([e]) =>
+          document.body.classList.toggle("hero-in-view", e.isIntersecting),
+        ).observe(h);
+      })();
+    </script>
+    <script src="/elationfitness/planner.js" defer></script>
+  </body>
 </html>

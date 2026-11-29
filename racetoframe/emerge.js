@@ -413,8 +413,7 @@
       // solid dark panel before the wave starts, and the squares reveal
       // the finished page (text included) as they wash down. Nothing of
       // the real DOM shows through at any point.
-      const stageBg =
-        getComputedStyle(section).backgroundColor || "#06080e";
+      const stageBg = getComputedStyle(section).backgroundColor || "#06080e";
       canvas.style.cssText =
         "position:absolute;pointer-events:none;z-index:3;left:0;top:0;width:" +
         mw +
@@ -471,8 +470,7 @@
       const bctx = bake.getContext("2d");
       const W = bake.width,
         H = bake.height;
-      bctx.fillStyle =
-        getComputedStyle(section).backgroundColor || "#0b1020";
+      bctx.fillStyle = getComputedStyle(section).backgroundColor || "#0b1020";
       bctx.fillRect(0, 0, W, H);
       // Two hero options: "full" covers the section with the photo;
       // "ambient" is the contain photo pinned right on flat stage.
@@ -520,7 +518,10 @@
           mx * dpr + feather,
           0,
         );
-        fxg.addColorStop(0, getComputedStyle(section).backgroundColor || "#0b1020");
+        fxg.addColorStop(
+          0,
+          getComputedStyle(section).backgroundColor || "#0b1020",
+        );
         fxg.addColorStop(1, "rgba(6, 8, 14, 0)");
         bctx.fillStyle = fxg;
         bctx.fillRect(mx * dpr - feather, 0, feather * 2, H);
@@ -688,7 +689,12 @@
         section.appendChild(tag);
       }
 
-      const NAMES = ["pixel slide", "noise melt", "random squares", "curtain wave"];
+      const NAMES = [
+        "pixel slide",
+        "noise melt",
+        "random squares",
+        "curtain wave",
+      ];
       const SHOW = 2200,
         // demo mode keeps a labelled hold between effects; the real
         // run goes wave → fade with no static beat
@@ -713,7 +719,12 @@
       let sizeObserver;
       const stopStaleCanvas = () => {
         const bounds = section.getBoundingClientRect();
-        if (canvas.isConnected && Math.abs(bounds.width - mw) <= 1 && Math.abs(bounds.height - mh) <= 1) return false;
+        if (
+          canvas.isConnected &&
+          Math.abs(bounds.width - mw) <= 1 &&
+          Math.abs(bounds.height - mh) <= 1
+        )
+          return false;
         stopped = true;
         sizeObserver?.disconnect();
         if (tag) tag.remove();

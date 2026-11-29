@@ -30,16 +30,35 @@
     doubles: { station: 0.92, label: "Doubles" },
   };
   const VENUE = {
-    dublin: { mod: 1.0, note: "Short hop, big noise — arrive fresh and keep it simple." },
-    singapore: { mod: 1.02, note: "Travel and heat cost something — build in adjustment time." },
+    dublin: {
+      mod: 1.0,
+      note: "Short hop, big noise — arrive fresh and keep it simple.",
+    },
+    singapore: {
+      mod: 1.02,
+      note: "Travel and heat cost something — build in adjustment time.",
+    },
     london: { mod: 1.0, note: "ExCeL aircon is kind — no excuses here." },
     melbourne: { mod: 1.01, note: "Long-haul legs are real — arrive early." },
-    "hong-kong": { mod: 1.01, note: "The journey is part of the race plan — arrive early." },
+    "hong-kong": {
+      mod: 1.01,
+      note: "The journey is part of the race plan — arrive early.",
+    },
     manchester: { mod: 1.0, note: "Flat, fast, friendly — PB territory." },
   };
   const MONTHS = {
-    january: 0, february: 1, march: 2, april: 3, may: 4, june: 5,
-    july: 6, august: 7, september: 8, october: 9, november: 10, december: 11,
+    january: 0,
+    february: 1,
+    march: 2,
+    april: 3,
+    may: 4,
+    june: 5,
+    july: 6,
+    august: 7,
+    september: 8,
+    october: 9,
+    november: 10,
+    december: 11,
   };
 
   const fmt = (secs) => {
@@ -58,7 +77,10 @@
   };
 
   function parseClock(str) {
-    const m = String(str || "").trim().replace(/[,.]/g, ":").match(/^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?$/);
+    const m = String(str || "")
+      .trim()
+      .replace(/[,.]/g, ":")
+      .match(/^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?$/);
     if (!m) return null;
     const a = Number(m[1]);
     const b = Number(m[2]);
@@ -69,7 +91,10 @@
   }
 
   function parseTime(str) {
-    const m = String(str || "").trim().replace(/[,.]/g, ":").match(/^(\d{1,2}):([0-5]\d)$/);
+    const m = String(str || "")
+      .trim()
+      .replace(/[,.]/g, ":")
+      .match(/^(\d{1,2}):([0-5]\d)$/);
     if (!m) return null;
     return Number(m[1]) * 60 + Number(m[2]);
   }
@@ -88,7 +113,9 @@
   async function loadRaces() {
     const sel = $("race-select");
     try {
-      const res = await fetch("/joshharrison/data/cities.json", { cache: "no-store" });
+      const res = await fetch("/joshharrison/data/cities.json", {
+        cache: "no-store",
+      });
       const data = await res.json();
       const cities = Array.isArray(data.cities) ? data.cities : [];
       const now = Date.now();
@@ -98,12 +125,19 @@
           name: c.name,
           dates: c.race?.dates || "",
           expected: c.race?.expected || "",
-          when: c.race?.start ? new Date(`${c.race.start}T12:00:00Z`) : parseRaceDate(c.race?.dates),
+          when: c.race?.start
+            ? new Date(`${c.race.start}T12:00:00Z`)
+            : parseRaceDate(c.race?.dates),
           end: c.race?.end ? new Date(`${c.race.end}T23:59:59Z`) : null,
         }))
         .filter((r) => r.when || r.expected);
       races.sort((a, b) => (a.when || 9e15) - (b.when || 9e15));
-      races = races.filter((r) => !r.when || r.when.toISOString().slice(0, 10) >= new Date(now).toISOString().slice(0, 10));
+      races = races.filter(
+        (r) =>
+          !r.when ||
+          r.when.toISOString().slice(0, 10) >=
+            new Date(now).toISOString().slice(0, 10),
+      );
       sel.innerHTML = '<option value="">Pick one…</option>';
       races.forEach((r, i) => {
         const o = document.createElement("option");
@@ -112,7 +146,8 @@
         sel.appendChild(o);
       });
     } catch {
-      sel.innerHTML = '<option value="">Couldn\'t load races — try refresh</option>';
+      sel.innerHTML =
+        '<option value="">Couldn\'t load races — try refresh</option>';
     }
   }
 
@@ -138,13 +173,18 @@
       const rating = String(d.get("stations") || "");
       const benchVal = d.get("bench");
 
-      if (!race) { note.textContent = "Pick your target race."; return; }
+      if (!race) {
+        note.textContent = "Pick your target race.";
+        return;
+      }
       if (!myPred || myPred < 2400 || myPred > 14400) {
-        note.textContent = "Enter your predicted finish time — e.g. 1:30 for 1 hour 30, or 88:00 for 88 minutes. Anything between 40 minutes and 4 hours works.";
+        note.textContent =
+          "Enter your predicted finish time — e.g. 1:30 for 1 hour 30, or 88:00 for 88 minutes. Anything between 40 minutes and 4 hours works.";
         return;
       }
       if (!DIV[division] || !RATING[rating]) {
-        note.textContent = "Division and the honest stations answer — both needed.";
+        note.textContent =
+          "Division and the honest stations answer — both needed.";
         return;
       }
 
@@ -152,13 +192,17 @@
       let benchLabel = "";
       if (benchVal === "none") {
         const fit = Number(d.get("fitness") || 0);
-        if (!fit) { note.textContent = "Pick a fitness guess — honesty only."; return; }
+        if (!fit) {
+          note.textContent = "Pick a fitness guess — honesty only.";
+          return;
+        }
         pace5k = (fit * 60) / 5;
         benchLabel = `~${fit}-min 5K fitness`;
       } else {
         const t = parseTime(d.get("benchtime"));
         if (!t || t < 720 || t > 3600) {
-          note.textContent = "Enter your benchmark time as mm:ss — e.g. 24:30 for a 24-and-a-half-minute 5K. Between 12 and 60 minutes.";
+          note.textContent =
+            "Enter your benchmark time as mm:ss — e.g. 24:30 for a 24-and-a-half-minute 5K. Between 12 and 60 minutes.";
           return;
         }
         pace5k = benchVal === "10k" ? (t / 10) * 0.96 : t / 5;
@@ -196,13 +240,18 @@
       if (wrist >= 18) frameMult -= 0.02;
 
       const status = String(d.get("status") || "");
-      const statusMult = { married: 0.99, complicated: 1.01, single: 1.0 }[status] || 1.0;
+      const statusMult =
+        { married: 0.99, complicated: 1.01, single: 1.0 }[status] || 1.0;
       const hair = String(d.get("hair") || "");
 
       const r = RATING[rating];
       const runS = 8 * pace5k * r.run * ageMult * bmiMult;
       const stationS =
-        STATION_BASE * r.station * DIV[division].station * frameMult * statusMult;
+        STATION_BASE *
+        r.station *
+        DIV[division].station *
+        frameMult *
+        statusMult;
       const roxS = r.roxzone;
       const base = runS + stationS + roxS;
 
@@ -211,7 +260,10 @@
         picks.push(races[i]);
       }
       const predictions = picks.map((p) => {
-        const v = VENUE[p.slug] || { mod: 1.0, note: "Neutral ground — it's all on you." };
+        const v = VENUE[p.slug] || {
+          mod: 1.0,
+          note: "Neutral ground — it's all on you.",
+        };
         return { ...p, secs: Math.round(base * v.mod), note: v.note };
       });
 
@@ -233,7 +285,9 @@
       if (status === "married") {
         jokes.push("Married: −1% — data says married athletes suffer better.");
       } else if (status === "complicated") {
-        jokes.push("It's complicated: +1% — complicated costs you at the sled.");
+        jokes.push(
+          "It's complicated: +1% — complicated costs you at the sled.",
+        );
       } else if (status === "single") {
         jokes.push("Single: neutral — the wall balls don't care either way.");
       }
@@ -310,7 +364,8 @@
           <tbody>
             ${predictions
               .map(
-                (p) => `<tr><td>${esc(p.name)}${p.dates ? ` · ${esc(p.dates)}` : ""}</td><td>${fmt(p.secs)}</td><td>${esc(p.note)}</td></tr>`,
+                (p) =>
+                  `<tr><td>${esc(p.name)}${p.dates ? ` · ${esc(p.dates)}` : ""}</td><td>${fmt(p.secs)}</td><td>${esc(p.note)}</td></tr>`,
               )
               .join("")}
           </tbody>
@@ -334,7 +389,8 @@
       const note = $("send-note");
       const email = String(new FormData(e.target).get("email") || "").trim();
       if (!email) {
-        note.textContent = "Pop an email in and we'll send you the card. Josh gets a copy too.";
+        note.textContent =
+          "Pop an email in and we'll send you the card. Josh gets a copy too.";
         return;
       }
       if (!last) return;

@@ -10,7 +10,11 @@ import crypto from "node:crypto";
 import path from "node:path";
 import { dbQuery } from "../db.js";
 import { ROOT_DIR, safeReadJsonFile, safeWriteJsonFile } from "./data-files.js";
-import { sendAlertEmail, buildAlertEmail, sendOrderConfirmation } from "./email.js";
+import {
+  sendAlertEmail,
+  buildAlertEmail,
+  sendOrderConfirmation,
+} from "./email.js";
 import { ensureCommerceTables, releaseReservation } from "./commerce.js";
 
 const alertTo = () => String(process.env.ALERT_EMAIL_TO || "").trim();
@@ -187,7 +191,11 @@ export async function evaluateAndRecordAlerts({ tenant, now }) {
 // auto-fix actions that are safe, idempotent, and reversible; anything
 // risky gets escalated by email instead. Every outcome is recorded to
 // data/exceptions.json so the "dealt with it" list is auditable.
-export const exceptionsFilePath = path.join(ROOT_DIR, "data", "exceptions.json");
+export const exceptionsFilePath = path.join(
+  ROOT_DIR,
+  "data",
+  "exceptions.json",
+);
 
 export async function runExceptionSweep({ tenant, now }) {
   const alertEmailTo = alertTo();
@@ -343,7 +351,9 @@ export async function runExceptionSweep({ tenant, now }) {
     });
     if (res?.ok) {
       resent.push(String(row.order_id));
-    } else if (new Date(row.created_at) < new Date(tsNow.getTime() - 24 * 3600 * 1000)) {
+    } else if (
+      new Date(row.created_at) < new Date(tsNow.getTime() - 24 * 3600 * 1000)
+    ) {
       stillMissing.push({
         orderId: String(row.order_id),
         error: String(res?.error || "send failed"),
@@ -526,7 +536,9 @@ export async function runHeartbeatOnce() {
     shared.heartbeatState.lastOk = true;
   } catch (err) {
     shared.heartbeatState.lastOk = false;
-    shared.heartbeatState.lastError = String(err?.message || "Heartbeat failed");
+    shared.heartbeatState.lastError = String(
+      err?.message || "Heartbeat failed",
+    );
   }
 }
 

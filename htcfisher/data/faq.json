@@ -17,14 +17,7 @@
     },
     {
       "q": "Is there a trial?",
-      "keywords": [
-        "trial",
-        "taster",
-        "try",
-        "free",
-        "first session",
-        "test"
-      ],
+      "keywords": ["trial", "taster", "try", "free", "first session", "test"],
       "a": "Easiest way in is a £15 drop-in — Sunday Community Sesh at 8am is the one most people try first. Non-members welcome."
     },
     {
@@ -41,14 +34,7 @@
     },
     {
       "q": "What actually is HYROX?",
-      "keywords": [
-        "what is",
-        "hyrox",
-        "format",
-        "rules",
-        "stations",
-        "race"
-      ],
+      "keywords": ["what is", "hyrox", "format", "rules", "stations", "race"],
       "a": "An indoor fitness race: eight 1km runs with a workout station between each — SkiErg, sled push, sled pull, burpee broad jumps, row, farmers carry, lunges, wall balls. Open, Pro, Doubles and Relay divisions, so everyone can race."
     },
     {
@@ -104,57 +90,27 @@
     },
     {
       "q": "Can I cancel any time?",
-      "keywords": [
-        "cancel",
-        "contract",
-        "lock",
-        "commitment",
-        "quit",
-        "leave"
-      ],
+      "keywords": ["cancel", "contract", "lock", "commitment", "quit", "leave"],
       "a": "Rolling monthly — cancel whenever, no exit forms, no guilt-trip retention script. If you leave, the door stays open."
     },
     {
       "q": "I'm looking for a doubles partner",
-      "keywords": [
-        "partner",
-        "doubles",
-        "pair",
-        "teammate",
-        "race with"
-      ],
+      "keywords": ["partner", "doubles", "pair", "teammate", "race with"],
       "a": "Post a card on the find-a-partner board — pace band, race target, one line about you. Ross matches people by hand, because doubles is chemistry, not just split times."
     },
     {
       "q": "What training options and prices are available?",
-      "keywords": [
-        "price",
-        "cost",
-        "fee",
-        "programme",
-        "program",
-        "coaching"
-      ],
+      "keywords": ["price", "cost", "fee", "programme", "program", "coaching"],
       "a": "Online HYROX coaching — enquire for current terms; Club classes and drop-ins — £15 non-member drop-in; Run club — enquire for current terms. Read the Coaching page for each offer's format and its official link. The provider sets current prices and terms."
     },
     {
       "q": "How do I get started?",
-      "keywords": [
-        "start",
-        "book",
-        "sign up",
-        "join"
-      ],
+      "keywords": ["start", "book", "sign up", "join"],
       "a": "Choose the offer that fits your goal on the Coaching page, then follow its own official button. Use Ask if you want to discuss your starting point first."
     },
     {
       "q": "Where are the partner links and codes?",
-      "keywords": [
-        "discount",
-        "code",
-        "affiliate",
-        "partner brand"
-      ],
+      "keywords": ["discount", "code", "affiliate", "partner brand"],
       "a": "The Partners page lists GTC Health Clubs, HTC Christchurch. Check the linked provider for current eligibility and terms."
     }
   ]

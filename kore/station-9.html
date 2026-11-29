@@ -83,7 +83,22 @@
         ]
       }
     </script>
-  <style id="booking-navigation-style">@media(min-width:901px){[data-booking-navigation]{display:flex!important;flex-wrap:wrap;justify-content:center;gap:0 3px}[data-booking-navigation]>li>a,[data-booking-navigation]>li>button{padding:8px 9px;font-size:13px}}</style></head>
+    <style id="booking-navigation-style">
+      @media (min-width: 901px) {
+        [data-booking-navigation] {
+          display: flex !important;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 0 3px;
+        }
+        [data-booking-navigation] > li > a,
+        [data-booking-navigation] > li > button {
+          padding: 8px 9px;
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
   <body>
     <header class="masthead wrap">
       <a href="/kore/" style="color: inherit; text-decoration: none">
@@ -109,13 +124,30 @@
         <button class="nav-toggle" aria-expanded="false" aria-controls="menu">
           Menu
         </button>
-                <ul class="menu" id="menu" data-booking-navigation><li><a href="/kore/planner.html" style="color:var(--pink,#b69aff);font-weight:800">Book a slot</a></li>
+        <ul class="menu" id="menu" data-booking-navigation>
+          <li>
+            <a
+              href="/kore/planner.html"
+              style="color: var(--pink, #b69aff); font-weight: 800"
+              >Book a slot</a
+            >
+          </li>
           <li><a href="/kore/predictor/">Race Predictor</a></li>
           <li><a href="/kore/splits/">Split Analyser</a></li>
-          <li><a class="match-zone" href="/kore/find-a-partner/">Find a Race Mate</a></li>
+          <li>
+            <a class="match-zone" href="/kore/find-a-partner/"
+              >Find a Race Mate</a
+            >
+          </li>
           <li>
             <button aria-expanded="false" aria-haspopup="true">
-              <img class="avatar" src="/kore/images/avatar.jpg?v=1792613361395" alt="" width="30" height="30" />
+              <img
+                class="avatar"
+                src="/kore/images/avatar.jpg?v=1792613361395"
+                alt=""
+                width="30"
+                height="30"
+              />
               Ask Coach <span class="caret"></span>
             </button>
             <ul class="sub">
@@ -126,16 +158,22 @@
             </ul>
           </li>
           <li>
-            <button aria-expanded="false" aria-haspopup="true">Train With Coach <span class="caret"></span></button>
+            <button aria-expanded="false" aria-haspopup="true">
+              Train With Coach <span class="caret"></span>
+            </button>
             <ul class="sub">
               <li><a href="/kore/#plans">Coaching plans</a></li>
-              <li><a href="/kore/hyrox-coaching-newport/">Hybrid coaching</a></li>
+              <li>
+                <a href="/kore/hyrox-coaching-newport/">Hybrid coaching</a>
+              </li>
               <li><a href="/kore/elite-race-prep/">Elite race prep</a></li>
               <li><a href="/kore/events/#cohorts">12-week cohorts</a></li>
             </ul>
           </li>
           <li>
-            <button aria-expanded="false" aria-haspopup="true">UK Race Planner <span class="caret"></span></button>
+            <button aria-expanded="false" aria-haspopup="true">
+              UK Race Planner <span class="caret"></span>
+            </button>
             <ul class="sub">
               <li><a href="/kore/race-planner/">UK race planner</a></li>
               <li><a href="/kore/events/#races">Race calendar</a></li>
@@ -146,16 +184,22 @@
           <li><a href="/kore/newport-hybrid-scene/">Newport Scene</a></li>
           <li><a href="/kore/results/">Results Board</a></li>
           <li>
-            <button aria-expanded="false" aria-haspopup="true">Stations Prep <span class="caret"></span></button>
+            <button aria-expanded="false" aria-haspopup="true">
+              Stations Prep <span class="caret"></span>
+            </button>
             <ul class="sub">
               <li><a href="/kore/stations-prep/">All eight stations</a></li>
-              <li><a href="/kore/run-zone/">Run training &amp; pace calculator</a></li>
+              <li>
+                <a href="/kore/run-zone/">Run training &amp; pace calculator</a>
+              </li>
               <li><a href="/kore/fuel-zone/">Race nutrition</a></li>
               <li><a href="/kore/taper-zone/">Final two-week taper</a></li>
             </ul>
           </li>
           <li>
-            <button aria-expanded="false" aria-haspopup="true">Station 9 <span class="caret"></span></button>
+            <button aria-expanded="false" aria-haspopup="true">
+              Station 9 <span class="caret"></span>
+            </button>
             <ul class="sub">
               <li><a href="/kore/station-9/">Station 9 meetups</a></li>
               <li><a href="/kore/broadcast/">Weekly broadcast</a></li>
@@ -179,7 +223,10 @@
           <p class="eyebrow">Team KORE — eating together</p>
           <h2>Eight stations down. <em>One more:</em> dinner.</h2>
           <p class="lead">
-            Station 9 is the dinner table. Every three months in Newport — athletes, racers and the HYROX-curious are all welcome. And every away-race weekend, Sunday night after the run: a busy restaurant, race stories, laughing. Not fine dining. Loud is the point.
+            Station 9 is the dinner table. Every three months in Newport —
+            athletes, racers and the HYROX-curious are all welcome. And every
+            away-race weekend, Sunday night after the run: a busy restaurant,
+            race stories, laughing. Not fine dining. Loud is the point.
           </p>
           <p class="lead">
             <b>Station 10 is the dance floor.</b> Optional. For legs that still
@@ -197,7 +244,6 @@
             width="1024"
             height="576"
           />
-          
         </figure>
       </div>
     </section>
@@ -220,14 +266,18 @@
           <span class="num">Step 01</span>
           <h3>What it is</h3>
           <p>
-            HYROX has eight stations. Station 9 is the ninth — a dinner table full of people who get why your legs are wrecked. No pace requirement, no partner needed, don't even need to have raced. If you're just curious you're the most welcome of all — sit down, eat, hear the stories, leave with a plan.
+            HYROX has eight stations. Station 9 is the ninth — a dinner table
+            full of people who get why your legs are wrecked. No pace
+            requirement, no partner needed, don't even need to have raced. If
+            you're just curious you're the most welcome of all — sit down, eat,
+            hear the stories, leave with a plan.
           </p>
           <p>Two editions, same table:</p>
           <ul class="roundup-list">
             <li>
               <b>Home edition — Newport, every three months.</b> For everyone in
-              the Team KORE orbit: athletes, participants, supporters,
-              wannabes. The restaurant changes, the format doesn't.
+              the Team KORE orbit: athletes, participants, supporters, wannabes.
+              The restaurant changes, the format doesn't.
             </li>
             <li>
               <b>Away edition — race weekends.</b> Sunday evening after the
@@ -241,7 +291,8 @@
           <span class="num">Step 02</span>
           <h3>Station 10 — optional, always</h3>
           <p>
-            Legs still working? Carry on to the dance floor. Legs not working? Sit down — the gossip continues either way. Both count as winning.
+            Legs still working? Carry on to the dance floor. Legs not working?
+            Sit down — the gossip continues either way. Both count as winning.
           </p>
           <figure class="station-photo">
             <img
@@ -251,7 +302,6 @@
               height="1066"
               loading="lazy"
             />
-            
           </figure>
         </article>
 
@@ -267,9 +317,9 @@
           <span class="num">Step 04</span>
           <h3>RSVP — so there's a chair for you</h3>
           <p>
-            Coach books for the numbers they have — tell them you're coming and how
-            many seats to keep. Venue gets announced in the crew WhatsApp group
-            once the table's booked.
+            Coach books for the numbers they have — tell them you're coming and
+            how many seats to keep. Venue gets announced in the crew WhatsApp
+            group once the table's booked.
           </p>
           <form class="calc-form" id="rsvp-form" autocomplete="off">
             <label>
@@ -436,7 +486,27 @@
           <a href="/kore/advertise/">Advertise</a>
         </nav>
       </div>
-          <p class="site-credit" style="text-align:center;margin:2rem 0 0"><a href="/" rel="noopener" style="display:inline-flex;align-items:center;gap:.45em;padding:.45em .9em;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none">Built with <b style="color:#ff3b3b;font-weight:700">Station 9</b></a></p>
+      <p class="site-credit" style="text-align: center; margin: 2rem 0 0">
+        <a
+          href="/"
+          rel="noopener"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45em;
+            padding: 0.45em 0.9em;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+          "
+          >Built with
+          <b style="color: #ff3b3b; font-weight: 700">Station 9</b></a
+        >
+      </p>
     </footer>
 
     <script src="/kore/app.js?v=1792613361395" defer></script>

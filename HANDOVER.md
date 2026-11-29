@@ -11,7 +11,7 @@ findings: ~95% inbox placement everywhere except consumer Outlook.com
 model, WhatsApp numbers held for 4 of 12 prospects, the Tue/Thu send +
 48-72h surgical-nudge cadence, the ~1-in-8 blended conversion model and
 financial arc, the new one-link/price-in-email standard, and the
-pitch__skip platform-first line deployed on all six sent pages.
+pitch\_\_skip platform-first line deployed on all six sent pages.
 
 **Consumer-Microsoft rule (agreed 6 Nov):** hotmail/outlook/live/msn
 addresses are parked for email outreach — the seed NDRs confirmed a
@@ -32,6 +32,7 @@ The Elation demo is ~95% Graham (337 vs 9 mentions) but the business is
 himself (do NOT scrape his IG).
 
 **What to read first, in order:**
+
 1. `AGENTS.md` + `.devin/rules/platform-build-and-video.md` — build rules.
 2. `scripts/reskin/OUTREACH-LOG-2026-11-05.md` — the full deliverability/
    funnel/channel playbook measured on 5 Nov (send cadence, nudge rules,
@@ -44,6 +45,7 @@ himself (do NOT scrape his IG).
    38-coach pipeline behind this batch.
 
 **The work:**
+
 1. Chris drops Matt photos into `scripts/reskin/elationfitness-assets/images/`
    (asked for: profile shot, coaching/floor shot, optional race shot —
    e.g. matt-1.jpg, matt-coaching.jpg). If absent, ask him.
@@ -230,23 +232,23 @@ Chris requested the Paul-style offer/link/source corrections across the other 15
 
 ### Site-by-site result
 
-| Site | Verified offer / link corrections |
-|---|---|
-| Burgon | Six routes: Couch to HYROX £30/month; Lite price deferred; Compete from £120/month with 90-day minimum; small groups £89/month (both days £160, PAYG £25); sims; face-to-face PT. Actual enrolment/group/event destinations, three client excerpts, Hysoxs BURGON10, True Physio and Hybrid NW contact route. |
-| Kim | Dedicated 1:1, First Time Heroes 12-week, Gym Confidence six-week and Après membership routes. Gym Confidence corrected to Typeform `jyoGk2ng`, not First Time Heroes. Trial and studio membership links checked; no form-hidden prices invented. |
-| Zara | One current online-coaching enquiry, not invented Race Ready / six-week products. LSKD, ESN and FivePointFive destinations; ZARALSKD confirmed in supplied bio screenshot. |
-| Elation | Real £100/month small-group PT + unlimited classes and £75/month unlimited classes. Three member excerpts; BFA ELATION attribution route checked. |
-| Faisal | FITR PMA x HYROX £55/month versus The PMA Method paperback, publisher list £14.99. Book endorsements labelled as book endorsements. Dead PMA domain replaced by live hub; publisher page replaces unavailable Amazon product route. |
-| Gabby | One coaching contact form in her official hub, not three fictitious plans. MARCHON/lululemon links retained with no invented discounts or prices. |
-| George | Five offers: £100/month 1:1; £45/month hybrid programme (seven-day trial); eight-week programme; £40 beginner and £40 advanced twelve-week running plans. Member login separate. Three client excerpts. Inactive Protein Works short link removed; current GGEORGE/Myprotein 10% and GEORGEGRAYSON15/Castore 15% source adverts recorded; Castore tracking preserved. |
-| HTC | Online 12–16 week TrainingPeaks coaching, £15 club drop-in/timetable and programmed run club. Coaching prices withheld because the official page conflicts; no fabricated six-week club plan. |
-| Doncaster | Real six-week intro, memberships £67/£83/£99 per month (8/12/unlimited sessions), and simulations £20 members/£40 non-members per person. Source site, membership and sim pages checked in JS browser; three source-published member reviews. No scarcity counters copied. |
-| Jade | Paid performance-coaching application distinguished from free video training. No invented Foundations plan. PUMA/Mirafit plus Hilltop's live `lovehilltop.com` destination. |
-| Jamie | Edge app membership from £22.99/month; six-month £84.99 and annual £129.99 options from Edge's site. No invented six-week plan or private 1:1 package. Jamie's Edge role sourced; three app reviews labelled as app reviews. |
-| Josh | Four real FITR programmes: bespoke £180/month with three-month minimum; HYROX 365 £50/month (opens enrolment); twelve-week plan £60 one-off; Hybrid Performance £19.99/month. Clothing shop separate from coaching. |
-| Michele | Live official HYROX coach profile/contact replaces certificate-failing website destinations. No made-up current pricing. Historical Foundations lead preserved in audit notes for confirmation, not declared nonexistent. No private dashboard URL invented. |
-| G&H | Hattie's online enquiry; Sculpt & Shape eight weeks; Gregor's actual beginner/advanced/doubles/1:1 programme form. No unpublished prices invented. Own frame shop and Gymshark/DFYNE/TRYKA links/codes kept distinct. `primaryCampaignOffer: "shop"` preserves the frame-shop promotion first without changing its existing creative. |
-| TR | Real £179/month 1:1 with three-month minimum (£159 six-month/duo option), versus £120 one-off fourteen-week Benchmark to Breakthrough in FITR. Three genuine client excerpts. |
+| Site                     | Verified offer / link corrections                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Burgon                   | Six routes: Couch to HYROX £30/month; Lite price deferred; Compete from £120/month with 90-day minimum; small groups £89/month (both days £160, PAYG £25); sims; face-to-face PT. Actual enrolment/group/event destinations, three client excerpts, Hysoxs BURGON10, True Physio and Hybrid NW contact route.                                                                                     |
+| Kim                      | Dedicated 1:1, First Time Heroes 12-week, Gym Confidence six-week and Après membership routes. Gym Confidence corrected to Typeform `jyoGk2ng`, not First Time Heroes. Trial and studio membership links checked; no form-hidden prices invented.                                                                                                                                                 |
+| Zara                     | One current online-coaching enquiry, not invented Race Ready / six-week products. LSKD, ESN and FivePointFive destinations; ZARALSKD confirmed in supplied bio screenshot.                                                                                                                                                                                                                        |
+| Elation                  | Real £100/month small-group PT + unlimited classes and £75/month unlimited classes. Three member excerpts; BFA ELATION attribution route checked.                                                                                                                                                                                                                                                 |
+| Faisal                   | FITR PMA x HYROX £55/month versus The PMA Method paperback, publisher list £14.99. Book endorsements labelled as book endorsements. Dead PMA domain replaced by live hub; publisher page replaces unavailable Amazon product route.                                                                                                                                                               |
+| Gabby                    | One coaching contact form in her official hub, not three fictitious plans. MARCHON/lululemon links retained with no invented discounts or prices.                                                                                                                                                                                                                                                 |
+| George                   | Five offers: £100/month 1:1; £45/month hybrid programme (seven-day trial); eight-week programme; £40 beginner and £40 advanced twelve-week running plans. Member login separate. Three client excerpts. Inactive Protein Works short link removed; current GGEORGE/Myprotein 10% and GEORGEGRAYSON15/Castore 15% source adverts recorded; Castore tracking preserved.                             |
+| HTC                      | Online 12–16 week TrainingPeaks coaching, £15 club drop-in/timetable and programmed run club. Coaching prices withheld because the official page conflicts; no fabricated six-week club plan.                                                                                                                                                                                                     |
+| Doncaster                | Real six-week intro, memberships £67/£83/£99 per month (8/12/unlimited sessions), and simulations £20 members/£40 non-members per person. Source site, membership and sim pages checked in JS browser; three source-published member reviews. No scarcity counters copied.                                                                                                                        |
+| Jade                     | Paid performance-coaching application distinguished from free video training. No invented Foundations plan. PUMA/Mirafit plus Hilltop's live `lovehilltop.com` destination.                                                                                                                                                                                                                       |
+| Jamie                    | Edge app membership from £22.99/month; six-month £84.99 and annual £129.99 options from Edge's site. No invented six-week plan or private 1:1 package. Jamie's Edge role sourced; three app reviews labelled as app reviews.                                                                                                                                                                      |
+| Josh                     | Four real FITR programmes: bespoke £180/month with three-month minimum; HYROX 365 £50/month (opens enrolment); twelve-week plan £60 one-off; Hybrid Performance £19.99/month. Clothing shop separate from coaching.                                                                                                                                                                               |
+| Michele                  | Live official HYROX coach profile/contact replaces certificate-failing website destinations. No made-up current pricing. Historical Foundations lead preserved in audit notes for confirmation, not declared nonexistent. No private dashboard URL invented.                                                                                                                                      |
+| G&H                      | Hattie's online enquiry; Sculpt & Shape eight weeks; Gregor's actual beginner/advanced/doubles/1:1 programme form. No unpublished prices invented. Own frame shop and Gymshark/DFYNE/TRYKA links/codes kept distinct. `primaryCampaignOffer: "shop"` preserves the frame-shop promotion first without changing its existing creative.                                                             |
+| TR                       | Real £179/month 1:1 with three-month minimum (£159 six-month/duo option), versus £120 one-off fourteen-week Benchmark to Breakthrough in FITR. Three genuine client excerpts.                                                                                                                                                                                                                     |
 | Paul affiliate follow-up | Eleven current public partner entries researched via verified Linktree. BFA `/PAUL15` is 404: retain source-listed code with live store, not a fabricated auto-discount URL. Old TrailMaps retouch URL redirects to general catalogue: label the destination accordingly. Londevity/Beet It/Gloovz referral identifiers retained. Reviewed coaching content, photos and compact spacing retained. |
 
 ### Verification and explicit limits
@@ -341,6 +343,7 @@ Files: staged `index.html`, `app.js`, `planner.js`, `match.js`, `coaching.html`,
 Homepage-only experiment lives in `home-editorial.css` + `home-editorial.js`, linked by `index.html`, gated by `body.home-lab`. Other pages must not import all homepage effects indiscriminately.
 
 Chris explicitly likes:
+
 - Hero photo pop/swell and **the small curved bottom edge** — a keeper. Homepage pixel reveal stays unique there.
 - Tactile button lift/pop and pink colour haze; black buttons balancing red. Keep phone controls touch-friendly.
 - Fonts, oversized editorial headings, fine rules, pink dashes/blobs, numbered guidance and varied list furniture used purposefully.
@@ -349,6 +352,7 @@ Chris explicitly likes:
 - Ivory community contact-sheet wall, polaroid lift/straightening and lightbox.
 
 Specific final states / rejected options:
+
 - **Analysis preview box:** upright, rounded 16px, no tilt, no offset shadow and no hover tilt. Chris rejected the slant as not high end.
 - **No travelling scan line.** It was trialled then removed at Chris's request. Keep the pink question pop/highlight only.
 - Sequence now: 1-second settling delay, then 3 seconds per question, starting at 1s / 4s / 7s. Pink is held during 20–75% of each interval; no overlap, no looping; about 10 seconds total. Chris approved this slower pace. Defined in `editorial-highlight` in `home-editorial.css`.
@@ -471,6 +475,7 @@ Everything below is **local only**. Nothing was committed, pushed, deployed, rec
 **The Mac restarted on 29 Oct, which wiped `/tmp`.** Every preview server from this session is down, and the staged review builds of Paul (`/tmp/paulgillingham-review-v20`) and Michele no longer exist. Both rebuild from their configs (see "Previewing" below). Nothing in the repo was lost.
 
 **1. Michele Wilder demo built (staged, not in the repo).** Config: `scripts/reskin/michelewilder.demo.json`; assets: `scripts/reskin/michelewilder-assets/`. This is the reference example for hand-built chassis configs. Agreed with Chris during review:
+
 - the hero copy is kept clear of her face
 - the "Stories, tools and community links" section is removed
 - testimonials are hidden (only one quote, which still needs approval)
@@ -479,6 +484,7 @@ Everything below is **local only**. Nothing was committed, pushed, deployed, rec
 - her config-level workarounds were removed once the chassis absorbed the fixes
 
 **2. Chassis + video-site rollout (Chris approved).** Applied to the chassis, the 8 video tenants (`trainedbytr`, `coachedbyzara`, `jadeskillen`, `jamiebarker`, `elationfitness`, `faisalpma`, `joshharrison`, `getfitgabby`), plus Paul and Michele:
+
 - Grouped six-item nav: Book a session · Find a race-mate · Coaching▾ · Race Tools▾ · Community▾ · More▾. Join the list sits under Community; Partners and Shop under More; the "Links" label is corrected to "Shop".
 - The booking strip under the hero is gone. It was being re-injected by `scripts/booking-planner.js`; that injection is removed.
 - The sticky CTA is now "Coach with X" and waits until the hero buttons have scrolled away.
@@ -489,11 +495,13 @@ Everything below is **local only**. Nothing was committed, pushed, deployed, rec
 The 8 video tenant folders were **patched in place, not rebuilt**, to keep hand edits (e.g. trainedbytr's crew photo). Details: CHASSIS.md "Rollout (Oct 28)".
 
 **3. Nav zone colours (Chris approved; generalised from G&H).** Three solid colour blocks with no reordering:
+
 - black: the action pair (Book, Find a race-mate)
 - signature colour: Coaching▾
 - a per-tenant dark complement (`--zone-accent`): Race Tools▾, Community▾, More▾
 
 Where it's implemented:
+
 - chassis `styles.css` (`--zone-accent`, `.nav-sell` / `.nav-acc`) and the classes in 16 chassis pages
 - `reskin-tenant.js` (`colors.zoneAccent`, default `#b45309`)
 - `colors.zoneAccent` added to 10 configs (the 9 below + Michele)
@@ -501,36 +509,40 @@ Where it's implemented:
 
 Allocated accents:
 
-| Tenant | Signature | Accent |
-|---|---|---|
-| trainedbytr | `#8b5cf6` | `#b45309` |
-| coachedbyzara | `#ef4f91` | `#15803d` |
-| jadeskillen | `#c6f24e` | `#7c3aed` |
-| jamiebarker | `#e8452c` | `#0e7490` |
+| Tenant         | Signature | Accent    |
+| -------------- | --------- | --------- |
+| trainedbytr    | `#8b5cf6` | `#b45309` |
+| coachedbyzara  | `#ef4f91` | `#15803d` |
+| jadeskillen    | `#c6f24e` | `#7c3aed` |
+| jamiebarker    | `#e8452c` | `#0e7490` |
 | elationfitness | `#f4d000` | `#1d4ed8` |
-| faisalpma | `#f5c518` | `#1d4ed8` |
-| joshharrison | `#ff2e63` | `#0f766e` |
-| getfitgabby | `#e63946` | `#0e7490` |
+| faisalpma      | `#f5c518` | `#1d4ed8` |
+| joshharrison   | `#ff2e63` | `#0f766e` |
+| getfitgabby    | `#e63946` | `#0e7490` |
 | paulgillingham | `#f4c20d` | `#1d4ed8` |
-| michele | `#17b8a6` | `#be123c` |
+| michele        | `#17b8a6` | `#be123c` |
 
 Michele's accent was added at the end of the session and hasn't been seen in a browser yet. **Rule for every new tenant:** allocate a dark complement of the signature colour that is readable on white (CHASSIS.md "Nav zone colours"). At the end of the session the 9 configs were also rewritten so em dashes and curly quotes read normally again (an earlier script had turned them into `\u` escapes). The content is identical.
 
 **4. Gregor & Hattie (protected; targeted maintenance only, each pass approved).** See the two "G&H nav…" sections below.
+
 - Nav order: Shop▾ · Podcast · Coaching (signature blue) · Book a slot · Find a race-mate (black) · Race Tools▾ · Community▾ (deep amber `#b45309`).
 - Amber is echoed in eyebrow and step labels on the 8 tool and community pages.
 - The stray red "the ninth station" footer credit is now amber.
 - The durable sources in `scripts/reskin/racetoframe-pages/` match the live pages.
 
 **5. Other.**
+
 - `BILLIONS.md`: "Outrigger #6 — artist sites, networked" (parked idea).
 - `PROSPECTS.md`: Coach Kim entry updated.
 
 **6. Coach Kim (Après London) — photo intake done, build NOT started.** This is the next job.
+
 - Everything is in the Coach Kim section of this file (search "Coach Kim (@coachedby_kim)") and in `scripts/reskin/coachedbykim-source/MANIFEST.md`.
 - The manifest holds 80 graded files in `incoming/`, a FINAL SHORTLIST of about 22, station coverage, a voice/quote harvest and the open questions.
 
 Chris's decisions for the build:
+
 - Use the pasted images as they are (about 1024px). Most pitch viewing is on mobile, so originals aren't needed yet.
 - Burpees use kim-028, weak but real, not text-only. `chassis-demo-assets/images/gallery/stock-burpee.jpg` exists, but its licence isn't recorded anywhere, so don't swap to it without checking.
 - Nobody knows which woman on the GYMRACE board (kim-024) is Kim, so don't caption by position.
@@ -543,6 +555,7 @@ Chris's decisions for the build:
   - Mechanics: the hero uses `images/gallery/restaurant.jpg` and the dance section uses `images/gallery/dance.jpg`. With `customCrewAssets: true`, supply kim-058 as `restaurant.jpg` and copy the template dinner photo (`scripts/reskin/chassis-demo-assets/images/gallery/restaurant.jpg`) into a body slot with honest alt text. Alternatively keep `customCrewAssets` false and override `src`. Either way, check the result in a browser.
 
 **Previewing (servers need restarting after the restart):**
+
 - **Repo tenants:** `python3 -m http.server 55941 --directory /Users/chri/Desktop/roxjaya`, then open `http://127.0.0.1:55941/<slug>/`.
 - **Staged builds:** `node scripts/reskin-tenant.js scripts/reskin/<cfg>.demo.json --output-dir=/tmp/<slug>-review-N`. The config path is the first argument; there's no `--config` or `--help`. The folder must be new each time.
   - Then serve a root folder containing a `<slug>` symlink to that build, because pages use absolute `/<slug>/…` paths.
@@ -550,6 +563,7 @@ Chris's decisions for the build:
 - Browsers cache hard here, so use Cmd+Shift+R after changes.
 
 **Build-speed lessons (status checked 29 Oct):** read "Before every build — checklist" at the top of `scripts/reskin/CHASSIS.md` before building.
+
 - **Done:** grouped nav, booking strip, sticky CTA, event spacing, Links→Shop, the 3-quote testimonials rule, the `cfg.menu` fix, and the new read-only checker `scripts/reskin/lint-overrides.js`.
 - **Still not done, so handle by override:** the "Recorded half-marathon" label; FITR / Warriors / TrueCoach / "365 clothing line" wording left in the chassis; the WhatsApp icon on the Instagram button; the dance-floor toggle; a hero text-width setting.
 - **Speed backlog, untouched:** `--force` on the output folder, a config scaffolder, sheet-aware shortlisting, image cache-busting, missing-slot reporting.
@@ -557,6 +571,7 @@ Chris's decisions for the build:
 - **Time every build (Chris, 29 Oct).** Record each stage's start and end times and anything that slowed things down in `scripts/reskin/BUILD-LOG.md` during the build. Kim's build is the first one to time properly. The log already notes the intake lessons, including putting photos straight in a folder instead of pasting them in batches.
 
 **Open items Chris may want:**
+
 - Rebuild and re-check Paul and Michele, including Michele's new accent.
 - A commit of the session's work (needs his go-ahead).
 - Whether the minimal-nav pages (watch/podcast/shop/training) should get the full nav.
@@ -599,6 +614,7 @@ Chris's decisions for the build:
 **Three-step review:** (1) refresh a coach homepage and open The Desk tools; (2) Preview public site, follow a public menu link, then Back to coach view and confirm the tools return; (3) review Programmes/Content/Campaigns with that coach’s own offers. Site/video alignment approval and any video splice/recording remain separate tasks.
 
 ### G&H nav regroup, 28 October 2026
+
 Chris approved regrouping the public nav on the protected racetoframe/ site
 (same session as the chassis/nav rollout — G&H were deliberately excluded
 from that, this was a separate targeted approval): Shop is now a dropdown
@@ -608,6 +624,7 @@ Book a slot · Shop▾ · Coaching · Find a race-mate · Podcast · Race Tools�
 Community▾. Applied to all 15 public pages; private Desk pages unchanged.
 
 ### G&H nav colour zones + reorder, 28 October 2026 (later same session)
+
 Chris approved a second targeted pass implementing his two-zone bar: their
 commercial territory left, visitor toolkit right, with colour marking whose
 each item is. New order on all 15 public pages: Shop▾ · Podcast · Coaching ·
@@ -672,16 +689,16 @@ Desktop/mobile checks at 1280/390px passed for all management headings and toolb
 - Narrow checks confirmed empty race-mate/travel boards on those eight. Added the canonical dated FICTIONAL example cards and browser-only forms, plus split analysis with illustrative history/benchmarks and no athlete submission/email. These are demonstration workflows, not real community members or collected race histories.
 - All existing image files were preserved byte-for-byte. Public coaching content, brands, offers, partner routes, Josh’s Watch/channel/store material, Graham’s biography/photography and the eight sites’ existing Fuel omission were retained. No new exercise photography, channel, podcast episode, product price or claimed coach experience was invented.
 
-| Site / slug | Local outcome | Input still required |
-| --- | --- | --- |
-| Josh / `joshharrison` | Full targeted bundle; existing Hybrid Hub, Watch and clothing links kept; working Desk kept | Individual clip metadata; coach-take/site review |
-| Tom / `trainedbytr` | Race/travel/countdown + Desk repaired; owner tools, campaigns, sourced brief and light Watch doorway added | Actual training provider and coach/client sign-ins; selected clips |
-| Jamie / `jamiebarker` | Bundle applied; Edge public routes and personalised photos retained | Verified Edge coach/client sign-ins; selected clips |
-| Gabby / `getfitgabby` | Bundle applied; existing approved photos and partner destinations retained | Actual provider/sign-ins; selected clips |
-| Faisal / `faisalpma` | Bundle applied; PMA routes retained; unverified autobiographical news takes replaced by review drafts | Selected clips; coach-take/site review |
-| Jade / `jadeskillen` | Bundle applied; existing PERFORM/application/programme ecosystem retained | Actual provider/sign-ins; selected clips |
-| Graham / `elationfitness` | Bundle applied; athlete-led public front door and genuine photos/words retained | Actual provider/sign-ins; selected clips |
-| Zara / `coachedbyzara` | Bundle applied; existing coaching identity/photos/routes retained | Actual provider/sign-ins; selected clips |
+| Site / slug                     | Local outcome                                                                                                              | Input still required                                                            |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Josh / `joshharrison`           | Full targeted bundle; existing Hybrid Hub, Watch and clothing links kept; working Desk kept                                | Individual clip metadata; coach-take/site review                                |
+| Tom / `trainedbytr`             | Race/travel/countdown + Desk repaired; owner tools, campaigns, sourced brief and light Watch doorway added                 | Actual training provider and coach/client sign-ins; selected clips              |
+| Jamie / `jamiebarker`           | Bundle applied; Edge public routes and personalised photos retained                                                        | Verified Edge coach/client sign-ins; selected clips                             |
+| Gabby / `getfitgabby`           | Bundle applied; existing approved photos and partner destinations retained                                                 | Actual provider/sign-ins; selected clips                                        |
+| Faisal / `faisalpma`            | Bundle applied; PMA routes retained; unverified autobiographical news takes replaced by review drafts                      | Selected clips; coach-take/site review                                          |
+| Jade / `jadeskillen`            | Bundle applied; existing PERFORM/application/programme ecosystem retained                                                  | Actual provider/sign-ins; selected clips                                        |
+| Graham / `elationfitness`       | Bundle applied; athlete-led public front door and genuine photos/words retained                                            | Actual provider/sign-ins; selected clips                                        |
+| Zara / `coachedbyzara`          | Bundle applied; existing coaching identity/photos/routes retained                                                          | Actual provider/sign-ins; selected clips                                        |
 | Gregor & Hattie / `racetoframe` | LIMITED Coach’s View shell + private programme/video workspaces only; existing bookings, Desk and approved campaign linked | Actual provider/sign-ins; any later public publishing connection needs approval |
 
 #### Unresolved details — do not guess or call these finished integrations
@@ -871,18 +888,18 @@ Chris repeatedly stopped scope creep in this session. The lesson is to finish th
 
 For a tenant slug, local site is `http://localhost:3000/<slug>/`; the public destination is `https://www.station9studio.co.uk/<slug>/`. The table gives destinations, not a fresh claim that the latest build is online.
 
-| Site | Local review URL | Public destination | Current-version status |
-| --- | --- | --- | --- |
-| Station 9 hub | http://localhost:3000/station9/ | https://www.station9studio.co.uk/station9/ | Previous public baseline recorded; newest planner changes local |
-| Josh Harrison / joshharrisonfit | http://localhost:3000/joshharrison/ | https://www.station9studio.co.uk/joshharrison/ | Current refresh local only; latest photos still for Chris to review |
-| TR / Tom Redmond | http://localhost:3000/trainedbytr/ | https://www.station9studio.co.uk/trainedbytr/ | TR pilot visually approved by Chris; newest planner/video local |
-| Jamie Barker | http://localhost:3000/jamiebarker/ | https://www.station9studio.co.uk/jamiebarker/ | Earlier layout/photos/video release pushed; newest planner/video local |
-| GetFitGabby | http://localhost:3000/getfitgabby/ | https://www.station9studio.co.uk/getfitgabby/ | Earlier layout/photos/video release pushed; newest planner/video local |
-| Faisal / PMA | http://localhost:3000/faisalpma/ | https://www.station9studio.co.uk/faisalpma/ | Newest planner/video local |
-| Jade Skillen | http://localhost:3000/jadeskillen/ | https://www.station9studio.co.uk/jadeskillen/ | Newest planner/video local |
-| Graham / Elation Fitness | http://localhost:3000/elationfitness/ | https://www.station9studio.co.uk/elationfitness/ | Public destination recorded; newest planner/video local |
-| Coached by Zara | http://localhost:3000/coachedbyzara/ | https://www.station9studio.co.uk/coachedbyzara/ | Newest planner/video local |
-| Dina / Roxjaya | http://localhost:3000/roxjaya/ | https://roxjaya.com/roxjaya/ | Working proof site; this session's planner rollout local only |
+| Site                            | Local review URL                      | Public destination                               | Current-version status                                                 |
+| ------------------------------- | ------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------- |
+| Station 9 hub                   | http://localhost:3000/station9/       | https://www.station9studio.co.uk/station9/       | Previous public baseline recorded; newest planner changes local        |
+| Josh Harrison / joshharrisonfit | http://localhost:3000/joshharrison/   | https://www.station9studio.co.uk/joshharrison/   | Current refresh local only; latest photos still for Chris to review    |
+| TR / Tom Redmond                | http://localhost:3000/trainedbytr/    | https://www.station9studio.co.uk/trainedbytr/    | TR pilot visually approved by Chris; newest planner/video local        |
+| Jamie Barker                    | http://localhost:3000/jamiebarker/    | https://www.station9studio.co.uk/jamiebarker/    | Earlier layout/photos/video release pushed; newest planner/video local |
+| GetFitGabby                     | http://localhost:3000/getfitgabby/    | https://www.station9studio.co.uk/getfitgabby/    | Earlier layout/photos/video release pushed; newest planner/video local |
+| Faisal / PMA                    | http://localhost:3000/faisalpma/      | https://www.station9studio.co.uk/faisalpma/      | Newest planner/video local                                             |
+| Jade Skillen                    | http://localhost:3000/jadeskillen/    | https://www.station9studio.co.uk/jadeskillen/    | Newest planner/video local                                             |
+| Graham / Elation Fitness        | http://localhost:3000/elationfitness/ | https://www.station9studio.co.uk/elationfitness/ | Public destination recorded; newest planner/video local                |
+| Coached by Zara                 | http://localhost:3000/coachedbyzara/  | https://www.station9studio.co.uk/coachedbyzara/  | Newest planner/video local                                             |
+| Dina / Roxjaya                  | http://localhost:3000/roxjaya/        | https://roxjaya.com/roxjaya/                     | Working proof site; this session's planner rollout local only          |
 
 Planner rollout covers 22 existing coaching/platform slugs plus the neutral template: `roxjaya`, `fennellfitness`, `gym64`, `hustle`, `hyroxdoncaster`, `kore`, `nutrifit`, `pacegym`, `racetoframe`, `mayaokafor`, `faisalpma`, `jadeskillen`, `elationfitness`, `coachedbyzara`, `htcfisher`, `burgonfitness`, `station9`, `joshharrison`, `georgegrayson`, `jamiebarker`, `getfitgabby`, `trainedbytr`. Other listed folders are not automatically pitch-ready or newly deployed. Template preview: `http://localhost:3000/chassis/planner.html`.
 
@@ -890,18 +907,18 @@ Planner rollout covers 22 existing coaching/platform slugs plus the neutral temp
 
 Active source: `scripts/reskin/joshharrison.demo.json` in chassis mode. Active assets: `scripts/reskin/joshharrison-chassis-assets/`. Generated site: `joshharrison/`. Seven supplied originals remain under `scripts/reskin/joshharrison-source/supplied/`; earlier originals/assets are preserved separately.
 
-| Requested change | Actual local result / review link |
-| --- | --- |
-| Burpees | Image restored with chest-to-floor reference and proper reserved dimensions: http://localhost:3000/joshharrison/stations-prep/#burpee-broad-jumps |
-| Rowing | Faceless crop reused from Jamie's build; generic reference, not described as Josh: http://localhost:3000/joshharrison/stations-prep/#rowing |
-| Farmers carry | Supplied kettlebell photo visible, sizing and incorrect recovery caption fixed: http://localhost:3000/joshharrison/stations-prep/#farmers-carry |
-| Wall balls | Ball-and-hands crop from TR's existing build, no face; generic reference: http://localhost:3000/joshharrison/stations-prep/#wall-balls |
-| Coaching | Suit photo replaced by Josh crouching with bright trainers. Whole image, natural proportions and trainers visible: http://localhost:3000/joshharrison/coaching.html |
-| Run Zone | Running hero retained; secondary crouching/recovery figure removed entirely: http://localhost:3000/joshharrison/run-zone/ |
-| Taper | Calmer `bio.jpg` portrait reused from the small Ask Josh circle, not the SkiErg shot: http://localhost:3000/joshharrison/taper-zone/ |
-| Crew meetups | Template restaurant/dinner and nightclub/dance photos restored as setting examples, not claimed to be Josh's client events: http://localhost:3000/joshharrison/race-crew.html |
-| Fuel Zone | Removed locally with `nutrition.mode=hidden`; page returns 404 and all rendered HTML links, including Taper hash links, removed. Chris says Fuel should not be part of the coach-site standard; do not silently bulk-change other tenants to align them |
-| Mobile reveal | Stale canvas bug reproduced and fixed on Josh: http://localhost:3000/joshharrison/ |
+| Requested change | Actual local result / review link                                                                                                                                                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Burpees          | Image restored with chest-to-floor reference and proper reserved dimensions: http://localhost:3000/joshharrison/stations-prep/#burpee-broad-jumps                                                                                                       |
+| Rowing           | Faceless crop reused from Jamie's build; generic reference, not described as Josh: http://localhost:3000/joshharrison/stations-prep/#rowing                                                                                                             |
+| Farmers carry    | Supplied kettlebell photo visible, sizing and incorrect recovery caption fixed: http://localhost:3000/joshharrison/stations-prep/#farmers-carry                                                                                                         |
+| Wall balls       | Ball-and-hands crop from TR's existing build, no face; generic reference: http://localhost:3000/joshharrison/stations-prep/#wall-balls                                                                                                                  |
+| Coaching         | Suit photo replaced by Josh crouching with bright trainers. Whole image, natural proportions and trainers visible: http://localhost:3000/joshharrison/coaching.html                                                                                     |
+| Run Zone         | Running hero retained; secondary crouching/recovery figure removed entirely: http://localhost:3000/joshharrison/run-zone/                                                                                                                               |
+| Taper            | Calmer `bio.jpg` portrait reused from the small Ask Josh circle, not the SkiErg shot: http://localhost:3000/joshharrison/taper-zone/                                                                                                                    |
+| Crew meetups     | Template restaurant/dinner and nightclub/dance photos restored as setting examples, not claimed to be Josh's client events: http://localhost:3000/joshharrison/race-crew.html                                                                           |
+| Fuel Zone        | Removed locally with `nutrition.mode=hidden`; page returns 404 and all rendered HTML links, including Taper hash links, removed. Chris says Fuel should not be part of the coach-site standard; do not silently bulk-change other tenants to align them |
+| Mobile reveal    | Stale canvas bug reproduced and fixed on Josh: http://localhost:3000/joshharrison/                                                                                                                                                                      |
 
 - Josh now has 18 HTML pages after Fuel removal. Modern menu includes Book a slot first, all retained race tools, race-trip planner, Community, Watch, Partners, Join the list and The Desk. Ask prompts/footer links and hero booking CTA are present.
 - Earlier copied exercise photos and descriptions were unreliable. Do not infer activity from filenames: inspect the actual picture. The remaining sandbag-lunge section stays text-only rather than showing an unrelated exercise; do not reintroduce the crouching shot as wall balls/lunges.
@@ -938,15 +955,15 @@ Latest videos are 1280x720 caption-led MP4s. Each keeps its original walkthrough
 
 Each local hosted asset is `pitch/<slug>/video.mp4`; each latest Desktop copy is `/Users/chri/Desktop/<slug>-walkthrough-with-planner.mp4`. These seven Desktop files and seven repo assets were found during this handover update. Older `*-review-22oct.mp4` / other review copies are not the latest planner-spliced versions.
 
-| Coach / slug | Planner starts approximately | Final duration | Public pitch destination (newest version NOT yet pushed/verified online) |
-| --- | --- | --- | --- |
-| Faisal — faisalpma | 4:26 | 6:08 | https://www.station9studio.co.uk/pitch/faisalpma/ |
-| Jade — jadeskillen | 4:19 | 6:00 | https://www.station9studio.co.uk/pitch/jadeskillen/ |
-| Graham — elationfitness | 4:27 | 6:09 | https://www.station9studio.co.uk/pitch/elationfitness/ |
-| Zara — coachedbyzara | 4:31 | 6:13 | https://www.station9studio.co.uk/pitch/coachedbyzara/ |
-| TR — trainedbytr | 4:46 | 6:35 | https://www.station9studio.co.uk/pitch/trainedbytr/ |
-| Jamie — jamiebarker | 4:56 | 6:44 | https://www.station9studio.co.uk/pitch/jamiebarker/ |
-| Gabby — getfitgabby | 4:48 | 6:34 | https://www.station9studio.co.uk/pitch/getfitgabby/ |
+| Coach / slug            | Planner starts approximately | Final duration | Public pitch destination (newest version NOT yet pushed/verified online) |
+| ----------------------- | ---------------------------- | -------------- | ------------------------------------------------------------------------ |
+| Faisal — faisalpma      | 4:26                         | 6:08           | https://www.station9studio.co.uk/pitch/faisalpma/                        |
+| Jade — jadeskillen      | 4:19                         | 6:00           | https://www.station9studio.co.uk/pitch/jadeskillen/                      |
+| Graham — elationfitness | 4:27                         | 6:09           | https://www.station9studio.co.uk/pitch/elationfitness/                   |
+| Zara — coachedbyzara    | 4:31                         | 6:13           | https://www.station9studio.co.uk/pitch/coachedbyzara/                    |
+| TR — trainedbytr        | 4:46                         | 6:35           | https://www.station9studio.co.uk/pitch/trainedbytr/                      |
+| Jamie — jamiebarker     | 4:56                         | 6:44           | https://www.station9studio.co.uk/pitch/jamiebarker/                      |
+| Gabby — getfitgabby     | 4:48                         | 6:34           | https://www.station9studio.co.uk/pitch/getfitgabby/                      |
 
 - Local pitch URLs use the same paths on `http://localhost:3000`, e.g. `http://localhost:3000/pitch/trainedbytr/`. Public pages previously returned 404 while Railway deployment/maintenance was pending; no fresh public availability test was made for this documentation task.
 - Josh is NOT one of these seven video builds. No Josh pitch video/page was created in this session; do not invent a working `/pitch/joshharrison/` URL. His website URL is above.
@@ -967,7 +984,7 @@ Chris confirmed station9-demos DATABASE_URL is private and approved preparing ex
 
 `DATABASE_TRANSPORT=railway-private`
 
-Use a SERVICE variable, not a project-wide shared variable. Do not add/apply it or deploy until Chris explicitly requests the release. Leave DATABASE_URL/passwords unchanged. Mode requires a valid *.railway.internal hostname and Railway project/environment/service IDs, rejects public/lookalike hosts, query routing overrides and conflicting TLS settings, and validates before listening. PostgreSQL-layer TLS is disabled only for this opted-in mode, relying on Railway's encrypted WireGuard network. Runtime markers are sanity checks, not cryptographic attestation. Default public connections still verify TLS; DATABASE_SSL_CA can supply a provider CA. Loopback local Postgres remains supported and a read-only SELECT 1 succeeded earlier.
+Use a SERVICE variable, not a project-wide shared variable. Do not add/apply it or deploy until Chris explicitly requests the release. Leave DATABASE_URL/passwords unchanged. Mode requires a valid \*.railway.internal hostname and Railway project/environment/service IDs, rejects public/lookalike hosts, query routing overrides and conflicting TLS settings, and validates before listening. PostgreSQL-layer TLS is disabled only for this opted-in mode, relying on Railway's encrypted WireGuard network. Runtime markers are sanity checks, not cryptographic attestation. Default public connections still verify TLS; DATABASE_SSL_CA can supply a provider CA. Loopback local Postgres remains supported and a read-only SELECT 1 succeeded earlier.
 
 Before ANY shared-code deployment, confirm the other affected Railway service's DB transport; Arciteq-Digital.css was not checked. Then verify a real DB query inside Railway after the coordinated release—a green basic health page alone is not proof. Do not request/paste full credential-bearing connection URLs. SONAR_TOKEN is absent; FOSSA is optional and its key absent. Actual provider scan runs, DB connection and release status remain to be validated, not assumed.
 
@@ -1068,7 +1085,7 @@ PHP news was discussed: this application is Node.js/JavaScript, not PHP. Do not 
 - Pitch events now use a 4KB parser, bounded 90 requests/10 minutes/IP, session validation, cross-site rejection and deduped session/event notifications. Owner alerts capped at 30/hour per process; valid events still record when alert quota is reached. Provider fallback now awaits success correctly. Multi-replica distributed limits are not implemented. Private pitch summary requires x-admin-key or x-admin-api-key; query-string admin keys no longer authenticate. If an admin key was previously used/shared in URLs, rotate it through secure configuration, not in chat.
 - Postgres pool, migrations and backups share transport selection. Default remote connections verify certificates; optional DATABASE_SSL_CA supplies a public provider CA. URL flags cannot disable verification, and query-based host/hostaddr/port/service/servicefile routing overrides are rejected. Local loopback remains supported without TLS; explicitly selecting DATABASE_TRANSPORT=verify-full requires verified TLS even locally. Backup credentials stay off command arguments.
 - Chris confirmed station9-demos uses a private Railway database and approved an explicit private-network mode. For that confirmed service ONLY, the release setting is DATABASE_TRANSPORT=railway-private (service variable, not project-wide shared variable). This selects no PostgreSQL-layer TLS while relying on Railway's documented encrypted, environment-isolated WireGuard network: https://docs.railway.com/private-networking . No unverified certificate is accepted.
-- Private mode requires a syntactically valid *.railway.internal hostname plus nonempty RAILWAY_PROJECT_ID, RAILWAY_ENVIRONMENT_ID and RAILWAY_SERVICE_ID. These are Railway-provided runtime sanity checks, not cryptographic network attestation. Public/lookalike hosts, absent runtime markers, unknown modes, routing overrides and conflicting TLS/CA settings fail closed. Server validates configuration before listening. Other services stay on default verified TLS unless individually checked and explicitly opted in. The other visible Railway service, Arciteq-Digital.css, has NOT had its database transport confirmed; check it before any shared-code deployment that would update both services.
+- Private mode requires a syntactically valid \*.railway.internal hostname plus nonempty RAILWAY_PROJECT_ID, RAILWAY_ENVIRONMENT_ID and RAILWAY_SERVICE_ID. These are Railway-provided runtime sanity checks, not cryptographic network attestation. Public/lookalike hosts, absent runtime markers, unknown modes, routing overrides and conflicting TLS/CA settings fail closed. Server validates configuration before listening. Other services stay on default verified TLS unless individually checked and explicitly opted in. The other visible Railway service, Arciteq-Digital.css, has NOT had its database transport confirmed; check it before any shared-code deployment that would update both services.
 - The code and service-variable setting must be coordinated at release. DO NOT add/apply the variable or trigger a deployment while release is held. Leave DATABASE_URL and credentials unchanged. No Railway variables have been changed; real private-network DNS/database connectivity still requires an actual DB query in the deployed environment (a green /health alone is not proof). No migration, backup or webhook replay was run.
 - Private-mode follow-up verification: 477 tests passed with the unchanged coverage gate (85.66% branches), lint/type-check and isolated HTTP smoke passed. Tests cover explicit opt-in, invalid hosts, runtime markers, routing overrides, conflicting/duplicate TLS flags, pg pool configuration/cache changes and refusal to start with unsafe configuration. Desktop/mobile planner/video previews passed under simulated private-mode settings with analytics/notifications intercepted; this was NOT a real Railway connection test.
 - Initial hardening verification (before the private-mode follow-up above): 448 tests passed with coverage (85.45% branches; unchanged 80% gate), lint and type-check passed, npm production/full audits zero, workflow lint passed. Isolated HTTP smoke passed for headers/private aliases/public projection/private unauthenticated routes. All 22 planners and seven video players load and work under the hardened headers with no JS errors; notification requests mocked in browser checks. Test-mode server disables schedulers, not production monitors.
@@ -1300,12 +1317,12 @@ Use these as the starting point. Each pitch should be 45–90 seconds in a Loom-
 
 None built or pitched yet. Details and scoring: PROSPECTS.md → "New creator-coach prospects". Apply the Oct 22 copy rules above to every one: a genuine opener from a real post (record the post link here before sending), "I've already built your platform", one CTA (hosted walkthrough), Dina proof line, deadline in the P.S. Don't name or quote anything we haven't verified on their own channels.
 
-#### Paul Gillingham (@paulgillingham_)
+#### Paul Gillingham (@paulgillingham\_)
 
 - **Route:** Paulmgillingham@gmail.com (on his Linktree); IG DM.
 - **Angle:** "Mr HYROX has no home of his own." His coaching lives on Rox Lyfe (someone else's brand) and a Paperform form, and his income is split across ~13 affiliate codes on a Linktree. Pitch the consolidation: his own platform, with coaching, his plans and every partner code in one place, plus the Desk to track affiliate income — the same relief-from-fragmentation pitch as Gregor & Hattie.
 - **Show:** a partners page with his real codes (Hybryd PG10, Puma ROXLYFE30, Built for Athletes PAUL15, Beet It PAUL25, Xendurance PAUL20, Zone 8 PAUL10), race history (Team GB, 38+ races, age-group world record), coaching apply button, Desk with affiliate lines.
-- **Careful:** don't criticise Rox Lyfe or suggest he leave them — position it as *his* brand alongside his Rox Lyfe work. Ask before building how he wants Rox Lyfe plans represented.
+- **Careful:** don't criticise Rox Lyfe or suggest he leave them — position it as _his_ brand alongside his Rox Lyfe work. Ask before building how he wants Rox Lyfe plans represented.
 - **Opener idea:** a recent race or Deadly Dozen judging post; his "Poptart Paul" pre-race habit is a light, genuine hook if it's still on his feed.
 
 #### Lucas Parker (@coachparkerpt)
@@ -1331,7 +1348,7 @@ None built or pitched yet. Details and scoring: PROSPECTS.md → "New creator-co
 - **Show:** coaching application built in, the in-season plan page, partner codes (ESN, Teveo, Wolf Tuna), Glasgow race content.
 - **Careful:** sequence after Graham — don't pitch Elation staff before the gym owner has seen his. Make clear it's separate from the gym's brand.
 
-#### Martyn Paterson (@martynpaterson_)
+#### Martyn Paterson (@martynpaterson\_)
 
 - **Route:** IG DM (no email found).
 - **Angle:** "You've just launched — launch it properly." Linktree created July 2026; coaching sits on FITR. Pitch a founding-client platform for MP Performance Coaching with his Pro results front and centre.
@@ -1404,9 +1421,9 @@ in the script's ALLOW list.
 Context: the chassis originally inherited Kim/Après product names as
 placeholders — "Gym Confidence", "Heroes", "Hybrid Coaching · monthly",
 "studio-owner focus" shipped on every tenant. Now tokenised:
-PROG_ONE/PROG_ONE_TAG/PROG_ONE_URL, PROG_TWO/PROG_TWO_TAG/PROG_TWO_URL,
+PROG*ONE/PROG_ONE_TAG/PROG_ONE_URL, PROG_TWO/PROG_TWO_TAG/PROG_TWO_URL,
 PKG_MONTHLY, ATHLETE_FOCUS, OFFER_SUMMARY, PLANS_LEAD, PROGRAMMES_SUMMARY,
-STUDIO_NOTE, LINK_CARD_*, PROG_CARD_DESC, COMMUNITY_DESC.
+STUDIO_NOTE, LINK_CARD*\*, PROG_CARD_DESC, COMMUNITY_DESC.
 Verified real products wired: Kim (First Time Heroes, Gym Confidence,
 Hybrid Coaching · monthly, Après studio link), G&H (SheBuilds 1:1,
 Sculpt & Shape, Hybrid programming & testing + real Typeforms + racetoframe.com),
@@ -1423,7 +1440,9 @@ hustle/kore/pacegym parked at `/tmp/pitch-batch-gyms-hold/`; configs remain in
 engine prints `localhost:3000` too.
 
 ### Linktree sweep — completed
+
 Checked every tenant's Linktree/site. New verified data wired:
+
 - **Paul**: 6 affiliate-code cards on partners.html (HYBRYD PG10, PUMA
   ROXLYFE30, Beet It PAUL25, Xendurance PAUL20, Built for Athletes PAUL15,
   Zone 8 PAUL10). Two dead copyOverrides removed.
@@ -1441,8 +1460,9 @@ Checked every tenant's Linktree/site. New verified data wired:
   Michele. Their data comes from own sites/source notes.
 
 ### Kim / Après — new photo pack + verified facts
+
 ~20 new photos catalogued in `scripts/reskin/coachedbykim-assets/images/`
-(studio-*, kim-*, apres-cafe-* prefixes; IG screenshots kept as *-ig-*.png).
+(studio-_, kim-_, apres-cafe-_ prefixes; IG screenshots kept as _-ig-_.png).
 Placed: `kim-coaching-wattbike`→coaching-hero (venue unconfirmed but valid as
 coaching shot), `kim-ergs-warm`→run-hero, `kim-sled-awall`→stations-hero,
 `studio-flex-duo-stand`→race-mate-hero, `kim-apres-banner-event`→avatar.
@@ -1450,15 +1470,16 @@ Unused spares: `studio-clean-press` (video rip, weak), `studio-rower-dark`
 (unconfirmed venue), `kim-sled-closeup`, `kim-awall-portrait`,
 `studio-member-awall`, `studio-small-crew` (IG carousel crop), cafe shots
 (context only — cafe is @aprescafe.london, launched ~Jun 2025, NOT the gym).
-Old slot files kept as `*-prev.jpg`.
+Old slot files kept as `_-prev.jpg`.
 Verified facts from her IG captions: Official HYROX Coach 4 years, 5 seasons,
 18 races every category mostly solos, clients to World Championships,
 "I now own my own HYROX studio", Friday HYROX workshops at Après, yfitwear
 affiliate, online coaching for HYROX/weight-loss/strength.
 
 ### TR / trainedbytr — new photo pack + verified facts
-New files in `trainedbytr-assets/images/` (tr-* prefix; IG post screenshots
-kept as tr-post-*.png). Placed: `tr-whiteboard-clean`→coaching-hero,
+
+New files in `trainedbytr-assets/images/` (tr-_ prefix; IG post screenshots
+kept as tr-post-_.png). Placed: `tr-whiteboard-clean`→coaching-hero,
 `tr-class-gymking`→homepage crew-photo (via copyOverride + alt),
 `tr-crew-attitude-wall` + `tr-headcoach-poster`→wall polaroids.
 Spares: `tr-floor-through-rig`, `tr-expansion-build`, `tr-desk-laptop`,
@@ -1469,6 +1490,7 @@ free via TF site. Fuel-guide reel captured but **no fueling page** — Chris's
 call: coaches don't get a dedicated nutrition page.
 
 ### Race Wall rework — chassis-wide pattern
+
 - Chassis default wall (`chassis/data/gallery.json`) = 4 stock polaroids:
   stock-arena, stock-rower, **stock-finish** (doubles-finish celebration,
   joyful — replaced grim collapse shot and stock-barbell), stock-burpee.
@@ -1483,6 +1505,7 @@ call: coaches don't get a dedicated nutrition page.
   joshharrison-assets gallery.
 
 ### Prospect ranking (17 athletes, from Linktree sweep)
+
 Tier 1 pitch-ready: Kim, TR, R2F, Doncaster, HTC, Paul.
 Tier 2 strong-one-gap: Michele (needs one real product name), Elation,
 George, Faisal, Jamie, Jade.
@@ -1494,6 +1517,7 @@ Full list with IG handles was delivered in-session; regenerate by reading
 each config's IG_URL if needed.
 
 ### CURRENT TASK — asset hunt in progress (2 coaches down)
+
 Chris is pasting batches of IG screenshots/photos per coach; each batch gets
 catalogued into `<slug>-assets/images/`, IG screenshots are cropped to the
 photo area (ffmpeg crop, shave ~20px right edge to kill the mute icon), and
@@ -1505,7 +1529,7 @@ Done: **Kim** (wattbike/ergs/sled/banner placements + wall rebalance),
 **TR** (whiteboard/gymking/attitude-wall/headcoach placements) and
 **HTC/Ross** (sled-track crew→gym-crew+crew-photo, neon GTC portrait→avatar,
 ENDURE class/venue/lineup→3 wall polaroids; exterior-logo shot kept spare;
-old files kept as *-prev). Edited BOTH htcfisher.chassis.json (batch build)
+old files kept as _-prev). Edited BOTH htcfisher.chassis.json (batch build)
 and .demo.json (kept in step). Verified facts: GTC Health Clubs × HTC
 collaboration, Ross is GTC's in-house Hyrox Performance Coach (post dated
 15 Feb), memberships via GTC gym tour, functional floor branded "ENDURE"
@@ -1513,7 +1537,7 @@ collaboration, Ross is GTC's in-house Hyrox Performance Coach (post dated
 Mudeford remains the club's home in site copy; ENDURE-floor photos are the
 club's real sessions under the collab and captions stay venue-neutral.
 **Michele** (mic portrait→bio.jpg ask-portrait+planner; FB ref screenshots
-kept mw-post-*). Verified: Wilder Fitness co-run with her partner,
+kept mw-post-_). Verified: Wilder Fitness co-run with her partner,
 currently hiring Level 3 PTs; wedding photo banked as context only —
 never site material. Still no verified product name (want stands).
 **Elation/Graham** (2 venue crew shots + hoodie coach duo + Warsaw stadium
@@ -1529,7 +1553,7 @@ homepage-only), taper-hero.jpg filled + un-omitted.
 **George** (class shot→crew-photo replacing generic doubles.jpg; first
 REAL wall photos: Alex medal + FuelCell turf alongside 4 stock = 6).
 Verified: client Alex O'Brien Sheffield HM PB 1:50:40→1:49:12 (client-
-success material), second handle @ggcoaching_. Note: his g1-g6 gallery
+success material), second handle @ggcoaching*. Note: his g1-g6 gallery
 files are PRO event shots (Red Bull arch etc), not his members — kept
 off the wall. Batch 3 (catalogued only, not placed — Chris said more
 coming): gg-birmingham-finish (HYROX Birmingham finish screen 1:00:42),
@@ -1566,12 +1590,12 @@ js-bordeaux-erg + js-racewalk-bib (all cropped), js-post-bordeaux ref.
 Verified: HYROX Bordeaux season opener — Mixed Doubles AG GOLD 53:33
 (mixed partner unverified — likely the MARDEN man, caption generic);
 sponsors confirmed @pumarunning/@puma.uk/@pumartraining +
-@mirafitofficial. Another cross-link: @paulgillingham_ likes posts.
+@mirafitofficial. Another cross-link: @paulgillingham* likes posts.
 PLACED (reviewed vs existing — kept the stronger old ones): wall 4→8
 (stock arena/rower/burpee/finish + bordeaux-hug, podium-check,
 stockholm-flag, flag-fan); race-day hero startline→js-run-elite15
 (killed the index duplication); shaved baked-in mute icons off
-hero.jpg + coaching-hero.jpg (*-prev kept). Kept: Dublin piggyback
+hero.jpg + coaching-hero.jpg (_-prev kept). Kept: Dublin piggyback
 hero, whiteboard teaching shot, row-grimace wallball, Narodowy B&W
 startline (now homepage-only), SKILLEN-bib bio, stadium race-mate.
 **Josh** batch 1 (ref screenshots only, not placed — more coming):
@@ -1633,7 +1657,7 @@ LSKD kit (code ZARALSKD), ESN Elite Sports Nutrition,
 FivePointFive breathwork (ZARAFPF). 1-1 online coaching via
 linktree; IG runs "CLIENT WINS" highlights; 14k followers.
 **Gabby** batch 1 (log only): Zara partner-profile refs banked as
-gm-post-zara-*. Crossover rule from Chris: shared duo shots may be
+gm-post-zara-_. Crossover rule from Chris: shared duo shots may be
 used on BOTH sites (different prospects/pitches) but keep each
 site's own imagery dominant — don't lean on the partner's content.
 Batch 2 (HUGE): Gabby = MIXED DOUBLES 30-39 WORLD CHAMPION, Chicago
@@ -1645,7 +1669,7 @@ subs, 3 vlogs (Budapest race vlog, last-hard-session, first video) —
 Watch capability is honest, not stubbed. trainedbytr commented
 "Incredible! 🐐🐐" on the champion post; faisalpmafitness liked.
 Batch 3: COACH/TEAM — coached by @laurencalvertj ("wouldn't be
-here without you"), team = PHASE SEVEN 7 (@cammie__g), squad tags
+here without you"), team = PHASE SEVEN 7 (@cammie\__g), squad tags
 @thehalehaus_ + @labmgmt "TEAM INT". Results: C15 solo 6th + PB
 (Hamburg); races C15 solo Friday + E15 doubles Saturday. Photos:
 gm-run-moriarty (B&W, MORIARTY bib + England flag + lululemon),
@@ -1673,6 +1697,7 @@ blue-kit second partner), gm-burpee-grid, gm-zara-blue-run (Zara
 +Gabby blue-kit run), gm-bordeaux-flags (ZARA+GABBY holding TWO
 HYROX BORDEAUX podium flags — pair's podium-flags proof).
 STILL TO DO — per-coach wants (from the gym-linked trainers list):
+
 - Burgon (@hannahburgon_pt): real Pyramid Performance floor/sim shot — zero
   venue photos
 - Josh (@joshharrisonfit): is Hybrid Hub a physical place? Any shot of it
@@ -1687,14 +1712,15 @@ STILL TO DO — per-coach wants (from the gym-linked trainers list):
   Training Club", active 12 Oct). Fallback photo source if IG stays dark:
   the NW Fitness Facebook page + hyroxdoncaster.com. Parked per Chris.
 - HTC/Ross (@hyroxchristchurch): GTC Health Club venue or class mid-session
-- Elation/Graham (@grahamhalliday_): Balmore Road exterior/branded wall
-- Paul (@paulgillingham_): him coaching / coaching space
+- Elation/Graham (@grahamhalliday\_): Balmore Road exterior/branded wall
+- Paul (@paulgillingham\_): him coaching / coaching space
 - Zara/Gabby/Jade/Jamie/George/Faisal/Michele: generally thinner packs —
   better race/crew/coaching shots always welcome
 - Also watch for: named products, partner/affiliate codes, class timetables,
   venue addresses in captions (bank them even if photo unused)
 
 ### Open items
+
 - ~~TR "3 of 12 places left" is time-sensitive~~ DONE 1 Nov: softened to
   "Limited places" (PROG_ONE_TAG), rebuilt, verified live.
 - yfitwear: partner card for Kim only if a code/link is confirmed.
@@ -1706,9 +1732,11 @@ STILL TO DO — per-coach wants (from the gym-linked trainers list):
   HANDOVER.md ghost-gate section.
 
 ### Zara + Gabby renovation pass — DONE (placement review applied)
+
 Mapped current placed images vs new zb-/gm- packs; applied upgrades only:
 
 **Zara (coachedbyzara):**
+
 - Stations: station-skierg -> zb-skierg-zara (pro race shot, Gabby behind);
   station-burpees -> zb-burpee (was a dark empty corridor). Other station
   shots already real and good — kept.
@@ -1718,13 +1746,14 @@ Mapped current placed images vs new zb-/gm- packs; applied upgrades only:
   zb-bordeaux-flags (copied from gabby's pack — legit duo shot).
 - race-day.html startline (was dupe of index) -> zb-gabby-budapest neon
   start-pen via copyOverride (index keeps race-paint shot).
-- Partners/copy: LINK_CARD_* -> "Coached by Zara hub" (mentions LSKD code
+- Partners/copy: LINK*CARD*\* -> "Coached by Zara hub" (mentions LSKD code
   ZARALSKD, ESN, FivePointFive); PROG_TWO = "1-1 coaching";
   COMMUNITY_DESC names Gabriella Moriarty / Hyrox Huns.
 - Kept as already-verified: RACE_RECORD both world titles, PB_DOUBLES
   55:14 Warsaw (Budapest 56:27 was a win, not a PB), partner tokens.
 
 **Gabby (getfitgabby):**
+
 - Tokens already fixed earlier: RACE_RECORD = HYROX Mixed Doubles World
   Champion; PB_DOUBLES 56:27 @ Budapest.
 - Stations: 6 swapped to new pro shots — skierg (gm-skierg-gabby pink
@@ -1740,7 +1769,7 @@ Mapped current placed images vs new zb-/gm- packs; applied upgrades only:
   Elite 15 (was generic "Race ready / Stronger together").
 - stripBlocks: removed 'youtube-link' — her @getfitgabby YT is verified,
   YOUTUBE_URL already real. TikTok stays stripped (unverified).
-- Partners: LINK_CARD_* hub copy (mentions YT channel); PROG_TWO =
+- Partners: LINK*CARD*\* hub copy (mentions YT channel); PROG_TWO =
   "coaching"; COMMUNITY_DESC names Lauren Calvert + Phase Seven 7 + Zara.
 - Ghost checker: added Budapest/Bordeaux/Piergianni to ALLOW — legitimate
   shared facts between partner sites (Moriarty already allowed precedent).
@@ -1755,23 +1784,24 @@ Revisit during site runthrough; original startline.jpg shot remains
 available (.prev backup + file intact).
 
 ### Zara + Gabby zero-based photo audit — DONE
+
 Eyeballed every real asset in both folders (contact sheets), rated, and
 re-mapped slots from scratch. Displaced shots went back into the pool, not
 the bin. Final placement:
 
 ZARA — hero: zb-finish-run (left-cropped, arms-out duo). Profile: zb-
 gabby-bw-3 UNCROPPED duo, alt "Zara (left) with doubles partner Gabby
-Moriarty — @j8frames_". Avatar: solo B&W head crop. Wall(8): hug-floor,
+Moriarty — @j8frames\_". Avatar: solo B&W head crop. Wall(8): hug-floor,
 sled-push (ex-hero), gabby-run(56:27), bw-1, farmers-carry, bordeaux-flags,
 bw-2, gabby-runs. Stations: + wall-balls swapped to zb-wall-balls (solo
 throw over group shot). race-day: zb-gabby-budapest.
 
 GABBY — hero: gm-arms-raised (was run-moriarty; arms raised, face visible,
 dark arena). Profile: gm-huns-bw-2 (bw-2 duo), alt "Gabby (right) with
-partner Zara Piergianni — @j8frames_". Wall(10): world-champion,
+partner Zara Piergianni — @j8frames\_". Wall(10): world-champion,
 squad-gym, huns-bw, floor-sit, startline-wall (displaced profile shot —
 MORIARTY arch), neon-startpen, arena-run, run-moriarty (displaced hero),
-bordeaux-flags, finish-celebrate. Stations unchanged (already gm-*).
+bordeaux-flags, finish-celebrate. Stations unchanged (already gm-\*).
 
 Pool (unused but banked): zb-sled-pull-gabby, zb-gabby-budapest dupes,
 gm-hamburg-run (low-res), gm-run-portrait, gm-skierg-train, gm-sled-grip,
@@ -1785,9 +1815,11 @@ correctness-only change.
 Gate: added 'Gabby Moriarty' to ALLOW. All .prev backups kept.
 
 ### Hannah Burgon — caption/info batch applied
+
 Logged 5 refs (hb-post-about/services/profile/linktree, hb-brum-pb).
 Config was near-total placeholder (all URLs -> IG, "Open" PBs, partner
 gym = her own brand). Applied verified facts:
+
 - LINKTREE/APPLY/PROGRAMMES/STORE_URL -> linktr.ee/hannah_burgon
 - PARTNER_GYM -> Pyramid Performance (@pyramid_performance) — venue
   mystery solved; still zero venue PHOTOS though
@@ -1861,6 +1893,7 @@ startline.jpg are the same underlying photo — startline stays as the
 guide-hero so race-pair was rejected to avoid an on-page dupe.
 
 CHASSIS UNIFORMITY PASS (user-flagged):
+
 - styles.css: .sub a:hover + .s9-zone:hover used --pink-100 bg with
   light --ink text = unreadable pill on dark dropdowns. Now
   color-mix(pink 18%, paper-2) — readable on all tenants.
@@ -1879,19 +1912,20 @@ CHASSIS UNIFORMITY PASS (user-flagged):
   events-secondary.jpg (list). Desk/leads/clients/tour stay photoless
   (coach tools, intentional); training.html is a portal card-grid.
 - Burgon: un-omitted gallery/restaurant.jpg + gallery/dinner-template.jpg
-  + coaching-hero.jpg; filled from her real pack — restaurant =
-  venue-restaurant (literal table shot), dinner-template =
-  squad-athlos (her crew), coaching-hero = station-lean (gym squat
-  coaching shot); suit.jpg <- race-revel, events-secondary.jpg <-
-  venue-nightclub. Zara/Gabby: dropped dinner-template omission (the
-  protected default now lands). NB burgon strictImages blocks copying
-  one photo into two slots — each slot needs a distinct file.
+  - coaching-hero.jpg; filled from her real pack — restaurant =
+    venue-restaurant (literal table shot), dinner-template =
+    squad-athlos (her crew), coaching-hero = station-lean (gym squat
+    coaching shot); suit.jpg <- race-revel, events-secondary.jpg <-
+    venue-nightclub. Zara/Gabby: dropped dinner-template omission (the
+    protected default now lands). NB burgon strictImages blocks copying
+    one photo into two slots — each slot needs a distinct file.
 
 FLEET-WIDE REBUILD (all chassis tenants into /tmp/pitch-batch):
 every chassis-mode config rebuilt and verified — 0 missing image refs,
 ghost gate PASS. Fixes required by the new slots:
+
 - coachedbykim: suit/events-secondary/squad-athlos filled from spare
-  studio-* shots (moved, not copied — strictImages dup; note
+  studio-\* shots (moved, not copied — strictImages dup; note
   studio-flex-duo-stand was already a byte-dup of race-mate-hero.jpg)
 - paulgillingham: suit.jpg was a byte-dup of predictor-hero.jpg — now
   his hoodie.jpg (real kit shot)
@@ -1901,10 +1935,11 @@ ghost gate PASS. Fixes required by the new slots:
 - station9 + mayaokafor (testchassis): pre-existing build failure —
   links-hero + taper-hero missing with no omit entries. Added omits.
   Not caused by this pass; predates it.
-Tenants already omitting the new slots (htcfisher, hustle, kore,
-pacegym, fennell, etc.) keep photoless heroes there — intentional.
+  Tenants already omitting the new slots (htcfisher, hustle, kore,
+  pacegym, fennell, etc.) keep photoless heroes there — intentional.
 
 Doncaster + HTC un-omitted (pitch batch — photoless heroes not OK):
+
 - Doncaster: restaurant=venue-restaurant (set table), dinner-template=
   venue-nightclub, suit=race-revel (Grant podium flag), events-secondary
   =sandbag-lunges, coaching-hero=farmers-carry (moves, not copies —
@@ -1913,13 +1948,14 @@ Doncaster + HTC un-omitted (pitch batch — photoless heroes not OK):
   suit=htc-crew-exterior (lineup was in tenantGallery — don't steal
   referenced files!), events-secondary=venue-noisy-lobster (their pub),
   coaching-hero=race-revel, squad-athlos: file was byte-dup of hero.jpg
-  -> farmers.jpg. NOTE: several htc-* files are referenced in
+  -> farmers.jpg. NOTE: several htc-\* files are referenced in
   tenantGallery — check refs before moving spares.
 
 PER-SITE ALLOCATION PASS (16-site pitch batch, Chris-approved):
 Real photos only, moved (not copied) for strictImages; semantic fit over
 "any available pic". All rebuilt to /tmp/pitch-batch — 0 missing refs,
 ghost gate PASS. Filled:
+
 - paulgillingham: links-hero=detail (leaderboard shows PAUL GILLINGHAM)
 - michelewilder: links-hero=hoodie (kit flex selfie)
 - getfitgabby: taper-hero=gm-hands-hips, links-hero=hoodie (comp kit at
@@ -1941,7 +1977,7 @@ ghost gate PASS. Filled:
   taper-hero=josh-rooftop (sunset), momentum=josh-field (carry),
   half=josh-half, suit=josh-suit (literal suit), links-hero=josh-profile,
   squad-athlos=josh-bologna. Now FULL. NOTE: his real photos live in
-  joshharrison-assets/images (josh-* files); config uses
+  joshharrison-assets/images (josh-\* files); config uses
   joshharrison-chassis-assets — moved files across.
 - hyroxdoncaster: 5 stations filled (skierg,row,sled-push,sled-pull,
   burpees). Still missing 9 pages (see shopping list).
@@ -1957,6 +1993,7 @@ ghost gate PASS. Filled:
 - coachedbykim: already FULL. racetoframe: protected, untouched.
 
 GOTCHAS LEARNED:
+
 - copyOverrides can strip whole figures by slot-name regex — check for
   "<figure\\b...replace: \"\"" before assuming an omit is the blocker.
 - Files sitting in a tenant assets dir but NOT referenced still get
@@ -1982,6 +2019,7 @@ second duo-racing shot). Ghost gate PASS.
 
 CHASSIS WORD-AUDIT (post-photo pass, Chris-requested): fixed three
 systemic copy defects across every tenant:
+
 - GENDER-BUG: all coach-facing copy was hardcoded she/her — every male
   coach's site said "the routine SHE gives her own athletes" etc.
   Rewrote ~13 strings in chassis (race-day, find-a-partner, app.js,
@@ -2005,7 +2043,7 @@ systemic copy defects across every tenant:
   "date TBC" for unbooked races — not placeholders. All brand names
   verified real (Hybrid Hub, TransFit Widnes, Balmore Road, Après
   London, patch framing, Graham Halliday, Nigel Wood).
-All 16 batch sites + 6 stale tenants rebuilt: 0 problems, gate PASS.
+  All 16 batch sites + 6 stale tenants rebuilt: 0 problems, gate PASS.
 
 SLOT COVERAGE CONTRACT (Chris's model, now enforced in reskin-tenant.js):
 Every chassis-required image (the 51 slots in chassis/images/REQUIRED.md)
@@ -2013,6 +2051,7 @@ must either RENDER on a page or be explicitly waived in omitImageSlots.
 The build FAILS on any "unwaived gap" — a slot silently rendering
 nothing (missing file, pruned figure, copyOverride strip). This would
 have caught the Josh figure-strip bug at build time.
+
 - Build log now prints "slot coverage: N filled, M waived, 0 unwaived
   gaps"; failures list the exact slots.
 - planner-watermark exempt — REQUIRED.md documents it as optional.

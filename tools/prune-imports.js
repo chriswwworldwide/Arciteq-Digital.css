@@ -29,11 +29,20 @@ for (const file of files) {
       const ns = keep.find((s) => s.type === "ImportNamespaceSpecifier");
       const named = keep
         .filter((s) => s.type === "ImportSpecifier")
-        .map((s) => (s.imported.name === s.local.name ? s.local.name : `${s.imported.name} as ${s.local.name}`));
+        .map((s) =>
+          s.imported.name === s.local.name
+            ? s.local.name
+            : `${s.imported.name} as ${s.local.name}`,
+        );
       const parts = [];
       if (def) parts.push(def.local.name);
       if (ns) parts.push(`* as ${ns.local.name}`);
-      if (named.length) parts.push(named.length > 3 ? `{\n${named.map((x) => `  ${x},`).join("\n")}\n}` : `{ ${named.join(", ")} }`);
+      if (named.length)
+        parts.push(
+          named.length > 3
+            ? `{\n${named.map((x) => `  ${x},`).join("\n")}\n}`
+            : `{ ${named.join(", ")} }`,
+        );
       replacement = `import ${parts.join(", ")} from "${n.source.value}";`;
     }
     let end = n.end;
@@ -41,7 +50,8 @@ for (const file of files) {
     edits.push({ start: n.start, end, replacement });
   }
   let out = text;
-  for (const e of edits.sort((a, b) => b.start - a.start)) out = out.slice(0, e.start) + e.replacement + out.slice(e.end);
+  for (const e of edits.sort((a, b) => b.start - a.start))
+    out = out.slice(0, e.start) + e.replacement + out.slice(e.end);
   fs.writeFileSync(file, out);
   console.log(`${file}: removed ${[...unused].join(", ")}`);
 }

@@ -99,18 +99,20 @@
     if (!faqAnswer) return;
     faqAnswer.hidden = false;
     faqAnswer.innerHTML = `<strong>${item.q}</strong><p>${item.a}</p>`;
-    faqChips?.querySelectorAll("button").forEach((b) =>
-      b.classList.toggle("on", b.dataset.q === item.q)
-    );
+    faqChips
+      ?.querySelectorAll("button")
+      .forEach((b) => b.classList.toggle("on", b.dataset.q === item.q));
   };
   const matchFaq = (txt) => {
-    const t = ` ${String(txt || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ")} `;
+    const t = ` ${String(txt || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]/g, " ")} `;
     let best = null;
     let score = 0;
     for (const item of faqItems) {
       const s = (item.keywords || []).reduce(
         (n, k) => n + (t.includes(k.toLowerCase()) ? 1 : 0),
-        0
+        0,
       );
       if (s > score) {
         score = s;

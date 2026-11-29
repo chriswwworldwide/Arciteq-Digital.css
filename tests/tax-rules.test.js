@@ -71,17 +71,25 @@ describe("idPphFinal", () => {
   it("gives PT Perorangan no allowance", () => {
     const months = Array(12).fill(0);
     months[0] = rp(10_000_000);
-    const r = idPphFinal({ year: 2026, monthlyGrossMinor: months, taxpayer: "pt_perorangan" });
+    const r = idPphFinal({
+      year: 2026,
+      monthlyGrossMinor: months,
+      taxpayer: "pt_perorangan",
+    });
     expect(r.ytdTaxMinor).toBe(rp(50_000));
   });
 
   it("flags turnover near and over the Rp4.8bn ceiling", () => {
     const near = Array(12).fill(0);
     near[0] = rp(4_000_000_000);
-    expect(idPphFinal({ year: 2026, monthlyGrossMinor: near }).status).toBe("near_ceiling");
+    expect(idPphFinal({ year: 2026, monthlyGrossMinor: near }).status).toBe(
+      "near_ceiling",
+    );
     const over = Array(12).fill(0);
     over[0] = rp(5_000_000_000);
-    expect(idPphFinal({ year: 2026, monthlyGrossMinor: over }).status).toBe("over_ceiling");
+    expect(idPphFinal({ year: 2026, monthlyGrossMinor: over }).status).toBe(
+      "over_ceiling",
+    );
   });
 });
 

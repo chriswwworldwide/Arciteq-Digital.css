@@ -165,9 +165,7 @@
       "food": [
         "Keep the meal before racing predictable and enjoy the city after your finish."
       ],
-      "nightAfter": [
-        "Allow recovery time before sightseeing or flying home."
-      ]
+      "nightAfter": ["Allow recovery time before sightseeing or flying home."]
     },
     {
       "slug": "manchester",

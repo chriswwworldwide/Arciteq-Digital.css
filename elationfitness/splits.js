@@ -418,16 +418,25 @@
 
   async function loadHistory(token) {
     if (previewMode) {
-      if (!previewHistory.length) for (const [index, multiplier] of [1.06, 1].entries()) {
-        const payload = Object.fromEntries(SEGMENTS.map(s => [s.key, Math.round(s.ref * multiplier)]));
-        payload.event = `Sample race ${index + 1}`;
-        payload.run_total = SEGMENTS.filter(s => s.kind === "run").reduce((sum, s) => sum + payload[s.key], 0);
-        payload.station_total = SEGMENTS.filter(s => s.kind === "station").reduce((sum, s) => sum + payload[s.key], 0);
-        payload.total = payload.run_total + payload.station_total;
-        previewHistory.push({ payload });
-      }
+      if (!previewHistory.length)
+        for (const [index, multiplier] of [1.06, 1].entries()) {
+          const payload = Object.fromEntries(
+            SEGMENTS.map((s) => [s.key, Math.round(s.ref * multiplier)]),
+          );
+          payload.event = `Sample race ${index + 1}`;
+          payload.run_total = SEGMENTS.filter((s) => s.kind === "run").reduce(
+            (sum, s) => sum + payload[s.key],
+            0,
+          );
+          payload.station_total = SEGMENTS.filter(
+            (s) => s.kind === "station",
+          ).reduce((sum, s) => sum + payload[s.key], 0);
+          payload.total = payload.run_total + payload.station_total;
+          previewHistory.push({ payload });
+        }
       renderHistory(previewHistory, "preview");
-      document.getElementById("history-intro").textContent = "Illustrative race history, held in this browser session only. Submit your splits above to add a preview comparison.";
+      document.getElementById("history-intro").textContent =
+        "Illustrative race history, held in this browser session only. Submit your splits above to add a preview comparison.";
       document.getElementById("history-link").href = "#history";
       return;
     }
@@ -455,7 +464,19 @@
       let data;
       if (previewMode) {
         const example = previewHistory[1]?.payload || {};
-        data = { fields: Object.fromEntries(HISTORY_COLS.map(c => [c.key, { best: Math.round((example[c.key] || 300) * 0.8), p25: Math.round((example[c.key] || 300) * 0.9), median: example[c.key] || 300, n: 12 }])) };
+        data = {
+          fields: Object.fromEntries(
+            HISTORY_COLS.map((c) => [
+              c.key,
+              {
+                best: Math.round((example[c.key] || 300) * 0.8),
+                p25: Math.round((example[c.key] || 300) * 0.9),
+                median: example[c.key] || 300,
+                n: 12,
+              },
+            ]),
+          ),
+        };
       } else {
         const res = await fetch(`/api/submissions/stats?kind=${KIND}${q}`);
         if (!res.ok) throw new Error("stats");
@@ -468,7 +489,9 @@
           : "The databank is growing — medians appear once a division has five races.";
         return;
       }
-      intro.textContent = previewMode ? "Illustrative benchmark comparison — these are demonstration figures, not collected athlete results." : `${division || "All divisions"}: medians from ${f.total.n} races. Beat the median and you're in the faster half.`;
+      intro.textContent = previewMode
+        ? "Illustrative benchmark comparison — these are demonstration figures, not collected athlete results."
+        : `${division || "All divisions"}: medians from ${f.total.n} races. Beat the median and you're in the faster half.`;
       const thead = el("thead");
       const hr = el("tr");
       [
@@ -547,7 +570,8 @@
       previewHistory.push({ payload });
       await loadHistory("preview");
       await loadDatabank(payload.division, payload);
-      note.textContent = "Analysis ready. This browser preview sent no athlete submission or email.";
+      note.textContent =
+        "Analysis ready. This browser preview sent no athlete submission or email.";
       return;
     }
 

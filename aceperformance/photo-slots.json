@@ -1,15 +1,7 @@
 {
   "generated": "2026-11-09",
-  "measuredOn": [
-    "faisalpma",
-    "elationfitness"
-  ],
-  "widths": [
-    360,
-    768,
-    1024,
-    1440
-  ],
+  "measuredOn": ["faisalpma", "elationfitness"],
+  "widths": [360, 768, 1024, 1440],
   "note": "aspect=rendered w/h. elastic slots follow the image aspect (no fixed frame); pinned slots crop via cover. must-keep boxes only constrained by pinned slots.",
   "slots": [
     {
@@ -22,10 +14,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 1.138,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -38,10 +27,7 @@
       "pos": "92% 80%",
       "aspectMin": 0.351,
       "aspectMax": 2.759,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -54,10 +40,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -70,9 +53,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 0.8,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -85,10 +66,7 @@
       "pos": "50% 55%",
       "aspectMin": 0.949,
       "aspectMax": 1.333,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -101,10 +79,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -117,10 +92,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -133,10 +105,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.798,
       "aspectMax": 1.6,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -149,9 +118,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 1.138,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -164,9 +131,7 @@
       "pos": "50% 42%",
       "aspectMin": 0.351,
       "aspectMax": 2.759,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -179,9 +144,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -194,9 +157,7 @@
       "pos": "50% 22%",
       "aspectMin": 0.949,
       "aspectMax": 1.333,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -209,9 +170,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -224,9 +183,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -239,9 +196,7 @@
       "pos": "50% 50%",
       "aspectMin": 0.798,
       "aspectMax": 1.6,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -254,9 +209,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 1.138,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -269,9 +222,7 @@
       "pos": "50% 42%",
       "aspectMin": 0.351,
       "aspectMax": 2.759,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -284,9 +235,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -299,9 +248,7 @@
       "pos": "50% 22%",
       "aspectMin": 0.949,
       "aspectMax": 1.333,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -314,9 +261,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -329,9 +274,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -344,9 +287,7 @@
       "pos": "50% 50%",
       "aspectMin": 0.798,
       "aspectMax": 1.6,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -359,9 +300,7 @@
       "pos": "50% 30%",
       "aspectMin": 1.333,
       "aspectMax": 1.777,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -374,10 +313,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.563,
       "aspectMax": 3.488,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -390,10 +326,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 1.138,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -406,10 +339,7 @@
       "pos": "92% 80%",
       "aspectMin": 0.351,
       "aspectMax": 2.759,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -422,10 +352,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -438,9 +365,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 0.8,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -453,10 +378,7 @@
       "pos": "50% 55%",
       "aspectMin": 0.949,
       "aspectMax": 1.333,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -469,10 +391,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -485,10 +404,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -501,10 +417,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.798,
       "aspectMax": 1.6,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -517,9 +430,7 @@
       "pos": "50% 20%",
       "aspectMin": 1.33,
       "aspectMax": 1.333,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -532,10 +443,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.563,
       "aspectMax": 1.778,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -548,10 +456,7 @@
       "pos": "50% 0%",
       "aspectMin": 0.563,
       "aspectMax": 1.39,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -564,10 +469,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 1.138,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -580,10 +482,7 @@
       "pos": "92% 80%",
       "aspectMin": 0.351,
       "aspectMax": 2.759,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -596,10 +495,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -612,9 +508,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 0.8,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -627,10 +521,7 @@
       "pos": "50% 55%",
       "aspectMin": 0.949,
       "aspectMax": 1.333,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -643,10 +534,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -659,10 +547,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -675,10 +560,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.798,
       "aspectMax": 1.6,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -691,9 +573,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 1.138,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -706,9 +586,7 @@
       "pos": "50% 42%",
       "aspectMin": 0.351,
       "aspectMax": 2.759,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -721,9 +599,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -736,9 +612,7 @@
       "pos": "50% 22%",
       "aspectMin": 0.949,
       "aspectMax": 1.333,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -751,9 +625,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -766,9 +638,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -781,9 +651,7 @@
       "pos": "50% 50%",
       "aspectMin": 0.798,
       "aspectMax": 1.6,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -796,10 +664,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.563,
       "aspectMax": 1.778,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -812,10 +677,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 1.138,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -828,10 +690,7 @@
       "pos": "92% 80%",
       "aspectMin": 0.351,
       "aspectMax": 2.759,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -844,10 +703,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -860,9 +716,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 0.8,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -875,10 +729,7 @@
       "pos": "50% 55%",
       "aspectMin": 0.949,
       "aspectMax": 1.333,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -891,10 +742,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -907,10 +755,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -923,10 +768,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.798,
       "aspectMax": 1.6,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -939,10 +781,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 1.138,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -955,10 +794,7 @@
       "pos": "92% 80%",
       "aspectMin": 0.351,
       "aspectMax": 2.759,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -971,10 +807,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -987,9 +820,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 0.8,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -1002,10 +833,7 @@
       "pos": "50% 55%",
       "aspectMin": 0.949,
       "aspectMax": 1.333,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -1018,10 +846,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -1034,10 +859,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -1050,10 +872,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.798,
       "aspectMax": 1.6,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1066,10 +885,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.563,
       "aspectMax": 1.778,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1082,10 +898,7 @@
       "pos": "50% 62%",
       "aspectMin": 1,
       "aspectMax": 1.775,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1098,10 +911,7 @@
       "pos": "50% 50%",
       "aspectMin": 0.883,
       "aspectMax": 0.883,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -1114,10 +924,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 1.138,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -1130,10 +937,7 @@
       "pos": "92% 80%",
       "aspectMin": 0.351,
       "aspectMax": 2.759,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1146,10 +950,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -1162,9 +963,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 0.8,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -1177,10 +976,7 @@
       "pos": "50% 55%",
       "aspectMin": 0.949,
       "aspectMax": 1.333,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -1193,10 +989,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -1209,10 +1002,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -1225,10 +1015,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.798,
       "aspectMax": 1.6,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1241,9 +1028,7 @@
       "pos": "50% 28%",
       "aspectMin": 1,
       "aspectMax": 2.275,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -1256,10 +1041,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.563,
       "aspectMax": 1.6,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1272,9 +1054,7 @@
       "pos": "50% 50%",
       "aspectMin": 1.533,
       "aspectMax": 2.12,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -1287,10 +1067,7 @@
       "pos": "50% 38%",
       "aspectMin": 1,
       "aspectMax": 3.467,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1303,9 +1080,7 @@
       "pos": "50% 62%",
       "aspectMin": 1.333,
       "aspectMax": 1.335,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -1318,10 +1093,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.563,
       "aspectMax": 1.771,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1334,9 +1106,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.762,
       "aspectMax": 1.526,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1349,9 +1119,7 @@
       "pos": "50% 24%",
       "aspectMin": 1.333,
       "aspectMax": 1.781,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -1364,10 +1132,7 @@
       "pos": "50% 30%",
       "aspectMin": 1.333,
       "aspectMax": 1.781,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -1380,9 +1145,7 @@
       "pos": "50% 62%",
       "aspectMin": 1.333,
       "aspectMax": 1.781,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -1395,10 +1158,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.563,
       "aspectMax": 1.684,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1411,9 +1171,7 @@
       "pos": "50% 20%",
       "aspectMin": 1.33,
       "aspectMax": 1.333,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1426,10 +1184,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.563,
       "aspectMax": 1.778,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1442,10 +1197,7 @@
       "pos": "50% 50%",
       "aspectMin": 1.771,
       "aspectMax": 1.781,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -1458,10 +1210,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.563,
       "aspectMax": 1.6,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1474,10 +1223,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.563,
       "aspectMax": 1.04,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -1490,9 +1236,7 @@
       "pos": "50% 28%",
       "aspectMin": 1,
       "aspectMax": 2.275,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -1505,10 +1249,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.563,
       "aspectMax": 1,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1521,10 +1262,7 @@
       "pos": "50% 50%",
       "aspectMin": 1.33,
       "aspectMax": 1.779,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": false
     },
     {
@@ -1537,10 +1275,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.563,
       "aspectMax": 1.684,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1553,9 +1288,7 @@
       "pos": "50% 52%",
       "aspectMin": 1.333,
       "aspectMax": 1.335,
-      "seen": [
-        "faisalpma"
-      ],
+      "seen": ["faisalpma"],
       "elastic": false
     },
     {
@@ -1568,10 +1301,7 @@
       "pos": "50% 15%",
       "aspectMin": 0.563,
       "aspectMax": 1.684,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     },
     {
@@ -1584,9 +1314,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 1.138,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1599,9 +1327,7 @@
       "pos": "50% 42%",
       "aspectMin": 0.351,
       "aspectMax": 2.759,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1614,9 +1340,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1629,9 +1353,7 @@
       "pos": "50% 22%",
       "aspectMin": 0.949,
       "aspectMax": 1.333,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1644,9 +1366,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1659,9 +1379,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1674,9 +1392,7 @@
       "pos": "50% 50%",
       "aspectMin": 0.798,
       "aspectMax": 1.6,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1689,9 +1405,7 @@
       "pos": "50% 30%",
       "aspectMin": 0.8,
       "aspectMax": 1.138,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1704,9 +1418,7 @@
       "pos": "50% 42%",
       "aspectMin": 0.351,
       "aspectMax": 2.759,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1719,9 +1431,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1734,9 +1444,7 @@
       "pos": "50% 22%",
       "aspectMin": 0.949,
       "aspectMax": 1.333,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1749,9 +1457,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1764,9 +1470,7 @@
       "pos": "50% 50%",
       "aspectMin": 1,
       "aspectMax": 1,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1779,9 +1483,7 @@
       "pos": "50% 50%",
       "aspectMin": 0.798,
       "aspectMax": 1.6,
-      "seen": [
-        "elationfitness"
-      ],
+      "seen": ["elationfitness"],
       "elastic": false
     },
     {
@@ -1794,10 +1496,7 @@
       "pos": "50% 28%",
       "aspectMin": 1,
       "aspectMax": 3.467,
-      "seen": [
-        "faisalpma",
-        "elationfitness"
-      ],
+      "seen": ["faisalpma", "elationfitness"],
       "elastic": true
     }
   ]

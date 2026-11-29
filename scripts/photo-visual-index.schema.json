@@ -1,13 +1,7 @@
 {
   "description": "AI visual inventory written before slot allocation. Index every viable candidate once; mark unusable images rejected rather than omitting silently.",
-  "requiredTopLevel": [
-    "status",
-    "images"
-  ],
-  "status": [
-    "PENDING",
-    "COMPLETE"
-  ],
+  "requiredTopLevel": ["status", "images"],
+  "status": ["PENDING", "COMPLETE"],
   "requiredImageFields": [
     "subjects",
     "station",
@@ -55,13 +49,7 @@
     "wall-balls",
     "running"
   ],
-  "verificationSource": [
-    "fullres",
-    "framesheet",
-    "thumbnail",
-    "stock",
-    "none"
-  ],
+  "verificationSource": ["fullres", "framesheet", "thumbnail", "stock", "none"],
   "rules": [
     "Carousel captions are context only and never prove a child image's subject.",
     "Text overlays reject critical slots unless the text is venue signage and allowText is explicit.",
@@ -76,10 +64,7 @@
     "status": "COMPLETE",
     "images": {
       "example.jpg": {
-        "subjects": [
-          "running",
-          "race"
-        ],
+        "subjects": ["running", "race"],
         "station": "running",
         "quality": 8,
         "brandFit": 9,
@@ -91,10 +76,7 @@
         "allowText": false,
         "creatorVisible": true,
         "faceCropSafe": true,
-        "allowedSlots": [
-          "images/run-hero.jpg",
-          "images/run-compromised.jpg"
-        ],
+        "allowedSlots": ["images/run-hero.jpg", "images/run-compromised.jpg"],
         "rejected": false,
         "notes": "Strong secondary running image."
       }

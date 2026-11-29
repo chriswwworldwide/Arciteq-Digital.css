@@ -17,14 +17,7 @@
     },
     {
       "q": "Is there a trial?",
-      "keywords": [
-        "trial",
-        "taster",
-        "try",
-        "free",
-        "first session",
-        "test"
-      ],
+      "keywords": ["trial", "taster", "try", "free", "first session", "test"],
       "a": "Yes — the 3-Day Trial gives you the full run of the place: sessions, open gym, the lot. Most people who try a week stay."
     },
     {
@@ -41,14 +34,7 @@
     },
     {
       "q": "What actually is HYROX?",
-      "keywords": [
-        "what is",
-        "hyrox",
-        "format",
-        "rules",
-        "stations",
-        "race"
-      ],
+      "keywords": ["what is", "hyrox", "format", "rules", "stations", "race"],
       "a": "An indoor fitness race: eight 1km runs with a workout station between each — SkiErg, sled push, sled pull, burpee broad jumps, row, farmers carry, lunges, wall balls. Open, Pro, Doubles and Relay divisions, so everyone can race."
     },
     {
@@ -104,25 +90,12 @@
     },
     {
       "q": "Can I cancel any time?",
-      "keywords": [
-        "cancel",
-        "contract",
-        "lock",
-        "commitment",
-        "quit",
-        "leave"
-      ],
+      "keywords": ["cancel", "contract", "lock", "commitment", "quit", "leave"],
       "a": "Rolling monthly — cancel whenever, no exit forms, no guilt-trip retention script. If you leave, the door stays open."
     },
     {
       "q": "I'm looking for a doubles partner",
-      "keywords": [
-        "partner",
-        "doubles",
-        "pair",
-        "teammate",
-        "race with"
-      ],
+      "keywords": ["partner", "doubles", "pair", "teammate", "race with"],
       "a": "Post a card on the find-a-partner board — pace band, race target, one line about you. Dan matches people by hand, because doubles is chemistry, not just split times."
     }
   ]

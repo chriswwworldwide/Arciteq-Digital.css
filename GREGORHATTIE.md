@@ -8,7 +8,7 @@ audience-led business we pitch later reuses this pattern.
 - Demo tenant: `racetoframe` → https://www.station9studio.co.uk/racetoframe/
 - Demo tenant is live and pitch-ready at https://www.station9studio.co.uk/racetoframe/
 - Source pack indexed: `scripts/reskin/racetoframe-source/` (49 files +
-  SOURCE_NOTES.md). Photos gh-*.jpg; caption/post screenshots gh-*.png.
+  SOURCE*NOTES.md). Photos gh-*.jpg; caption/post screenshots gh-\_.png.
 
 ## Who they are
 

@@ -151,17 +151,33 @@ export function plainExcerpt(html) {
 export function internalLinkFor(it) {
   const text = `${it.title} ${it.excerpt || ""}`;
   const rules = [
-    [/\b(results?|leaderboard|podium|finish(?:er|ing)?\s?times?|won|winners?|champion)/i, "/roxjaya/results/", "Leaderboard Indonesia →"],
+    [
+      /\b(results?|leaderboard|podium|finish(?:er|ing)?\s?times?|won|winners?|champion)/i,
+      "/roxjaya/results/",
+      "Leaderboard Indonesia →",
+    ],
     [/jakarta/i, "/roxjaya/hyrox-jakarta/", "Panduan race Jakarta →"],
-    [/(kuala lumpur|kl\b)/i, "/roxjaya/race-planner/#kuala-lumpur", "Race guide →"],
-    [/singapore|singapura/i, "/roxjaya/race-planner/#singapore", "Race guide →"],
+    [
+      /(kuala lumpur|kl\b)/i,
+      "/roxjaya/race-planner/#kuala-lumpur",
+      "Race guide →",
+    ],
+    [
+      /singapore|singapura/i,
+      "/roxjaya/race-planner/#singapore",
+      "Race guide →",
+    ],
     [/seoul/i, "/roxjaya/race-planner/#seoul", "Race guide →"],
     [/bangkok/i, "/roxjaya/race-planner/#bangkok", "Race guide →"],
     [/hong kong/i, "/roxjaya/race-planner/#hong-kong", "Race guide →"],
     [/taipei/i, "/roxjaya/race-planner/#taipei", "Race guide →"],
     [/manila/i, "/roxjaya/race-planner/#manila", "Race guide →"],
     [/tokyo|osaka/i, "/roxjaya/race-planner/#tokyo", "Race guide →"],
-    [/\b(train(?:ing)?|latihan|workout|strength|teknik|tips)\b/i, "/roxjaya/stations-prep/", "Panduan stasiun →"],
+    [
+      /\b(train(?:ing)?|latihan|workout|strength|teknik|tips)\b/i,
+      "/roxjaya/stations-prep/",
+      "Panduan stasiun →",
+    ],
   ];
   const hit = rules.find(([re]) => re.test(text));
   return hit ? { link: hit[1], linkLabel: hit[2] } : {};
@@ -291,7 +307,9 @@ Do not invent personal experiences, attendance, results, private opinions, clien
     const reject = (reason, draft) => {
       console.warn(
         `news writer story ${source.id} ("${source.title.slice(0, 80)}") rejected: ${reason}` +
-          (draft ? ` | summary=${JSON.stringify(draft.summary)} take=${JSON.stringify(draft.take)} evidence=${JSON.stringify(draft.evidence)}` : ""),
+          (draft
+            ? ` | summary=${JSON.stringify(draft.summary)} take=${JSON.stringify(draft.take)} evidence=${JSON.stringify(draft.evidence)}`
+            : ""),
       );
       return [];
     };
@@ -397,9 +415,7 @@ async function main() {
     const voice = fs.readFileSync(path.join(here, "..", "VOICE.md"), "utf8");
     const additions = await draftNewsItems(picked, { voice });
     if (!additions.length) {
-      console.warn(
-        "no news passed editorial checks; existing feed unchanged",
-      );
+      console.warn("no news passed editorial checks; existing feed unchanged");
       return;
     }
     current.items = mergeNewsItems(current.items || [], additions);

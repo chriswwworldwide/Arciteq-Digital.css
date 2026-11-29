@@ -102,9 +102,7 @@
       "food": [
         "Northern Quarter for carbs the night before — pasta options everywhere."
       ],
-      "city": [
-        "Stay near Deansgate and you won't need transport at all."
-      ],
+      "city": ["Stay near Deansgate and you won't need transport at all."],
       "nightAfter": [
         "Northern Quarter — the obvious post-race dinner territory."
       ],
@@ -151,15 +149,11 @@
         }
       ],
       "flights": [],
-      "food": [
-        "Resorts World next door covers pre-race dinner."
-      ],
+      "food": ["Resorts World next door covers pre-race dinner."],
       "city": [
         "The NEC campus is self-contained — you won't see much of Birmingham itself unless you plan to."
       ],
-      "nightAfter": [
-        "Resorts World — restaurants five minutes from the hall."
-      ],
+      "nightAfter": ["Resorts World — restaurants five minutes from the hall."],
       "meetup": null,
       "coachNote": "Easiest logistics of the UK races — venue, hotel and dinner all within five minutes of each other.",
       "indoMeetup": {
@@ -202,15 +196,9 @@
         }
       ],
       "flights": [],
-      "food": [
-        "Carbs on St Mary Street — you won't struggle."
-      ],
-      "city": [
-        "Compact centre — book central and forget taxis."
-      ],
-      "nightAfter": [
-        "St Mary Street for the post-race feed."
-      ],
+      "food": ["Carbs on St Mary Street — you won't struggle."],
+      "city": ["Compact centre — book central and forget taxis."],
+      "nightAfter": ["St Mary Street for the post-race feed."],
       "meetup": null,
       "coachNote": "Furthest of the UK trips — we usually make a weekend of it.",
       "indoMeetup": {
@@ -253,15 +241,9 @@
         }
       ],
       "flights": [],
-      "food": [
-        "Finnieston is Glasgow's food strip — pick anywhere."
-      ],
-      "city": [
-        "Cold even in spring — pack layers for queuing outside."
-      ],
-      "nightAfter": [
-        "Finnieston for dinner, done."
-      ],
+      "food": ["Finnieston is Glasgow's food strip — pick anywhere."],
+      "city": ["Cold even in spring — pack layers for queuing outside."],
+      "nightAfter": ["Finnieston for dinner, done."],
       "meetup": null,
       "coachNote": "Only worth it as a committed trip — but as a crew weekend it's brilliant.",
       "indoMeetup": {

@@ -103,7 +103,12 @@ export function trustedBaseUrlForTenant(tenantId) {
   const t = tenants.find((x) => String(x?.tenant_id || "") === tenantId);
   const host = (Array.isArray(t?.hostnames) ? t.hostnames : [])
     .map((h) => String(h || "").toLowerCase())
-    .find((h) => h && !h.includes("localhost") && !/^\d+\.\d+\.\d+\.\d+$/.test(h));
+    .find(
+      (h) => h && !h.includes("localhost") && !/^\d+\.\d+\.\d+\.\d+$/.test(h),
+    );
   if (host) return `https://${host}`;
-  return String(publicBase() || `http://localhost:${port()}`).replace(/\/$/, "");
+  return String(publicBase() || `http://localhost:${port()}`).replace(
+    /\/$/,
+    "",
+  );
 }

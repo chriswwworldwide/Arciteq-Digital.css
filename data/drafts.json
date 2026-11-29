@@ -52,29 +52,13 @@
         },
         "availability": "https://schema.org/InStock",
         "brand": "PawSense",
-        "tags": [
-          "imported",
-          "placeholder"
-        ],
-        "petType": [
-          "Dog",
-          "Cat"
-        ],
-        "lifeStage": [
-          "Adult",
-          "Senior"
-        ],
-        "sizeRequirement": [
-          "Small",
-          "Medium",
-          "Large"
-        ],
+        "tags": ["imported", "placeholder"],
+        "petType": ["Dog", "Cat"],
+        "lifeStage": ["Adult", "Senior"],
+        "sizeRequirement": ["Small", "Medium", "Large"],
         "shippingOrigin": "EU",
         "warehouseLocation": "EU",
-        "materials": [
-          "ABS plastic",
-          "Silicone"
-        ],
+        "materials": ["ABS plastic", "Silicone"],
         "marketing_hooks": {
           "emotionalPainPoints": [
             "Spot routine changes early",
@@ -155,10 +139,7 @@
         },
         "availability": "https://schema.org/InStock",
         "brand": "PawSense",
-        "tags": [
-          "imported",
-          "placeholder"
-        ],
+        "tags": ["imported", "placeholder"],
         "petType": [],
         "lifeStage": [],
         "sizeRequirement": [],
@@ -239,29 +220,13 @@
         },
         "availability": "https://schema.org/InStock",
         "brand": "PawSense",
-        "tags": [
-          "imported",
-          "placeholder"
-        ],
-        "petType": [
-          "Dog",
-          "Cat"
-        ],
-        "lifeStage": [
-          "Adult",
-          "Senior"
-        ],
-        "sizeRequirement": [
-          "Small",
-          "Medium",
-          "Large"
-        ],
+        "tags": ["imported", "placeholder"],
+        "petType": ["Dog", "Cat"],
+        "lifeStage": ["Adult", "Senior"],
+        "sizeRequirement": ["Small", "Medium", "Large"],
         "shippingOrigin": "EU",
         "warehouseLocation": "EU",
-        "materials": [
-          "ABS plastic",
-          "Aluminium"
-        ],
+        "materials": ["ABS plastic", "Aluminium"],
         "marketing_hooks": {
           "emotionalPainPoints": [
             "Spot routine changes early",

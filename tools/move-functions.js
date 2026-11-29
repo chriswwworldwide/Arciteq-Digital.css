@@ -11,7 +11,11 @@ import { parse } from "acorn";
 
 const [, , modulePath, headerFile, ...names] = process.argv;
 const text = fs.readFileSync("server.js", "utf8");
-const ast = parse(text, { ecmaVersion: "latest", sourceType: "module", locations: true });
+const ast = parse(text, {
+  ecmaVersion: "latest",
+  sourceType: "module",
+  locations: true,
+});
 const lines = text.split("\n");
 
 function declName(node) {
@@ -22,22 +26,27 @@ function declName(node) {
   return null;
 }
 
-const decls = names.map((name) => {
-  const node = ast.body.find((n) => declName(n) === name);
-  if (!node) throw new Error(`not found at top level: ${name}`);
-  const start = node.loc.start.line - 1;
-  const end = node.loc.end.line - 1;
-  let top = start;
-  while (top > 0 && /^\s*\/\//.test(lines[top - 1])) top -= 1;
-  return { name, top, start, end };
-}).sort((a, b) => a.top - b.top);
+const decls = names
+  .map((name) => {
+    const node = ast.body.find((n) => declName(n) === name);
+    if (!node) throw new Error(`not found at top level: ${name}`);
+    const start = node.loc.start.line - 1;
+    const end = node.loc.end.line - 1;
+    let top = start;
+    while (top > 0 && /^\s*\/\//.test(lines[top - 1])) top -= 1;
+    return { name, top, start, end };
+  })
+  .sort((a, b) => a.top - b.top);
 
 for (let i = 1; i < decls.length; i += 1) {
   if (decls[i].top <= decls[i - 1].end) {
-    throw new Error(`overlap between ${decls[i - 1].name} and ${decls[i].name}`);
+    throw new Error(
+      `overlap between ${decls[i - 1].name} and ${decls[i].name}`,
+    );
   }
 }
-for (const d of decls) console.log(`  ${d.name}: lines ${d.top + 1}-${d.end + 1}`);
+for (const d of decls)
+  console.log(`  ${d.name}: lines ${d.top + 1}-${d.end + 1}`);
 if (process.env.DRY_RUN) process.exit(0);
 
 const blocks = decls.map((d) => {
@@ -52,7 +61,8 @@ for (const d of [...decls].reverse()) {
   lines.splice(d.top, end - d.top + 1);
 }
 
-const header = headerFile && headerFile !== "-" ? fs.readFileSync(headerFile, "utf8") : "";
+const header =
+  headerFile && headerFile !== "-" ? fs.readFileSync(headerFile, "utf8") : "";
 const existing = fs.existsSync(modulePath)
   ? `${fs.readFileSync(modulePath, "utf8").trimEnd()}\n\n`
   : header;
@@ -64,8 +74,19 @@ const esc = importPath.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
 const importRe = new RegExp(`import \\{([^}]*)\\} from "${esc}";`);
 const m = out.match(importRe);
 if (m) {
-  const all = [...new Set([...m[1].split(",").map((s) => s.trim()).filter(Boolean), ...names])];
-  out = out.replace(importRe, `import {\n${all.map((n) => `  ${n},`).join("\n")}\n} from "${importPath}";`);
+  const all = [
+    ...new Set([
+      ...m[1]
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean),
+      ...names,
+    ]),
+  ];
+  out = out.replace(
+    importRe,
+    `import {\n${all.map((n) => `  ${n},`).join("\n")}\n} from "${importPath}";`,
+  );
 } else {
   out = out.replace(
     'import { createHqRouter } from "./server/hq.js";',

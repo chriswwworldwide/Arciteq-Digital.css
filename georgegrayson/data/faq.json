@@ -3,13 +3,7 @@
   "items": [
     {
       "q": "I've never done HYROX — can I join?",
-      "keywords": [
-        "beginner",
-        "never done",
-        "first time",
-        "new to",
-        "start"
-      ],
+      "keywords": ["beginner", "never done", "first time", "new to", "start"],
       "a": "Yes — that's most people who sign up. George builds you up from base fitness: technique on the stations first, then race-pace work. Nobody starts as a racer."
     },
     {
@@ -26,14 +20,7 @@
     },
     {
       "q": "Where do you train?",
-      "keywords": [
-        "where",
-        "lokasi",
-        "location",
-        "gym",
-        "address",
-        "di mana"
-      ],
+      "keywords": ["where", "lokasi", "location", "gym", "address", "di mana"],
       "a": "Sheffield-based — exact location and session times go out with the cohort announcements. Leave your email and you'll get the details directly."
     },
     {
@@ -50,57 +37,27 @@
     },
     {
       "q": "How do I join a sim day?",
-      "keywords": [
-        "sim",
-        "simulation",
-        "practice race",
-        "trial",
-        "try out"
-      ],
+      "keywords": ["sim", "simulation", "practice race", "trial", "try out"],
       "a": "Sim days get announced on the events page and to the email list first — they fill fast. Leave your email here and you'll hear before public announcement."
     },
     {
       "q": "Can you find me a doubles partner?",
-      "keywords": [
-        "partner",
-        "doubles",
-        "pair",
-        "team",
-        "mate",
-        "relay"
-      ],
+      "keywords": ["partner", "doubles", "pair", "team", "mate", "relay"],
       "a": "That's literally what the find-a-partner page is for — post your target division and pace, and George's community matches people up. Free to use."
     },
     {
       "q": "What training options and prices are available?",
-      "keywords": [
-        "price",
-        "cost",
-        "fee",
-        "programme",
-        "program",
-        "coaching"
-      ],
+      "keywords": ["price", "cost", "fee", "programme", "program", "coaching"],
       "a": "1-2-1 Online Coaching — £100/month; Your Hybrid Program — £45/month; Eight-week programme — enquire for current terms; Beginner running and strength plan — £40 one-off; Advanced running and strength plan — £40 one-off. Read the Coaching page for each offer's format and its official link. The provider sets current prices and terms."
     },
     {
       "q": "How do I get started?",
-      "keywords": [
-        "start",
-        "book",
-        "sign up",
-        "join"
-      ],
+      "keywords": ["start", "book", "sign up", "join"],
       "a": "Choose the offer that fits your goal on the Coaching page, then follow its own official button. Use Ask if you want to discuss your starting point first."
     },
     {
       "q": "Where are the partner links and codes?",
-      "keywords": [
-        "discount",
-        "code",
-        "affiliate",
-        "partner brand"
-      ],
+      "keywords": ["discount", "code", "affiliate", "partner brand"],
       "a": "The Partners page lists Myprotein (code GGEORGE), Castore (code GEORGEGRAYSON15), GG members area. Check the linked provider for current eligibility and terms."
     }
   ]

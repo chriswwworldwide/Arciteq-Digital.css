@@ -1,6 +1,7 @@
 ---
 trigger: always_on
 ---
+
 # Mandatory platform-build and walkthrough plan
 
 Read this file BEFORE every site build, template change, recording or video splice. A fresh session must follow the pointers in AGENTS.md and HANDOVER.md here before acting. These instructions do not authorise new work without Chris's approval.
@@ -41,6 +42,7 @@ Read this file BEFORE every site build, template change, recording or video spli
 ## Mandatory video rules
 
 ### Purpose and coverage
+
 - Sell the whole branded platform, not a list of page headings. Plan the feature sequence before recording and show benefits alongside useful actions and outcomes.
 - Open full tours with the commercial promise before the page tour: **one site, two jobs** — give clients the coaching/race tools that build trust, then show the coach how The Desk turns that attention into enquiries, replies, bookings, campaign results and a profitable, scalable, growing business. Preview the Desk payoff in the first 20–30 seconds so viewers know why it is worth staying for the full walkthrough.
 - Do not compress a comprehensive tour just to hit an arbitrary duration. A clear 10–12 minute walkthrough is better than a rushed 6-minute blur; group smaller features, keep the public journey brisk, and give the Lead Desk/campaign business loop enough time to register. If a shorter cut is needed, make it a separate cut rather than speeding through the full tour.
@@ -49,18 +51,21 @@ Read this file BEFORE every site build, template change, recording or video spli
 - Show the public/client journey first, then make a clear transition into Coach's View for business tools. When demonstrating video publishing, pair the coach's draft/preview/publish actions with the resulting public video card. Show programme-management links as a launchpad into the existing provider, not a fabricated synced dashboard. Never record provider credentials, sign-in secrets or real client records.
 
 ### Movement, photography and text
+
 - Stations Prep is a page walkthrough, NOT a slideshow. Move steadily between stations so coaching text and its relationship to each photograph are visible. Do not jump over the photos to land repeatedly on text, and do not exclude the text to show only photographs.
 - Pause primarily on photos, photo-plus-text compositions or a deliberate mix. Let intervening text pass during slower scrolling without stopping at every paragraph. Respect text-only station sections rather than inventing an image.
 - Frame the actual element being described before or as its caption appears. Keep subjects and relevant controls above the caption bar; never leave the advertised feature below the screen. Prefer smooth forward movement over unnecessary backtracking.
 - Allow image reveals, scrolling and dialogs to settle. Avoid recording loading screens, blank initial frames, unfinished animations or abrupt jumps between distant anchors.
 
 ### Captions and pacing
+
 - Captions explain the action and its business value in plain English. Do not narrate implementation details, template mechanics or lists of things a demo cannot do.
 - Avoid repeated obvious demo qualifications: fictional appointments, fictional Desk figures and calendar-account caveats do not each need a caption. Keep capability claims accurate; a simulation must not be sold as a connected live service.
 - Match each hold to reading length and visual complexity. Typical photo holds are about 5–7 seconds; longer captions need longer holds. Do not impose a universal timing on every scene.
 - Keep captions above dialogs and previews, consistent in font, position and appearance. Do not let a popup hide them.
 
 ### Variations, splices and final verification
+
 - Prospect-specific scripts implement these rules; they do not replace them. Vary the route for product/coaching businesses, shorter/full tours and photo-rich/text-heavy pages.
 - Retain approved unaffected footage. Re-record changed sections, cut at natural page boundaries, remove obsolete duplicate pages and standalone end cards, and trim loading/return-to-top tails. Match framing, caption style, resolution and pace.
 - Compare site and recording dates AND inspect affected content. A recent video can still show a broken tool; timestamps alone are not proof.

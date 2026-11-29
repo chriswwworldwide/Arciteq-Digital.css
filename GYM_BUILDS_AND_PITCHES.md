@@ -41,12 +41,12 @@ Generating creative, publishing organic posts and launching paid campaigns are d
 
 Proposed structure; Station 9 prices are not yet set.
 
-| Tier | Responsibility |
-|---|---|
-| Platform | Branded site, enquiry capture, useful tools and reporting. |
-| Campaign Assistant | Generate ads, matching pages and follow-up sequences; owner approves and publishes. |
+| Tier               | Responsibility                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------------- |
+| Platform           | Branded site, enquiry capture, useful tools and reporting.                                        |
+| Campaign Assistant | Generate ads, matching pages and follow-up sequences; owner approves and publishes.               |
 | Campaign Autopilot | Publish approved campaigns and manage delivery within an authorised budget and permitted changes. |
-| Managed Growth | Add human campaign review, creative judgement and intervention when results weaken. |
+| Managed Growth     | Add human campaign review, creative judgement and intervention when results weaken.               |
 
 Charge setup and a monthly system/service fee. Keep advertising spend separate. Prefer the gym's own ad account and payment method: the platform charges the gym for advertising; Station 9 charges for its service.
 
@@ -130,13 +130,13 @@ Use central athlete identity, tenant attribution and source tracking as discusse
 
 These are providers' published offers and prices, not independent validation of their results. Recheck before using them in a pitch; software, managed service and advertising spend are not interchangeable price comparisons.
 
-| Provider | Published offering | Published pricing at research |
-|---|---|---|
-| [Stronger Systems](https://stronger.systems/) | UK group-training gyms; HighLevel-based landing pages, AI WhatsApp, bookings, conversion journeys, reactivation and booking-software connections. Higher tier adds managed ads, copy and creative. | Engine £269/month including VAT, plus £1,800 setup. Fuel £969/month including VAT, setup waived, six-month initial term; ad spend extra. Usage charges also apply. |
-| [GymGlitch](https://gymglitch.ai/features) | UK clubs; lead capture, automated conversations, booking and follow-up. Managed Meta/Google ads, landing pages and membership-outcome tracking in the higher tier. | Full-service marketing advertised at £697/month; verify full terms and exclusions before comparison. |
-| [Pilotium](https://pilotium.cc/en/) | Advertises fitness-specific AI creative, campaign launching, optimisation and WhatsApp follow-up. | Advertises entry pricing from €79/month. Do not assume the entire service or advertising spend is included at that price. |
-| [Gym Launch / ABC Fitness](https://abcfitness.com/partners/gymlaunch/) | Managed Facebook/Instagram campaigns, lead follow-up and sales support for gyms. | Not verified here. |
-| [Loud Rumor](https://www.loudrumor.com/gym-marketing-program/) | Gym marketing strategy, acquisition and conversion services. | Not verified here. |
+| Provider                                                               | Published offering                                                                                                                                                                                 | Published pricing at research                                                                                                                                      |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Stronger Systems](https://stronger.systems/)                          | UK group-training gyms; HighLevel-based landing pages, AI WhatsApp, bookings, conversion journeys, reactivation and booking-software connections. Higher tier adds managed ads, copy and creative. | Engine £269/month including VAT, plus £1,800 setup. Fuel £969/month including VAT, setup waived, six-month initial term; ad spend extra. Usage charges also apply. |
+| [GymGlitch](https://gymglitch.ai/features)                             | UK clubs; lead capture, automated conversations, booking and follow-up. Managed Meta/Google ads, landing pages and membership-outcome tracking in the higher tier.                                 | Full-service marketing advertised at £697/month; verify full terms and exclusions before comparison.                                                               |
+| [Pilotium](https://pilotium.cc/en/)                                    | Advertises fitness-specific AI creative, campaign launching, optimisation and WhatsApp follow-up.                                                                                                  | Advertises entry pricing from €79/month. Do not assume the entire service or advertising spend is included at that price.                                          |
+| [Gym Launch / ABC Fitness](https://abcfitness.com/partners/gymlaunch/) | Managed Facebook/Instagram campaigns, lead follow-up and sales support for gyms.                                                                                                                   | Not verified here.                                                                                                                                                 |
+| [Loud Rumor](https://www.loudrumor.com/gym-marketing-program/)         | Gym marketing strategy, acquisition and conversion services.                                                                                                                                       | Not verified here.                                                                                                                                                 |
 
 Conclusion: active acquisition systems are an established category. “AI ads plus follow-up” is not novel by itself. Station 9's potential distinction is the branded athlete platform, ongoing community utility and consented connected journeys.
 

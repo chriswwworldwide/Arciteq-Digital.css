@@ -192,12 +192,14 @@ function render() {
   seedWeek();
   const coach = mode === "coach";
   document.body.dataset.mode = mode;
-  const homeLink = document.querySelector('[data-planner-home]');
+  const homeLink = document.querySelector("[data-planner-home]");
   if (homeLink) {
-    const home = profile.slug === 'chassis' ? '/' : `/${profile.slug}/`;
-    homeLink.href = `${home}?audience=${coach ? 'coach' : 'public'}`;
-    homeLink.toggleAttribute('data-coach-link', coach);
-    homeLink.textContent = coach ? `Back to ${profile.coachFirst}'s homepage` : 'Back to platform';
+    const home = profile.slug === "chassis" ? "/" : `/${profile.slug}/`;
+    homeLink.href = `${home}?audience=${coach ? "coach" : "public"}`;
+    homeLink.toggleAttribute("data-coach-link", coach);
+    homeLink.textContent = coach
+      ? `Back to ${profile.coachFirst}'s homepage`
+      : "Back to platform";
   }
   $("#headline").innerHTML = coach
     ? "Your week.<br /><em>A little more headspace.</em>"
@@ -648,8 +650,7 @@ function joinGroup(record) {
       joinedClasses.has(record.id) ||
       isAway(record.date, schedule)
     ) {
-      $("#class-error").textContent =
-        "This class is no longer available.";
+      $("#class-error").textContent = "This class is no longer available.";
       return;
     }
     record.attendees += 1;

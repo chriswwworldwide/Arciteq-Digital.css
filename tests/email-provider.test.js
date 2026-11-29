@@ -112,7 +112,11 @@ describe("MailchimpEmailProvider", () => {
       audienceId: "a1",
     });
     const a = await p.upsertContact({ tenantId: "t", email: "a@b.co" });
-    const b = await p.sendCampaign({ tenantId: "t", to: "a@b.co", subject: "Hi" });
+    const b = await p.sendCampaign({
+      tenantId: "t",
+      to: "a@b.co",
+      subject: "Hi",
+    });
     expect(a).toMatchObject({
       ok: false,
       provider: "mailchimp",

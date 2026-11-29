@@ -156,8 +156,9 @@
       }
 
       .mono {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-          "Courier New", monospace;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
         word-break: break-all;
       }
 
@@ -188,12 +189,13 @@
 
     <main>
       <h2>Supplier Guardrails</h2>
-      <p class="muted" style="max-width: 900px; line-height: 1.45;">
-        A quick view of hero SKUs and what needs attention (backup supplier, delivery estimate, assignment coverage). This
-        doesn’t block selling — it helps you avoid avoidable refunds and support tickets.
+      <p class="muted" style="max-width: 900px; line-height: 1.45">
+        A quick view of hero SKUs and what needs attention (backup supplier,
+        delivery estimate, assignment coverage). This doesn’t block selling — it
+        helps you avoid avoidable refunds and support tickets.
       </p>
 
-      <div class="kpis" aria-label="Guardrail summary" style="margin-top: 12px;">
+      <div class="kpis" aria-label="Guardrail summary" style="margin-top: 12px">
         <div class="kpi">
           <div class="label">Hero SKUs checked</div>
           <div id="kpi-hero" class="value">–</div>
@@ -208,20 +210,42 @@
         </div>
       </div>
 
-      <div class="panel" style="margin-top: 16px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-          <div style="font-weight:800;">Needs attention</div>
-          <button id="refresh" type="button" style="padding:10px 12px;border-radius:8px;border:1px solid #ddd;background:white;cursor:pointer;font:inherit;">Refresh</button>
+      <div class="panel" style="margin-top: 16px">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+          "
+        >
+          <div style="font-weight: 800">Needs attention</div>
+          <button
+            id="refresh"
+            type="button"
+            style="
+              padding: 10px 12px;
+              border-radius: 8px;
+              border: 1px solid #ddd;
+              background: white;
+              cursor: pointer;
+              font: inherit;
+            "
+          >
+            Refresh
+          </button>
         </div>
         <div id="needs-attention" class="list" aria-live="polite"></div>
       </div>
 
-      <div class="panel" style="margin-top: 16px;">
-        <div style="font-weight:800;">Hero SKU checklist</div>
-        <div class="muted" style="margin-top:6px;line-height:1.45;">
-          Uses the tenant hero list, supplier assignments, and delivery estimates.
+      <div class="panel" style="margin-top: 16px">
+        <div style="font-weight: 800">Hero SKU checklist</div>
+        <div class="muted" style="margin-top: 6px; line-height: 1.45">
+          Uses the tenant hero list, supplier assignments, and delivery
+          estimates.
         </div>
-        <div class="table-wrap" style="margin-top: 12px;">
+        <div class="table-wrap" style="margin-top: 12px">
           <table class="table" aria-label="Hero SKU checklist table">
             <thead>
               <tr>
@@ -240,19 +264,29 @@
 
     <script>
       function esc(s) {
-        return String(s || "").replace(/[&<>'"]/g, (c) => ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          "'": "&#39;",
-          '"': "&quot;",
-        })[c]);
+        return String(s || "").replace(
+          /[&<>'"]/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              "'": "&#39;",
+              '"': "&quot;",
+            })[c],
+        );
       }
 
       function normalizeDaysWindow(w) {
         const min = Number(w && w.min);
         const max = Number(w && w.max);
-        if (!Number.isFinite(min) || !Number.isFinite(max) || min <= 0 || max <= 0) return null;
+        if (
+          !Number.isFinite(min) ||
+          !Number.isFinite(max) ||
+          min <= 0 ||
+          max <= 0
+        )
+          return null;
         return { min, max };
       }
 
@@ -265,16 +299,33 @@
       function statusForRow(row) {
         const issues = [];
         if (!row.assignment) issues.push("missing assignment");
-        if (row.assignment && !String(row.assignment.primarySupplierId || "").trim()) issues.push("missing supplier");
-        if (row.assignment && !String(row.assignment.backupSupplierId || "").trim()) issues.push("missing backup");
+        if (
+          row.assignment &&
+          !String(row.assignment.primarySupplierId || "").trim()
+        )
+          issues.push("missing supplier");
+        if (
+          row.assignment &&
+          !String(row.assignment.backupSupplierId || "").trim()
+        )
+          issues.push("missing backup");
         if (row.assignment) {
-          const w = normalizeDaysWindow(row.assignment.expectedShippingWindowDays);
+          const w = normalizeDaysWindow(
+            row.assignment.expectedShippingWindowDays,
+          );
           if (!w) issues.push("missing delivery window");
           if (w && w.max >= 25) issues.push("slow delivery (25+ days)");
         }
 
         if (issues.length === 0) return { level: "green", label: "OK" };
-        if (issues.some((i) => i.includes("missing assignment") || i.includes("missing supplier") || i.includes("missing delivery"))) {
+        if (
+          issues.some(
+            (i) =>
+              i.includes("missing assignment") ||
+              i.includes("missing supplier") ||
+              i.includes("missing delivery"),
+          )
+        ) {
           return { level: "red", label: "Fix required" };
         }
         return { level: "amber", label: "Needs attention" };
@@ -287,18 +338,34 @@
       }
 
       function findTenant(tenantsPayload) {
-        const tenants = Array.isArray(tenantsPayload && tenantsPayload.tenants) ? tenantsPayload.tenants : [];
+        const tenants = Array.isArray(tenantsPayload && tenantsPayload.tenants)
+          ? tenantsPayload.tenants
+          : [];
         const hostname = String(location.hostname || "").toLowerCase();
-        const match = tenants.find((t) => (Array.isArray(t && t.hostnames) ? t.hostnames.map((h) => String(h).toLowerCase()).includes(hostname) : false));
-        return match || tenants.find((t) => String(t && t.tenant_id) === "default") || { tenant_id: "default" };
+        const match = tenants.find((t) =>
+          Array.isArray(t && t.hostnames)
+            ? t.hostnames.map((h) => String(h).toLowerCase()).includes(hostname)
+            : false,
+        );
+        return (
+          match ||
+          tenants.find((t) => String(t && t.tenant_id) === "default") || {
+            tenant_id: "default",
+          }
+        );
       }
 
       function buildNeedsAttention(rows, suppliersById) {
         const items = [];
         for (const r of rows) {
           const issues = [];
-          const productTitle = r.product ? String(r.product.title || r.product.productId || "") : String(r.productId || "");
-          const productUrl = r.product && r.product.seo && r.product.seo.canonicalPath ? String(r.product.seo.canonicalPath) : "";
+          const productTitle = r.product
+            ? String(r.product.title || r.product.productId || "")
+            : String(r.productId || "");
+          const productUrl =
+            r.product && r.product.seo && r.product.seo.canonicalPath
+              ? String(r.product.seo.canonicalPath)
+              : "";
 
           if (!r.assignment) {
             issues.push({
@@ -310,11 +377,14 @@
           } else {
             const primary = String(r.assignment.primarySupplierId || "").trim();
             const backup = String(r.assignment.backupSupplierId || "").trim();
-            const w = normalizeDaysWindow(r.assignment.expectedShippingWindowDays);
+            const w = normalizeDaysWindow(
+              r.assignment.expectedShippingWindowDays,
+            );
             if (!primary) {
               issues.push({
                 title: "Missing primary supplier",
-                detail: "Orders can’t be routed reliably without a primary supplier.",
+                detail:
+                  "Orders can’t be routed reliably without a primary supplier.",
                 fix: "Set primarySupplierId for this SKU.",
                 level: "red",
               });
@@ -322,7 +392,8 @@
             if (!backup) {
               issues.push({
                 title: "Missing backup supplier",
-                detail: "If the primary supplier slips or stocks out, you have no fallback.",
+                detail:
+                  "If the primary supplier slips or stocks out, you have no fallback.",
                 fix: "Set backupSupplierId (even if it’s just a placeholder for now).",
                 level: "amber",
               });
@@ -330,12 +401,17 @@
             if (!w) {
               issues.push({
                 title: "Missing delivery estimate",
-                detail: "The site can’t disclose realistic delivery time without this.",
+                detail:
+                  "The site can’t disclose realistic delivery time without this.",
                 fix: "Set expectedShippingWindowDays (min/max).",
                 level: "red",
               });
             }
-            if (primary && suppliersById[primary] && String(suppliersById[primary].status || "") === "draft") {
+            if (
+              primary &&
+              suppliersById[primary] &&
+              String(suppliersById[primary].status || "") === "draft"
+            ) {
               issues.push({
                 title: "Supplier is still draft",
                 detail: "This supplier record is placeholder-only.",
@@ -369,7 +445,9 @@
         }
 
         const order = { red: 0, amber: 1, green: 2 };
-        const sorted = items.slice().sort((a, b) => (order[a.level] ?? 9) - (order[b.level] ?? 9));
+        const sorted = items
+          .slice()
+          .sort((a, b) => (order[a.level] ?? 9) - (order[b.level] ?? 9));
 
         mount.innerHTML = sorted
           .map((i) => {
@@ -399,19 +477,34 @@
         mount.innerHTML = rows
           .map((r) => {
             const title = r.product ? String(r.product.title || "") : "";
-            const productUrl = r.product && r.product.seo && r.product.seo.canonicalPath ? String(r.product.seo.canonicalPath) : "";
+            const productUrl =
+              r.product && r.product.seo && r.product.seo.canonicalPath
+                ? String(r.product.seo.canonicalPath)
+                : "";
             const label = title ? title : r.productId;
             const skuCell = productUrl
               ? `<a href="${esc(productUrl)}" style="color:inherit;text-decoration:none;font-weight:800;">${esc(label)}</a><div class="muted mono" style="margin-top:6px;">${esc(r.productId)}</div>`
               : `<div style="font-weight:800;">${esc(label)}</div><div class="muted mono" style="margin-top:6px;">${esc(r.productId)}</div>`;
 
-            const delivery = r.assignment ? formatWindow(r.assignment.expectedShippingWindowDays) : "–";
+            const delivery = r.assignment
+              ? formatWindow(r.assignment.expectedShippingWindowDays)
+              : "–";
 
-            const primaryId = r.assignment ? String(r.assignment.primarySupplierId || "").trim() : "";
-            const primary = primaryId && suppliersById[primaryId] ? String(suppliersById[primaryId].name || primaryId) : (primaryId || "–");
+            const primaryId = r.assignment
+              ? String(r.assignment.primarySupplierId || "").trim()
+              : "";
+            const primary =
+              primaryId && suppliersById[primaryId]
+                ? String(suppliersById[primaryId].name || primaryId)
+                : primaryId || "–";
 
-            const backupId = r.assignment ? String(r.assignment.backupSupplierId || "").trim() : "";
-            const backup = backupId && suppliersById[backupId] ? String(suppliersById[backupId].name || backupId) : (backupId || "–");
+            const backupId = r.assignment
+              ? String(r.assignment.backupSupplierId || "").trim()
+              : "";
+            const backup =
+              backupId && suppliersById[backupId]
+                ? String(suppliersById[backupId].name || backupId)
+                : backupId || "–";
 
             const s = statusForRow(r);
             const pill = `<span class="pill ${esc(s.level)}">${esc(s.label)}</span>`;
@@ -432,7 +525,10 @@
       function updateKpis(rows, needsAttentionItems) {
         const heroCount = rows.length;
         const attentionCount = needsAttentionItems.length;
-        const backupMissing = rows.filter((r) => r.assignment && !String(r.assignment.backupSupplierId || "").trim()).length;
+        const backupMissing = rows.filter(
+          (r) =>
+            r.assignment && !String(r.assignment.backupSupplierId || "").trim(),
+        ).length;
 
         const heroEl = document.getElementById("kpi-hero");
         const attentionEl = document.getElementById("kpi-attention");
@@ -448,7 +544,12 @@
         if (btn) btn.disabled = true;
 
         try {
-          const [tenantsPayload, productsPayload, suppliersPayload, assignmentsPayload] = await Promise.all([
+          const [
+            tenantsPayload,
+            productsPayload,
+            suppliersPayload,
+            assignmentsPayload,
+          ] = await Promise.all([
             loadJson("/data/tenants.json"),
             loadJson("/data/products.json"),
             loadJson("/data/suppliers.json"),
@@ -456,29 +557,51 @@
           ]);
 
           const tenant = findTenant(tenantsPayload);
-          const heroProductIds = Array.isArray(tenant && tenant.catalog && tenant.catalog.heroProductIds)
-            ? tenant.catalog.heroProductIds.map((v) => String(v || "").trim()).filter(Boolean)
+          const heroProductIds = Array.isArray(
+            tenant && tenant.catalog && tenant.catalog.heroProductIds,
+          )
+            ? tenant.catalog.heroProductIds
+                .map((v) => String(v || "").trim())
+                .filter(Boolean)
             : [];
 
-          const products = Array.isArray(productsPayload && productsPayload.products) ? productsPayload.products : [];
-          const assignments = Array.isArray(assignmentsPayload && assignmentsPayload.assignments) ? assignmentsPayload.assignments : [];
-          const suppliers = Array.isArray(suppliersPayload && suppliersPayload.suppliers) ? suppliersPayload.suppliers : [];
+          const products = Array.isArray(
+            productsPayload && productsPayload.products,
+          )
+            ? productsPayload.products
+            : [];
+          const assignments = Array.isArray(
+            assignmentsPayload && assignmentsPayload.assignments,
+          )
+            ? assignmentsPayload.assignments
+            : [];
+          const suppliers = Array.isArray(
+            suppliersPayload && suppliersPayload.suppliers,
+          )
+            ? suppliersPayload.suppliers
+            : [];
 
           const suppliersById = {};
           for (const s of suppliers) {
-            const id = String(s && s.supplierId || "").trim();
+            const id = String((s && s.supplierId) || "").trim();
             if (!id) continue;
             suppliersById[id] = s;
           }
 
-          const activeTenantId = String(tenant && tenant.tenant_id || "default");
+          const activeTenantId = String(
+            (tenant && tenant.tenant_id) || "default",
+          );
 
           const rows = heroProductIds.map((productId) => {
-            const product = products.find((p) => String(p && p.productId || "") === String(productId));
-            const assignment = assignments.find((a) => {
-              if (String(a && a.tenant_id || "default") !== activeTenantId) return false;
-              return String(a && a.productId || "") === String(productId);
-            }) || null;
+            const product = products.find(
+              (p) => String((p && p.productId) || "") === String(productId),
+            );
+            const assignment =
+              assignments.find((a) => {
+                if (String((a && a.tenant_id) || "default") !== activeTenantId)
+                  return false;
+                return String((a && a.productId) || "") === String(productId);
+              }) || null;
 
             return { productId: String(productId), product, assignment };
           });

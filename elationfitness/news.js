@@ -38,7 +38,15 @@
 
   function safeLink(value) {
     if (!value) return "";
-    try { const url = new URL(value, location.origin); return url.protocol === "https:" || (url.origin === location.origin && url.protocol === location.protocol) ? url.href : ""; } catch { return ""; }
+    try {
+      const url = new URL(value, location.origin);
+      return url.protocol === "https:" ||
+        (url.origin === location.origin && url.protocol === location.protocol)
+        ? url.href
+        : "";
+    } catch {
+      return "";
+    }
   }
 
   function render(items) {

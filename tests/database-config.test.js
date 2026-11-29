@@ -57,7 +57,8 @@ describe("database transport security", () => {
     "RAILWAY_SERVICE_ID",
   ])("rejects private mode without %s", (missing) => {
     expect(() =>
-      databaseOptions("postgres://user:example@postgres.railway.internal/app", { // trufflehog:ignore
+      databaseOptions("postgres://user:example@postgres.railway.internal/app", {
+        // trufflehog:ignore
         ...railway,
         [missing]: "",
       }),
@@ -75,8 +76,8 @@ describe("database transport security", () => {
     "postgres..railway.internal",
     "-postgres.railway.internal",
   ])("rejects non-private or malformed hosts: %s", (host) => {
-    expect(() =>
-      databaseOptions(`postgres://user:example@${host}/app`, railway), // trufflehog:ignore
+    expect(
+      () => databaseOptions(`postgres://user:example@${host}/app`, railway), // trufflehog:ignore
     ).toThrow(
       "Railway-private transport requires a valid railway.internal hostname",
     );
@@ -96,7 +97,8 @@ describe("database transport security", () => {
   );
   it("rejects unknown modes rather than silently changing transport", () => {
     expect(() =>
-      databaseOptions("postgres://user:example@db.example.test/app", { // trufflehog:ignore
+      databaseOptions("postgres://user:example@db.example.test/app", {
+        // trufflehog:ignore
         DATABASE_TRANSPORT: "no-verify",
       }),
     ).toThrow("Unsupported DATABASE_TRANSPORT");
@@ -119,7 +121,8 @@ describe("database transport security", () => {
   });
   it("rejects a CA in private mode instead of silently ignoring it", () => {
     expect(() =>
-      databaseOptions("postgres://user:example@postgres.railway.internal/app", { // trufflehog:ignore
+      databaseOptions("postgres://user:example@postgres.railway.internal/app", {
+        // trufflehog:ignore
         ...railway,
         DATABASE_SSL_CA: "example-ca",
       }),
@@ -134,7 +137,8 @@ describe("database transport security", () => {
     expect(result.connectionString).not.toContain("sslmode");
     expect(result.connectionString).toContain("application_name=coach");
     expect(
-      databaseOptions("postgres://user:example@db.example.test/app", { // trufflehog:ignore
+      databaseOptions("postgres://user:example@db.example.test/app", {
+        // trufflehog:ignore
         DATABASE_TRANSPORT: "verify-full",
       }).ssl,
     ).toEqual({ rejectUnauthorized: true });
@@ -192,7 +196,8 @@ describe("database transport security", () => {
   });
   it("accepts an explicitly configured provider CA without disabling verification", () => {
     expect(
-      databaseOptions("postgres://user:example@db.example.test/app", { // trufflehog:ignore
+      databaseOptions("postgres://user:example@db.example.test/app", {
+        // trufflehog:ignore
         DATABASE_SSL_CA: "CERT\\nLINE",
       }).ssl,
     ).toEqual({ rejectUnauthorized: true, ca: "CERT\nLINE" });

@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Allura&display=swap");
 
-:root{
+:root {
   --hero-focus: 50% 42%;
   --ink: #f2f2f0;
   --ink-2: #cfcfd6;
@@ -2304,8 +2304,16 @@ body.has-sticky-cta .wa-fab {
    crop. Mobile's mask stays unmasked (its own grid row + rules). */
 @media (min-width: 801px) {
   .hero--bleed .hero-mask {
-    -webkit-mask-image: linear-gradient(90deg, transparent calc(100% - 780px), #000 calc(100% - 590px));
-    mask-image: linear-gradient(90deg, transparent calc(100% - 780px), #000 calc(100% - 590px));
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent calc(100% - 780px),
+      #000 calc(100% - 590px)
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent calc(100% - 780px),
+      #000 calc(100% - 590px)
+    );
   }
 }
 
@@ -2695,14 +2703,14 @@ figure.reveal {
 }
 
 /* live demo mode: lines dim until read */
-body[data-broadcast=live] .bc-script li {
+body[data-broadcast="live"] .bc-script li {
   opacity: 0.38;
 }
-body[data-broadcast=live] .bc-script li.bc-now,
-body[data-broadcast=live] .bc-script li.bc-read {
+body[data-broadcast="live"] .bc-script li.bc-now,
+body[data-broadcast="live"] .bc-script li.bc-read {
   opacity: 1;
 }
-body[data-broadcast=live] .bc-script li.bc-now {
+body[data-broadcast="live"] .bc-script li.bc-now {
   color: var(--ink);
 }
 .bc-livebar {
@@ -2712,7 +2720,7 @@ body[data-broadcast=live] .bc-script li.bc-now {
   margin-top: 16px;
   flex-wrap: wrap;
 }
-body[data-broadcast=live] .bc-livebar {
+body[data-broadcast="live"] .bc-livebar {
   display: flex;
 }
 .bc-note {
@@ -2724,12 +2732,12 @@ body[data-broadcast=live] .bc-livebar {
 .bc-lock {
   display: none;
 }
-body[data-broadcast=locked] .bc-script li:nth-child(n + 3) {
+body[data-broadcast="locked"] .bc-script li:nth-child(n + 3) {
   filter: blur(4px);
   pointer-events: none;
   user-select: none;
 }
-body[data-broadcast=locked] .bc-lock {
+body[data-broadcast="locked"] .bc-lock {
   position: absolute;
   inset: 0;
   display: flex;
@@ -2847,10 +2855,21 @@ body[data-broadcast=locked] .bc-lock {
 }
 
 /* readability: no orphan words in leads/standfirst, full-white copy in dark tips cards */
-.lead, .hero p { text-wrap: pretty; }
-.tips-grid ol, .tips-grid details p { color: #fff; }
-section.cta-band { background: #14141a; }
-section.cta-band .btn-light { background: var(--ink); color: #14141a; }
+.lead,
+.hero p {
+  text-wrap: pretty;
+}
+.tips-grid ol,
+.tips-grid details p {
+  color: #fff;
+}
+section.cta-band {
+  background: #14141a;
+}
+section.cta-band .btn-light {
+  background: var(--ink);
+  color: #14141a;
+}
 
 @media (min-width: 901px) {
   .menu {

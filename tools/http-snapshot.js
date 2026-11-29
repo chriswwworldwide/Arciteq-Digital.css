@@ -14,20 +14,28 @@ import crypto from "node:crypto";
 const BASE = process.env.BASE || "http://localhost:3000";
 const KEY = process.env.ADMIN_KEY || "";
 const OUT = process.env.OUT || "/tmp/http.txt";
-const routes = fs.readFileSync(process.env.ROUTES || "/tmp/routes.txt", "utf8").split("\n");
-const tenants = JSON.parse(fs.readFileSync("data/tenants.json", "utf8")).tenants || [];
-const sites = tenants.filter((t) => t.vertical === "coaching").map((t) => t.tenant_id);
+const routes = fs
+  .readFileSync(process.env.ROUTES || "/tmp/routes.txt", "utf8")
+  .split("\n");
+const tenants =
+  JSON.parse(fs.readFileSync("data/tenants.json", "utf8")).tenants || [];
+const sites = tenants
+  .filter((t) => t.vertical === "coaching")
+  .map((t) => t.tenant_id);
 
-const VOLATILE_KEYS = /^(updatedAt|createdAt|created_at|updated_at|at|now|lastRunAt|last_run_at|generatedAt|ts|time|timestamp|uptime|id|token|lastWebhookAt|last_webhook_at|nextRunAt|startedAt|date)$/i;
+const VOLATILE_KEYS =
+  /^(updatedAt|createdAt|created_at|updated_at|at|now|lastRunAt|last_run_at|generatedAt|ts|time|timestamp|uptime|id|token|lastWebhookAt|last_webhook_at|nextRunAt|startedAt|date)$/i;
 
 function scrubJson(v) {
   if (Array.isArray(v)) return v.map(scrubJson);
   if (v && typeof v === "object") {
     const o = {};
-    for (const k of Object.keys(v).sort()) o[k] = VOLATILE_KEYS.test(k) ? "~" : scrubJson(v[k]);
+    for (const k of Object.keys(v).sort())
+      o[k] = VOLATILE_KEYS.test(k) ? "~" : scrubJson(v[k]);
     return o;
   }
-  if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v)) return "~ts";
+  if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v))
+    return "~ts";
   return v;
 }
 
@@ -35,10 +43,19 @@ function scrubText(s) {
   return s
     .replace(/\?v=\d+/g, "?v=~")
     .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z/g, "~ts")
-    .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, "~uuid");
+    .replace(
+      /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g,
+      "~uuid",
+    );
 }
 
-async function probe({ method = "GET", path, auth = false, headers = {}, body }) {
+async function probe({
+  method = "GET",
+  path,
+  auth = false,
+  headers = {},
+  body,
+}) {
   const h = { ...headers };
   if (auth) h["x-admin-key"] = KEY;
   if (body !== undefined) h["content-type"] = "application/json";
@@ -85,15 +102,28 @@ for (const p of [...new Set(getPaths)]) {
   cases.push({ path: p }, { path: p, auth: true });
 }
 for (const s of sites) {
-  for (const sub of ["", "/", "/coach/", "/money/", "/money", "/events/", "/guides/", "/nope-404/"]) {
+  for (const sub of [
+    "",
+    "/",
+    "/coach/",
+    "/money/",
+    "/money",
+    "/events/",
+    "/guides/",
+    "/nope-404/",
+  ]) {
     cases.push({ path: `/${s}${sub}` });
   }
   cases.push({ path: `/desk/accounts/overview?tenant=${s}`, auth: true });
   cases.push({ path: `/admin/traffic?tenant=${s}`, auth: true });
 }
 cases.push(
-  { path: "/server.js" }, { path: "/PROSPECTS.md" }, { path: "/data/alerts.json" },
-  { path: "/data/products.json" }, { path: "/roxjaya/data/faq.json" }, { path: "/hq" },
+  { path: "/server.js" },
+  { path: "/PROSPECTS.md" },
+  { path: "/data/alerts.json" },
+  { path: "/data/products.json" },
+  { path: "/roxjaya/data/faq.json" },
+  { path: "/hq" },
   { path: "/desk/accounts/overview" },
   { path: "/desk/accounts/overview", headers: { "x-admin-key": "desk_nope" } },
   { path: "/admin/tax-report?tenant=all", auth: true },
@@ -103,14 +133,41 @@ cases.push(
   { path: "/admin/hq/gyms", auth: true },
   { path: "/admin/exceptions", auth: true },
   { method: "POST", path: "/stripe/webhook", body: {} },
-  { method: "POST", path: "/create-checkout-session", body: { tenant_id: "roxjaya", items: [] }, headers: { referer: `${BASE}/roxjaya/` } },
-  { method: "POST", path: "/create-checkout-session", body: { tenant_id: "roxjaya", items: [] }, headers: { referer: `${BASE}/pacegym/` } },
+  {
+    method: "POST",
+    path: "/create-checkout-session",
+    body: { tenant_id: "roxjaya", items: [] },
+    headers: { referer: `${BASE}/roxjaya/` },
+  },
+  {
+    method: "POST",
+    path: "/create-checkout-session",
+    body: { tenant_id: "roxjaya", items: [] },
+    headers: { referer: `${BASE}/pacegym/` },
+  },
   { method: "POST", path: "/api/account/link", body: { email: "" } },
   { method: "POST", path: "/admin/hq/gyms", auth: true, body: { name: "" } },
-  { method: "POST", path: "/desk/accounts/entries", auth: true, body: {}, headers: { referer: `${BASE}/roxjaya/money/` } },
-  { method: "POST", path: "/desk/accounts/import/preview", auth: true, body: { csv: "" }, headers: { referer: `${BASE}/roxjaya/money/` } },
-  { path: "/robots.txt" }, { path: "/sitemap.xml" }, { path: "/" }, { path: "/index.html" },
-  { path: "/hq.html" }, { path: "/does-not-exist" }, { path: "/pet-safety-essentials" },
+  {
+    method: "POST",
+    path: "/desk/accounts/entries",
+    auth: true,
+    body: {},
+    headers: { referer: `${BASE}/roxjaya/money/` },
+  },
+  {
+    method: "POST",
+    path: "/desk/accounts/import/preview",
+    auth: true,
+    body: { csv: "" },
+    headers: { referer: `${BASE}/roxjaya/money/` },
+  },
+  { path: "/robots.txt" },
+  { path: "/sitemap.xml" },
+  { path: "/" },
+  { path: "/index.html" },
+  { path: "/hq.html" },
+  { path: "/does-not-exist" },
+  { path: "/pet-safety-essentials" },
 );
 
 const lines = [];

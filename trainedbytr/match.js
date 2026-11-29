@@ -74,11 +74,12 @@
     other.textContent = "Somewhere else / any race";
     sel.appendChild(other);
     const race = new URLSearchParams(location.search).get("race");
-    const chosen = [...sel.options].find(o => o.dataset.race === race);
+    const chosen = [...sel.options].find((o) => o.dataset.race === race);
     if (chosen) {
       sel.value = chosen.value;
       sel.dispatchEvent(new Event("change", { bubbles: true }));
-      if (location.hash === "#partner-form") $("partner-form").scrollIntoView({ block: "start" });
+      if (location.hash === "#partner-form")
+        $("partner-form").scrollIntoView({ block: "start" });
     }
   }
 
@@ -99,7 +100,9 @@
       box.innerHTML = "";
       return;
     }
-    intro.textContent = previewMode ? `${live.length} race-mate cards show how pace, division and race plans can appear.` : `${live.length} athlete${live.length === 1 ? "" : "s"} looking right now. First name, pace, what they're after — that's all anyone sees.`;
+    intro.textContent = previewMode
+      ? `${live.length} race-mate cards show how pace, division and race plans can appear.`
+      : `${live.length} athlete${live.length === 1 ? "" : "s"} looking right now. First name, pace, what they're after — that's all anyone sees.`;
     const byEvent = new Map();
     for (const c of live) {
       const k = c.event || "Any race";
@@ -136,7 +139,10 @@
   }
 
   async function loadBoard() {
-    if (previewMode && previewCards) { renderBoard(previewCards); return; }
+    if (previewMode && previewCards) {
+      renderBoard(previewCards);
+      return;
+    }
     try {
       const res = await fetch("/trainedbytr/data/matchboard.json", {
         cache: "no-store",
@@ -175,10 +181,22 @@
     };
     if (previewMode) {
       if (payload.consent === "yes") {
-        previewCards = [...(previewCards || []), { name: payload.name, event: payload.event, format: payload.format, pace: String(data.get("total") || "Target to discuss"), note: payload.note, posted: "Just now", until: payload.until }];
+        previewCards = [
+          ...(previewCards || []),
+          {
+            name: payload.name,
+            event: payload.event,
+            format: payload.format,
+            pace: String(data.get("total") || "Target to discuss"),
+            note: payload.note,
+            posted: "Just now",
+            until: payload.until,
+          },
+        ];
         renderBoard(previewCards);
       }
-      note.textContent = "Card added to this browser session — have a look at how it sits on the board.";
+      note.textContent =
+        "Card added to this browser session — have a look at how it sits on the board.";
       return;
     }
     note.textContent = "Sending your card to Tom's desk…";
@@ -231,7 +249,9 @@
       box.innerHTML = "";
       return;
     }
-    intro.textContent = previewMode ? `${live.length} travel plans show how lift shares and race weekends can appear.` : `${live.length} trip${live.length === 1 ? "" : "s"} on the board. Name, race, rough plans — that's all anyone sees.`;
+    intro.textContent = previewMode
+      ? `${live.length} travel plans show how lift shares and race weekends can appear.`
+      : `${live.length} trip${live.length === 1 ? "" : "s"} on the board. Name, race, rough plans — that's all anyone sees.`;
     const byRace = new Map();
     for (const c of live) {
       const k = c.race || "Any race";
@@ -268,7 +288,10 @@
   }
 
   async function loadTravel() {
-    if (previewMode && previewTrips) { renderTravel(previewTrips); return; }
+    if (previewMode && previewTrips) {
+      renderTravel(previewTrips);
+      return;
+    }
     try {
       const res = await fetch("/trainedbytr/data/travelboard.json", {
         cache: "no-store",
@@ -339,10 +362,23 @@
       };
       if (previewMode) {
         if (payload.consent === "yes") {
-          previewTrips = [...(previewTrips || []), { name: payload.name, race: payload.race, mode: payload.mode, dates: payload.dates, hotel: payload.hotel, note: payload.note, until: payload.until, posted: "Just now" }];
+          previewTrips = [
+            ...(previewTrips || []),
+            {
+              name: payload.name,
+              race: payload.race,
+              mode: payload.mode,
+              dates: payload.dates,
+              hotel: payload.hotel,
+              note: payload.note,
+              until: payload.until,
+              posted: "Just now",
+            },
+          ];
           renderTravel(previewTrips);
         }
-        travelNote.textContent = "Trip added to this browser session — have a look at how it sits on the board.";
+        travelNote.textContent =
+          "Trip added to this browser session — have a look at how it sits on the board.";
         return;
       }
       travelNote.textContent = "Sending your trip to Tom's desk…";

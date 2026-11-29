@@ -99,18 +99,20 @@
     if (!faqAnswer) return;
     faqAnswer.hidden = false;
     faqAnswer.innerHTML = `<strong>${item.q}</strong><p>${item.a}</p>`;
-    faqChips?.querySelectorAll("button").forEach((b) =>
-      b.classList.toggle("on", b.dataset.q === item.q)
-    );
+    faqChips
+      ?.querySelectorAll("button")
+      .forEach((b) => b.classList.toggle("on", b.dataset.q === item.q));
   };
   const matchFaq = (txt) => {
-    const t = ` ${String(txt || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ")} `;
+    const t = ` ${String(txt || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]/g, " ")} `;
     let best = null;
     let score = 0;
     for (const item of faqItems) {
       const s = (item.keywords || []).reduce(
         (n, k) => n + (t.includes(k.toLowerCase()) ? 1 : 0),
-        0
+        0,
       );
       if (s > score) {
         score = s;
@@ -384,8 +386,7 @@
   // .chat-zone link and any a[data-whatsapp] becomes a wa.me deep-link with a
   // greeting; the floating bubble is added to every page except the coach desk.
   const ROX_WHATSAPP = "";
-  const CHAT_GREETING =
-    "";
+  const CHAT_GREETING = "";
   const waHref = "https://www.instagram.com/mayaokaforfit/";
   document.querySelectorAll("a[data-whatsapp]").forEach((a) => {
     a.dataset.whatsapp = ROX_WHATSAPP;
@@ -900,7 +901,9 @@ window.roxShare = (function () {
   let visitor = "";
   try {
     const now = Date.now();
-    const raw = JSON.parse(localStorage.getItem("mayaokafor.visitor") || "null");
+    const raw = JSON.parse(
+      localStorage.getItem("mayaokafor.visitor") || "null",
+    );
     if (raw && Number(raw.exp) > now && /^[a-f0-9]{16}$/.test(raw.id)) {
       visitor = raw.id;
     } else {

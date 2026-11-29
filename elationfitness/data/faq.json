@@ -3,7 +3,17 @@
   "items": [
     {
       "q": "How much does coaching cost?",
-      "keywords": ["price", "cost", "harga", "berapa", "membership", "expensive", "fee", "charge", "pay"],
+      "keywords": [
+        "price",
+        "cost",
+        "harga",
+        "berapa",
+        "membership",
+        "expensive",
+        "fee",
+        "charge",
+        "pay"
+      ],
       "a": "It depends on the level — group programming, sims and 1:1 are priced differently. Everything's laid out on the coaching page, and Graham reviews every application personally."
     },
     {
@@ -13,7 +23,14 @@
     },
     {
       "q": "What actually is HYROX?",
-      "keywords": ["what is hyrox", "sebenarnya", "apa sih", "explain", "format", "race format"],
+      "keywords": [
+        "what is hyrox",
+        "sebenarnya",
+        "apa sih",
+        "explain",
+        "format",
+        "race format"
+      ],
       "a": "8km of running split by 8 workout stations — SkiErg, sled push, sled pull, burpee broad jumps, rowing, farmers carry, sandbag lunges and wall balls. Same format worldwide, so your time compares globally."
     },
     {
@@ -23,7 +40,14 @@
     },
     {
       "q": "When is the next race?",
-      "keywords": ["when", "kapan", "next race", "date", "calendar", "schedule"],
+      "keywords": [
+        "when",
+        "kapan",
+        "next race",
+        "date",
+        "calendar",
+        "schedule"
+      ],
       "a": "Confirmed dates are on the race planner and events pages — updated the day HYROX announces them. Join the list and race-weekend plans land in your inbox."
     },
     {
@@ -38,12 +62,29 @@
     },
     {
       "q": "Do you programme for races abroad?",
-      "keywords": ["abroad", "overseas", "luar negeri", "travel", "international", "europe", "foreign"],
+      "keywords": [
+        "abroad",
+        "overseas",
+        "luar negeri",
+        "travel",
+        "international",
+        "europe",
+        "foreign"
+      ],
       "a": "Yes — remote programming works for any race on the calendar. Athletes have raced London, Warsaw, Glasgow and beyond on Graham's plans."
     },
     {
       "q": "How do I get started?",
-      "keywords": ["start", "begin", "mulai", "cara", "book", "booking", "sign up", "first session"],
+      "keywords": [
+        "start",
+        "begin",
+        "mulai",
+        "cara",
+        "book",
+        "booking",
+        "sign up",
+        "first session"
+      ],
       "a": "Leave your email and goal here, or apply direct through the coaching page. Graham replies personally — usually within a day or two."
     }
   ]

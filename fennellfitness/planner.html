@@ -11,9 +11,7 @@
     <a class="skip" href="#calendar">Skip to diary</a>
     <div class="preview-banner">
       <span class="preview-dot"></span><strong>Interactive walkthrough</strong
-      ><span
-        >A simulated diary for exploring the booking flow.</span
-      >
+      ><span>A simulated diary for exploring the booking flow.</span>
     </div>
     <header class="topbar">
       <a class="wordmark" href="/fennellfitness/"
@@ -23,7 +21,9 @@
       <nav aria-label="Planner navigation">
         <a href="/fennellfitness/">Back to platform</a
         ><a href="/fennellfitness/coaching.html">Coaching</a
-        ><a class="nav-active" href="/fennellfitness/planner.html">The planner</a>
+        ><a class="nav-active" href="/fennellfitness/planner.html"
+          >The planner</a
+        >
       </nav>
       <span class="coach-avatar" aria-label="Your coach">CP</span>
     </header>
@@ -291,7 +291,24 @@
       <div id="dialog-body"></div>
     </dialog>
     <div class="toast" id="toast" role="status" hidden></div>
-    <script id="booking-profile" type="application/json">{"slug":"fennellfitness","brand":"Fennell Fitness","coachFull":"Dan Fennell","coachFirst":"Dan","city":"Bedford","timeZone":"Europe/London","coachingPath":"/fennellfitness/#plans","tagline":"Your training. Your time.","accent":"#be123c","portrait":"/fennellfitness/images/bio.jpg","watermark":"/fennellfitness/images/bio.jpg"}</script>
-    <script type="module" src="/fennellfitness/booking-ui.js?v=walkthrough1"></script>
+    <script id="booking-profile" type="application/json">
+      {
+        "slug": "fennellfitness",
+        "brand": "Fennell Fitness",
+        "coachFull": "Dan Fennell",
+        "coachFirst": "Dan",
+        "city": "Bedford",
+        "timeZone": "Europe/London",
+        "coachingPath": "/fennellfitness/#plans",
+        "tagline": "Your training. Your time.",
+        "accent": "#be123c",
+        "portrait": "/fennellfitness/images/bio.jpg",
+        "watermark": "/fennellfitness/images/bio.jpg"
+      }
+    </script>
+    <script
+      type="module"
+      src="/fennellfitness/booking-ui.js?v=walkthrough1"
+    ></script>
   </body>
 </html>

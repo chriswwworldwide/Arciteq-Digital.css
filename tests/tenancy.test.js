@@ -13,7 +13,11 @@ const res = () => {
   return r;
 };
 const req = ({ host = "localhost:3000", referer, key } = {}) => ({
-  headers: { host, ...(referer ? { referer } : {}), ...(key ? { "x-admin-key": key } : {}) },
+  headers: {
+    host,
+    ...(referer ? { referer } : {}),
+    ...(key ? { "x-admin-key": key } : {}),
+  },
 });
 
 describe("requireAdmin", () => {
@@ -42,20 +46,35 @@ describe("requireAdmin", () => {
 
 describe("tenant resolution", () => {
   it("resolves real hostnames and falls back to default", () => {
-    expect(resolveTenantFromRequest(req({ host: "roxjaya.com" })).tenant_id).toBe("roxjaya");
-    expect(resolveTenantFromRequest(req({ host: "unknown.example" })).tenant_id).toBe("default");
+    expect(
+      resolveTenantFromRequest(req({ host: "roxjaya.com" })).tenant_id,
+    ).toBe("roxjaya");
+    expect(
+      resolveTenantFromRequest(req({ host: "unknown.example" })).tenant_id,
+    ).toBe("default");
   });
 
   it("accepts a shared-domain claim only when the page path matches", () => {
     const page = (p) => req({ referer: `http://localhost:3000${p}` });
-    expect(resolveTenantForPublicWrite(page("/pacegym/"), "pacegym").tenant_id).toBe("pacegym");
-    expect(resolveTenantForPublicWrite(page("/pacegym/pay/"), null).tenant_id).toBe("pacegym");
-    expect(resolveTenantForPublicWrite(page("/roxjaya/"), "pacegym").tenant_id).toBe("default");
-    expect(resolveTenantForPublicWrite(page("/nosuchsite/"), "nosuchsite").tenant_id).toBe("default");
+    expect(
+      resolveTenantForPublicWrite(page("/pacegym/"), "pacegym").tenant_id,
+    ).toBe("pacegym");
+    expect(
+      resolveTenantForPublicWrite(page("/pacegym/pay/"), null).tenant_id,
+    ).toBe("pacegym");
+    expect(
+      resolveTenantForPublicWrite(page("/roxjaya/"), "pacegym").tenant_id,
+    ).toBe("default");
+    expect(
+      resolveTenantForPublicWrite(page("/nosuchsite/"), "nosuchsite").tenant_id,
+    ).toBe("default");
   });
 
   it("never lets a claim override a real tenant hostname", () => {
-    const r = req({ host: "roxjaya.com", referer: "http://roxjaya.com/pacegym/" });
+    const r = req({
+      host: "roxjaya.com",
+      referer: "http://roxjaya.com/pacegym/",
+    });
     expect(resolveTenantForPublicWrite(r, "pacegym").tenant_id).toBe("roxjaya");
   });
 });

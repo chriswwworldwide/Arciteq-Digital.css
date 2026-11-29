@@ -36,10 +36,7 @@
       href="/paulgillingham/images/hero.jpg?v=r1794139095546"
       fetchpriority="high"
     />
-    <link
-      rel="stylesheet"
-      href="/paulgillingham/styles.css?v=r1794139095546"
-    />
+    <link rel="stylesheet" href="/paulgillingham/styles.css?v=r1794139095546" />
     <script>
       document.documentElement.classList.add("js");
       // Refresh = top of page + the hero entrance plays. Ordinary navigation
@@ -54,8 +51,8 @@
           ? navEntry.type === "back_forward"
           : Boolean(
               performance.navigation &&
-              performance.navigation.type ===
-                performance.navigation.TYPE_BACK_FORWARD,
+                performance.navigation.type ===
+                  performance.navigation.TYPE_BACK_FORWARD,
             );
         const auto = () => {
           if ("scrollRestoration" in history)
@@ -124,25 +121,52 @@
             );
           } catch {}
         };
-        const holdScroll = (target, duration = 2500, delays = [200, 600, 1200]) => {
+        const holdScroll = (
+          target,
+          duration = 2500,
+          delays = [200, 600, 1200],
+        ) => {
           restoring = true;
-          if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+          if ("scrollRestoration" in history)
+            history.scrollRestoration = "manual";
           const inputs = ["wheel", "touchstart", "pointerdown", "keydown"];
           const restore = () => {
             if (!restoring) return;
             const point = target();
-            window.scrollTo({ left: point.x, top: point.y, behavior: "instant" });
+            window.scrollTo({
+              left: point.x,
+              top: point.y,
+              behavior: "instant",
+            });
           };
-          let observer, frame, deadline, retries = [];
+          let observer,
+            frame,
+            deadline,
+            retries = [];
           const stop = () => {
-            restoring = false; observer?.disconnect(); cancelAnimationFrame(frame); clearTimeout(deadline); retries.forEach(clearTimeout);
-            inputs.forEach(type => removeEventListener(type, stop, true)); auto(); stopRestore = () => {};
+            restoring = false;
+            observer?.disconnect();
+            cancelAnimationFrame(frame);
+            clearTimeout(deadline);
+            retries.forEach(clearTimeout);
+            inputs.forEach((type) => removeEventListener(type, stop, true));
+            auto();
+            stopRestore = () => {};
           };
           stopRestore = stop;
-          inputs.forEach(type => addEventListener(type, stop, { capture: true, passive: true, once: true }));
-          if (typeof ResizeObserver === "function") { observer = new ResizeObserver(restore); observer.observe(document.body); }
+          inputs.forEach((type) =>
+            addEventListener(type, stop, {
+              capture: true,
+              passive: true,
+              once: true,
+            }),
+          );
+          if (typeof ResizeObserver === "function") {
+            observer = new ResizeObserver(restore);
+            observer.observe(document.body);
+          }
           frame = requestAnimationFrame(restore);
-          retries = delays.map(delay => setTimeout(restore, delay));
+          retries = delays.map((delay) => setTimeout(restore, delay));
           deadline = setTimeout(stop, duration);
         };
         if ("scrollRestoration" in history)
@@ -195,7 +219,9 @@
               return {
                 x: point.x,
                 y: node
-                  ? node.getBoundingClientRect().top + scrollY - point.anchor.top
+                  ? node.getBoundingClientRect().top +
+                    scrollY -
+                    point.anchor.top
                   : point.y,
               };
             });
@@ -915,8 +941,6 @@
         <div class="quotes reveal" id="testimonials"></div>
       </div>
     </section>
-
-
 
     <section class="block alt" id="events">
       <div class="wrap">

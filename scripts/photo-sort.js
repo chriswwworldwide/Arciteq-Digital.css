@@ -83,7 +83,10 @@ const clipScoresPath = path.join(srcDir, "clip-scores.json");
 const clipScores = fs.existsSync(clipScoresPath)
   ? JSON.parse(fs.readFileSync(clipScoresPath, "utf8"))
   : null;
-if (clipScores) console.log(`loaded CLIP scores for ${Object.keys(clipScores).length} images`);
+if (clipScores)
+  console.log(
+    `loaded CLIP scores for ${Object.keys(clipScores).length} images`,
+  );
 
 const visualIndexPath = path.join(srcDir, "visual-index.json");
 const legacyAnnotationsPath = path.join(srcDir, "annotations.json");
@@ -214,7 +217,8 @@ if (indexOnly) {
     allowedSlots: [],
     rejected: null,
     notes: `AUTO INDEX ONLY — review required. OCR: ${photo.recognizedText.join(" | ")}`,
-    clipTopScenes: photo.clip?.topScenes?.map((s) => `${s.label}:${s.score}`) || [],
+    clipTopScenes:
+      photo.clip?.topScenes?.map((s) => `${s.label}:${s.score}`) || [],
     clipCoachSimilarity: photo.clip?.coachSimilarity ?? null,
   });
   const existing = fs.existsSync(visualIndexPath)
@@ -231,8 +235,7 @@ if (indexOnly) {
           faceCropSafe: images[photo.file].faceCropSafe && !photo.cropRisk,
           event: images[photo.file].event || photo.mediaMeta.event || "",
           eventVerified:
-            images[photo.file].eventVerified ||
-            Boolean(photo.mediaMeta.event),
+            images[photo.file].eventVerified || Boolean(photo.mediaMeta.event),
         }
       : stub(photo);
   }
@@ -281,8 +284,7 @@ function score(photo, slot, slotName) {
     return { score: -Infinity, proof, reason: "slot not visually approved" };
   const forbidden = (slot.forbiddenKeywords || []).some(
     (keyword) =>
-      photo.trustedText.includes(keyword) ||
-      photo.visionText.includes(keyword),
+      photo.trustedText.includes(keyword) || photo.visionText.includes(keyword),
   );
   const semanticCritical =
     slot.page === "stations-prep" || slot.page === "run-zone";
@@ -375,11 +377,19 @@ function score(photo, slot, slotName) {
     value += Math.max(0, (clipSlot - 0.15) * 50);
     // Coach identity bonus: higher similarity to reference photos = more likely the coach
     if (slot.faceCritical && photo.clip.coachSimilarity != null) {
-      value += photo.clip.coachSimilarity >= 0.7 ? 6 : photo.clip.coachSimilarity >= 0.55 ? 3 : 0;
+      value +=
+        photo.clip.coachSimilarity >= 0.7
+          ? 6
+          : photo.clip.coachSimilarity >= 0.55
+            ? 3
+            : 0;
     }
     // Scene match bonus for station slots
     if (stationSlot) {
-      const stationKey = slotName.replace("images/station-", "").replace(".jpg", "").replace(/-/g, "_");
+      const stationKey = slotName
+        .replace("images/station-", "")
+        .replace(".jpg", "")
+        .replace(/-/g, "_");
       const sceneScore = photo.clip.sceneScores?.[stationKey] || 0;
       value += Math.max(0, (sceneScore - 0.2) * 40);
     }
@@ -463,9 +473,10 @@ for (const [slot, assignment] of Object.entries(assignments)) {
     : assignment.score < 4
       ? "REVIEW"
       : "ok";
-  const clipTag = assignment.clipCoach != null
-    ? ` [coach:${assignment.clipCoach.toFixed(2)} scene:${assignment.clipTopScene || "?"}]`
-    : "";
+  const clipTag =
+    assignment.clipCoach != null
+      ? ` [coach:${assignment.clipCoach.toFixed(2)} scene:${assignment.clipTopScene || "?"}]`
+      : "";
   console.log(
     `  ${flag.padEnd(6)} ${slot.padEnd(40)} ← ${assignment.photo}  (${assignment.score})${clipTag} ${(assignment.evidence || []).join(", ")}`,
   );

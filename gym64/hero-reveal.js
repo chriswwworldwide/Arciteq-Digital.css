@@ -471,38 +471,38 @@
       c.fillStyle = sheen;
       c.fillRect(0, 0, cw, ch);
     } else {
-    const ambS = Math.max(cw / iw, ch / ih);
-    const ambW = iw * ambS * 1.15;
-    const ambH = ih * ambS * 1.15;
-    const ambX = cw / 2 + ((cw - iw * ambS) * 0.55 - cw / 2) * 1.15;
-    const ambY = ch / 2 + ((ch - ih * ambS) * 0.3 - ch / 2) * 1.15;
-    // Detect REAL ctx.filter support BEFORE assigning — where unsupported,
-    // `c.filter = ...` just sets a plain property, the string reads back
-    // non-"none", and the ambient draws UNFILTERED: a bright full-size copy
-    // of the photo next to the sharp one (the ghost image).
-    if (typeof c.filter === "string") {
-      c.filter = `blur(${48 * dpr}px) brightness(0.55) saturate(1.15)`;
-      // overshoot the draw rect so the blur doesn't pull in transparent
-      // fringes at the canvas edges
-      const m = Math.ceil(96 * dpr);
-      c.drawImage(
-        tex2d,
-        ambX - m,
-        ambY - m * (ambH / ambW),
-        ambW + 2 * m,
-        ambH + 2 * m * (ambH / ambW),
-      );
-      c.filter = "none";
-    } else {
-      const sm = document.createElement("canvas");
-      sm.width = Math.max(2, Math.round(cw / 16));
-      sm.height = Math.max(2, Math.round(ch / 16));
-      const sc = sm.getContext("2d");
-      sc.drawImage(tex2d, ambX / 16, ambY / 16, ambW / 16, ambH / 16);
-      c.drawImage(sm, 0, 0, cw, ch);
-      c.fillStyle = "rgba(0, 0, 0, 0.45)";
-      c.fillRect(0, 0, cw, ch);
-    }
+      const ambS = Math.max(cw / iw, ch / ih);
+      const ambW = iw * ambS * 1.15;
+      const ambH = ih * ambS * 1.15;
+      const ambX = cw / 2 + ((cw - iw * ambS) * 0.55 - cw / 2) * 1.15;
+      const ambY = ch / 2 + ((ch - ih * ambS) * 0.3 - ch / 2) * 1.15;
+      // Detect REAL ctx.filter support BEFORE assigning — where unsupported,
+      // `c.filter = ...` just sets a plain property, the string reads back
+      // non-"none", and the ambient draws UNFILTERED: a bright full-size copy
+      // of the photo next to the sharp one (the ghost image).
+      if (typeof c.filter === "string") {
+        c.filter = `blur(${48 * dpr}px) brightness(0.55) saturate(1.15)`;
+        // overshoot the draw rect so the blur doesn't pull in transparent
+        // fringes at the canvas edges
+        const m = Math.ceil(96 * dpr);
+        c.drawImage(
+          tex2d,
+          ambX - m,
+          ambY - m * (ambH / ambW),
+          ambW + 2 * m,
+          ambH + 2 * m * (ambH / ambW),
+        );
+        c.filter = "none";
+      } else {
+        const sm = document.createElement("canvas");
+        sm.width = Math.max(2, Math.round(cw / 16));
+        sm.height = Math.max(2, Math.round(ch / 16));
+        const sc = sm.getContext("2d");
+        sc.drawImage(tex2d, ambX / 16, ambY / 16, ambW / 16, ambH / 16);
+        c.drawImage(sm, 0, 0, cw, ch);
+        c.fillStyle = "rgba(0, 0, 0, 0.45)";
+        c.fillRect(0, 0, cw, ch);
+      }
     }
 
     // photo: painted where CSS actually puts it — the img's own layout
@@ -520,14 +520,10 @@
     const cW = ib.w - pl - pr;
     const cH = ib.h - pt - pb;
     const cover = cs.objectFit === "cover";
-    const s2 = cover
-      ? Math.max(cW / iw, cH / ih)
-      : Math.min(cW / iw, cH / ih);
+    const s2 = cover ? Math.max(cW / iw, cH / ih) : Math.min(cW / iw, cH / ih);
     const pw = iw * s2;
     const ph = ih * s2;
-    const [pxs = "50%", pys = "50%"] = String(
-      cs.objectPosition || "50% 50%",
-    )
+    const [pxs = "50%", pys = "50%"] = String(cs.objectPosition || "50% 50%")
       .trim()
       .split(/\s+/);
     const pos = (v) =>
@@ -890,8 +886,7 @@
           // DOM-side phase: settled page visible; slit animates the mask
           canvas.style.opacity = "0";
           html.classList.remove("reveal-live");
-          if (ph.fx === "slit" && heroMask)
-            heroMask.classList.add("fx-slit");
+          if (ph.fx === "slit" && heroMask) heroMask.classList.add("fx-slit");
           if (demoTag) demoTag.textContent = ph.label || "";
           return requestAnimationFrame(frame);
         }
@@ -902,14 +897,10 @@
         fxNow = ph.fx;
         if (demoTag) demoTag.textContent = ph.label || "";
       } else {
-        t = hold
-          ? 0.45
-          : Math.max(0, Math.min(1, (now - start) / DURATION));
+        t = hold ? 0.45 : Math.max(0, Math.min(1, (now - start) / DURATION));
       }
       const p =
-        fxNow === "displace"
-          ? ease(t) * 1.15
-          : (fullRoll ? t : ease(t)) * 1.35;
+        fxNow === "displace" ? ease(t) * 1.15 : (fullRoll ? t : ease(t)) * 1.35;
       if (mvp) gl.uniformMatrix4fv(uMVP, false, mvp);
       gl.uniform1f(uProgress, p);
       gl.uniform1f(uProg2, p);

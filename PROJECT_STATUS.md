@@ -666,6 +666,7 @@ Commits `db76c7d`, `f467d2d`. Findings + fixes:
 ## Money page: import from bank / booking app (Oct 2026)
 
 Every site's Money page (`/<site>/money/`, shared template — all 11 sites incl. Dina's) has **"Import from your bank or booking app"**: pick a CSV, review, tap Add. Covers payments that never touch the website (direct debits, transfers, cash paid in).
+
 - Engine `src/csv-import.js` (36 tests): UK exports (signed Amount, or Money in/Money out / Credit/Debit columns, DD/MM/YYYY) and KlikBCA/myBCA (account/period preamble, `'DD/MM` dates with the year from the Period line incl. Dec→Jan, CR/DB flow column or "… CR" suffix, `PEND` rows skipped until cleared, totals ignored); booking/payments-app exports via generic column guessing; Indonesian/UK number formats; auto-categories by keyword.
 - Server re-parses the file on commit (client numbers never trusted). Duplicates blocked by a fingerprint (`ledger_entries.import_hash`, migration 017) so overlapping statements never double-count; hand-entered payments with the same date+amount are flagged; **Stripe payouts are flagged and unticked** because website sales are already counted from orders.
 - **Bank-transfer reservations auto-match** (reference in the bank description, or same amount within 14 days): importing Dina's BCA statement confirms the reservation and books it in one go.
@@ -673,7 +674,7 @@ Every site's Money page (`/<site>/money/`, shared template — all 11 sites incl
 
 ## Record keeping rules (UK + Indonesia) + backups (Oct 2026)
 
-- Rules in `src/tax-rules.js` (`RETENTION_RULES`, sources cited): **UK** self-employed keep records ≥5 years after the 31 January filing deadline (2026/27 → until 31 Jan 2033, matches gov.uk's example); **Indonesia** 10 years, kept *in Indonesia* at the taxpayer's home/business (UU 28/2007 KUP art. 28(11)) — so the owner's downloaded file is the legal copy.
+- Rules in `src/tax-rules.js` (`RETENTION_RULES`, sources cited): **UK** self-employed keep records ≥5 years after the 31 January filing deadline (2026/27 → until 31 Jan 2033, matches gov.uk's example); **Indonesia** 10 years, kept _in Indonesia_ at the taxpayer's home/business (UU 28/2007 KUP art. 28(11)) — so the owner's downloaded file is the legal copy.
 - Money page **"Keeping your records"** card: the site's country rule + keep-until date, a reminder until the owner downloads their own copy of the last finished period (ID: last calendar year; UK: last tax year), "Download {period}" and "Download all years". Year picker lists every year since the first record (was a fixed 3). Downloads are logged (`ledger_exports`, migration 018); our admin downloads don't clear the owner's reminder.
 - Nothing financial is ever pruned (retention sweep only touches page views, Stripe event logs, email logs). Removed entries are voided, not deleted.
 - HQ → gym → "Download all their records" for offboarding: send it to a leaving gym.
@@ -683,26 +684,27 @@ Every site's Money page (`/<site>/money/`, shared template — all 11 sites incl
 
 `server.js` went from 6,880 lines to ~210 lines of **wiring only**: read settings → shared live state → middleware and routers mounted in the exact order requests must meet them (order matters; see the warning at the top of the file). All logic lives in `server/` (engines + route modules) and `src/` (pure, unit-tested helpers).
 
-| Module | What it owns |
-|---|---|
-| `server/data-files.js` | products/reviews/tenants JSON (cached per on-disk version), safe read/write |
-| `server/tenancy.js` | admin auth (constant-time), tenant resolution (hostname / shared-domain page path), trusted base URL |
-| `server/middleware.js` | canonical host redirect, 5xx tracking, cache policy, guarded static files |
-| `server/email.js` | all outgoing email (Resend/sendmail), branded order emails, alert email builder |
-| `server/commerce.js` | schema bootstrap, stock reserve/capture/release, account tokens + page, data stitch |
-| `server/ops.js` | alerts, exceptions sweep, retention, heartbeat (live state linked via `attachOpsState`) |
-| `server/stripe-webhook.js` | the Stripe webhook |
-| `server/checkout.js` · `shop.js` · `catalog.js` · `product-pages.js` · `seo.js` | storefront |
-| `server/sites.js` · `guides.js` · `desk-money.js` · `desk-auth.js` · `accounts.js` · `leads.js` · `inbox.js` | coaching sites, desks, Money page, leads, owner inbox + digest |
-| `server/hq.js` · `admin-ops.js` · `admin-billing.js` · `admin-orders.js` · `health.js` · `receptionist.js` | HQ + platform admin, health, phone receptionist |
+| Module                                                                                                       | What it owns                                                                                         |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `server/data-files.js`                                                                                       | products/reviews/tenants JSON (cached per on-disk version), safe read/write                          |
+| `server/tenancy.js`                                                                                          | admin auth (constant-time), tenant resolution (hostname / shared-domain page path), trusted base URL |
+| `server/middleware.js`                                                                                       | canonical host redirect, 5xx tracking, cache policy, guarded static files                            |
+| `server/email.js`                                                                                            | all outgoing email (Resend/sendmail), branded order emails, alert email builder                      |
+| `server/commerce.js`                                                                                         | schema bootstrap, stock reserve/capture/release, account tokens + page, data stitch                  |
+| `server/ops.js`                                                                                              | alerts, exceptions sweep, retention, heartbeat (live state linked via `attachOpsState`)              |
+| `server/stripe-webhook.js`                                                                                   | the Stripe webhook                                                                                   |
+| `server/checkout.js` · `shop.js` · `catalog.js` · `product-pages.js` · `seo.js`                              | storefront                                                                                           |
+| `server/sites.js` · `guides.js` · `desk-money.js` · `desk-auth.js` · `accounts.js` · `leads.js` · `inbox.js` | coaching sites, desks, Money page, leads, owner inbox + digest                                       |
+| `server/hq.js` · `admin-ops.js` · `admin-billing.js` · `admin-orders.js` · `health.js` · `receptionist.js`   | HQ + platform admin, health, phone receptionist                                                      |
 
 Rule for modules: **never read `process.env` at load time** (server.js loads `.env.local` after imports run) — read at call time, or receive the value from server.js when mounted.
 
-**Refactor safety net (`tools/`)** — run `tools/verify-refactor.sh` after any server change: route-order snapshot (149 routes), 300-probe HTTP behaviour snapshot, 19 signed Stripe events replayed with the DB outcome diffed, full tests + lint, and (if the pre-refactor code is running on :3200) 41 POST/admin requests compared old-vs-new. Baselines live in `/tmp/*.before.txt` (regenerate deliberately when behaviour is *meant* to change). Helpers: `move-functions.js` / `extract-routes.js` (parser-based moves), `prune-imports.js`.
+**Refactor safety net (`tools/`)** — run `tools/verify-refactor.sh` after any server change: route-order snapshot (149 routes), 300-probe HTTP behaviour snapshot, 19 signed Stripe events replayed with the DB outcome diffed, full tests + lint, and (if the pre-refactor code is running on :3200) 41 POST/admin requests compared old-vs-new. Baselines live in `/tmp/*.before.txt` (regenerate deliberately when behaviour is _meant_ to change). Helpers: `move-functions.js` / `extract-routes.js` (parser-based moves), `prune-imports.js`.
 
 **Found during the refactor, not changed (behaviour kept identical; candidates for a follow-up):**
+
 - `payment_intent.payment_failed` can't match checkout orders (the payment intent id is only stored on completion) — failed card attempts rely on session expiry instead.
-- A second *distinct* `checkout.session.completed` event for an already-paid order would re-run the customer-totals stitch (Stripe normally sends one per session; low risk). Making the stitch idempotent per order would close it.
+- A second _distinct_ `checkout.session.completed` event for an already-paid order would re-run the customer-totals stitch (Stripe normally sends one per session; low risk). Making the stitch idempotent per order would close it.
 - `server/routes.js` and `server/sponsor-visuals.js` are empty placeholder files from before — safe to delete when convenient.
 - Fixed: Twilio receptionist now fails closed in production when `TWILIO_AUTH_TOKEN` is missing (set `NODE_ENV=production` on Railway).
 
@@ -711,52 +713,61 @@ Rule for modules: **never read `process.env` at load time** (server.js loads `.e
 Read this section only. Everything a new session needs is here; do not go searching the rest of the plan.
 
 ### 0. Where things live (so nobody hunts for the repo again)
+
 - **GitHub:** `chriswwworldwide/desir-noir.css` (GitHub also calls it `Arciteq-Digital.css` — same repo, pushes redirect). Branch of record: `main`.
-- **Chris's Mac clone:** `~/Desktop/roxjaya` (folder is called *roxjaya* even though it is the whole engine). To open it in Terminal: Spotlight → "Terminal" → type `cd ~/Desktop/roxjaya` → Enter. If Chris says work was done "in another window", ask him to run `git push origin main` there before concluding it is lost.
+- **Chris's Mac clone:** `~/Desktop/roxjaya` (folder is called _roxjaya_ even though it is the whole engine). To open it in Terminal: Spotlight → "Terminal" → type `cd ~/Desktop/roxjaya` → Enter. If Chris says work was done "in another window", ask him to run `git push origin main` there before concluding it is lost.
 - **Devin's clone (this box):** `/home/ubuntu/repos/dn-main`. Older clone `/home/ubuntu/repos/desir-noir-css` also exists — ignore it.
 - **Ross's raw material (HTC):** now IN the repo at `scripts/reskin/htcfisher-assets/source/` — 38 photos (`htc-01..38.jpg`), `contact.jpg` contact sheet, `ROSS_VOICE.md` (his IG voice sheet), `captions/cap-01..24.png` (IG caption screenshots, event-matched to the photos: Málaga, Glasgow, Manchester, Istanbul, Cardiff, gym, beach BBQ).
 - **Run locally:** `npm ci` once, then `PORT=3000 npm start` → `http://localhost:3000/<slug>/` (e.g. `/htcfisher/`, `/racetoframe/`). Preview URL for Chris = the Devin preview chip / `https://3000--<session-id>.preview.devinapps.com/htcfisher/` (he must be signed in to app.devin.ai). He just wants the URL, nothing else.
 - **Chris:** non-coder. Plain British English, numbered click-by-click steps, exact button names. Never deploy to Railway without him saying so. Standing rule: once a change is agreed, merge to main without asking.
 
 ### 1. The big picture — how the three things fit
+
 1. **The engine (Global).** One Node/Express multi-tenant codebase. `server.js` + `server/` modules, Postgres, Stripe, `data/tenants.json` = the list of every site and which hostnames map to which folder. Shared templates/CSS/JS live in `roxjaya/` — **Roxjaya is the master copy that every gym site is generated from.**
-2. **Roxjaya (Dina's site, roxjaya.com, live on Railway).** Dina Rosdiana's HYROX coaching brand in Jakarta. Bahasa-first, personal, women-friendly. It is where every feature is built first: Split Analyser, race predictor (`roxjaya/predictor.js` + `predictor.html`), guides autopilot, coach desk, Money page, HQ at `/hq`. Brand pass (make the front door *her*, not corporate) is planned but not started — see task 87 / memory.
+2. **Roxjaya (Dina's site, roxjaya.com, live on Railway).** Dina Rosdiana's HYROX coaching brand in Jakarta. Bahasa-first, personal, women-friendly. It is where every feature is built first: Split Analyser, race predictor (`roxjaya/predictor.js` + `predictor.html`), guides autopilot, coach desk, Money page, HQ at `/hq`. Brand pass (make the front door _her_, not corporate) is planned but not started — see task 87 / memory.
 3. **The gym demo sites (Local reskins of Roxjaya).** `node scripts/reskin-tenant.js scripts/reskin/<slug>.demo.json` copies `roxjaya/` → `<slug>/`, swaps brand/colours/copy/photos (per-tenant assets in `scripts/reskin/<slug>-assets/`, layered over `hustle-assets` placeholders), registers the tenant. Built so far (11 incl. Roxjaya): `racetoframe` (Hannah Burgon, **the perfected model — copy her, not Dina**), `hustle`, `burgonfitness`, `pacegym`, `hyroxdoncaster`, `gym64`, `nutrifit`, `kore`, `fennellfitness`, `htcfisher` (HTC Christchurch / Ross Fisher — #2 prospect, the one we are polishing now). The business play (BILLIONS.md): demo-first cold pitches to UK HYROX gyms/coaches, £300–500 one-off or £40–60/mo. So: **features built in Roxjaya flow down to every gym site on the next regenerate; anything gym-specific stays in its `.demo.json` + assets folder.**
 
 Rule of thumb: editing `roxjaya/*` or `server/*` = Global (affects all 11 sites, explain impact); editing `scripts/reskin/<slug>.demo.json` or `<slug>-assets/` = Local.
 
 ### 2. Exactly where we stopped (HTC Christchurch fixes, branch `devin/1791989144-htc-fixes`, pushed)
+
 Chris reviewed the HTC demo and asked for three fixes, then a new preview URL. Status:
 
 **Done (in the branch, regenerated, NOT yet eyeballed in a browser):**
+
 - Station photos de-duplicated in `htcfisher/stations-prep.html`: new files `sled-push.jpg` (htc-19), `burpee.jpg` (htc-34), `rowing.jpg` (htc-30), `wallballs.jpg` (htc-36), `gym-crew.jpg` (htc-15); `coaching.jpg` now htc-38; `race-pair.jpg` now htc-22 (was a duplicate of the hero, htc-08). Wired via `extraPairs` in `scripts/reskin/htcfisher.demo.json` (src+alt string swaps).
 - Hero effect: HTC `emerge.js` was already identical to Hannah's; the only difference was Hannah's page shows the 4-effect roll. `extraPairs` now changes `const demo = fx === "demo";` → `|| fx === null` so HTC auto-plays the four effects on load like Hannah's. **Verify this visually against `/racetoframe/` and copy whatever still differs — Chris wants "a straight lift from Hannah's page".**
 - Station 9 venue photos downloaded (Pexels, free licence): `venue-restaurant.jpg` (pexels 32795634, candlelit table) and `venue-nightclub.jpg` (pexels 5191133, dance floor) in `scripts/reskin/htcfisher-assets/images/`.
 
 **UPDATE (later on 15 Oct, Mac session) — steps 1–5 DONE, branch `devin/htc-station-photos`:**
-- Real cause of the failed swaps: the shared pack (`shared-packs/uk.json`) writes those alt texts with **copyOverrides**, which run *after* all `extraPairs`. Fix = the HTC swaps now live in HTC's own `copyOverrides` (tenant overrides run after the shared ones). Rule: to change anything the UK pack's copyOverrides produce, use a tenant copyOverride, not an extraPair.
+
+- Real cause of the failed swaps: the shared pack (`shared-packs/uk.json`) writes those alt texts with **copyOverrides**, which run _after_ all `extraPairs`. Fix = the HTC swaps now live in HTC's own `copyOverrides` (tenant overrides run after the shared ones). Rule: to change anything the UK pack's copyOverrides produce, use a tenant copyOverride, not an extraPair.
 - Stations page: every station has its own photo of the right move where Ross's pack has one (SkiErg = htc-20, farmers = htc-01, wall balls = htc-10 overhead, burpee = htc-08 cropped leap, page top = gym-crew). The pack has no real burpee or wall-ball shot, so those are best-fit Ross photos (Chris chose that over stock). HTC frames station photos from the top (`object-position`) so heads aren't cut off.
 - Station 9: main photo = real local venue, The Noisy Lobster, Avon Beach, Mudeford (Geograph, Steve Daniels, CC BY-SA 2.0, credited under the photo). Station 10 stays a stock dance floor (Chris chose "local + stock mixed"). Halo, Bournemouth (Geograph, CC BY-SA) is the local nightclub option if wanted.
 - Hero: the `fx === null` auto-play pair was REMOVED. It made HTC run the WebGL demo instead of Hannah's default wipe + confetti, and the hero stayed blank in testing. HTC `emerge.js`/`hero-reveal.js` are now identical to Hannah's apart from colours.
 
 **Original notes (kept for history):**
-1. **Station 9 swap is failing.** `extraPairs` run against the *source* `roxjaya/` files **before** `roxjaya`→`htcfisher` path renaming, so pairs must match the Roxjaya source strings (`src="/roxjaya/images/...` + Dina's alt text), not the HTC output. The two Station-9 pairs and two station pairs (`rowing`, `wallballs` → still show `carry.jpg`/`wallball.jpg`) were written against HTC output and matched nothing. Fix: open `roxjaya/station-9.html` (~line 165 and ~218) and `roxjaya/stations-prep.html` (lines 352, 444) and copy the exact source strings into the pairs. Then check `grep -c venue- htcfisher/station-9.html` > 0. (The pairs that DID work matched because the racetoframe parent config had already renamed those slots.)
+
+1. **Station 9 swap is failing.** `extraPairs` run against the _source_ `roxjaya/` files **before** `roxjaya`→`htcfisher` path renaming, so pairs must match the Roxjaya source strings (`src="/roxjaya/images/...` + Dina's alt text), not the HTC output. The two Station-9 pairs and two station pairs (`rowing`, `wallballs` → still show `carry.jpg`/`wallball.jpg`) were written against HTC output and matched nothing. Fix: open `roxjaya/station-9.html` (~line 165 and ~218) and `roxjaya/stations-prep.html` (lines 352, 444) and copy the exact source strings into the pairs. Then check `grep -c venue- htcfisher/station-9.html` > 0. (The pairs that DID work matched because the racetoframe parent config had already renamed those slots.)
 2. Chris would prefer venues "he'll know" — Christchurch/Bournemouth. Can't get royalty-free shots of specific venues; keep generic good-looking ones and say so.
 3. Regenerate: `node scripts/reskin-tenant.js scripts/reskin/htcfisher.demo.json`, then **restore `data/tenants.json` formatting** (script rewrites the whole file): `git show HEAD:data/tenants.json > data/tenants.json` is fine when no tenant change is needed.
 4. Eyeball: `/htcfisher/` desktop + 390px mobile (hero shows Ross, 4 effects roll, menu fits), `/htcfisher/stations-prep.html` (no repeated photos, right station), `/htcfisher/station-9.html` (restaurant + club photos). Playwright works over CDP: `chromium.connectOverCDP("http://localhost:29229")` with `playwright-core`.
 5. `npm run lint`, `npm run type-check`, `npx vitest run`; PR; merge; give Chris the preview URL. Known: CI "Lint + Format" is red on main already (prettier SyntaxError in every tenant's `hyrox-<city>.html` — shared template bug, not ours; fix separately if asked). SonarCloud always red (no token).
 
 ### Doncaster build — 15 Oct 2026
+
 - HYROX Doncaster source pack now lives at `scripts/reskin/hyroxdoncaster-source/`: 52 public-page photos, 15 caption screenshots and `SOURCE_NOTES.md` with voice/fact/photo-ownership rules. Photos 123 (head-on sled), 124 (sunlit rower) and 126 (window silhouettes) are generic, not Doncaster; only use them as labelled exercise/atmosphere imagery. The finished station page currently uses Doncaster photos for seven movements and a free Pexels sandbag image for lunges.
 - `scripts/reskin/hyroxdoncaster-assets/` is the persistent generated-image overlay. Hero = real Doncaster group; story = coach/athlete; gallery = Doncaster material only. Station mapping has been browser-checked to prevent exercise mismatches.
 - Public facts used: Unit 9 Guildhall Industrial Estate, Kirk Sandall DN3 1QR; phone 07742 353825; Instagram `@hyrox_doncaster`; six-week introduction; 17 coached sessions/week; full simulations for members/non-members. Prices are deliberately omitted until Nigel confirms them. Results and Station 9 are explicitly labelled as preview features, not existing services.
 - Doncaster uses the standard two-row sales navigation but an opt-in single-intro Train menu; its fake local HYROX race guide and invented coaching tiers are removed from public navigation. Remaining task: final checks, tests, PR/merge and Station 9 preview URL.
 
 ### 3. Then (agreed, not started)
+
 - **NEXT REMINDER — unlock and wire the race predictor for Dina.** `predictor.js`/`predictor.html` already exist in Roxjaya but Dina's tenant setting is off and nothing links to it. Switch it on, add it to her nav/home, and check the Bahasa copy. The predictor is now prominent in the generated gym-demo navigation; Hannah's site is `burgonfitness` (not `racetoframe`, which is Gregor & Hattie). Then add the feature to the pitch copy in `BILLIONS.md` and `PROSPECTS.md`.
 - Homepage tier cards on HTC still say Warrior/Hybrid/Elite with made-up prices; real prices (£15 drop-in, £35.99 pack, £100 doubles, £150/mo online) are on the pay page. Fix once Ross says what he sells.
 
 ### 4. Credits note
+
 Chris burned ~$60 in about an hour on 15 Oct. The cause is almost certainly this very long session (weeks of history, ~60 pasted images) — every reply re-reads all of it. **Start fresh sessions for new blocks of work; do not resume the old one.**
 
 ## HANDOVER — 14 Oct 2026 (older — superseded above)
@@ -766,6 +777,7 @@ Chris burned ~$60 in about an hour on 15 Oct. The cause is almost certainly this
 **Built recently:** HQ control panel; per-gym desk keys; Money page on all 11 sites (ledger, bank/booking CSV import incl. BCA, reservation auto-confirm, UK VAT/MTD + Indonesia PPh Final guides, record-keeping rules + all-years download); `npm run backup`; server.js refactor (6,880 → ~210 lines, 26 modules in `server/`, ~51% faster responses). Safety net for any server change: `tools/verify-refactor.sh` (baselines in /tmp — regenerate if /tmp was cleared: see "Server architecture" section above).
 
 **Waiting on Chris:**
+
 1. **Railway:** add Postgres (+ backups on), set `ADMIN_API_KEY`, `PUBLIC_BASE_URL`, `NODE_ENV=production`; then run `node scripts/migrate.js` and smoke-test HQ + desks live.
 2. **Full-size IG screenshots** per gym, AirDropped to a Mac folder (pasting into chat shrinks them to 295px — too small). HTC Christchurch first.
 3. Real handles for KORE, HYROX Doncaster, Fennell Fitness.
@@ -773,6 +785,7 @@ Chris burned ~$60 in about an hour on 15 Oct. The cause is almost certainly this
 **Prospect handles:** Hannah @hannahburgon_pt · Hustle @hustle_norwich/@hustle_wymondham · Dina @dinabawden87 · HTC @hyroxchristchurch + @coachrossfish (confirmed) · Race to Frame @gregorandhattie · Pace @pace_gym_uk (verify) · Gym64 @gym_64 · NutriFit @nutrifitgym.uk · KORE / Doncaster / Fennell not found.
 
 **HTC Christchurch (Ross "Fish" Fisher) — now #2 prospect after Hannah. Research done, demo not yet updated (`scripts/reskin/htcfisher.demo.json`):**
+
 - Site: hyroxtrainingclubchristchurch.co.uk (Wix, 1.09 MB / 74 scripts, no structured data; ours ~44 KB / 7 scripts). Good copy + his own lap-pace calculator — pitch as bolt-on "crew home", never knock his site; he posts about authenticity, so no hype.
 - Facts: ex-national swimmer, Ironman, proud dad; solo 1:24:34 → 1:10:32; doubles 0:59:19 Dublin (with Steve); L1 HYROX coach, 60+ athletes. Based ROXBOX/GTC Health Club inside Advantage Padel, Unit 20 Christchurch Business Park, Radar Way, Mudeford BH23 4FL. Prices: online £150/mo, doubles £100 each, drop-in £15; membership via GTC. Timetable: Mon Rebel, Tue/Wed Lift + Run Club, Thu Engine (doubles), Sun Hyrox Community Sesh 8–9am; new "HYROX Lite" class.
 - Community (from IG): Málaga 2026 crew trip ("PBs, sun, sangria… we'll be back next year! Who's joining us?"), Manchester/Glasgow crews, good-luck posts naming members (@gangeellie, @michellewesthorpe81), weekend round-ups, "Sunday Service", group runs. Voice: short, punchy, emojis 🤣🫶💥☝️, "HTCC crew", self-deprecating honesty.

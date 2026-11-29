@@ -310,6 +310,10 @@
             "priority": "0.7"
           },
           {
+            "path": "/roxjaya/desk/",
+            "priority": "0.4"
+          },
+          {
             "path": "/roxjaya/jakarta-hybrid-scene/",
             "priority": "0.9"
           },

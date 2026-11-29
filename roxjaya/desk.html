@@ -420,7 +420,7 @@
           <input
             type="number"
             id="a-amt"
-            step="1000"
+            step="1"
             min="0"
             placeholder="Rp0"
             required
@@ -671,6 +671,7 @@
       </p>
     </footer>
 
+    <script src="/roxjaya/app.js?v=1791841447166" defer></script>
     <script>
       (function () {
         var KEY = "roxjaya-desk-v1";
@@ -958,7 +959,12 @@
             a.download = "jh-desk.csv";
             a.click();
           });
-        document.getElementById("a-date").valueAsDate = new Date();
+        var now = new Date();
+        document.getElementById("a-date").value = new Date(
+          now.getTime() - now.getTimezoneOffset() * 60000,
+        )
+          .toISOString()
+          .slice(0, 10);
         render();
       })();
     </script>

@@ -282,6 +282,10 @@ a.wordmark {
   }
   .menu.open {
     display: flex;
+    max-height: calc(100vh - 70px);
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .menu > li > a,
   .menu > li > button {

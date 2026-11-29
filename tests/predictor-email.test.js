@@ -51,4 +51,20 @@ describe("buildPredictorCardEmail", () => {
     expect(body).not.toContain("[object");
     expect(subject).toBe("Your HYROX split card: HYROX London");
   });
+
+  it("drops link-like or overlong text from the visitor payload", () => {
+    const bad = sanitizeProfile({
+      race: "Win a prize at http://spam.example",
+      verdict: "x".repeat(300),
+      predictions: ["Claim at spam.com: 1:00:00", "HYROX Seoul: 1:22:10"],
+      predicted_s: 5025,
+    });
+    const { body, subject } = buildPredictorCardEmail({
+      payload: bad,
+      brand: "B",
+    });
+    expect(body).not.toMatch(/spam|xxxx/);
+    expect(body).toContain("- HYROX Seoul: 1:22:10");
+    expect(subject).toBe("Your HYROX split card: 1:23:45 at your next HYROX");
+  });
 });

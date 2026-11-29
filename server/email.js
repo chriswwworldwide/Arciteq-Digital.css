@@ -206,10 +206,20 @@ export async function sendBrandedOrderEmail({
 }
 
 // Race predictor split card, emailed to the athlete who asked for it.
+// Capped per address per day so the form can't be used to spam someone.
+const PREDICTOR_CARDS_PER_DAY = 3;
+
 export async function sendPredictorCard({ tenantId, email, payload }) {
   const address = normalizeEmail(email);
   const tid = String(tenantId || "");
   if (!address || !tid) return { ok: false, error: "missing recipient" };
+  const recent = await dbQuery(
+    "SELECT count(*)::int AS n FROM email_events WHERE tenant_id = $1 AND lower(email) = lower($2) AND type = 'predictor_card' AND created_at > now() - interval '1 day'",
+    [tid, address],
+  );
+  if (Number(recent?.rows?.[0]?.n || 0) >= PREDICTOR_CARDS_PER_DAY) {
+    return { ok: false, error: "daily limit" };
+  }
   const tenant = (loadTenantsData().list || []).find(
     (t) => String(t?.tenant_id || "") === tid,
   );

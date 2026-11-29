@@ -13,19 +13,35 @@ export function fmtClock(secs) {
     : `${m}:${String(s).padStart(2, "0")}`;
 }
 
+// The payload is visitor-supplied, so text fields are kept short and anything
+// that looks like a link or address is dropped rather than mailed on.
+const LINKISH =
+  /(https?:|www\.|@|\.[a-z]{2,}\/|\b[a-z0-9-]+\.(com|net|org|io|co|xyz|ru|info|biz|link|me)\b)/i;
+
+export function cleanText(v, max) {
+  const s = String(v ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!s || s.length > max || LINKISH.test(s)) return "";
+  return s;
+}
+
 export function buildPredictorCardEmail({ payload, brand }) {
   const p = payload || {};
   const who = String(brand || "your coach");
-  const race = String(p.race || "your next HYROX");
+  const race = cleanText(p.race, 60) || "your next HYROX";
+  const dates = cleanText(p.race_dates, 40);
+  const verdict = cleanText(p.verdict, 200);
+  const division = cleanText(p.division, 40);
   const total = fmtClock(p.predicted_s);
   const lines = [
     "Here's your HYROX split card.",
     "",
-    `${race}${p.race_dates ? ` (${p.race_dates})` : ""}`,
+    `${race}${dates ? ` (${dates})` : ""}`,
   ];
   if (total) lines.push(`Predicted finish: ${total}`);
-  if (p.verdict) lines.push(String(p.verdict));
-  if (p.division) lines.push(`Division: ${p.division}`);
+  if (verdict) lines.push(verdict);
+  if (division) lines.push(`Division: ${division}`);
   const mine = fmtClock(p.my_prediction_s);
   if (mine) lines.push(`Your own guess: ${mine}`);
 
@@ -40,8 +56,9 @@ export function buildPredictorCardEmail({ payload, brand }) {
   }
 
   const next = (Array.isArray(p.predictions) ? p.predictions : [])
-    .map((r) => String(r || "").trim())
-    .filter((r) => r && !r.startsWith("[object"));
+    .map((r) => cleanText(r, 90))
+    .filter((r) => r && !r.startsWith("[object"))
+    .slice(0, 8);
   if (next.length) {
     lines.push("", "Same you, next races:");
     for (const r of next) lines.push(`- ${r}`);

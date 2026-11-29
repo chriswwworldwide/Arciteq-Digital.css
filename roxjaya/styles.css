@@ -3802,3 +3802,104 @@ body.home-lab #events {
   background: var(--paper-2);
   color: var(--ink);
 }
+
+/* Faisal home-editorial: race-tool cards (open rules, feature card, cycling preview). */
+.home-lab .pitch-tools {
+  gap: 1.8rem;
+  margin-top: 2.5rem;
+}
+.home-lab .pitch-tool {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: 1.5rem 0;
+  position: relative;
+}
+.home-lab .pitch-tool h4 {
+  max-width: 20ch;
+}
+.home-lab .pitch-tool-main {
+  border-top: 3px solid var(--zone-accent);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--pink) 14%, var(--paper)),
+    var(--paper-2)
+  );
+  border-radius: 0 0 56px 0;
+  align-items: center;
+  overflow: hidden;
+}
+.home-lab .pitch-tool-main h4 {
+  max-width: 12ch;
+}
+.home-lab .pitch-tool-main .tag {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--pink);
+}
+.home-lab .tool-preview {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.5rem;
+  background: var(--paper);
+  transform: none;
+  box-shadow: none;
+}
+.home-lab .tool-preview strong {
+  display: block;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.8rem;
+}
+.home-lab .tool-preview strong:last-child {
+  border: 0;
+}
+.home-lab .tool-chips span {
+  border-radius: 2px;
+}
+.home-lab .pitch-guides {
+  border-block: 1px solid var(--line);
+  margin-top: 2rem;
+}
+.home-lab .pitch-tool-main.in .tool-preview strong {
+  animation: editorial-highlight 3s ease 1s both;
+}
+.home-lab .pitch-tool-main.in .tool-preview strong:nth-of-type(2) {
+  animation-delay: 4s;
+}
+.home-lab .pitch-tool-main.in .tool-preview strong:nth-of-type(3) {
+  animation-delay: 7s;
+}
+@keyframes editorial-highlight {
+  0%,
+  100% {
+    color: var(--ink);
+    transform: translateX(0);
+  }
+  20%,
+  75% {
+    color: var(--pink);
+    transform: translateX(5px);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-lab .pitch-tool:not(.pitch-tool-main):hover {
+    border-top-color: var(--pink);
+  }
+}
+@media (max-width: 760px) {
+  .home-lab .pitch-tool-main {
+    border-radius: 0 0 32px 0;
+    padding: 1.3rem;
+    gap: 1.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-lab .pitch-tool-main.in .tool-preview strong {
+    animation: none;
+  }
+}

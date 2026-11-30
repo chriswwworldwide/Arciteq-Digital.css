@@ -2,11 +2,19 @@
   "note": "Warriors Wall — IG-style photos athletes send in (racing, being silly, with friends). Athletes submit via the form on the home page (caption + name/handle + consent land on their lead record as kind 'wall_photo'; the photo itself arrives on WhatsApp/email). Dina adds a row here once she has the photo and their OK — nothing goes up unmoderated. Newest first. 'src' = path under /roxjaya/images/gallery/ (JPG, max ~1600px wide). 'caption' = the athlete's own words, verbatim. 'by' = name or @handle. 'event' = the event the photo belongs to (e.g. 'Hyrox Jakarta 2026', 'Squad sessions') — the wall groups photos by it, newest event first. 'tilt' optional degrees (-6..6), random if omitted. Empty list hides the section.",
   "photos": [
     {
-      "src": "/roxjaya/images/dina-finish-face.jpg",
-      "alt": "Dina on the finish mat hands to her mouth laughing in disbelief, arena behind",
-      "caption": "Muka habis finish. Masih nggak percaya.",
-      "by": "Dina",
+      "src": "/roxjaya/images/gallery/stock-finish.jpg",
+      "alt": "Two athletes celebrating together at the sled pull",
+      "caption": "That finish-line feeling. Shared, it's even better.",
+      "by": "Race community",
       "tilt": -1.5,
+      "event": "Race day"
+    },
+    {
+      "src": "/roxjaya/images/gallery/istanbul-podium.jpg",
+      "alt": "Two athletes celebrating with HYROX Istanbul banners",
+      "caption": "A moment worth keeping.",
+      "by": "Race community",
+      "tilt": 1.2,
       "event": "Race day"
     },
     {
@@ -26,36 +34,28 @@
       "event": "Jakarta Hybrid Race"
     },
     {
-      "src": "/roxjaya/images/dina-heck-pair.jpg",
-      "alt": "Dina laughing with a fellow athlete in a Heck Hybrid Fitness shirt at the race expo",
-      "caption": "Expo crew.",
-      "by": "Dina",
-      "tilt": 1.5,
+      "src": "/roxjaya/images/gallery/wall-trainers-turf.jpg",
+      "alt": "Bright racing trainers on the gym turf before a session",
+      "caption": "Fresh shoes on the turf. Session pending.",
+      "by": "Race community",
+      "tilt": -1.3,
+      "event": "Training"
+    },
+    {
+      "src": "/roxjaya/images/gallery/malaga-three.jpg",
+      "alt": "Three athletes smiling together at the arena",
+      "caption": "The finish is only part of the story.",
+      "by": "Race community",
+      "tilt": -0.8,
       "event": "Race day"
     },
     {
-      "src": "/roxjaya/images/podium.jpg",
-      "alt": "Dina on the podium, 1st place doubles",
-      "caption": "1st place, doubles.",
-      "by": "Dina",
-      "tilt": 2,
-      "event": "Race day"
-    },
-    {
-      "src": "/roxjaya/images/hero.jpg",
-      "alt": "Athlete pushing a sled at a Hyrox race",
-      "caption": "Sled push, 7 weeks pregnant, still smiling (sort of).",
-      "by": "@dinabawden87",
-      "tilt": -3,
-      "event": "Hyrox Jakarta 2026"
-    },
-    {
-      "src": "/roxjaya/images/dina-halfmarathon-pr.jpg",
-      "alt": "Dina mid half-marathon making a heart with her hands, Strava PR badge 1:54:27",
-      "caption": "Half-marathon PB: 1:54:27.",
-      "by": "Dina",
-      "tilt": -1.5,
-      "event": "Road races"
+      "src": "/roxjaya/images/gallery/crew-selfie.jpg",
+      "alt": "A group of athletes taking a selfie in the arena",
+      "caption": "One more for the wall.",
+      "by": "Race community",
+      "tilt": 1,
+      "event": "Together"
     }
   ]
 }

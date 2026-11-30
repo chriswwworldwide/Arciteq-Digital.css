@@ -781,7 +781,6 @@ window.roxShare = (function () {
     .then((json) => {
       const photos = Array.isArray(json?.photos) ? json.photos : [];
       if (!photos.length) return;
-      photos.splice(4);
       photos.forEach((p, i) => grid.appendChild(polaroid(p, i)));
       buildTabs(photos.map((p) => String(p.event || "")).filter(Boolean));
       if (options) {

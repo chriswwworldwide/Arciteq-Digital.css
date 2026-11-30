@@ -281,6 +281,10 @@
   object-fit: cover;
   border-radius: 3px;
 }
+.guidance .art-photo img.full-height {
+  aspect-ratio: auto;
+  height: auto;
+}
 .guidance .art-photo figcaption {
   margin-top: 9px;
   font: 700 0.68rem/1.5 monospace;

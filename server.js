@@ -160,8 +160,8 @@ app.use(createAdminOpsRouter({ alertEmailTo, heartbeatState }));
 app.use(createPitchRouter({ adminApiKey }));
 app.use(express.json({ limit: "2mb" }));
 deskLock.register(app);
-app.use(deskLock.gate());
 app.use(cachePolicy());
+app.use(deskLock.gate());
 app.use(createSeoRouter({ publicBaseUrl }));
 app.use(staticFiles(__dirname));
 

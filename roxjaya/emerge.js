@@ -474,35 +474,41 @@
       bctx.fillStyle = getComputedStyle(section).backgroundColor || "#0b1020";
       bctx.fillRect(0, 0, W, H);
       const feather = 48 * dpr;
-      bctx.save();
-      bctx.beginPath();
-      bctx.rect(mx * dpr - feather, 0, dw * dpr + feather, H);
-      bctx.clip();
-      const cs = Math.max(bake.width / iw, bake.height / ih);
-      bctx.filter = "blur(48px) brightness(0.55) saturate(1.15)";
-      bctx.drawImage(
-        img,
-        (bake.width - iw * cs) / 2,
-        (bake.height - ih * cs) / 2,
-        iw * cs,
-        ih * cs,
-      );
-      bctx.filter = "none";
-      // feather the clip's left edge into the flat stage
-      let fxg = bctx.createLinearGradient(
-        mx * dpr - feather,
-        0,
-        mx * dpr + feather,
-        0,
-      );
-      fxg.addColorStop(
-        0,
-        getComputedStyle(section).backgroundColor || "#0b1020",
-      );
-      fxg.addColorStop(1, "rgba(6, 8, 14, 0)");
-      bctx.fillStyle = fxg;
-      bctx.fillRect(mx * dpr - feather, 0, feather * 2, H);
-      bctx.restore();
+      // Phones hide .hero-amb, so baking it would paint a ghost of the
+      // photo behind the headline until the reveal settles
+      const amb = section.querySelector(".hero-amb");
+      const showAmb = !!amb && getComputedStyle(amb).display !== "none";
+      if (showAmb) {
+        bctx.save();
+        bctx.beginPath();
+        bctx.rect(mx * dpr - feather, 0, dw * dpr + feather, H);
+        bctx.clip();
+        const cs = Math.max(bake.width / iw, bake.height / ih);
+        bctx.filter = "blur(48px) brightness(0.55) saturate(1.15)";
+        bctx.drawImage(
+          img,
+          (bake.width - iw * cs) / 2,
+          (bake.height - ih * cs) / 2,
+          iw * cs,
+          ih * cs,
+        );
+        bctx.filter = "none";
+        // feather the clip's left edge into the flat stage
+        let fxg = bctx.createLinearGradient(
+          mx * dpr - feather,
+          0,
+          mx * dpr + feather,
+          0,
+        );
+        fxg.addColorStop(
+          0,
+          getComputedStyle(section).backgroundColor || "#0b1020",
+        );
+        fxg.addColorStop(1, "rgba(6, 8, 14, 0)");
+        bctx.fillStyle = fxg;
+        bctx.fillRect(mx * dpr - feather, 0, feather * 2, H);
+        bctx.restore();
+      }
       let g = bctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, "rgba(40, 14, 30, 0.05)");
       g.addColorStop(0.45, "rgba(40, 14, 30, 0.2)");

@@ -1171,6 +1171,8 @@
             "Enter your Desk password — this phone/laptop stays signed in.";
           $("desk-key").placeholder = "Password";
           $("desk-key").autocomplete = "current-password";
+          document.querySelector("a.back").href =
+            `/${cfg.tenantId}/?audience=coach`;
         }
 
         $("key-form").addEventListener("submit", async (e) => {

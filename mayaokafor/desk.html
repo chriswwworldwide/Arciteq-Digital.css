@@ -662,6 +662,7 @@
           } catch (e) {}
         }
         var rows = load();
+        var deskEsc = function (v) { return String(v).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); };
         var £ = function (n) {
           return "£" + n.toLocaleString("en-GB", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
         };
@@ -719,8 +720,8 @@
             var div = document.createElement("div");
             div.className = "desk-row";
             div.innerHTML =
-              '<span class="dr-date">' + r.d + '</span>' +
-              '<span class="dr-desc">' + r.x.replace(/</g, "&lt;") + '<small>' + r.c + "</small></span>" +
+              '<span class="dr-date">' + deskEsc(r.d) + '</span>' +
+              '<span class="dr-desc">' + deskEsc(r.x) + '<small>' + deskEsc(r.c) + "</small></span>" +
               '<span class="dr-amt ' + (r.t === "in" ? "in" : "out") + '">' + (r.t === "in" ? "+" : "−") + £(r.a) + "</span>" +
               '<button class="dr-del" type="button" aria-label="Delete entry" data-i="' + i + '">×</button>';
             list.appendChild(div);

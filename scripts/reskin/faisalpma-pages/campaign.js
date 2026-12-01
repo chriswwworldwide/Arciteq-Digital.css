@@ -33,7 +33,7 @@
       status("Choose a JPG, PNG or WebP image up to 10 MB.");
       return;
     }
-    photoURL = URL.createObjectURL(file);
+    photoURL = URL.createObjectURL(new Blob([file], { type: file.type }));
     status("Your new photo is ready for the draft.");
   });
   form.addEventListener("submit", event => {

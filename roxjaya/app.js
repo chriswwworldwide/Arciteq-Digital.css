@@ -816,7 +816,7 @@ window.roxShare = (function () {
   fileInput?.addEventListener("change", () => {
     const f = fileInput.files?.[0];
     if (!f || !preview) return;
-    preview.src = URL.createObjectURL(f);
+    preview.src = URL.createObjectURL(new Blob([f], { type: f.type }));
     preview.hidden = false;
   });
 
@@ -836,7 +836,7 @@ window.roxShare = (function () {
         resolve(c.toDataURL("image/jpeg", 0.82));
       };
       im.onerror = () => resolve("");
-      im.src = URL.createObjectURL(f);
+      im.src = URL.createObjectURL(new Blob([f], { type: f.type }));
     });
 
   form.addEventListener("submit", async (e) => {

@@ -38,7 +38,7 @@
       if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
         input.setCustomValidity("Choose a JPG, PNG or WebP up to 5 MB."); input.reportValidity(); return;
       }
-      photos.set(phase, URL.createObjectURL(file));
+      photos.set(phase, URL.createObjectURL(new Blob([file], { type: file.type })));
     });
   }
   form.addEventListener("submit", event => {

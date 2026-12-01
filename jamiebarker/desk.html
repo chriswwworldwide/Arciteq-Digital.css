@@ -719,6 +719,17 @@
           } catch (e) {}
         }
         var rows = load();
+        var deskEsc = function (v) {
+          return String(v).replace(/[&<>"']/g, function (ch) {
+            return {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[ch];
+          });
+        };
         var formatMoney = function (n) {
           return new Intl.NumberFormat("en-GB", {
             style: "currency",
@@ -806,12 +817,12 @@
             div.className = "desk-row";
             div.innerHTML =
               '<span class="dr-date">' +
-              r.d +
+              deskEsc(r.d) +
               "</span>" +
               '<span class="dr-desc">' +
-              r.x.replace(/</g, "&lt;") +
+              deskEsc(r.x) +
               "<small>" +
-              r.c +
+              deskEsc(r.c) +
               "</small></span>" +
               '<span class="dr-amt ' +
               (r.t === "in" ? "in" : "out") +

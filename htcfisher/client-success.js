@@ -81,7 +81,10 @@
         input.reportValidity();
         return;
       }
-      photos.set(phase, URL.createObjectURL(file));
+      photos.set(
+        phase,
+        URL.createObjectURL(new Blob([file], { type: file.type })),
+      );
     });
   }
   form.addEventListener("submit", (event) => {

@@ -1,4 +1,4 @@
-export const PROFILE =
+const RAW_PROFILE =
   typeof document === "undefined"
     ? {
         slug: "chassis",
@@ -16,6 +16,12 @@ export const PROFILE =
         document.getElementById("booking-profile")?.textContent ||
           '{"slug":"chassis","brand":"Your coaching platform","coachFull":"Your coach","coachFirst":"Your coach","city":"Your training venue","timeZone":"Asia/Jakarta","accent":"#8b5cf6","tagline":"Your training. Your time.","portrait":"","watermark":""}',
       );
+export const PROFILE = Object.fromEntries(
+  Object.entries(RAW_PROFILE).map(([key, value]) => [
+    key,
+    typeof value === "string" ? value.replace(/[<>"`]/g, "") : value,
+  ]),
+);
 export const ZONE = PROFILE.timeZone;
 
 export function dateKey(date = new Date()) {

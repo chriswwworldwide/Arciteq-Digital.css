@@ -149,6 +149,8 @@ export function createDeskLock({
         limit: loginLimit,
         standardHeaders: "draft-7",
         legacyHeaders: false,
+        skip: (req) =>
+          !lockedSite(String(req.params.site || "")) || !sameOrigin(req),
         keyGenerator: (req) =>
           `${String(req.params.site || "")}:${ipKeyGenerator(req.ip || "0.0.0.0")}`,
         handler: (req, res) =>

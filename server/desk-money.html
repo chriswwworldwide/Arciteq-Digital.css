@@ -1187,6 +1187,8 @@
             if (!r || !r.ok) {
               const data = r ? await r.json().catch(() => ({})) : {};
               showLogin(data.error || "That password didn't work.");
+              e.target.reset();
+              $("desk-key").focus();
               return;
             }
             key = "";

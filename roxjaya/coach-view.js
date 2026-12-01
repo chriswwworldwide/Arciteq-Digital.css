@@ -135,6 +135,8 @@
         msg.textContent = "Couldn't reach the server — try again.";
       }
       go.disabled = false;
+      form.reset();
+      dialog.querySelector("input").focus();
     });
     head.append(open);
     document.body.append(dialog);

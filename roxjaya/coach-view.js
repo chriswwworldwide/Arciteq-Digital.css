@@ -145,6 +145,21 @@
     const home =
       location.pathname === root || location.pathname === `${root}index.html`;
     if (enabled && !signedIn && home) addSignIn();
+    const head = document.querySelector("header.masthead");
+    if (
+      enabled &&
+      signedIn &&
+      home &&
+      audience === "public" &&
+      !previewing &&
+      head
+    ) {
+      const desk = document.createElement("a");
+      desk.className = "desk-signin";
+      desk.href = `${root}?audience=coach`;
+      desk.textContent = "Desk";
+      head.append(desk);
+    }
     // Coach-homepage links stay on /?audience=coach — that IS the coach
     // landing now (homepage + toolbar). Nothing rewrites to today.html.
     if (previewing && !document.querySelector("[data-public-preview]")) {

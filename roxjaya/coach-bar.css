@@ -401,6 +401,10 @@ html[data-preview-audience="public"] [data-mode="coach"] {
   position: relative;
 }
 .desk-signin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   position: absolute;
   top: 6px;
   right: clamp(12px, 3vw, 40px);

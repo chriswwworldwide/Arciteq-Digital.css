@@ -403,14 +403,14 @@ html[data-preview-audience="public"] [data-mode="coach"] {
 .desk-signin {
   position: absolute;
   top: 6px;
-  right: 0;
+  right: clamp(12px, 3vw, 40px);
   min-width: 44px;
   min-height: 44px;
   padding: 0 6px;
   border: 0;
   background: none;
   color: var(--ink-3, #a89ca2);
-  opacity: 0.5;
+  opacity: 0.7;
   font: inherit;
   font-size: 11px;
   letter-spacing: 0.14em;

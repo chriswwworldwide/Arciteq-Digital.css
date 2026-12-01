@@ -1,12 +1,12 @@
 :root {
   color-scheme: dark;
-  --ink: #0d0e14;
-  --panel: rgba(22, 23, 33, 0.96);
-  --line: #30313f;
-  --muted: #a4a5b6;
-  --text: #f5f3fc;
-  --accent: #b69aff;
-  --purple: #8b5cf6;
+  --ink: #120d10;
+  --panel: rgba(28, 21, 25, 0.96);
+  --line: #33272d;
+  --muted: #c4b8be;
+  --text: #f4efe9;
+  --accent: #ff2d95;
+  --purple: #ff2d95;
   --mint: #a9dfd0;
   --amber: #f6ce8e;
   --radius: 18px;
@@ -44,7 +44,7 @@ body::after {
   content: "";
   position: fixed;
   inset: 0;
-  background: linear-gradient(90deg, rgba(13, 14, 20, 0.4), transparent 65%);
+  background: linear-gradient(90deg, rgba(18, 13, 16, 0.4), transparent 65%);
   z-index: -1;
   pointer-events: none;
 }
@@ -60,9 +60,9 @@ body[data-backdrop="watermark"]::before {
 body[data-backdrop="watermark"]::after {
   background: linear-gradient(
     90deg,
-    rgba(13, 14, 20, 0.82) 0%,
-    rgba(13, 14, 20, 0.25) 65%,
-    rgba(13, 14, 20, 0.1)
+    rgba(18, 13, 16, 0.82) 0%,
+    rgba(18, 13, 16, 0.25) 65%,
+    rgba(18, 13, 16, 0.1)
   );
 }
 .background-switch {
@@ -75,8 +75,8 @@ body[data-backdrop="watermark"]::after {
   color: var(--muted);
 }
 .background-switch button {
-  background: #171720;
-  border: 1px solid #41404f;
+  background: #1a1316;
+  border: 1px solid #4a3a42;
   border-radius: 6px;
   padding: 7px 10px;
   color: #b3a8c5;
@@ -188,7 +188,7 @@ body[data-backdrop="watermark"]::after {
     opacity: 0.22;
   }
   body[data-backdrop="watermark"]::after {
-    background: rgba(13, 14, 20, 0.25);
+    background: rgba(18, 13, 16, 0.25);
   }
   .group-cards {
     grid-template-columns: 1fr;
@@ -280,7 +280,7 @@ button[hidden],
   display: flex;
   gap: 28px;
   align-items: center;
-  border-bottom: 1px solid rgba(160, 150, 190, 0.16);
+  border-bottom: 1px solid rgba(190, 150, 170, 0.16);
 }
 .wordmark {
   text-decoration: none;
@@ -403,8 +403,8 @@ h1 em {
 }
 .view-switch {
   display: inline-flex;
-  border: 1px solid #41404f;
-  background: #171720;
+  border: 1px solid #4a3a42;
+  background: #1a1316;
   border-radius: 10px;
   padding: 4px;
   gap: 4px;
@@ -538,7 +538,7 @@ h1 em {
 }
 .policy-card {
   padding: 22px;
-  background: rgba(30, 26, 40, 0.94);
+  background: rgba(36, 24, 31, 0.94);
 }
 .policy-icon {
   display: grid;
@@ -579,7 +579,7 @@ h1 em {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: rgba(23, 24, 34, 0.94);
+  background: rgba(28, 21, 25, 0.94);
   border: 1px solid var(--line);
   padding: 16px 20px;
   border-radius: 12px;
@@ -665,13 +665,13 @@ h1 em {
   display: grid;
   grid-template-columns: 54px repeat(7, minmax(0, 1fr));
   gap: 1px;
-  background: #30303d;
+  background: #33272d;
   max-height: none;
   overflow: auto;
   scrollbar-color: #65577f #1b1b26;
   scrollbar-width: thin;
-  border-top: 1px solid #30303d;
-  border-bottom: 1px solid #30303d;
+  border-top: 1px solid #33272d;
+  border-bottom: 1px solid #33272d;
 }
 .calendar-head {
   background: #1c1c28;
@@ -722,7 +722,7 @@ h1 em {
   border: 0;
   outline-offset: -4px !important;
   text-align: left;
-  background: #1a1b26;
+  background: #1c1519;
   padding: 11px 8px;
   color: #9590a5;
   overflow: hidden;
@@ -749,7 +749,7 @@ h1 em {
 }
 .slot.free {
   background: #232032;
-  box-shadow: inset 0 0 0 5px #1a1b26;
+  box-shadow: inset 0 0 0 5px #1c1519;
   color: #c8b5ed;
   border-radius: 1px;
 }
@@ -789,10 +789,10 @@ h1 em {
 .slot.blocked {
   background: repeating-linear-gradient(
     135deg,
-    #1b1c25,
-    #1b1c25 6px,
-    #20212a 6px,
-    #20212a 7px
+    #1c1519,
+    #1c1519 6px,
+    #241a1f 6px,
+    #241a1f 7px
   );
   color: #8d899d;
 }
@@ -1357,7 +1357,7 @@ dialog p {
     color: #d6b9f7;
   }
   .day-strip button.is-today {
-    box-shadow: inset 0 -2px #b69aff;
+    box-shadow: inset 0 -2px #ff2d95;
   }
   .calendar {
     grid-template-columns: 48px minmax(0, 1fr);
@@ -1394,7 +1394,7 @@ dialog p {
     display: none;
   }
   .slot.free {
-    box-shadow: inset 0 0 0 6px #1a1b26;
+    box-shadow: inset 0 0 0 6px #1c1519;
     justify-content: center;
   }
   .slot.free::after {

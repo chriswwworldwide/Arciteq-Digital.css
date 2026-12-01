@@ -116,13 +116,13 @@ html[data-preview-audience="public"] [data-mode="coach"] {
   background: var(--desk-hover);
 }
 .desk-booking-page .coach-view {
-  --desk-text: #f5f7ff;
-  --desk-muted: #c3cbdd;
-  --desk-accent: var(--purple, var(--accent, #adc7ff));
-  --coach-accent: var(--purple, var(--accent, #adc7ff));
-  --desk-button: #20202a;
-  --desk-hover: #30303a;
-  background: #16161b;
+  --desk-text: #f4efe9;
+  --desk-muted: #d6ccd0;
+  --desk-accent: #ff2d95;
+  --coach-accent: #ff2d95;
+  --desk-button: #120d10;
+  --desk-hover: #241a1f;
+  background: #1c1519;
 }
 .desk-booking-page .intro .desk-booking-heading {
   display: none;
@@ -265,8 +265,8 @@ html[data-coach-preview="false"] [data-desk-masthead],
 }
 .desk-booking-page .public-preview-banner,
 .gh-booking-page .public-preview-banner {
-  color: #f5f7ff;
-  background: #181b28;
+  color: #f4efe9;
+  background: #1c1519;
 }
 @media (max-width: 800px) {
   .coach-view {

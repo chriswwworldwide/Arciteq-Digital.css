@@ -205,11 +205,12 @@
         todayLink.href = `${root}today.html?audience=coach`;
         todayLink.dataset.coachLink = "";
         todayLink.textContent = "Today";
-        todayLink.style.background = "var(--desk-accent, var(--pink))";
-        todayLink.style.color = "var(--paper, #0d0d12)";
-        todayLink.style.fontWeight = "900";
-        if (location.pathname.endsWith("/today.html"))
+        if (location.pathname.endsWith("/today.html")) {
           todayLink.setAttribute("aria-current", "page");
+          todayLink.style.background = "var(--desk-accent, var(--pink))";
+          todayLink.style.color = "var(--paper, #0d0d12)";
+          todayLink.style.fontWeight = "900";
+        }
         actions.prepend(todayLink);
       }
       if (actions && !actions.querySelector("a[data-support-link]")) {

@@ -1609,6 +1609,11 @@ footer a:hover {
   grid-template-columns: repeat(2, 1fr);
   align-items: start;
 }
+@media (max-width: 560px) {
+  .tips-grid {
+    grid-template-columns: 1fr;
+  }
+}
 @media (max-width: 900px) {
   .tips .wrap {
     grid-template-columns: 1fr;
@@ -3026,6 +3031,15 @@ body[data-broadcast="locked"] .bc-lock {
 .top-fab:focus-visible {
   outline: 2px solid var(--pink-600);
   outline-offset: 3px;
+}
+body.has-sticky-cta .top-fab {
+  bottom: calc(88px + env(safe-area-inset-bottom));
+}
+@media (max-width: 899px) {
+  body.has-sticky-cta .top-fab,
+  body.has-sticky-cta .wa-fab {
+    bottom: calc(108px + env(safe-area-inset-bottom));
+  }
 }
 .station .cue {
   font-size: 0.75rem;

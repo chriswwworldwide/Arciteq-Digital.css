@@ -160,4 +160,11 @@ describe("desk lock server", () => {
       await auth({ headers: {}, ip: "1", site: "faisalpma" }, res),
     ).toBeNull();
   });
+
+  it("rate-limits repeated login attempts", async () => {
+    let status = 0;
+    for (let n = 0; n < 12 && status !== 429; n += 1)
+      status = (await login("wrong")).status;
+    expect(status).toBe(429);
+  });
 });

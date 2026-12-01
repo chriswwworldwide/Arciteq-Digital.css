@@ -9,7 +9,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { createRateLimiter } from "../src/submissions.js";
+import { ipKeyGenerator, rateLimit } from "express-rate-limit";
 
 const SESSION_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -97,7 +97,7 @@ export function createDeskLock({
   loadTenants,
   rootDir,
   env = process.env,
-  limiter = createRateLimiter({ max: 10, windowMs: 15 * 60 * 1000 }),
+  loginLimit = 10,
 }) {
   const secret =
     String(env.DESK_SESSION_SECRET || "").trim() ||
@@ -144,17 +144,25 @@ export function createDeskLock({
         .filter((site) => hasSession(req, site));
     },
     register(app) {
-      app.post("/:site/desk/login", (req, res, next) => {
+      const loginLimiter = rateLimit({
+        windowMs: 15 * 60 * 1000,
+        limit: loginLimit,
+        standardHeaders: "draft-7",
+        legacyHeaders: false,
+        keyGenerator: (req) =>
+          `${String(req.params.site || "")}:${ipKeyGenerator(req.ip || "0.0.0.0")}`,
+        handler: (req, res) =>
+          res
+            .set("Cache-Control", "no-store, private")
+            .status(429)
+            .json({ error: "Too many attempts — try again in 15 minutes." }),
+      });
+      app.post("/:site/desk/login", loginLimiter, (req, res, next) => {
         const site = String(req.params.site || "");
         if (!lockedSite(site)) return next();
         res.setHeader("Cache-Control", "no-store, private");
         if (!sameOrigin(req))
           return res.status(403).json({ error: "Forbidden" });
-        if (!limiter.check(`${site}:${req.ip || "unknown"}`).ok)
-          return res
-            .set("Retry-After", "900")
-            .status(429)
-            .json({ error: "Too many attempts — try again in 15 minutes." });
         const password = String(req.body?.password || "");
         const stored = String(env[passwordEnvName(site)] || "").trim();
         if (!password || !stored || !verifyDeskPassword(password, stored))
@@ -189,8 +197,10 @@ export function createDeskLock({
         } catch {
           return next();
         }
-        const site = pathName.split("/")[1]?.toLowerCase() || "";
-        if (!site || !lockedSite(site)) return next();
+        const requested = pathName.split("/")[1]?.toLowerCase() || "";
+        const tenant = requested && lockedSite(requested);
+        if (!tenant) return next();
+        const site = String(tenant.tenant_id);
         const kind = classifyDeskPath(
           pathName,
           req.query,
@@ -206,9 +216,11 @@ export function createDeskLock({
         if (kind === "data")
           return res.status(404).json({ error: "Not found" });
         if (kind === "planner") {
-          const url = new URL(req.originalUrl, "http://local");
-          url.searchParams.set("view", "client");
-          return res.redirect(302, url.pathname + url.search);
+          const params = new URLSearchParams(
+            new URL(req.originalUrl, "http://local").search,
+          );
+          params.set("view", "client");
+          return res.redirect(302, `/${site}/planner.html?${params}`);
         }
         return res.redirect(302, `/${site}/`);
       };

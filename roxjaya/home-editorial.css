@@ -477,6 +477,13 @@
   .home-lab .portrait-hairline {
     transform: rotate(180deg);
   }
+  .home-lab .coach .coach-portrait {
+    right: auto;
+    margin-left: 6px;
+  }
+  .home-lab .coach h3 {
+    padding-right: 0;
+  }
 }
 @media (max-width: 760px) {
   .home-lab .block {

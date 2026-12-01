@@ -56,6 +56,15 @@ describe("desk lock helpers", () => {
     expect(
       classifyDeskPath("/roxjaya/partners.html", {}, "roxjaya", pages),
     ).toBe("");
+    for (const alias of [
+      "/roxjaya//today.html",
+      "/roxjaya/./today.html",
+      "/roxjaya/x/../today//",
+    ])
+      expect(classifyDeskPath(alias, {}, "roxjaya", pages)).toBe("page");
+    expect(
+      classifyDeskPath("/roxjaya/data//desk/a.json", {}, "roxjaya", pages),
+    ).toBe("data");
   });
 });
 

@@ -83,11 +83,11 @@ export function findDeskPages(rootDir, site) {
 // "page" = Desk page, "data" = Desk data file, "planner" = coach planner.
 export function classifyDeskPath(pathName, query, site, pages) {
   const prefix = `/${site}/`;
-  const p = String(pathName || "").toLowerCase();
+  const p = path.posix.normalize(String(pathName || "")).toLowerCase();
   if (!p.startsWith(prefix)) return "";
   const rest = p.slice(prefix.length);
   if (rest.startsWith("data/desk/")) return "data";
-  const slug = rest.replace(/(\.html|\/)$/, "");
+  const slug = rest.replace(/\/+$/, "").replace(/\.html$/, "");
   if (slug === "planner" && String(query?.view || "") === "coach")
     return "planner";
   return pages.has(slug) ? "page" : "";

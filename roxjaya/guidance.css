@@ -751,6 +751,12 @@
   .guidance .guide-hero-photo img {
     height: 190px;
   }
+  .guidance--raceday .guide-hero-photo img {
+    object-position: 50% 70%;
+  }
+  .guidance--pace .guide-hero-photo img {
+    object-position: 50% 90%;
+  }
   .guidance .guide-hero h2 {
     font-size: 2.4rem;
   }

@@ -1175,14 +1175,15 @@
 
         $("key-form").addEventListener("submit", async (e) => {
           e.preventDefault();
-          const typed = String(new FormData(e.target).get("key") || "").trim();
+          const raw = String(new FormData(e.target).get("key") || "");
+          const typed = raw.trim();
           if (!typed) return;
           if (cfg.deskLock && !typed.startsWith("desk_")) {
             const r = await fetch(`/${cfg.tenantId}/desk/login`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               credentials: "same-origin",
-              body: JSON.stringify({ password: typed }),
+              body: JSON.stringify({ password: raw }),
             }).catch(() => null);
             if (!r || !r.ok) {
               const data = r ? await r.json().catch(() => ({})) : {};

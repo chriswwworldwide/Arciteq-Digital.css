@@ -395,3 +395,107 @@ html[data-preview-audience="public"] [data-mode="coach"] {
     display: flex;
   }
 }
+
+/* Coach sign-in: a quiet mark in the homepage masthead (server/desk-lock.js) */
+.masthead {
+  position: relative;
+}
+.desk-signin {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--ink-3, #a89ca2);
+  opacity: 0.5;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.desk-signin:hover,
+.desk-signin:focus-visible {
+  opacity: 1;
+  color: var(--pink, #ff2d95);
+}
+.desk-signin-dialog {
+  width: min(360px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid var(--line, #33272d);
+  border-top: 3px solid var(--pink, #ff2d95);
+  border-radius: 14px;
+  background: var(--paper-2, #1c1519);
+  color: var(--ink, #f4efe9);
+}
+.desk-signin-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+.desk-signin-form h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.desk-signin-form p {
+  margin: 4px 0 16px;
+  color: var(--ink-3, #a89ca2);
+  font-size: 14px;
+}
+.desk-signin-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2, #d6ccd0);
+}
+.desk-signin-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--line, #33272d);
+  border-radius: 10px;
+  background: var(--paper, #120d10);
+  color: var(--ink, #f4efe9);
+  font: inherit;
+  font-size: 16px;
+}
+.desk-signin-form .desk-signin-msg {
+  min-height: 1.2em;
+  margin: 10px 0 14px;
+  color: var(--pink, #ff2d95);
+}
+.desk-signin-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.desk-signin-actions button {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.desk-signin-cancel {
+  border: 1px solid var(--line, #33272d);
+  background: none;
+  color: var(--ink-2, #d6ccd0);
+}
+.desk-signin-go {
+  border: 0;
+  background: var(--pink, #ff2d95);
+  color: var(--paper, #120d10);
+}
+.desk-signin-go:disabled {
+  opacity: 0.6;
+}
+@media (max-width: 640px) {
+  .desk-signin {
+    top: auto;
+    bottom: 2px;
+  }
+}

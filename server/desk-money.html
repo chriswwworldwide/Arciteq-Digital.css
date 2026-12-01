@@ -240,7 +240,9 @@
 
       <section class="desk-login" id="login" hidden>
         <h2>Money</h2>
-        <p>Paste your desk key once — this phone/laptop remembers it.</p>
+        <p id="login-lead">
+          Paste your desk key once — this phone/laptop remembers it.
+        </p>
         <form id="key-form">
           <label
             for="desk-key"
@@ -605,7 +607,11 @@
             },
           });
           if (r.status === 401) {
-            showLogin("That key didn't work — check it with Chris.");
+            showLogin(
+              cfg.deskLock && !key
+                ? ""
+                : "That key didn't work — check it with Chris.",
+            );
             throw new Error("unauthorized");
           }
           const data = await r.json().catch(() => ({}));
@@ -1160,15 +1166,39 @@
           }
         });
 
-        $("key-form").addEventListener("submit", (e) => {
+        if (cfg.deskLock) {
+          $("login-lead").textContent =
+            "Enter your Desk password — this phone/laptop stays signed in.";
+          $("desk-key").placeholder = "Password";
+          $("desk-key").autocomplete = "current-password";
+        }
+
+        $("key-form").addEventListener("submit", async (e) => {
           e.preventDefault();
-          key = String(new FormData(e.target).get("key") || "").trim();
-          if (!key) return;
+          const typed = String(new FormData(e.target).get("key") || "").trim();
+          if (!typed) return;
+          if (cfg.deskLock && !typed.startsWith("desk_")) {
+            const r = await fetch(`/${cfg.tenantId}/desk/login`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "same-origin",
+              body: JSON.stringify({ password: typed }),
+            }).catch(() => null);
+            if (!r || !r.ok) {
+              const data = r ? await r.json().catch(() => ({})) : {};
+              showLogin(data.error || "That password didn't work.");
+              return;
+            }
+            key = "";
+            start();
+            return;
+          }
+          key = typed;
           localStorage.setItem(cfg.keyName, key);
           start();
         });
 
-        if (key) start();
+        if (key || cfg.deskLock) start();
         else showLogin();
       })();
     </script>

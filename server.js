@@ -54,6 +54,7 @@ import { createProductPagesRouter } from "./server/product-pages.js";
 import { createAdminBillingRouter } from "./server/admin-billing.js";
 import { createHqRouter } from "./server/hq.js";
 import { createDeskAuth } from "./server/desk-auth.js";
+import { createDeskLock } from "./server/desk-lock.js";
 import { createAccountsRouter } from "./server/accounts.js";
 import { createAdminOrdersRouter } from "./server/admin-orders.js";
 import { createCheckoutRouter } from "./server/checkout.js";
@@ -121,7 +122,12 @@ attachOpsState({ heartbeatState, recentServerErrors });
 
 // Desk access (coach desks + Money page): platform admin key → any site
 // (by ?tenant= or the desk page path); a per-site desk key → that site only.
+const deskLock = createDeskLock({
+  loadTenants: () => loadTenantsData().list,
+  rootDir: __dirname,
+});
 const requireDeskAccess = createDeskAuth({
+  sessionTenants: (req) => deskLock.sessionTenants(req),
   dbQuery,
   adminApiKey,
   ensureTables: ensureCommerceTables,
@@ -153,6 +159,8 @@ app.use(createAdminOpsRouter({ alertEmailTo, heartbeatState }));
 
 app.use(createPitchRouter({ adminApiKey }));
 app.use(express.json({ limit: "2mb" }));
+deskLock.register(app);
+app.use(deskLock.gate());
 app.use(cachePolicy());
 app.use(createSeoRouter({ publicBaseUrl }));
 app.use(staticFiles(__dirname));

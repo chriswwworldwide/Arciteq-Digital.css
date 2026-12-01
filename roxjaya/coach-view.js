@@ -2,6 +2,10 @@
   const root = "/roxjaya/";
   const html = document.documentElement;
   const enabled = html.dataset.coachPreview === "true";
+  // The Desk is password-locked (server/desk-lock.js): the server refuses
+  // Desk pages without the HttpOnly session and sets this readable hint
+  // cookie beside it so the toolbar only shows for a signed-in coach.
+  const signedIn = /(?:^|;\s*)desk_roxjaya_on=1(?:;|$)/.test(document.cookie);
   const params = new URLSearchParams(location.search);
   const asked = params.get("audience");
   const remember = (key, value) => {
@@ -19,7 +23,10 @@
       return false;
     }
   };
-  if (asked === "coach") {
+  if (!signedIn) {
+    remember("roxjaya-coach", false);
+    remember("roxjaya-preview", false);
+  } else if (asked === "coach") {
     remember("roxjaya-coach", true);
     remember("roxjaya-preview", false);
   } else if (asked === "public") remember("roxjaya-preview", true);
@@ -27,6 +34,7 @@
   // public site: no Desk, no preview banner, no rewritten links.
   const audience =
     enabled &&
+    signedIn &&
     asked !== "public" &&
     (asked === "coach" ||
       (recalled("roxjaya-coach") && !recalled("roxjaya-preview")))
@@ -69,7 +77,72 @@
       return;
     }
   };
+  const addSignIn = () => {
+    const head = document.querySelector("header.masthead");
+    if (!head || head.querySelector(".desk-signin")) return;
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "desk-signin";
+    open.textContent = "Coach";
+    open.setAttribute("aria-haspopup", "dialog");
+    const dialog = document.createElement("dialog");
+    dialog.className = "desk-signin-dialog";
+    dialog.setAttribute("aria-labelledby", "desk-signin-title");
+    dialog.innerHTML = `
+      <form class="desk-signin-form">
+        <h2 id="desk-signin-title">The Desk</h2>
+        <p>Coach sign-in</p>
+        <label for="desk-signin-password">Password</label>
+        <input id="desk-signin-password" name="password" type="password"
+          autocomplete="current-password" required />
+        <p class="desk-signin-msg" role="alert"></p>
+        <div class="desk-signin-actions">
+          <button type="button" class="desk-signin-cancel">Cancel</button>
+          <button type="submit" class="desk-signin-go">Open the Desk</button>
+        </div>
+      </form>`;
+    const form = dialog.querySelector("form");
+    const msg = dialog.querySelector(".desk-signin-msg");
+    const go = dialog.querySelector(".desk-signin-go");
+    open.addEventListener("click", () => {
+      msg.textContent = "";
+      dialog.showModal();
+      dialog.querySelector("input").focus();
+    });
+    dialog
+      .querySelector(".desk-signin-cancel")
+      .addEventListener("click", () => dialog.close());
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      go.disabled = true;
+      msg.textContent = "";
+      try {
+        const res = await fetch(`${root}desk/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            password: new FormData(form).get("password"),
+          }),
+        });
+        if (res.ok) {
+          location.href = `${root}?audience=coach`;
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        msg.textContent = data.error || "That password didn't work.";
+      } catch {
+        msg.textContent = "Couldn't reach the server — try again.";
+      }
+      go.disabled = false;
+    });
+    head.append(open);
+    document.body.append(dialog);
+  };
   const ready = () => {
+    const home =
+      location.pathname === root || location.pathname === `${root}index.html`;
+    if (enabled && !signedIn && home) addSignIn();
     // Coach-homepage links stay on /?audience=coach — that IS the coach
     // landing now (homepage + toolbar). Nothing rewrites to today.html.
     if (previewing && !document.querySelector("[data-public-preview]")) {
@@ -167,6 +240,24 @@
         });
         const support = actions.querySelector("[data-support-link]");
         if (support) actions.append(support);
+        if (signedIn && !actions.querySelector("[data-desk-lock]")) {
+          const lock = document.createElement("a");
+          lock.href = root;
+          lock.dataset.coachLink = "";
+          lock.dataset.deskLock = "";
+          lock.textContent = "Lock the Desk";
+          lock.addEventListener("click", async (event) => {
+            event.preventDefault();
+            await fetch(`${root}desk/logout`, {
+              method: "POST",
+              credentials: "same-origin",
+            }).catch(() => null);
+            remember("roxjaya-coach", false);
+            remember("roxjaya-preview", false);
+            location.href = root;
+          });
+          actions.append(lock);
+        }
       }
       const setExpanded = (expanded) => {
         bar.dataset.coachExpanded = String(expanded);

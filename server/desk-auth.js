@@ -30,6 +30,7 @@ export function createDeskAuth({
   ensureTables,
   loadTenants,
   resolveTenantFromPage,
+  sessionTenants = () => [],
 }) {
   const attempts = createRateLimiter({ max: 120, windowMs: 60000 });
   const findTenant = (id) =>
@@ -48,6 +49,12 @@ export function createDeskAuth({
       req.headers["x-admin-key"] || req.headers["x-desk-key"] || "",
     ).trim();
     if (!provided) {
+      // A locked site's signed-in browser (server/desk-lock.js) counts as
+      // that site's coach, but only on requests from that site's pages.
+      const signedIn = sessionTenants(req);
+      const tenant = signedIn.length ? resolveTenantFromPage(req) : null;
+      if (tenant && signedIn.includes(String(tenant.tenant_id || "")))
+        return { tenant, role: "coach" };
       res.status(401).json({ error: "Unauthorized" });
       return null;
     }

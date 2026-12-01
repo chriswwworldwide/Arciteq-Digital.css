@@ -53,6 +53,7 @@ export function renderDeskMoney(tenant) {
     country: profile.country,
     vatRegistered: profile.vatRegistered,
     keyName: `${site}.coach.key`,
+    deskLock: tenant?.deskLock === true,
   };
   return deskMoneyTemplate
     .replaceAll("__TENANT__", site)

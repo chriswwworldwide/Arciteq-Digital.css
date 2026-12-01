@@ -271,6 +271,11 @@
             }).catch(() => null);
             remember("roxjaya-coach", false);
             remember("roxjaya-preview", false);
+            try {
+              localStorage.removeItem("roxjaya.coach.key");
+            } catch {
+              /* storage unavailable */
+            }
             location.href = root;
           });
           actions.append(lock);

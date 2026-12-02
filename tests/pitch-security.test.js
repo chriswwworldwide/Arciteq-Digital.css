@@ -182,7 +182,7 @@ describe("portfolio activity", () => {
     expect(sendAlertEmail.mock.calls[0][0].body).toContain(`https://www.station9studio.co.uk${page}`);
     const targets = [...html.slice(html.indexOf("<body>")).matchAll(/<a\b[^>]*href="([^"]+)"/g)]
       .map((match) => match[1]);
-    expect(targets).toHaveLength(12);
+    expect(targets).toHaveLength(11);
     for (const target of targets) {
       expect((await post({ ...tailored, event: "link_click", target })).status).toBe(200);
     }

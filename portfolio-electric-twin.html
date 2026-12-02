@@ -318,6 +318,7 @@
       .fit dt, .fit dd { padding: 14px 0; border-top: 1px solid var(--line); }
       .fit dt { color: var(--acc); font-size: 15px; line-height: 1.5; }
       .fit dd { color: var(--ink); font-size: 15px; line-height: 1.6; }
+      .grid.single { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
       .fit .gap { color: var(--mut); font-size: 14px; line-height: 1.6; padding: 14px 0 16px; border-top: 1px solid var(--line); }
       @media (max-width: 720px) {
         .fit { padding: 20px 18px 6px; }
@@ -342,13 +343,13 @@
         way.
       </h1>
       <p class="lede">
-        Collected for Electric Twin’s first Content Lead role. You asked for someone who can set the strategy, write the first piece, develop founders’ voices and build the AI workflows behind it. Below: the editorial record, a voice system already running on a real person, and the platform underneath. Everything is live.
+        Collected for Electric Twin’s first Content Lead role. You asked for someone who can set the strategy, write the first piece, develop founders’ voices and build the AI workflows behind it. Below: the editorial record, a voice-and-review process from a very different field, and Station 9, the platform I built it on. Everything is live.
       </p>
 
       <nav class="section-links" aria-label="Portfolio sections">
         <a href="#editorial-work">Editorial work</a>
         <a href="#voice-system">Voice system</a>
-        <a href="#platform">Try the platform</a>
+        <a href="#platform">How I build</a>
       </nav>
 
       <section class="fit" id="fit" aria-labelledby="fit-heading">
@@ -357,7 +358,7 @@
           <dt>An excellent writer and editor who turns complicated subjects into clear content</dt>
           <dd>Editor of Post Magazine, South China Morning Post, 2018–24 (deputy editor 2017–18). Led the commissioning editors and writers on a 64-page weekly, print and digital, with final responsibility for standards.</dd>
           <dt>Capture leaders’ thinking and develop a voice that sounds like them</dt>
-          <dd>The voiceprint system samples a real person’s captions, messages and conversations, and publishes weekly commentary her regulars would recognise as hers.</dd>
+          <dd>Built a voice spec from a real person’s own captions and messages. Weekly commentary is drafted against it, reviewed and amended before it publishes, and each round of edits sharpens the spec.</dd>
           <dt>Build the content operation: briefs, standards, workflows and approvals</dt>
           <dd>Built Station 9 from nothing through Arciteq Digital: a repeatable system with editorial rules and human approval designed into the workflow.</dd>
           <dt>Use AI for repeatable workflows, and judge when the output is good enough</dt>
@@ -450,22 +451,16 @@
       </section>
 
       <section id="voice-system">
-        <h2>2 — The voiceprint engine</h2>
+        <h2>2 — Keeping a voice intact when AI drafts</h2>
         <p class="sintro">
-          Founder voice, already running on a real person. Roxjaya's
-          coach doesn't write her news takes — the raw material is captured
-          first: her captions, her messages, her conversations. From that, a
-          voiceprint is derived — a spec detailed enough that the system
-          publishes weekly commentary a stranger would mistake for her: her
-          tone, her rhythm, her word choices, not a generic "casual
-          Indonesian" register. Her regulars would read these and hear
-          <em>her</em> — in a second language, because the voiceprint carries
-          the voice, not the editor's fluency. The same pipeline carries the
-          other half of the job: a recorded meeting, conversation or passing
-          thought becomes a source-grounded brief, and one brief becomes a
-          technical post, a webinar segment, a video script, a social thread
-          or a customer story — each drafted in the voice that channel calls
-          for.
+          <strong>Different setting, same editorial problem.</strong> Roxjaya is a
+          HYROX coaching community in Jakarta, about as far from Electric Twin’s buyers as it
+          gets. The problem is the one in your brief: keeping a real person’s voice,
+          and the standard, intact when AI does the drafting. The process: sample her
+          own captions and messages, turn them into a written voice spec, let the
+          system draft against it, then review. Every take is checked and amended
+          where needed before it publishes, and those amendments feed back into the
+          voice rules and guardrails. The same steps carry over to developing Ben and Alex’s founder voices.
         </p>
         <div class="grid">
           <a class="card reveal" href="https://roxjaya.com/roxjaya/news.html">
@@ -474,20 +469,18 @@
               alt="Roxjaya news page in Bahasa Indonesia"
             />
             <div class="body">
-              <p class="title">Dina's takes, auto-published in her voice</p>
+              <p class="title">Dina’s takes: drafted in her voice, reviewed, then published</p>
               <p class="note">
-                Race-weekend commentary drafted by the system in
-                <em>her</em> voice — voice sampling of her real captions and
-                messages producing a voiceprint: her rhythm, her phrases, her
-                register. Not translated copy, and not a generic "informal"
-                setting — one specific person's informal speech, automated.
-                Exactly what “make Ben and Alex distinctive voices” asks for.
+                Race-weekend commentary drafted from a voice spec built on her
+                real captions and messages: her rhythm, her phrases, her
+                register, not a generic “informal” setting. Each take is
+                reviewed and amended where needed before it goes live.
               </p>
               <p class="pipe">
-                sample informal speech → derive voiceprint → system drafts →
-                publish
+                sample her writing → voice spec → AI draft → review and amend →
+                publish → amendments refine the spec
               </p>
-              <span class="tag">voice sampling → voiceprint, automated</span>
+              <span class="tag">voice spec · human review</span>
             </div>
           </a>
           <a class="card reveal" href="https://roxjaya.com/roxjaya/">
@@ -498,7 +491,7 @@
             <div class="body">
               <p class="title">Roxjaya Warriors Jakarta</p>
               <p class="note">
-                The platform the voice engine runs on — a working
+                The Station 9 platform this voice process runs on — a working
                 athlete-community site in use: coaching tools, race tools,
                 results boards and community content for Jakarta's HYROX scene.
               </p>
@@ -511,8 +504,8 @@
             </p>
             <p class="gloss" style="margin-bottom: 18px">
               The voice carries the whole site — bio, nav, booking copy, race
-              advice, news. Three examples: her own site copy, and two takes the
-              system auto-publishes.
+              advice, news. Three examples: her own site copy, and two of the
+              system’s takes, published after review.
             </p>
             <blockquote>
               <p class="id">
@@ -546,7 +539,7 @@
                 chase."
               </p>
               <p class="gloss">
-                An auto-published take. <em>Udah dibilang kan</em> — "told you,
+                A take published after review. <em>Udah dibilang kan</em> — "told you,
                 didn't I" — opens like her caption, and the rhythm is hers:
                 short, punchy, talks like she coaches.
               </p>
@@ -573,51 +566,31 @@
       </section>
 
       <section id="platform">
-        <h2>3 — The platform underneath</h2>
+        <h2>3 — How I build: Station 9</h2>
         <p class="sintro">
-          Editorial judgement made reusable: what each page needs to say, how
-          the voice should behave and where human approval belongs — built into
-          content structures and workflows, not left in a prompt someone has to
-          rewrite each time. Station 9 is the platform I’m developing through
-          Arciteq Digital, using Claude Code, MCP servers and agent skills.
+          Station 9 is the platform I built through Arciteq Digital for creating
+          premium branded digital platforms: the site, the tools, the content and
+          the voice, configured for each brand. Coaching is the setting it runs in
+          today, and the voice process above is one part of it. What carries over is
+          how it’s built: what each page needs to say, how the voice should behave
+          and where human approval belongs are written into content structures and
+          workflows, not left in a prompt someone has to rewrite each time. Built
+          hands-on with Claude Code, MCP servers and agent skills.
         </p>
-        <div class="grid">
+        <div class="grid single">
           <a class="card reveal" href="https://www.station9studio.co.uk/">
             <img
-              src="images/portfolio/station9.jpg"
-              alt="Station 9 platform homepage"
+              src="images/portfolio/station9-system.jpg"
+              alt="Station 9 platform builder beside a live Roxjaya page"
             />
             <div class="body">
-              <p class="title">Station 9 — try the system</p>
+              <p class="title">Station 9 — the working system</p>
               <p class="note">
-                Add a coach’s name, colours and photographs, build a branded
-                homepage, then explore the public race tools and The Desk. It
-                demonstrates the content structures, page copy and workflows
-                I’ve built alongside the interface: a repeatable system that
-                produces a coach’s own site, not a software pitch. The builder
-                assembles a configured template; Roxjaya, above, demonstrates
-                the separate voice-sampling and automated publishing workflow.
+                Live and open to explore. One configured template produces a
+                complete branded platform, with page copy, content structures and
+                workflows built in rather than added afterwards.
               </p>
-              <span class="tag">interactive demo · browser-local photos</span>
-            </div>
-          </a>
-          <a
-            class="card reveal"
-            href="https://www.station9studio.co.uk/faisalpma/"
-          >
-            <img
-              src="images/portfolio/faisalpma.jpg"
-              alt="Faisal PMA demo platform homepage"
-            />
-            <div class="body">
-              <p class="title">Faisal PMA</p>
-              <p class="note">
-                The most advanced build to date — a concept demo for a
-                prospective coaching client, not a paying deployment. Included
-                to show the ceiling: what the platform does when every feature
-                is switched on.
-              </p>
-              <span class="tag">concept build</span>
+              <span class="tag">live system</span>
             </div>
           </a>
         </div>

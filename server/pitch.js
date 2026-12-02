@@ -62,6 +62,13 @@ const realIp = (req) => {
   return cleanStr(req.ip || "", 60);
 };
 
+const PORTFOLIO_PAGES = new Map([
+  ["portfolio", { path: "/portfolio.html", label: "Chris Wood's portfolio" }],
+  ["portfolio-portswigger", { path: "/portfolio-portswigger.html", label: "the PortSwigger portfolio" }],
+  ["portfolio-yougov", { path: "/portfolio-yougov.html", label: "the YouGov portfolio" }],
+  ["portfolio-electric-twin", { path: "/portfolio-electric-twin.html", label: "the Electric Twin portfolio" }],
+]);
+
 const PORTFOLIO_TARGETS = new Map([
   ["#editorial-work", "Editorial work section"],
   ["#voice-system", "Voice system section"],
@@ -385,7 +392,8 @@ export function createPitchRouter({ adminApiKey }) {
 
     if (Buffer.byteLength(JSON.stringify(req.body || {})) > 4096) return res.status(413).json({ ok: false });
     if (typeof req.body?.sid !== 'string' || !/^[a-zA-Z0-9_-]{8,64}$/.test(req.body.sid)) return res.status(400).json({ ok: false });
-    if (slug === "portfolio") {
+    const portfolioPage = PORTFOLIO_PAGES.get(slug);
+    if (portfolioPage) {
       const target = req.body?.target;
       if (
         (event !== "view" && event !== "link_click") ||
@@ -400,11 +408,11 @@ export function createPitchRouter({ adminApiKey }) {
       }
       if (await ensureTable()) {
         await logEvent({
-          slug, event, sessionId, path: target || "/portfolio.html",
+          slug, event, sessionId, path: target || portfolioPage.path,
         });
       }
       const label = event === "view"
-        ? "opened Chris Wood's portfolio"
+        ? `opened ${portfolioPage.label}`
         : `clicked ${PORTFOLIO_TARGETS.get(target)}`;
       enqueueAlert(async () => {
         const result = await sendAlertEmail({
@@ -412,7 +420,7 @@ export function createPitchRouter({ adminApiKey }) {
           subject: `Portfolio: ${label}`,
           body: [
             `Event: ${label}`,
-            `Page: https://www.station9studio.co.uk/portfolio.html`,
+            `Page: https://www.station9studio.co.uk${portfolioPage.path}`,
             target ? `Destination: ${target}` : null,
             `Anonymous session: ${sessionId}`,
             `Time: ${new Date().toISOString()}`,
@@ -420,7 +428,7 @@ export function createPitchRouter({ adminApiKey }) {
           ].filter(Boolean).join("\n"),
         });
         if (!result?.ok) console.warn("[portfolio-alert] send failed:", result);
-      }, `portfolio:${ip}:${event}:${target || ""}`);
+      }, `${slug}:${ip}:${event}:${target || ""}`);
       return res.json({ ok: true });
     }
     if (!VALID_SLUGS.has(slug) || !VALID_EVENTS.has(event)) {

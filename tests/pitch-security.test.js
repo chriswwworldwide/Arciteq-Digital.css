@@ -160,6 +160,35 @@ describe("portfolio activity", () => {
     await vi.waitFor(() => expect(sendAlertEmail).toHaveBeenCalledTimes(12));
   });
 
+  it.each([
+    ["portswigger", "PortSwigger"],
+    ["yougov", "YouGov"],
+    ["electric-twin", "Electric Twin"],
+  ])("tracks the tailored %s portfolio under its own page and supports every link on it", async (name, company) => {
+    const page = `/portfolio-${name}.html`;
+    const html = readFileSync(new URL(`..${page}`, import.meta.url), "utf8");
+    const slug = html.match(/slug: "([^"]+)"/)[1];
+    expect(slug).toBe(`portfolio-${name}`);
+    expect(html).not.toContain("Soda");
+    expect(html).toContain(`https://www.station9studio.co.uk${page}`);
+    expect(html).toContain('content="noindex,nofollow"');
+    const tailored = { ...visit, slug };
+    expect((await post(tailored)).status).toBe(200);
+    await vi.waitFor(() => expect(sendAlertEmail).toHaveBeenCalledTimes(1));
+    const insert = dbQuery.mock.calls.find(([sql]) => sql.startsWith("INSERT"));
+    expect(insert[1][0]).toBe(slug);
+    expect(insert[1][7]).toBe(page);
+    expect(sendAlertEmail.mock.calls[0][0].subject).toBe(`Portfolio: opened the ${company} portfolio`);
+    expect(sendAlertEmail.mock.calls[0][0].body).toContain(`https://www.station9studio.co.uk${page}`);
+    const targets = [...html.slice(html.indexOf("<body>")).matchAll(/<a\b[^>]*href="([^"]+)"/g)]
+      .map((match) => match[1]);
+    expect(targets).toHaveLength(12);
+    for (const target of targets) {
+      expect((await post({ ...tailored, event: "link_click", target })).status).toBe(200);
+    }
+    expect((await post({ ...tailored, event: "link_click", target: "https://evil.example/" })).status).toBe(400);
+  });
+
   it("logs repeat activity but groups repeat alerts across reloads", async () => {
     for (const sid of [visit.sid, "another-portfolio-session"]) {
       expect((await post({ ...visit, sid })).status).toBe(200);

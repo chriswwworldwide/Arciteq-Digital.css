@@ -67,6 +67,7 @@ const PORTFOLIO_PAGES = new Map([
   ["portfolio-portswigger", { path: "/portfolio-portswigger.html", label: "the PortSwigger portfolio" }],
   ["portfolio-yougov", { path: "/portfolio-yougov.html", label: "the YouGov portfolio" }],
   ["portfolio-electric-twin", { path: "/portfolio-electric-twin.html", label: "the Electric Twin portfolio" }],
+  ["chris-wood", { path: "/chris-wood.html", label: "the general portfolio" }],
 ]);
 
 const PORTFOLIO_TARGETS = new Map([
@@ -81,6 +82,7 @@ const PORTFOLIO_TARGETS = new Map([
   ["https://roxjaya.com/roxjaya/", "Roxjaya coaching website"],
   ["https://www.station9studio.co.uk/", "Station 9 interactive builder"],
   ["https://www.station9studio.co.uk/faisalpma/", "Faisal PMA concept demo"],
+  ["https://pawvigil.com/", "PawVigil store"],
   ["https://www.linkedin.com/in/chris-wood-26a753347", "LinkedIn profile"],
 ]);
 

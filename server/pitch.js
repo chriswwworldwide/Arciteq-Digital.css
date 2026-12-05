@@ -68,6 +68,7 @@ const PORTFOLIO_PAGES = new Map([
   ["portfolio-yougov", { path: "/portfolio-yougov.html", label: "the YouGov portfolio" }],
   ["portfolio-electric-twin", { path: "/portfolio-electric-twin.html", label: "the Electric Twin portfolio" }],
   ["chris-wood", { path: "/chris-wood.html", label: "the general portfolio" }],
+  ["portfolio-polyai", { path: "/portfolio-polyai.html", label: "the PolyAI portfolio" }],
 ]);
 
 const PORTFOLIO_TARGETS = new Map([

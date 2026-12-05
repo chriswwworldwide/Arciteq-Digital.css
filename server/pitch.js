@@ -84,6 +84,7 @@ const PORTFOLIO_TARGETS = new Map([
   ["https://www.station9studio.co.uk/", "Station 9 interactive builder"],
   ["https://www.station9studio.co.uk/faisalpma/", "Faisal PMA concept demo"],
   ["https://pawvigil.com/", "PawVigil store"],
+  ["https://pawvigil.com/index.html", "PawVigil store"],
   ["https://www.linkedin.com/in/chris-wood-26a753347", "LinkedIn profile"],
 ]);
 

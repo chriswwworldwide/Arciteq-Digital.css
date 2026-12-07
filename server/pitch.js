@@ -71,6 +71,7 @@ const PORTFOLIO_PAGES = new Map([
   ["portfolio-polyai", { path: "/portfolio-polyai.html", label: "the PolyAI portfolio" }],
   ["portfolio-mindtheproduct", { path: "/portfolio-mindtheproduct.html", label: "the Mind the Product portfolio" }],
   ["portfolio-stacks", { path: "/portfolio-stacks.html", label: "the Stacks portfolio" }],
+  ["portfolio-aifind", { path: "/portfolio-aifind.html", label: "the AI Find portfolio" }],
 ]);
 
 const PORTFOLIO_TARGETS = new Map([
@@ -88,6 +89,12 @@ const PORTFOLIO_TARGETS = new Map([
   ["https://pawvigil.com/", "PawVigil store"],
   ["https://pawvigil.com/index.html", "PawVigil store"],
   ["https://www.linkedin.com/in/chris-wood-26a753347", "LinkedIn profile"],
+  ["#fit", "Advert fit section"],
+  ["#worked-example", "Worked example section"],
+  ["https://gaia.co.uk/systems/electric-underfloor-heating/gaia-decoupling-membrane-system-onto-concrete-subfloor/", "Gaia concrete-subfloor source page"],
+  ["https://gaia.co.uk/systems/electric-underfloor-heating/gaia-decoupling-membrane-system-onto-timber-subfloor/", "Gaia timber-subfloor source page"],
+  ["https://gaia.co.uk/systems/electric-underfloor-heating/", "Gaia electric underfloor heating source page"],
+  ["https://www.specificationonline.co.uk/articles/2020-03-12/gaia/gaia-underfloor-heating-launches-decoupling-membrane-and-heating-cable-system-to-the-projects-market-", "Gaia launch release source"],
 ]);
 
 const VALID_SLUGS = new Set([

@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Chris Wood — freelance GEO content and editing, for AI Find | Portfolio</title>
+    <meta
+      name="description"
+      content="Prepared for AI Find: Chris Wood, former Editor of Post Magazine, South China Morning Post, on content that AI search can quote, and one product page rebuilt as answer-first Q&amp;As with schema."
+    />
+    <link rel="canonical" href="https://www.station9studio.co.uk/portfolio-aifind.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Chris Wood — editor who builds, for AI Find" />
+    <meta property="og:description" content="Content AI search can quote, structured data built in, and every fact checked before it runs." />
+    <meta property="og:url" content="https://www.station9studio.co.uk/portfolio-aifind.html" />
+    <style>
+      :root {
+        --bg: #0d0f12;
+        --ink: #e8e6e1;
+        --mut: #9aa0a8;
+        --line: #262a30;
+        --acc: #e8c15a;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.65 "Georgia",
+          serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 56px 24px 80px;
+      }
+      .kicker {
+        font:
+          600 12px/1.4 "Helvetica Neue",
+          Arial,
+          sans-serif;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--acc);
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-size: 34px;
+        line-height: 1.15;
+        font-weight: 400;
+        margin-bottom: 16px;
+      }
+      h1 em {
+        color: var(--acc);
+      }
+      .lede {
+        color: var(--mut);
+        font-size: 17px;
+        max-width: 640px;
+        margin-bottom: 20px;
+      }
+      .section-links {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        max-width: 640px;
+        margin-bottom: 40px;
+        font:
+          600 13px/1.4 "Helvetica Neue",
+          Arial,
+          sans-serif;
+      }
+      .section-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px 6px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        color: var(--acc);
+        text-align: center;
+        text-decoration: none;
+      }
+      .section-links a:hover {
+        border-color: var(--acc);
+      }
+      .section-links a:focus-visible {
+        outline: 2px solid var(--acc);
+        outline-offset: 3px;
+      }
+      section {
+        margin-bottom: 52px;
+        scroll-margin-top: 24px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+      h2 {
+        font:
+          600 12px/1.4 "Helvetica Neue",
+          Arial,
+          sans-serif;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink);
+        margin-bottom: 8px;
+      }
+      .sintro {
+        color: var(--mut);
+        font-size: 14.5px;
+        max-width: 640px;
+        margin-bottom: 22px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        background: #121418;
+        text-decoration: none;
+        color: var(--ink);
+        transition: border-color 0.2s;
+      }
+      .card:hover {
+        border-color: var(--acc);
+      }
+      .card img {
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+      .card:hover img {
+        transform: scale(1.03);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s cubic-bezier(0.22, 0.8, 0.3, 1);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+        .card img {
+          transition: none;
+        }
+        .card:hover img {
+          transform: none;
+        }
+      }
+      .card .body {
+        padding: 14px 16px 16px;
+      }
+      .card .title {
+        font-size: 16px;
+        line-height: 1.4;
+      }
+      .card .note {
+        color: var(--mut);
+        font-size: 13.5px;
+        line-height: 1.55;
+        margin-top: 6px;
+      }
+      .tag {
+        display: inline-block;
+        font:
+          600 9.5px/1 "Helvetica Neue",
+          Arial,
+          sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--acc);
+        border: 1px solid var(--acc);
+        border-radius: 3px;
+        padding: 4px 7px;
+        margin-top: 10px;
+      }
+      .byline {
+        margin-top: 22px;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #121418;
+      }
+      .byline a {
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px solid var(--acc);
+      }
+      .byline a:hover {
+        color: var(--acc);
+      }
+      .byline .note {
+        color: var(--mut);
+        font-size: 13.5px;
+        margin-top: 4px;
+      }
+      .pipe {
+        color: var(--acc);
+        font:
+          600 11.5px/1.6 "Helvetica Neue",
+          Arial,
+          sans-serif;
+        letter-spacing: 0.06em;
+        margin-top: 10px;
+      }
+      .sample {
+        grid-column: 1/-1;
+        border: 1px solid var(--acc);
+        border-radius: 10px;
+        padding: 20px 22px;
+        background: #121418;
+      }
+      .sample-label {
+        font:
+          600 11px/1.4 "Helvetica Neue",
+          Arial,
+          sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--acc);
+        margin-bottom: 16px;
+      }
+      .sample blockquote {
+        margin-bottom: 18px;
+        padding-left: 14px;
+        border-left: 2px solid var(--line);
+      }
+      .sample blockquote:last-child {
+        margin-bottom: 0;
+      }
+      .sample .id {
+        font-style: italic;
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      .sample .en {
+        color: var(--ink);
+        font-size: 14.5px;
+        margin-top: 6px;
+      }
+      .sample .en::before {
+        content: "— ";
+        color: var(--mut);
+      }
+      .sample .gloss {
+        color: var(--mut);
+        font-size: 12.5px;
+        margin-top: 6px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-top: 24px;
+        color: var(--mut);
+        font-size: 14px;
+      }
+      footer a {
+        color: var(--mut);
+      }
+      @media (max-width: 640px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: 27px;
+        }
+        .wrap {
+          padding: 40px 20px 64px;
+        }
+      }
+
+      .fit {
+        margin: 0 0 56px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 26px 26px 10px;
+      }
+      .fit h2 { margin-bottom: 18px; }
+      .fit dl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0 28px; }
+      .fit dt, .fit dd { padding: 14px 0; border-top: 1px solid var(--line); }
+      .fit dt { color: var(--acc); font-size: 15px; line-height: 1.5; }
+      .fit dd { color: var(--ink); font-size: 15px; line-height: 1.6; }
+      .grid.single { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+      .fit .gap { color: var(--mut); font-size: 14px; line-height: 1.6; padding: 14px 0 16px; border-top: 1px solid var(--line); }
+      @media (max-width: 720px) {
+        .fit { padding: 20px 18px 6px; }
+        .fit dl { grid-template-columns: 1fr; }
+        .fit dd { border-top: 0; padding-top: 0; }
+      }
+      .section-links { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 720px; }
+      @media (max-width: 640px) { .section-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      .qa dt { color: var(--ink); font-weight: 600; }
+      .src { color: var(--mut); font-size: 12.5px; }
+      pre { white-space: pre-wrap; word-break: break-word; font: 12.5px/1.55 Menlo, Consolas, monospace; color: var(--mut); background: #0b0d10; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+      ol.queries { padding-left: 20px; }
+      ol.queries li { margin-bottom: 8px; }
+    </style>
+    <noscript
+      ><style>
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <div class="wrap">
+      <p class="kicker">Chris Wood — prepared for AI Find · freelance GEO content and editing</p>
+      <h1>
+        An editor who builds for <em>AI search</em>, and checks every fact it could quote.
+      </h1>
+      <p class="lede">
+        “GEO isn’t magic. It’s about great content.” That line on your site is my trade: 30 years making specialist
+        copy clear and accurate, most recently as Editor of Post Magazine at the South China Morning Post (Hong Kong’s
+        newspaper of record since 1903; 35 million monthly readers worldwide). Since 2024 I’ve also built websites with
+        AI myself, with structured data in the template. Below: my record against your services, one product page
+        rebuilt to be quoted, and the editorial work behind it.
+      </p>
+      <nav class="section-links" aria-label="Portfolio sections">
+        <a href="#fit">Your services</a>
+        <a href="#worked-example">One page, rebuilt</a>
+        <a href="#editorial-work">Editorial record</a>
+        <a href="#platform">What I build</a>
+      </nav>
+      <section class="fit" id="fit" aria-labelledby="fit-heading">
+        <h2 id="fit-heading">Your services, point by point</h2>
+        <dl>
+          <dt>GEO content: Q&amp;As, explainers, technical guides</dt>
+          <dd>I began in B2B, as Assistant Editor of Company Car, writing for fleet managers, then spent years on the South China Morning Post’s business desk turning specialist financial and corporate copy, often from reporters writing in a second language, into clear, accurate stories. In 2025 I edited the analysts’ briefings and regional economic summaries for the 1,600-delegate CITIC CLSA Investors’ Forum. Explaining a technical subject to someone who isn’t an expert is the job.</dd>
+          <dt>Content in the client’s voice</dt>
+          <dd>Six years writing in clients’ voices for Tatler Asia’s contract-publishing division, including editorial lead on the winning Sands resorts magazines pitch. For roxjaya.com I turned a coach’s own captions into a written voice specification that AI drafts against; every draft is reviewed and amended before it publishes.</dd>
+          <dt>Schema and structured data</dt>
+          <dd>I build it. Through my company, Arciteq Digital, I’ve built a multi-tenant web engine, hands-on with Devin, Claude Code and MCP servers, with SEO, structured data and sitemaps in the template. The PawVigil store on it carries product and FAQ structured data and search-first URLs.</dd>
+          <dt>Accuracy: AI quotes what’s on the page</dt>
+          <dd>Six years as the final editorial gate on Post Magazine, including legal scrutiny, with facts checked with the people who know. AI search repeats a wrong figure at scale, so the check matters more, not less. The worked example below ends with the queries I’d put to the client before anything ran.</dd>
+          <dt>Results you can measure</dt>
+          <dd>Google Analytics and Chartbeat decided what we made next at Post Magazine: monthly page views grew from a few tens of thousands to often a million, and some stories drew half their traffic from Google. Every headline had to work for search.</dd>
+          <dt>Where I’m newer</dt>
+          <dd>AI-citation tracking and digital PR. I haven’t run AI-visibility tracking for a client; I’d learn your tools, and leave link building to the people who do it now.</dd>
+          <dt>Practicalities</dt>
+          <dd>Based in Norwich and available now. Happy to work from Whiting Road or remotely, by the day or by the project.</dd>
+        </dl>
+      </section>
+      <section id="worked-example">
+        <h2>1 — One product page, rebuilt to be quoted</h2>
+        <p class="sintro">
+          A private demonstration, not published anywhere. Source: Gaia Underfloor Heating’s public page
+          “Decoupling Membrane System onto Concrete Subfloor”, its sister pages, and its 2020 launch release. The
+          original is written for installers who already know the product; AI search gets asked by people who don’t.
+          Drafted with AI from the source pages, then edited and checked by me, using only facts Gaia publishes. In
+          real use, Gaia’s technical team would sign off every answer.
+        </p>
+        <div class="fit"><dl class="qa">
+          <dt>Answer-first summary</dt>
+          <dd>Gaia’s Decoupling Membrane System is electric underfloor heating for tiled floors. A heating cable is pressed into a 5.5mm membrane whose studs hold it in place and spread the heat evenly across the floor. The membrane also guards the tiles against movement in the subfloor and, sealed with Gaia’s waterproofing tape and sealant, waterproofs the floor.</dd>
+          <dt>What is a decoupling membrane heating system?</dt>
+          <dd>A membrane that does two jobs. It carries the electric heating cable in channels formed by rounded square studs, and it decouples the tiles from the subfloor, guarding against the movement that can crack them. <span class="src">Gaia product page; launch release, 2020</span></dd>
+          <dt>Can it go on a concrete or a timber subfloor?</dt>
+          <dd>Both. Gaia supplies the system for concrete subfloors and for timber subfloors. <span class="src">Gaia system pages</span></dd>
+          <dt>Do I need expansion joints in the screed before tiling?</dt>
+          <dd>Not with this membrane. Gaia says its 5.5mm decoupling membrane does not require expansion joints in the screed before ceramic and natural stone tiles are laid. <span class="src">Gaia product page</span></dd>
+          <dt>Is it waterproof?</dt>
+          <dd>Yes, when it is used with Gaia’s waterproofing tape and sealant, following the instructions supplied with the tape. <span class="src">Gaia product page</span></dd>
+          <dt>Can it be the main heat source?</dt>
+          <dd>It can. Depending on the cable spacing, it provides either primary or secondary heat. <span class="src">Launch release, 2020</span></dd>
+          <dt>Mats or cable in a membrane: which suits my room?</dt>
+          <dd>Heating mats suit large, regular-shaped rooms. Cable, laid on its own or in the membrane, suits smaller, irregular-shaped spaces. The right choice depends on room size, insulation, subfloor and flooring, and Gaia’s team advises on specific projects. <span class="src">Gaia electric underfloor heating page</span></dd>
+          <dt>Do I need insulation underneath?</dt>
+          <dd>It is recommended. For the system to run at its most efficient, Gaia recommends an insulation board below the membrane. <span class="src">Gaia product page</span></dd>
+          <dt>The schema that goes with it (extract)</dt>
+          <dd><pre>{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "Do I need expansion joints in the screed before tiling?",
+    "acceptedAnswer": { "@type": "Answer",
+      "text": "Not with this membrane. Gaia says its 5.5mm decoupling membrane does not require expansion joints in the screed before ceramic and natural stone tiles are laid." }
+  }, {
+    "@type": "Question",
+    "name": "Is it waterproof?",
+    "acceptedAnswer": { "@type": "Answer",
+      "text": "Yes, when it is used with Gaia’s waterproofing tape and sealant, following the instructions supplied with the tape." }
+  }]
+}</pre>
+          Plus Product markup for the system and Organization markup for Gaia, so the page, the summary and the structured data all say the same thing.</dd>
+          <dt>Editor’s notes: why this shape</dt>
+          <dd>AI search answers questions, so each answer leads with the answer, stays under about 50 words and still makes sense if it is quoted on its own. Questions are the ones a homeowner or specifier would type, not the product’s feature list.</dd>
+          <dt>Queries for Gaia before it runs</dt>
+          <dd><ol class="queries">
+            <li><b>Material.</b> The product page says polyethylene; the 2020 release says polypropylene. AI tools will quote whichever they find, so one needs correcting.</li>
+            <li><b>Name.</b> The timber-subfloor page calls it “the Amber Membrane” in one line. Is that the same product?</li>
+            <li><b>Primary heat.</b> What cable spacing makes it a primary heat source? People will ask, and only Gaia’s figures should answer.</li>
+            <li><b>Roll sizes.</b> The 2020 release gives 5m and 15m rolls. Still current?</li>
+          </ol></dd>
+        </dl></div>
+        <p class="src" style="margin-top: 12px">
+          Sources:
+          <a style="color: var(--mut)" href="https://gaia.co.uk/systems/electric-underfloor-heating/gaia-decoupling-membrane-system-onto-concrete-subfloor/">concrete-subfloor system</a> ·
+          <a style="color: var(--mut)" href="https://gaia.co.uk/systems/electric-underfloor-heating/gaia-decoupling-membrane-system-onto-timber-subfloor/">timber-subfloor system</a> ·
+          <a style="color: var(--mut)" href="https://gaia.co.uk/systems/electric-underfloor-heating/">electric underfloor heating</a> ·
+          <a style="color: var(--mut)" href="https://www.specificationonline.co.uk/articles/2020-03-12/gaia/gaia-underfloor-heating-launches-decoupling-membrane-and-heating-cable-system-to-the-projects-market-">launch release (Specification Online, 12 March 2020)</a>
+        </p>
+      </section>
+      <section id="editorial-work">
+        <h2>2 — The editorial record</h2>
+        <p class="sintro">
+          Six years as final editorial gate on Post Magazine, SCMP’s flagship
+          weekly. Three long-reads on AI and technology I commissioned, shaped
+          and edited, and a selection of my own bylines.
+        </p>
+        <div class="grid">
+          <a
+            class="card reveal"
+            href="https://www.scmp.com/magazines/post-magazine/long-reads/article/3247902/how-ai-development-fostered-digital-sweatshop-and-why-it-matters-technologys-future"
+          >
+            <img
+              src="images/portfolio/sweatshop.jpg"
+              alt="Post Magazine cover image: a data labeller at work"
+            />
+            <div class="body">
+              <p class="title">
+                How AI development fostered a digital "sweatshop"
+              </p>
+              <p class="note">
+                Jan 2024. Commissioned after seeing the data-labelling industry
+                reported as a tech story with no humans in it. The brief: find
+                the people, follow the money, keep it readable.
+              </p>
+            </div>
+          </a>
+          <a
+            class="card reveal"
+            href="https://www.scmp.com/magazines/post-magazine/long-reads/article/3230746/quantum-computing-could-give-ai-rocket-fuel-it-needs-become-transformative-its-not-there-yet"
+          >
+            <img
+              src="images/portfolio/quantum.jpg"
+              alt="Post Magazine cover image for the quantum computing feature"
+            />
+            <div class="body">
+              <p class="title">
+                Quantum computing could give AI the rocket fuel it needs
+              </p>
+              <p class="note">
+                Aug 2023. The hardest kind of commission — a writer fluent
+                enough to be trusted by physicists, an edit sharp enough that a
+                general reader survives it. Both had to hold.
+              </p>
+            </div>
+          </a>
+          <a
+            class="card reveal"
+            href="https://www.scmp.com/magazines/post-magazine/long-reads/article/3200976/ai-rewriting-rules-creativity-what-does-mean-human-imagination"
+          >
+            <img
+              src="images/portfolio/creativity.jpg"
+              alt="Post Magazine cover image for the AI creativity feature"
+            />
+            <div class="body">
+              <p class="title">
+                AI is rewriting the rules of creativity. What does that mean for
+                human imagination?
+              </p>
+              <p class="note">
+                Nov 2022 — weeks before ChatGPT launched. The brief was a hunch
+                that generative AI was about to matter to everyone, not just the
+                tech desk. It aged well.
+              </p>
+            </div>
+          </a>
+                    <div class="byline reveal">
+            <a href="https://www.scmp.com/author/chris-wood"
+              >My own writing archive →</a
+            >
+            <p class="note">
+              Selected bylines:
+              <a href="https://www.scmp.com/magazines/post-magazine/short-reads/article/2182496/beijing-born-british-translator-who-survived">the British translator who survived solitary confinement</a>;
+              <a href="https://www.scmp.com/magazines/post-magazine/short-reads/article/3019152/when-cathay-pacific-plane-became-victim-worlds">the world’s first hijacking of a commercial flight</a>;
+              <a href="https://www.scmp.com/magazines/post-magazine/short-reads/article/3016291/how-banks-security-questions-left-one-user">how a bank’s security questions left one user helpless</a>;
+              <a href="https://www.scmp.com/magazines/post-magazine/short-reads/article/2180632/why-shaun-tans-arrival-wordless-graphic-novel">a review of Shaun Tan’s The Arrival</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="platform">
+        <h2>3 — What I build</h2>
+        <p class="sintro">
+          Through Arciteq Digital I’ve built, hands-on with Devin, Claude Code, MCP servers and agent skills, a
+          multi-tenant web engine: one maintained template and a configuration per brand produce a complete site.
+          What each page needs to say, how the voice should behave and where human approval belongs are written into
+          content structures and workflows, not left in a prompt. SEO, structured data and automation are part of
+          the template.
+        </p>
+        <div class="grid">
+          <a class="card reveal" href="https://roxjaya.com/roxjaya/news.html">
+            <img src="images/portfolio/roxjaya-news.jpg" alt="Roxjaya news page in Bahasa Indonesia" />
+            <div class="body">
+              <p class="title">Roxjaya: AI drafts in a real person’s voice, an editor signs off</p>
+              <p class="note">
+                A live HYROX coaching site in Jakarta. Race commentary is drafted against a voice spec built from the
+                coach’s own captions and messages, then reviewed and amended before it publishes.
+              </p>
+              <p class="pipe">sample her writing → voice spec → AI draft → review and amend → publish</p>
+              <span class="tag">live site · human review</span>
+            </div>
+          </a>
+          <a class="card reveal" href="https://pawvigil.com/">
+            <img src="images/portfolio/pawvigil.jpg" alt="PawVigil pet-products store homepage" />
+            <div class="body">
+              <p class="title">PawVigil: structured data in the template</p>
+              <p class="note">
+                A full store on the same engine: catalogue and filters, Stripe checkout, search-first product URLs,
+                product and FAQ structured data, sitemaps and automatically drafted buying guides. Built and live;
+                opening for orders once stock and pricing are final.
+              </p>
+              <span class="tag">commerce build</span>
+            </div>
+          </a>
+        </div>
+      </section>
+      <footer id="foot">
+        <p>
+          Chris Wood · Norwich, UK ·
+          <a href="https://www.linkedin.com/in/chris-wood-26a753347">LinkedIn</a>
+          · Editor, Post Magazine (SCMP) 2018–24 · Founder, Arciteq Digital
+        </p>
+        <p style="font-size: 12px">Visits and link clicks are recorded without tracking cookies.</p>
+      </footer>
+    </div>
+    <script>
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".reveal").forEach((e, i) => {
+        e.style.transitionDelay = (i % 2) * 90 + "ms";
+        io.observe(e);
+      });
+    </script>
+    <script>
+      (() => {
+        if (
+          new URLSearchParams(location.search).get("selftest") === "1" ||
+          navigator.doNotTrack === "1" ||
+          navigator.globalPrivacyControl ||
+          !globalThis.crypto?.randomUUID
+        ) return;
+        const sid = `portfolio-${crypto.randomUUID()}`;
+        const send = (event, target) => {
+          const body = JSON.stringify({ slug: "portfolio-aifind", event, sid, ...(target ? { target } : {}) });
+          try {
+            if (navigator.sendBeacon?.("/api/pitch-event", new Blob([body], { type: "application/json" }))) return;
+          } catch {}
+          fetch("/api/pitch-event", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body,
+            keepalive: true,
+            credentials: "same-origin",
+          }).catch(() => {});
+        };
+        let viewed = false;
+        const view = () => {
+          if (viewed || document.visibilityState !== "visible") return;
+          viewed = true;
+          send("view");
+        };
+        document.addEventListener("visibilitychange", view);
+        view();
+        const trackLink = (event) => {
+          if (event.type === "auxclick" && event.button !== 1) return;
+          const link = event.target.closest?.("a[href]");
+          if (!link || document.visibilityState !== "visible") return;
+          const destination = new URL(link.href, location.href);
+          if (!/^https?:$/.test(destination.protocol)) return;
+          view();
+          const target = destination.origin === location.origin && destination.pathname === location.pathname
+            ? destination.hash
+            : destination.origin + destination.pathname;
+          if (target) send("link_click", target);
+        };
+        document.addEventListener("click", trackLink);
+        document.addEventListener("auxclick", trackLink);
+      })();
+    </script>
+  </body>
+</html>

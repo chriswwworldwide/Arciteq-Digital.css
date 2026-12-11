@@ -1,0 +1,243 @@
+/* Per-race Indonesian top-20 results pages + race-links strip on /results/ */
+.race-strip {
+  margin: 0 0 2rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--paper-2, #1c1519);
+  border: 1px solid var(--line, #33272d);
+  border-radius: var(--radius, 14px);
+}
+.race-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
+}
+.race-strip-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+.race-strip-head p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-3, #a89ca2);
+}
+.race-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.race-strip-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 0.95rem;
+  background: var(--paper, #120d10);
+  border: 1px solid var(--line, #33272d);
+  border-radius: 10px;
+  color: var(--ink, #f4efe9);
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+.race-strip-card:hover,
+.race-strip-card:focus-visible {
+  border-color: var(--pink, #ff2d95);
+  transform: translateY(-1px);
+}
+.race-strip-card strong {
+  font-size: 0.96rem;
+  color: var(--ink, #f4efe9);
+}
+.race-strip-card span {
+  font-size: 0.82rem;
+  color: var(--ink-3, #a89ca2);
+}
+.race-strip-tag {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 0.2rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 45, 149, 0.16);
+  color: var(--pink, #ff2d95);
+}
+
+.race-page-main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+.race-status-banner {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--pink, #ff2d95);
+  background: rgba(255, 45, 149, 0.1);
+  border-radius: 8px;
+  font-size: 0.93rem;
+  color: var(--ink, #f4efe9);
+}
+.race-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 2rem;
+}
+.race-div-card {
+  margin: 0 0 0.9rem;
+  background: var(--paper-2, #1c1519);
+  border: 1px solid var(--line, #33272d);
+  border-radius: var(--radius, 14px);
+  overflow: hidden;
+}
+.race-div-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.2rem;
+  cursor: pointer;
+  list-style: none;
+  min-height: 56px;
+}
+.race-div-summary::-webkit-details-marker {
+  display: none;
+}
+.race-div-summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--pink, #ff2d95);
+  margin-left: auto;
+}
+.race-div-card[open] .race-div-summary::after {
+  content: "−";
+}
+.race-div-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+.race-div-title strong {
+  font-size: 1.08rem;
+  color: var(--ink, #f4efe9);
+}
+.race-div-count {
+  font-size: 0.83rem;
+  color: var(--ink-3, #a89ca2);
+}
+.race-div-fastest {
+  font-size: 0.86rem;
+  color: var(--ink-2, #d6ccd0);
+}
+.race-div-body {
+  padding: 0 1.2rem 1.15rem;
+  border-top: 1px solid var(--line, #33272d);
+}
+.race-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.race-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+.race-table th,
+.race-table td {
+  padding: 0.62rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: middle;
+}
+.race-table th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3, #a89ca2);
+}
+.race-rank {
+  width: 2.2rem;
+  color: var(--ink-3, #a89ca2);
+  font-variant-numeric: tabular-nums;
+}
+.race-athlete {
+  color: var(--ink, #f4efe9);
+  word-break: break-word;
+}
+.race-ag {
+  color: var(--ink-3, #a89ca2);
+  white-space: nowrap;
+  font-size: 0.86rem;
+}
+.race-time {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink, #f4efe9);
+}
+.race-table th:last-child {
+  text-align: right;
+}
+.race-badge {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(255, 45, 149, 0.18);
+  color: var(--pink, #ff2d95);
+  vertical-align: middle;
+}
+.race-div-foot {
+  margin: 0.85rem 0 0;
+  font-size: 0.86rem;
+}
+.race-div-foot a {
+  color: var(--pink, #ff2d95);
+}
+.race-siblings {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line, #33272d);
+}
+.race-siblings h3 {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+}
+@media (max-width: 820px) {
+  .race-strip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .race-strip-grid {
+    grid-template-columns: 1fr;
+  }
+  .race-div-summary {
+    padding: 0.9rem 1rem;
+  }
+  .race-div-body {
+    padding: 0 0.85rem 1rem;
+  }
+  .race-table {
+    font-size: 0.86rem;
+  }
+  .race-table th,
+  .race-table td {
+    padding: 0.55rem 0.35rem;
+  }
+  .race-ag {
+    font-size: 0.78rem;
+  }
+}

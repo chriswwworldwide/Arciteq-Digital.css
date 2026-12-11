@@ -66,10 +66,37 @@ export function athleteKey(name) {
     .trim();
 }
 
+export function normalizeDivisionKey(raw) {
+  const s = String(raw || "")
+    .trim()
+    .toLowerCase();
+  if (!s) return "";
+  if (
+    s === "women" ||
+    s === "men" ||
+    s === "doubles-women" ||
+    s === "doubles-men" ||
+    s === "doubles-mixed" ||
+    s === "relay"
+  ) {
+    return s;
+  }
+  if (s.includes("relay")) return "relay";
+  if (s.includes("mixed")) return "doubles-mixed";
+  if (s.includes("double") && s.includes("women")) return "doubles-women";
+  if (s.includes("double") && s.includes("men")) return "doubles-men";
+  if (s.includes("women")) return "women";
+  if (s.includes("men")) return "men";
+  return s;
+}
+
 export function extractSubCategory(category) {
   const c = String(category || "").toLowerCase();
   if (/\bpro\b/.test(c)) return "Pro";
   if (/\bopen\b/.test(c)) return "Open";
+  if (/\bmixed\b/.test(c)) return "Mixed";
+  if (/\bwomen\b/.test(c)) return "Women";
+  if (/\bmen\b/.test(c)) return "Men";
   return "";
 }
 
@@ -208,7 +235,7 @@ export function diffAgainstBoard(board, candidates) {
   const changes = [];
 
   for (const raw of candidates || []) {
-    const divKey = String(raw.division || "").trim();
+    const divKey = normalizeDivisionKey(raw.division);
     const div = divisions[divKey];
     if (!div) continue;
     const secs =
@@ -222,9 +249,9 @@ export function diffAgainstBoard(board, candidates) {
     const subCat = extractSubCategory(raw.category);
     const key = athleteKey(athlete);
 
-    // Fastest existing time in same sub-category (or overall division if no sub-category)
+    // Fastest existing time in same sub-category (exact match so relay Men/Women/Mixed never collide)
     const sameBucket = existing
-      .filter((r) => !subCat || extractSubCategory(r.category) === subCat)
+      .filter((r) => extractSubCategory(r.category) === subCat)
       .map((r) => ({ r, s: parseTimeToSeconds(r.time) }))
       .filter((x) => x.s !== null)
       .sort((a, b) => a.s - b.s);
@@ -297,7 +324,8 @@ export function applyBoardChanges(board, approvedChanges, updatedDate) {
     next.divisions = {};
 
   for (const ch of approvedChanges || []) {
-    const div = next.divisions[ch.division];
+    const divKey = normalizeDivisionKey(ch.division);
+    const div = next.divisions[divKey];
     if (!div) continue;
     if (!Array.isArray(div.results)) div.results = [];
 
@@ -307,11 +335,20 @@ export function applyBoardChanges(board, approvedChanges, updatedDate) {
     const formattedTime = formatChipTime(secs);
     const subCat = extractSubCategory(ch.category);
 
-    // Demote previous national record label in same sub-category if this is a new record
-    if (ch.isRecord) {
+    // Only grant national record if strictly faster than every existing row in the same sub-category
+    const bucketTimes = div.results
+      .filter((r) => extractSubCategory(r.category) === subCat)
+      .map((r) => parseTimeToSeconds(r.time))
+      .filter((s) => s !== null);
+    const bucketFastest = bucketTimes.length ? Math.min(...bucketTimes) : null;
+    const actuallyRecord =
+      Boolean(ch.isRecord) && (bucketFastest === null || secs < bucketFastest);
+
+    // Demote previous national record label ONLY in the exact same sub-category
+    if (actuallyRecord) {
       for (const row of div.results) {
         if (
-          (!subCat || extractSubCategory(row.category) === subCat) &&
+          extractSubCategory(row.category) === subCat &&
           /national record/i.test(String(row.category || "")) &&
           !/former national record/i.test(String(row.category || ""))
         ) {
@@ -324,8 +361,13 @@ export function applyBoardChanges(board, approvedChanges, updatedDate) {
     }
 
     let category = String(ch.category || "").trim();
-    if (ch.isRecord && !/national record/i.test(category)) {
+    if (actuallyRecord && !/national record/i.test(category)) {
       category = category ? `${category} · national record` : "national record";
+    } else if (!actuallyRecord && /national record/i.test(category)) {
+      category = category
+        .replace(/\s*·\s*national record/i, "")
+        .replace(/national record/i, "")
+        .trim();
     }
 
     const exists = div.results.some(

@@ -71,10 +71,37 @@ function athleteKey(name) {
     .trim();
 }
 
+function normalizeDivisionKey(raw) {
+  const s = String(raw || "")
+    .trim()
+    .toLowerCase();
+  if (!s) return "";
+  if (
+    s === "women" ||
+    s === "men" ||
+    s === "doubles-women" ||
+    s === "doubles-men" ||
+    s === "doubles-mixed" ||
+    s === "relay"
+  ) {
+    return s;
+  }
+  if (s.includes("relay")) return "relay";
+  if (s.includes("mixed")) return "doubles-mixed";
+  if (s.includes("double") && s.includes("women")) return "doubles-women";
+  if (s.includes("double") && s.includes("men")) return "doubles-men";
+  if (s.includes("women")) return "women";
+  if (s.includes("men")) return "men";
+  return s;
+}
+
 function extractSubCategory(category) {
   const c = String(category || "").toLowerCase();
   if (/\bpro\b/.test(c)) return "Pro";
   if (/\bopen\b/.test(c)) return "Open";
+  if (/\bmixed\b/.test(c)) return "Mixed";
+  if (/\bwomen\b/.test(c)) return "Women";
+  if (/\bmen\b/.test(c)) return "Men";
   return "";
 }
 
@@ -170,7 +197,8 @@ function diffCandidates(board, candidates) {
   const divisions = board?.divisions || {};
   const out = [];
   for (const raw of candidates) {
-    const div = divisions[raw.division];
+    const divKey = normalizeDivisionKey(raw.division);
+    const div = divisions[divKey];
     if (!div) continue;
     const secs =
       typeof raw.seconds === "number"
@@ -183,7 +211,7 @@ function diffCandidates(board, candidates) {
     const key = athleteKey(athlete);
 
     const sameBucket = existing
-      .filter((r) => !subCat || extractSubCategory(r.category) === subCat)
+      .filter((r) => extractSubCategory(r.category) === subCat)
       .map((r) => ({ r, s: parseTimeToSeconds(r.time) }))
       .filter((x) => x.s !== null)
       .sort((a, b) => a.s - b.s);
@@ -219,11 +247,11 @@ function diffCandidates(board, candidates) {
     }
 
     out.push({
-      id: raw.submissionId || `${raw.division}:${key}:${formatChipTime(secs)}`,
+      id: raw.submissionId || `${divKey}:${key}:${formatChipTime(secs)}`,
       submissionId: raw.submissionId || null,
       source: raw.source || "paste",
-      division: raw.division,
-      divisionLabel: div.label || raw.division,
+      division: divKey,
+      divisionLabel: div.label || divKey,
       athlete,
       time: formatChipTime(secs),
       seconds: secs,

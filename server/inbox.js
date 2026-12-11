@@ -56,6 +56,9 @@ function tenantAutomation(tenant) {
     digestTo: String(a?.digestTo || "").trim(),
     digestDayUtc: Number.isInteger(a?.digestDayUtc) ? a.digestDayUtc : 1,
     digestHourUtc: Number.isInteger(a?.digestHourUtc) ? a.digestHourUtc : 0,
+    digestSubjectUppercase: a?.digestSubjectUppercase === true,
+    resultsDeskPath: String(a?.resultsDeskPath || "").trim(),
+    resultsSourceUrl: String(a?.resultsSourceUrl || "").trim(),
     welcomePath: String(a?.welcomePath || "").trim(),
     welcomeIntro: String(a?.welcomeIntro || "").trim(),
     autoApprove:
@@ -255,11 +258,17 @@ async function collectDigest(siteUrl, tenant, cfg, days) {
     pending: pendingItems(readInbox(cfg)),
     counts,
     traffic,
+    subjectUppercase: cfg.digestSubjectUppercase,
+    resultsDeskPath: cfg.resultsDeskPath,
+    resultsSourceUrl: cfg.resultsSourceUrl,
   });
   if (cfg.welcomePath && !(await digestSentBefore(tenantId))) {
     const url = `${String(siteUrl).replace(/\/+$/, "")}${cfg.welcomePath}`;
     digest.first = true;
-    digest.subject = `${digest.subject.split(":")[0]}: your new website — start here`;
+    const welcomeSubject = `${digest.subject.split(":")[0]}: your new website — start here`;
+    digest.subject = cfg.digestSubjectUppercase
+      ? welcomeSubject.toUpperCase()
+      : welcomeSubject;
     digest.text = `${String(cfg.welcomeIntro || "Your welcome guide:").trim()}\n${url}\n\n— This week —\n\n${digest.text}`;
   }
   return digest;

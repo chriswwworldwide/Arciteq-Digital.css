@@ -401,15 +401,15 @@
         "autoApprove": [
           "event",
           "news",
-          "alert",
           "sponsor"
         ],
         "coachPath": "/roxjaya/coach/",
         "digestTo": "chriswworldwide@outlook.com",
         "digestDayUtc": 1,
         "digestHourUtc": 0,
-        "welcomePath": "/roxjaya/welcome/",
-        "welcomeIntro": "Hi Dina — this is the first of your Monday emails from roxjaya.com. Before the numbers, please read your welcome guide: what the site is, why it exists, how each part works, how you get paid, and how to move your gym clients to the hybrid model (with the words to use). It's private and stays at this link:"
+        "digestSubjectUppercase": true,
+        "resultsDeskPath": "/roxjaya/results-desk/",
+        "resultsSourceUrl": "https://results.hyrox.com/season-9/?pid=list&search[nation]=INA"
       },
       "offers": {},
       "guides": {

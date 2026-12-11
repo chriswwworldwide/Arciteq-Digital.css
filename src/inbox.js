@@ -234,9 +234,13 @@ export function buildDigest({
   pending = [],
   counts = {},
   traffic = null,
+  subjectUppercase = false,
+  resultsDeskPath = "",
+  resultsSourceUrl = "",
 }) {
   const base = String(siteUrl || "").replace(/\/+$/, "");
   const desk = `${base}${coachPath}`;
+  const resultsDesk = resultsDeskPath ? `${base}${resultsDeskPath}` : "";
   const actions = [];
   const n = (k) => Number(counts?.[k] || 0);
   const events = pending.filter((i) => i.kind === "event");
@@ -277,9 +281,18 @@ export function buildDigest({
     });
   if (n("race_result"))
     actions.push({
-      text: `${n("race_result")} finish time${n("race_result") === 1 ? "" : "s"} sent in — verify on the official results, then add to the board`,
-      href: `${desk}#people?q=race_result`,
+      text: `${n("race_result")} finish time${n("race_result") === 1 ? "" : "s"} sent in — verify on the official results, then approve on the board`,
+      href: resultsDesk || `${desk}#people?q=race_result`,
     });
+  if (resultsDesk) {
+    const sourceNote = resultsSourceUrl
+      ? ` (official INA results: ${resultsSourceUrl})`
+      : "";
+    actions.push({
+      text: `Update the results board — paste new Indonesian finishers and approve changes${sourceNote}`,
+      href: resultsDesk,
+    });
+  }
   if (n("travel_party"))
     actions.push({
       text: `${n("travel_party")} trip${n("travel_party") === 1 ? "" : "s"} posted to Team Indonesia`,
@@ -323,9 +336,12 @@ export function buildDigest({
   for (const i of alerts)
     actions.push({ text: `Heads-up: ${i.title}`, href: `${desk}#inbox` });
 
-  const subject = actions.length
+  const rawSubject = actions.length
     ? `${brand}: ${actions.length} thing${actions.length === 1 ? "" : "s"} need${actions.length === 1 ? "s" : ""} you this week`
     : `${brand}: nothing needs you this week`;
+  const subject = subjectUppercase
+    ? `WEEKLY UPDATE — ${rawSubject}`.toUpperCase()
+    : rawSubject;
   const body = actions.length
     ? actions.map((a, i) => `${i + 1}. ${a.text}\n   ${a.href}`).join("\n\n")
     : `All quiet over the last ${days} days. Your desk: ${desk}`;

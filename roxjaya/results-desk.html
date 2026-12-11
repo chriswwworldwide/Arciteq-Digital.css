@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" data-coach-preview="true" data-coach-page="true">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Results Desk — Paste &amp; Approve — Roxjaya Warriors</title>
+    <link rel="stylesheet" href="/roxjaya/styles.css?v=r1796100000" />
+    <link rel="stylesheet" href="/roxjaya/coach-bar.css" />
+    <script src="/roxjaya/coach-view.js"></script>
+    <style>
+      .rdesk-wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 4rem;
+      }
+      .rdesk-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .rdesk-head h1 {
+        margin: 0;
+        font-size: 1.65rem;
+      }
+      .rdesk-meta {
+        font-size: 0.9rem;
+        color: var(--ink-3);
+      }
+      .rdesk-card {
+        background: var(--paper-2);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        margin-bottom: 1.25rem;
+      }
+      .rdesk-card h2 {
+        margin: 0 0 0.45rem;
+        font-size: 1.15rem;
+      }
+      .rdesk-sub {
+        margin: 0 0 1rem;
+        font-size: 0.9rem;
+        color: var(--ink-3);
+      }
+      .rdesk-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 0.9rem;
+      }
+      .rdesk-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        font-size: 0.82rem;
+        color: var(--ink-2);
+      }
+      .rdesk-field input,
+      .rdesk-field select,
+      .rdesk-paste {
+        width: 100%;
+        padding: 0.58rem 0.7rem;
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: inherit;
+      }
+      .rdesk-paste {
+        min-height: 150px;
+        resize: vertical;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.85rem;
+      }
+      .rdesk-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-top: 0.9rem;
+      }
+      .rdesk-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+      .rdesk-item {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: start;
+        gap: 0.75rem;
+        padding: 0.85rem 0.95rem;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .rdesk-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin-top: 0.2rem;
+        accent-color: var(--pink);
+      }
+      .rdesk-badge {
+        display: inline-block;
+        padding: 0.12rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-right: 0.4rem;
+      }
+      .rdesk-badge--record {
+        background: rgba(255, 45, 149, 0.2);
+        color: var(--pink);
+      }
+      .rdesk-badge--pb {
+        background: rgba(167, 139, 250, 0.2);
+        color: #c4b5fd;
+      }
+      .rdesk-badge--sub {
+        background: rgba(34, 197, 94, 0.18);
+        color: #86efac;
+      }
+      .rdesk-reason {
+        margin: 0.25rem 0 0;
+        font-size: 0.86rem;
+        color: var(--ink-3);
+      }
+      .rdesk-status {
+        margin-top: 0.85rem;
+        padding: 0.75rem 0.95rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        background: rgba(255, 45, 149, 0.12);
+        border: 1px solid rgba(255, 45, 149, 0.35);
+      }
+      @media (max-width: 780px) {
+        .rdesk-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 520px) {
+        .rdesk-grid {
+          grid-template-columns: 1fr;
+        }
+        .rdesk-item {
+          grid-template-columns: auto 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead wrap">
+      <a
+        href="/roxjaya/?audience=coach"
+        style="color: inherit; text-decoration: none"
+      >
+        <h1>
+          <span class="wordmark">R<span class="o">O</span>XJAYA WARRIORS</span>
+        </h1>
+      </a>
+      <p class="city">The Desk · Results</p>
+    </header>
+
+    <main class="rdesk-wrap">
+      <div class="rdesk-head">
+        <div>
+          <h1>Results Desk — Paste &amp; Approve</h1>
+          <p class="rdesk-meta">
+            Board last updated: <strong id="rdesk-updated">—</strong> ·
+            <a href="/roxjaya/results/" target="_blank" rel="noopener"
+              >View live board ↗</a
+            >
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap">
+          <a
+            class="btn btn-light"
+            href="https://results.hyrox.com/season-9/?pid=list&search[nation]=INA"
+            target="_blank"
+            rel="noopener"
+            >Open official INA results ↗</a
+          >
+          <a class="btn btn-light" href="/roxjaya/?audience=coach"
+            >← Back to Desk</a
+          >
+        </div>
+      </div>
+
+      <section class="rdesk-card">
+        <h2>1. Paste official results</h2>
+        <p class="rdesk-sub">
+          Open the official Indonesia-filtered results page, select and copy the
+          table rows, and paste them below. Only changes against the current
+          board (new national records and faster PBs) appear in the approval
+          list.
+        </p>
+
+        <div class="rdesk-grid">
+          <label class="rdesk-field">
+            Division
+            <select id="rdesk-division">
+              <option value="men">Men Singles</option>
+              <option value="women">Women Singles</option>
+              <option value="doubles-men">Men Doubles</option>
+              <option value="doubles-women">Women Doubles</option>
+              <option value="doubles-mixed">Mixed Doubles</option>
+              <option value="relay">Team Relay</option>
+            </select>
+          </label>
+          <label class="rdesk-field">
+            Category
+            <select id="rdesk-subcat">
+              <option value="Open">Open</option>
+              <option value="Pro">Pro</option>
+              <option value="Mixed">Relay · Mixed</option>
+              <option value="Men">Relay · Men</option>
+              <option value="Women">Relay · Women</option>
+              <option value="">(None)</option>
+            </select>
+          </label>
+          <label class="rdesk-field">
+            Event
+            <input
+              type="text"
+              id="rdesk-event"
+              placeholder="Hyrox Kuala Lumpur"
+            />
+          </label>
+          <label class="rdesk-field">
+            Race month (YYYY-MM)
+            <input type="text" id="rdesk-date" placeholder="2026-12" />
+          </label>
+          <label class="rdesk-field">
+            City
+            <input type="text" id="rdesk-city" placeholder="Kuala Lumpur" />
+          </label>
+        </div>
+
+        <label class="rdesk-field">
+          Copied results text
+          <textarea
+            id="rdesk-paste"
+            class="rdesk-paste"
+            placeholder="Paste rows copied straight from results.hyrox.com (e.g. Tjandra, Standy (INA)  25-29  01:04:40)…"
+          ></textarea>
+        </label>
+
+        <div class="rdesk-bar">
+          <span class="rdesk-meta" id="rdesk-parse-summary"
+            >Paste official results to compare against the board.</span
+          >
+          <button type="button" class="btn btn-light" id="rdesk-clear">
+            Clear paste
+          </button>
+        </div>
+      </section>
+
+      <section class="rdesk-card">
+        <h2>
+          2. Approval list (new records, faster PBs &amp; athlete submissions)
+        </h2>
+        <p class="rdesk-sub">
+          Athlete "send us your time" submissions appear here alongside any
+          faster times detected from your paste. Tick the rows to publish, then
+          approve in one click.
+        </p>
+
+        <div id="rdesk-list" class="rdesk-list">
+          <p class="rdesk-meta">
+            Loading current board and pending submissions…
+          </p>
+        </div>
+
+        <div class="rdesk-bar">
+          <label class="rdesk-field" style="max-width: 190px">
+            Board "updated" date
+            <input type="date" id="rdesk-updated-input" />
+          </label>
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="rdesk-approve"
+            disabled
+          >
+            Approve selected &amp; update board
+          </button>
+        </div>
+        <div id="rdesk-status" class="rdesk-status" hidden></div>
+      </section>
+    </main>
+
+    <script type="module" src="/roxjaya/results-desk.js?v=20261211"></script>
+  </body>
+</html>

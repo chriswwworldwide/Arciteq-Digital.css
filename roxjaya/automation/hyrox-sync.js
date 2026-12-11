@@ -22,7 +22,9 @@ const SITE_URL = String(process.env.SITE_URL || "").replace(/\/+$/, "");
 const ADMIN_KEY = String(process.env.ADMIN_API_KEY || "");
 const UA = "Mozilla/5.0 (compatible; RoxjayaSync/1.0; +https://roxjaya.com)";
 const API = "https://hyrox.com/wp-json/wp/v2/event?per_page=100&page=";
-const RESULTS_URL = "https://results.hyrox.com/";
+const RESULTS_URL =
+  "https://results.hyrox.com/season-9/?pid=list&search[nation]=INA";
+const RESULTS_DESK_PATH = "/roxjaya/results-desk/";
 
 const MONTHS = {
   jan: 1,
@@ -291,12 +293,19 @@ export function buildCandidates({ events, cities, eventsJson, today }) {
     if (!end || c.race?.status !== "confirmed") continue;
     const days = (Date.parse(today) - Date.parse(end)) / 86400000;
     if (days >= 2 && days <= 10) {
+      const deskUrl = SITE_URL
+        ? `${SITE_URL}${RESULTS_DESK_PATH}`
+        : RESULTS_DESK_PATH;
       out.push({
         key: `results:${c.slug}:${end}`,
         kind: "alert",
-        title: `${c.race.name} results should be out — copy Indonesian finishers into results.json`,
-        summary: `${c.race.name} ran on ${c.race.dates}. Official results block automated access, so this is a reminder: open the results, copy any Indonesian finishers into roxjaya/data/results.json, then post the top 10 on IG with the link.`,
+        title: `${c.race.name} results should be out — paste into the Desk Results tool`,
+        summary: `${c.race.name} ran on ${c.race.dates}. Open the official Indonesia-filtered results (${RESULTS_URL}), copy the page, and paste it into the Desk Results tool (${deskUrl}) to review only new records and faster PBs — one click approves and updates the board.`,
         source: RESULTS_URL,
+        data: {
+          deskTool: deskUrl,
+          officialResults: RESULTS_URL,
+        },
       });
     }
   }

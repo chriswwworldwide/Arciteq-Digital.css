@@ -50,6 +50,7 @@ import {
   startDigestScheduler,
 } from "./server/inbox.js";
 import { createHealthRouter } from "./server/health.js";
+import { createResultsDeskRouter } from "./server/results-desk.js";
 import { createProductPagesRouter } from "./server/product-pages.js";
 import { createAdminBillingRouter } from "./server/admin-billing.js";
 import { createHqRouter } from "./server/hq.js";
@@ -204,6 +205,7 @@ app.use(
 // Owner inbox (approval queue) + weekly digest. Tenant opts in via
 // tenants.json → automation: { inbox, writable, coachPath, digestTo }.
 app.use(createInboxRouter({ alertEmailTo, publicBaseUrl, requireDeskAccess }));
+app.use(createResultsDeskRouter({ requireDeskAccess }));
 app.use(createHealthRouter({}));
 app.use(createProductPagesRouter({}));
 app.use(createAdminBillingRouter({}));

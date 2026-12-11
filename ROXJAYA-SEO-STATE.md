@@ -57,6 +57,8 @@ page links both ways.
 
 ## Open items
 
+- **11 Dec 2026 update:** Search Console review and Results-board plan are in HANDOVER.md → "Roxjaya Search Console + Results board". Results is the top AI-answer page; the board is stale since 21 Sep.
+
 - Dina's IG bio link → roxjaya.com (biggest lever; when she's back).
 - Request indexing in GSC for the four new pages (sitemap will get
   there anyway; manual nudge speeds name searches).

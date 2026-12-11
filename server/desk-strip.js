@@ -6,6 +6,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { hintCookieName, readCookie } from "./desk-lock.js";
 
 const DESK_TOOLBAR_RE =
   /<aside\b[^>]*\bdata-coach-view\b[^>]*>[\s\S]*?<\/aside>\s*/gi;
@@ -16,7 +17,7 @@ export function stripDeskToolbarMarkup(html) {
 
 function resolvePublicHtmlFile(rootDir, site, pathName) {
   const prefix = `/${site}`;
-  if (pathName === prefix || pathName === `${prefix}/`) {
+  if (pathName === `${prefix}/`) {
     const file = path.join(rootDir, site, "index.html");
     return fs.existsSync(file) ? file : null;
   }
@@ -42,6 +43,13 @@ export function createDeskStripMiddleware({ deskLock, rootDir }) {
     const site = pathName.split("/")[1]?.toLowerCase() || "";
     if (!site || !deskLock.isLocked(site)) return next();
 
+    if (pathName === `/${site}`) {
+      const qs = req.originalUrl.includes("?")
+        ? req.originalUrl.slice(req.originalUrl.indexOf("?"))
+        : "";
+      return res.redirect(301, `/${site}/${qs}`);
+    }
+
     const file = resolvePublicHtmlFile(rootDir, site, pathName);
     if (!file) return next();
 
@@ -49,6 +57,16 @@ export function createDeskStripMiddleware({ deskLock, rootDir }) {
     if (deskLock.hasSession(req, site)) {
       res.setHeader("Cache-Control", "no-store, private");
       return next();
+    }
+
+    // Clear any stale readable hint cookie so coach-view.js always shows sign-in
+    const hint = hintCookieName(site);
+    if (readCookie(req, hint)) {
+      const secure = req.secure ? "; Secure" : "";
+      res.setHeader(
+        "Set-Cookie",
+        `${hint}=; Path=/${site}/; SameSite=Lax; Max-Age=0${secure}`,
+      );
     }
 
     const html = fs.readFileSync(file, "utf8");

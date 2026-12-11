@@ -490,6 +490,18 @@ export function createInboxRouter(deps) {
       : resolveTenantFromRequest(req);
     const cfg = tenantAutomation(tenant);
     if (!cfg) return res.status(404).json({ error: "Inbox not enabled" });
+    const force =
+      req.query?.force === "1" || String(req.query?.force || "") === "true";
+    if (!force) {
+      const last = await lastDigestAt(String(tenant?.tenant_id || "default"));
+      if (Date.now() - last < 6 * 864e5) {
+        return res.json({
+          ok: true,
+          sent: false,
+          reason: "recently_sent",
+        });
+      }
+    }
     const result = await sendDigestFor(
       siteUrlFromRequest(req),
       tenant,

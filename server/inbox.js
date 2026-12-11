@@ -286,7 +286,7 @@ async function digestSentBefore(tenantId) {
   }
 }
 
-async function lastDigestAt(tenantId) {
+async function lastDigestAt(tenantId, fallback = Date.now()) {
   try {
     const r = await dbQuery(
       "SELECT max(at) AS at FROM email_events WHERE tenant_id = $1 AND type = 'digest_sent'",
@@ -295,7 +295,7 @@ async function lastDigestAt(tenantId) {
     const at = r?.rows?.[0]?.at;
     return at ? new Date(at).getTime() : 0;
   } catch {
-    return Date.now();
+    return fallback;
   }
 }
 
@@ -493,8 +493,11 @@ export function createInboxRouter(deps) {
     const force =
       req.query?.force === "1" || String(req.query?.force || "") === "true";
     if (!force) {
-      const last = await lastDigestAt(String(tenant?.tenant_id || "default"));
-      if (Date.now() - last < 6 * 864e5) {
+      const last = await lastDigestAt(
+        String(tenant?.tenant_id || "default"),
+        0,
+      );
+      if (last && Date.now() - last < 6 * 864e5) {
         return res.json({
           ok: true,
           sent: false,

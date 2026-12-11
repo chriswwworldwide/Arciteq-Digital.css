@@ -258,9 +258,13 @@ export function diffAgainstBoard(board, candidates) {
 
     const currentRecord = sameBucket[0] || null;
 
-    // Athlete's existing best time in this division
+    // Athlete's existing best time in this division & sub-category (so Open PBs never mask Pro records/PBs)
     const athleteRows = existing
-      .filter((r) => athleteKey(r.athlete) === key)
+      .filter(
+        (r) =>
+          athleteKey(r.athlete) === key &&
+          extractSubCategory(r.category) === subCat,
+      )
       .map((r) => ({ r, s: parseTimeToSeconds(r.time) }))
       .filter((x) => x.s !== null)
       .sort((a, b) => a.s - b.s);

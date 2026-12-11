@@ -272,4 +272,39 @@ describe("results-desk helpers", () => {
     expect(men.category).toBe("Men · national record");
     expect(women.category).toBe("Women · national record");
   });
+
+  it("does not let a faster Open PB hide a new Pro national record by the same athlete", () => {
+    const board = {
+      updated: "2026-09-21",
+      divisions: {
+        "doubles-men": {
+          label: "Men Doubles",
+          results: [
+            {
+              athlete: "Standy Tjandra & Stephen Kusuma",
+              time: "55:44",
+              category: "Open · national record",
+            },
+            {
+              athlete: "Standy Tjandra & Stephen Kusuma",
+              time: "57:43",
+              category: "Pro · national record",
+            },
+          ],
+        },
+      },
+    };
+    const changes = diffAgainstBoard(board, [
+      {
+        division: "doubles-men",
+        athlete: "Standy Tjandra & Stephen Kusuma",
+        time: "57:40",
+        category: "Pro",
+        event: "Hyrox Singapore",
+      },
+    ]);
+    expect(changes).toHaveLength(1);
+    expect(changes[0].isRecord).toBe(true);
+    expect(changes[0].time).toBe("57:40");
+  });
 });

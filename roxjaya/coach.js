@@ -1,9 +1,13 @@
 // Coach's desk: Dina's private view of traffic + people, built on the engine's
-// admin endpoints (/admin/traffic, /admin/people). The coach key is the
-// server's ADMIN_API_KEY, kept in localStorage on her device only.
+// admin endpoints (/admin/traffic, /admin/people). Dina signs in with the
+// Desk password (server/desk-lock.js session cookie); an older coach key
+// kept in localStorage still works.
 // Deep links: /roxjaya/coach/#traffic, #people, #people?q=someone@x.com, #howto.
 (function () {
   const KEY = "roxjaya.coach.key";
+  const SITE = "roxjaya";
+  const signedIn = () =>
+    /(?:^|;\s*)desk_roxjaya_on=1(?:;|$)/.test(document.cookie);
   const login = document.getElementById("login");
   const tabs = document.getElementById("tabs");
   const panels = Array.from(document.querySelectorAll(".desk-panel"));
@@ -53,7 +57,11 @@
     const key = localStorage.getItem(KEY) || "";
     const r = await fetch(path, {
       ...(init || {}),
-      headers: { ...(init?.headers || {}), "x-admin-key": key },
+      credentials: "same-origin",
+      headers: {
+        ...(init?.headers || {}),
+        ...(key ? { "x-admin-key": key } : {}),
+      },
     });
     if (r.status === 401) throw new Error("unauthorized");
     if (!r.ok) throw new Error("failed");
@@ -572,7 +580,7 @@
         tabs.hidden = true;
         panels.forEach((p) => (p.hidden = true));
         loginHint.textContent =
-          "That key didn't work — check it and try again.";
+          "That password didn't work — check it and try again.";
       } else {
         const note = `Couldn't load the numbers just now (the site may be running without its database). The How-to tab still works.`;
         document.getElementById("todo").innerHTML =
@@ -585,16 +593,47 @@
     });
   }
 
-  keyForm.addEventListener("submit", (e) => {
+  async function deskLogin(password) {
+    const r = await fetch(`/${SITE}/desk/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ password }),
+    });
+    if (r.ok) return "";
+    if (r.status === 401) return "unauthorized";
+    const data = await r.json().catch(() => ({}));
+    return data.error || "Couldn't sign in just now — try again.";
+  }
+
+  keyForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const key = String(new FormData(keyForm).get("key") || "").trim();
-    if (!key) return;
-    localStorage.setItem(KEY, key);
+    const raw = String(new FormData(keyForm).get("key") || "");
+    if (!raw.trim()) return;
     loginHint.textContent = "";
+    const error = await deskLogin(raw).catch(
+      () => "Couldn't reach the server — try again.",
+    );
+    keyForm.reset();
+    if (!error) {
+      localStorage.removeItem(KEY);
+      openDesk();
+      return;
+    }
+    if (error !== "unauthorized") {
+      loginHint.textContent = error;
+      return;
+    }
+    // Not the Desk password: try it as an older coach key.
+    localStorage.setItem(KEY, raw.trim());
     openDesk();
   });
-  document.getElementById("logout").addEventListener("click", () => {
+  document.getElementById("logout").addEventListener("click", async () => {
     localStorage.removeItem(KEY);
+    await fetch(`/${SITE}/desk/logout`, {
+      method: "POST",
+      credentials: "same-origin",
+    }).catch(() => {});
     location.hash = "";
     location.reload();
   });
@@ -632,5 +671,5 @@
     .getElementById("people-search")
     .addEventListener("input", renderPeople);
 
-  if (localStorage.getItem(KEY)) openDesk();
+  if (localStorage.getItem(KEY) || signedIn()) openDesk();
 })();

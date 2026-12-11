@@ -1,4 +1,5 @@
 ^tests/db\.test\.js$
 ^tests/database-config\.test\.js$
-^node_modules/
-^backups/
+^node_modules/keyv/README\.md$
+^backups/repo-backup-20250928-183922\.tar\.gz$
+^backups/repo-backup-20250928-184441\.tar\.gz$

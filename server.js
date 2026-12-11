@@ -55,6 +55,7 @@ import { createAdminBillingRouter } from "./server/admin-billing.js";
 import { createHqRouter } from "./server/hq.js";
 import { createDeskAuth } from "./server/desk-auth.js";
 import { createDeskLock } from "./server/desk-lock.js";
+import { createDeskStripMiddleware } from "./server/desk-strip.js";
 import { createAccountsRouter } from "./server/accounts.js";
 import { createAdminOrdersRouter } from "./server/admin-orders.js";
 import { createCheckoutRouter } from "./server/checkout.js";
@@ -162,6 +163,7 @@ app.use(express.json({ limit: "2mb" }));
 deskLock.register(app);
 app.use(cachePolicy());
 app.use(deskLock.gate());
+app.use(createDeskStripMiddleware({ deskLock, rootDir: __dirname }));
 app.use(createSeoRouter({ publicBaseUrl }));
 app.use(staticFiles(__dirname));
 

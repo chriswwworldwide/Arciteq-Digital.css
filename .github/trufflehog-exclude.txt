@@ -1,2 +1,4 @@
 ^tests/db\.test\.js$
 ^tests/database-config\.test\.js$
+^node_modules/
+^backups/

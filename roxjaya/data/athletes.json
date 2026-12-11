@@ -5,11 +5,32 @@
       "tag": "Indonesia's record machine — holds the men's Open and Pro singles marks, plus both men's doubles records.",
       "races": [
         {
+          "event": "HYROX Kuala Lumpur",
+          "date": "Dec 2026",
+          "division": "Men Pro",
+          "time": "1:04:40",
+          "note": "National record — cut 5:01 off Jakarta mark"
+        },
+        {
           "event": "HYROX Singapore",
-          "date": "Apr 2026",
+          "date": "Nov 2026",
+          "division": "Men Doubles Pro (with Stephen Kusuma)",
+          "time": "57:40",
+          "note": "National record"
+        },
+        {
+          "event": "HYROX Singapore",
+          "date": "Nov 2026",
           "division": "Men Open",
-          "time": "1:01:49",
+          "time": "1:00:58",
           "note": "National record — fastest Indonesian singles time"
+        },
+        {
+          "event": "HYROX Mumbai",
+          "date": "Sep 2026",
+          "division": "Men Doubles Pro (with Stephen Kusuma)",
+          "time": "57:43",
+          "note": "Former national record"
         },
         {
           "event": "HYROX Jakarta",
@@ -23,26 +44,26 @@
           "date": "Jun 2026",
           "division": "Men Pro",
           "time": "1:09:41",
-          "note": "National record"
+          "note": "Former national record"
         },
         {
-          "event": "HYROX Mumbai",
-          "date": "Sep 2026",
-          "division": "Men Doubles Pro (with Stephen Kusuma)",
-          "time": "57:43",
-          "note": "National record — second this season"
+          "event": "HYROX Singapore",
+          "date": "Apr 2026",
+          "division": "Men Open",
+          "time": "1:01:49",
+          "note": "Former national record"
         }
       ]
     },
     "Gladys Fabiola Christanto": {
-      "tag": "Two national records in four months, in two different countries.",
+      "tag": "Holds Indonesia's Women Open and Mixed Doubles national records.",
       "races": [
         {
-          "event": "HYROX Hong Kong",
-          "date": "May 2026",
+          "event": "HYROX Kuala Lumpur",
+          "date": "Dec 2026",
           "division": "Mixed Doubles Open (with Timothy Tjahja)",
-          "time": "1:03:56",
-          "note": "National record"
+          "time": "1:02:46",
+          "note": "National record — lowered Hong Kong mark by 1:10"
         },
         {
           "event": "HYROX Bangkok",
@@ -50,6 +71,13 @@
           "division": "Women Open",
           "time": "1:08:35",
           "note": "National record"
+        },
+        {
+          "event": "HYROX Hong Kong",
+          "date": "May 2026",
+          "division": "Mixed Doubles Open (with Timothy Tjahja)",
+          "time": "1:03:56",
+          "note": "Former national record"
         }
       ]
     },
@@ -90,14 +118,21 @@
       ]
     },
     "Gladys Fabiola Christanto & Timothy Tjahja": {
-      "tag": "The mixed doubles record — Hong Kong, May 2026.",
+      "tag": "The mixed doubles record holders — lowered their own mark in Kuala Lumpur.",
       "races": [
+        {
+          "event": "HYROX Kuala Lumpur",
+          "date": "Dec 2026",
+          "division": "Mixed Doubles Open",
+          "time": "1:02:46",
+          "note": "National record"
+        },
         {
           "event": "HYROX Hong Kong",
           "date": "May 2026",
           "division": "Mixed Doubles Open",
           "time": "1:03:56",
-          "note": "National record"
+          "note": "Former national record"
         }
       ]
     },

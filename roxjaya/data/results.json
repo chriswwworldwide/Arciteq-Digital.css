@@ -1,6 +1,6 @@
 {
-  "updated": "2026-09-21",
-  "note": "Indonesian Hyrox finishers. Times as chip time h:mm:ss. Add rows per division; the page sorts by time. Sources: official Hyrox results (results.hyrox.com / hyresult.com) and hyranking.com national records.",
+  "updated": "2026-12-11",
+  "note": "Indonesian Hyrox finishers. Times as chip time h:mm:ss. Add rows per division; the page sorts by time. Sources: official Hyrox results (results.hyrox.com) and hyranking.com national records. Note: Kuala Lumpur 2026 (10–13 Dec) is in progress as of 2026-12-11 — Saturday/Sunday heats to be re-checked on 14 Dec.",
   "divisions": {
     "women": {
       "label": "Women Singles (Open & Pro)",
@@ -22,12 +22,68 @@
           "city": "Jakarta"
         },
         {
+          "athlete": "Sylvia Margaretha Simanjuntak",
+          "time": "1:21:25",
+          "category": "Open · AG 35–39",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Tiffany Sheryll Nirwana",
+          "time": "1:22:27",
+          "category": "Open · AG 16–24",
+          "event": "Hyrox Singapore",
+          "date": "2026-11",
+          "city": "Singapore"
+        },
+        {
+          "athlete": "Ira Rahmadhani",
+          "time": "1:25:41",
+          "category": "Pro · AG 30–34",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Ko Jenny Suryani",
+          "time": "1:26:22",
+          "category": "Open · AG 35–39",
+          "event": "Hyrox Singapore",
+          "date": "2026-11",
+          "city": "Singapore"
+        },
+        {
+          "athlete": "Kadek Tuty Rahayu",
+          "time": "1:27:35",
+          "category": "Open · AG 40–44",
+          "event": "Hyrox Singapore",
+          "date": "2026-11",
+          "city": "Singapore"
+        },
+        {
           "athlete": "Dina Rosdiana",
           "time": "1:31:00",
           "category": "Pro",
           "event": "Hyrox Jakarta",
           "date": "2026-06",
           "city": "Jakarta"
+        },
+        {
+          "athlete": "Sherlia",
+          "time": "1:31:09",
+          "category": "Open · AG 40–44",
+          "event": "Hyrox Seoul",
+          "date": "2026-11",
+          "city": "Seoul"
+        },
+        {
+          "athlete": "Farrah Shah",
+          "time": "1:39:47",
+          "category": "Pro · AG 40–44",
+          "event": "Hyrox Seoul",
+          "date": "2026-11",
+          "city": "Seoul"
         },
         {
           "athlete": "Putu Mira Indrayanti",
@@ -44,19 +100,107 @@
       "results": [
         {
           "athlete": "Standy Tjandra",
-          "time": "1:01:49",
+          "time": "1:00:58",
           "category": "Open · national record",
+          "event": "Hyrox Singapore",
+          "date": "2026-11",
+          "city": "Singapore"
+        },
+        {
+          "athlete": "Standy Tjandra",
+          "time": "1:01:49",
+          "category": "Open · former national record",
           "event": "Hyrox Singapore",
           "date": "2026-04",
           "city": "Singapore"
         },
         {
+          "athlete": "Dickson Jourdan",
+          "time": "1:03:14",
+          "category": "Open · AG 16–24",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Standy Tjandra",
+          "time": "1:04:40",
+          "category": "Pro · national record",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Jeffry Lili Saputra",
+          "time": "1:07:24",
+          "category": "Open · AG 35–39",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Kendrick Hardy",
+          "time": "1:07:48",
+          "category": "Pro · AG 25–29",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Jason Irman",
+          "time": "1:07:54",
+          "category": "Open · AG 16–24",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Jackson Gae",
+          "time": "1:09:07",
+          "category": "Open · AG 16–24",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
           "athlete": "Standy Tjandra",
           "time": "1:09:41",
-          "category": "Pro · national record",
+          "category": "Pro · former national record",
           "event": "Hyrox Jakarta",
           "date": "2026-06",
           "city": "Jakarta"
+        },
+        {
+          "athlete": "Bhima Budiman",
+          "time": "1:09:47",
+          "category": "Open · AG 16–24",
+          "event": "Hyrox Singapore",
+          "date": "2026-11",
+          "city": "Singapore"
+        },
+        {
+          "athlete": "Darrell Hamdoko",
+          "time": "1:09:52",
+          "category": "Open · AG 16–24",
+          "event": "Hyrox Singapore",
+          "date": "2026-11",
+          "city": "Singapore"
+        },
+        {
+          "athlete": "Greg Gonzalles Gunawan",
+          "time": "1:11:51",
+          "category": "Pro · AG 30–34",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Kevin Lanov",
+          "time": "1:15:16",
+          "category": "Open · AG 30–34",
+          "event": "Hyrox Seoul",
+          "date": "2026-11",
+          "city": "Seoul"
         }
       ]
     },
@@ -70,6 +214,14 @@
           "event": "Hyrox Jakarta",
           "date": "2026-06",
           "city": "Jakarta"
+        },
+        {
+          "athlete": "Eliza Chandra & Silvia Chandra",
+          "time": "1:08:31",
+          "category": "Open · AG 35–39",
+          "event": "Hyrox Seoul",
+          "date": "2026-11",
+          "city": "Seoul"
         },
         {
           "athlete": "Asta Anggono & Jessica Wijaya",
@@ -86,6 +238,38 @@
           "event": "Hyrox Jakarta",
           "date": "2026-06",
           "city": "Jakarta"
+        },
+        {
+          "athlete": "Saraswita Wulandari & Siska Antolis",
+          "time": "1:11:27",
+          "category": "Open · AG 35–39",
+          "event": "Hyrox Seoul",
+          "date": "2026-11",
+          "city": "Seoul"
+        },
+        {
+          "athlete": "Oliviana & Audrey Septian",
+          "time": "1:11:49",
+          "category": "Open · 1st AG 25–29",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Indah Lestari & Inggrid Suwandari",
+          "time": "1:12:21",
+          "category": "Open · AG 40–44",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Gavrilla Arya & Vimala Dharma Santi",
+          "time": "1:12:56",
+          "category": "Open · AG 25–29",
+          "event": "Hyrox Singapore",
+          "date": "2026-11",
+          "city": "Singapore"
         },
         {
           "athlete": "Dina Rosdiana & partner",
@@ -110,11 +294,51 @@
         },
         {
           "athlete": "Standy Tjandra & Stephen Kusuma",
-          "time": "57:43",
+          "time": "57:40",
           "category": "Pro · national record",
+          "event": "Hyrox Singapore",
+          "date": "2026-11",
+          "city": "Singapore"
+        },
+        {
+          "athlete": "Standy Tjandra & Stephen Kusuma",
+          "time": "57:43",
+          "category": "Pro · former national record",
           "event": "Hyrox Mumbai",
           "date": "2026-09",
           "city": "Mumbai"
+        },
+        {
+          "athlete": "David Indra Salim & Timothy Tjahja",
+          "time": "1:01:26",
+          "category": "Open · AG 35–39",
+          "event": "Hyrox Singapore",
+          "date": "2026-11",
+          "city": "Singapore"
+        },
+        {
+          "athlete": "Nathaniel Christopher Setia Japutra & Adrian Junaidi",
+          "time": "1:04:03",
+          "category": "Open · 1st AG 16–24",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Albert Tjahja & Stanley Yosaphat Tjondro",
+          "time": "1:04:13",
+          "category": "Open · AG 30–34",
+          "event": "Hyrox Singapore",
+          "date": "2026-11",
+          "city": "Singapore"
+        },
+        {
+          "athlete": "Otniel Marlon & Erick Fernando",
+          "time": "1:05:00",
+          "category": "Open · AG 35–39",
+          "event": "Hyrox Singapore",
+          "date": "2026-11",
+          "city": "Singapore"
         }
       ]
     },
@@ -123,11 +347,51 @@
       "results": [
         {
           "athlete": "Gladys Fabiola Christanto & Timothy Tjahja",
-          "time": "1:03:56",
+          "time": "1:02:46",
           "category": "Open · national record",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Gladys Fabiola Christanto & Timothy Tjahja",
+          "time": "1:03:56",
+          "category": "Open · former national record",
           "event": "Hyrox Hong Kong",
           "date": "2026-05",
           "city": "Hong Kong"
+        },
+        {
+          "athlete": "Stephen Kusuma & Ika Puspa Dewi",
+          "time": "1:04:59",
+          "category": "Open · AG 35–39",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Irfan Bachdim & Jennifer Bachdim",
+          "time": "1:07:42",
+          "category": "Open · AG 35–39",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Sugihyono Hantoro & Vonny Hantoro",
+          "time": "1:08:21",
+          "category": "Open · AG 30–34",
+          "event": "Hyrox Kuala Lumpur",
+          "date": "2026-12",
+          "city": "Kuala Lumpur"
+        },
+        {
+          "athlete": "Eka Perkasa Hadi & Yovita Japati",
+          "time": "1:11:40",
+          "category": "Open · AG 30–34",
+          "event": "Hyrox Singapore",
+          "date": "2026-11",
+          "city": "Singapore"
         }
       ]
     },

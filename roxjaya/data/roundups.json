@@ -2,6 +2,48 @@
   "note": "Race weekend roundups — Indonesian performances per event, told in Dina's voice. Newest first. Items dated in the future auto-publish on their date.",
   "items": [
     {
+      "date": "2026-12-11",
+      "race": "HYROX Kuala Lumpur",
+      "weekend": "10–13 December 2026 (in progress as of 11 Dec — Saturday & Sunday heats still to be re-checked)",
+      "highlights": [
+        "Standy Tjandra — 1:04:40 in Men Pro on Friday, smashing his own Indonesian Pro record (1:09:41 from Jakarta) by five full minutes",
+        "Gladys Fabiola Christanto & Timothy Tjahja — 1:02:46 in Mixed Doubles Open on Thursday, lowering their own Indonesian record by 1:10",
+        "Kendrick Hardy — 1:07:48 in Men Pro (faster than the previous national record too), and Dickson Jourdan — 1:03:14 in Men Open",
+        "Stephen Kusuma & Ika Puspa Dewi — 1:04:59 in Mixed Doubles, Irfan & Jennifer Bachdim — 1:07:42, plus Oliviana & Audrey Septian winning AG 25–29 Women Doubles in 1:11:49",
+        "Note: KL is still running through Sunday 13 Dec — we'll re-check Saturday Pro Doubles and weekend Open/Relay heats once official results close"
+      ],
+      "take": "Baru hari kedua di KL dan rekor Indonesia udah pecah dua kali — Standy potong lima menit di Pro, Gladys sama Timothy makin ngebut di Mixed Doubles. Aku liat daftar peserta Indo di KL rame banget, kayak Jakarta pindah sebentar ke sebelah. Kita cek lagi Senin pas semua wave udah kelar ya!",
+      "source": "https://results.hyrox.com/season-9/?pid=list&pidp=ranking_nav&event_main_group=2026+Kuala+Lumpur&event=H_KUL26_OVERALL&search%5Bnation%5D=INA",
+      "sourceName": "results.hyrox.com"
+    },
+    {
+      "date": "2026-11-30",
+      "race": "HYROX Singapore",
+      "weekend": "26–29 November 2026",
+      "highlights": [
+        "Standy Tjandra — 1:00:58 in Men Open, shaving 51 seconds off his April Singapore mark and knocking on the door of sub-60",
+        "Standy Tjandra & Stephen Kusuma — 57:40 in Men Pro Doubles, beating their Mumbai national record by three seconds",
+        "Huge Indonesian turnout across all four days (~430 INA finishes): Bhima Budiman (1:09:47) and Darrell Hamdoko (1:09:52) both under 1:10 in Men Open, Tiffany Sheryll Nirwana leading Women Open in 1:22:27",
+        "David Indra Salim & Timothy Tjahja ran 1:01:26 in Men Doubles Open; Eka Perkasa Hadi & Yovita Japati led all-Indonesian Mixed Doubles in 1:11:40"
+      ],
+      "take": "Singapore November ini beneran rasa home race kedua buat Indonesia — ratusan atlet Indo turun empat hari berturut-turut. Standy tinggal 58 detik lagi dari sub-60 di Open, dan bareng Stephen masih sempet pecahin rekor Pro Doubles lagi. Seru banget liat makin banyak muka baru dari Jakarta ikut nyebrang.",
+      "source": "https://results.hyrox.com/season-9/?pid=list&pidp=ranking_nav&event_main_group=2026+Singapore&event=H_SGP26_OVERALL&search%5Bnation%5D=INA",
+      "sourceName": "results.hyrox.com"
+    },
+    {
+      "date": "2026-11-16",
+      "race": "HYROX Seoul",
+      "weekend": "13–15 November 2026",
+      "highlights": [
+        "Smaller travelling crew (~56 Indonesian finishes) flying north for Korea's autumn race",
+        "Eliza Chandra & Silvia Chandra — 1:08:31 in Women Doubles Open, just over a minute shy of the national mark, with Saraswita Wulandari & Siska Antolis right behind in 1:11:27",
+        "Kevin Lanov led Indonesian Men Open in 1:15:16; Sherlia led Women Open in 1:31:09; Farrah Shah (1:39:47) and Catharina Ervianti Putri (1:56:43) finished Women Pro"
+      ],
+      "take": "Race jauh ke Seoul itu bukan cuma soal lari — dingin, jetlag, tapi tetep gas bareng temen-temen. Salut buat Eliza & Silvia yang tembus 1:08 di Women Doubles dan semua yang bawa bendera Merah Putih di Korea. Yang penting happy, pulang bawa cerita!",
+      "source": "https://results.hyrox.com/season-9/?pid=list&pidp=ranking_nav&event_main_group=2026+Seoul&event=H_GMP26_OVERALL&search%5Bnation%5D=INA",
+      "sourceName": "results.hyrox.com"
+    },
+    {
       "date": "2026-09-21",
       "race": "HYROX Mumbai",
       "weekend": "18–20 September 2026",

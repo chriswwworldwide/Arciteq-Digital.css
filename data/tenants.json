@@ -87,9 +87,7 @@
               "id": "senior-comfort-dog",
               "title": "Senior Comfort Kit (Dog)",
               "description": "Comfort basics for older dogs: softer rest + gentle routine support.",
-              "petTypes": [
-                "Dog"
-              ],
+              "petTypes": ["Dog"],
               "productIds": [
                 "pet-demo-heatpad-001",
                 "pet-demo-joint-topical-001",
@@ -100,9 +98,7 @@
               "id": "senior-comfort-cat",
               "title": "Senior Comfort Kit (Cat)",
               "description": "Comfort basics for older cats: calmer rest + gentle routine support.",
-              "petTypes": [
-                "Cat"
-              ],
+              "petTypes": ["Cat"],
               "productIds": [
                 "pet-demo-calming-bed-001",
                 "pet-demo-joint-topical-001"
@@ -112,10 +108,7 @@
               "id": "home-monitoring-both",
               "title": "Home Monitoring Kit (Dog or Cat)",
               "description": "Simple monitoring setup for peace of mind while you’re out.",
-              "petTypes": [
-                "Dog",
-                "Cat"
-              ],
+              "petTypes": ["Dog", "Cat"],
               "productIds": [
                 "imp-default-ph-camera-001",
                 "pet-demo-smart-tracker-001"
@@ -163,10 +156,7 @@
         "message": "Our shop opens soon — we are finalising puppy and kitten stock. Read the first-year guides in the meantime."
       },
       "catalog": {
-        "nicheCategorySlugs": [
-          "puppy-first-year",
-          "kitten-first-year"
-        ],
+        "nicheCategorySlugs": ["puppy-first-year", "kitten-first-year"],
         "heroProductIds": [
           "pup-crate-divider-001",
           "pup-washable-pads-001",
@@ -229,11 +219,7 @@
       "tenant_id": "roxjaya",
       "vertical": "coaching",
       "deskLock": true,
-      "hostnames": [
-        "roxjaya.localhost",
-        "roxjaya.com",
-        "www.roxjaya.com"
-      ],
+      "hostnames": ["roxjaya.localhost", "roxjaya.com", "www.roxjaya.com"],
       "canonicalHost": "roxjaya.com",
       "currency": "idr",
       "language": "en",
@@ -343,6 +329,22 @@
             "priority": "0.9"
           },
           {
+            "path": "/roxjaya/hasil-hyrox-kuala-lumpur-2026/",
+            "priority": "0.85"
+          },
+          {
+            "path": "/roxjaya/hasil-hyrox-singapore-2026/",
+            "priority": "0.85"
+          },
+          {
+            "path": "/roxjaya/hasil-hyrox-jakarta-2026/",
+            "priority": "0.85"
+          },
+          {
+            "path": "/roxjaya/hasil-hyrox-seoul-2026/",
+            "priority": "0.8"
+          },
+          {
             "path": "/roxjaya/splits/",
             "priority": "0.9"
           },
@@ -398,11 +400,7 @@
         "partners": "roxjaya/data/partners.json",
         "matchboard": "roxjaya/data/matchboard.json",
         "travelboard": "roxjaya/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "sponsor"],
         "coachPath": "/roxjaya/coach/",
         "digestTo": "chriswworldwide@outlook.com",
         "digestDayUtc": 1,
@@ -425,14 +423,8 @@
         "indexTitle": "HYROX training guides by Dina — Roxjaya Warriors Jakarta",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from Jakarta: stations, pacing, race travel across Asia and training in the heat. New guide every fortnight.",
-        "stylesheets": [
-          "/roxjaya/styles.css",
-          "/roxjaya/guide.css"
-        ],
-        "scripts": [
-          "/roxjaya/app.js",
-          "/roxjaya/partners.js"
-        ],
+        "stylesheets": ["/roxjaya/styles.css", "/roxjaya/guide.css"],
+        "scripts": ["/roxjaya/app.js", "/roxjaya/partners.js"],
         "headerHtml": "<a href=\"/roxjaya/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">R<span class=\"o\">O</span>XJAYA WARRIORS <span class=\"sig\" aria-label=\"by Dina Rosdiana\"><span class=\"sig-text\">by Dina Rosdiana</span></span></span></h1></a><p class=\"city\">Jakarta</p>",
         "nav": [
           {
@@ -638,12 +630,7 @@
         "partners": "fennellfitness/data/partners.json",
         "matchboard": "fennellfitness/data/matchboard.json",
         "travelboard": "fennellfitness/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/fennellfitness/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -669,10 +656,7 @@
           "/fennellfitness/styles.css",
           "/fennellfitness/guide.css"
         ],
-        "scripts": [
-          "/fennellfitness/app.js",
-          "/fennellfitness/partners.js"
-        ],
+        "scripts": ["/fennellfitness/app.js", "/fennellfitness/partners.js"],
         "headerHtml": "<a href=\"/fennellfitness/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">F<span class=\"o\">E</span>NNELL FITNESS <span class=\"sig\" aria-label=\"by Dan Fennell\"><span class=\"sig-text\">by Dan Fennell</span></span></span></h1></a><p class=\"city\">Bedford</p>",
         "nav": [
           {
@@ -741,10 +725,7 @@
     {
       "tenant_id": "gym64",
       "vertical": "coaching",
-      "hostnames": [
-        "gym64.localhost",
-        "demo-gym64.localhost"
-      ],
+      "hostnames": ["gym64.localhost", "demo-gym64.localhost"],
       "canonicalHost": "gym64.localhost",
       "currency": "gbp",
       "language": "en",
@@ -885,12 +866,7 @@
         "partners": "gym64/data/partners.json",
         "matchboard": "gym64/data/matchboard.json",
         "travelboard": "gym64/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/gym64/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -912,14 +888,8 @@
         "indexTitle": "HYROX training guides by Coach — Gym64",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from Glenrothes: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/gym64/styles.css",
-          "/gym64/guide.css"
-        ],
-        "scripts": [
-          "/gym64/app.js",
-          "/gym64/partners.js"
-        ],
+        "stylesheets": ["/gym64/styles.css", "/gym64/guide.css"],
+        "scripts": ["/gym64/app.js", "/gym64/partners.js"],
         "headerHtml": "<a href=\"/gym64/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">GYM<span class=\"o\">64</span> <span class=\"sig\" aria-label=\"by the Gym64 coaching team\"><span class=\"sig-text\">by the Gym64 coaching team</span></span></span></h1></a><p class=\"city\">Glenrothes</p>",
         "nav": [
           {
@@ -988,10 +958,7 @@
     {
       "tenant_id": "hustle",
       "vertical": "coaching",
-      "hostnames": [
-        "hustle.localhost",
-        "demo-hustle.localhost"
-      ],
+      "hostnames": ["hustle.localhost", "demo-hustle.localhost"],
       "canonicalHost": "hustle.localhost",
       "currency": "gbp",
       "language": "en",
@@ -1132,12 +1099,7 @@
         "partners": "hustle/data/partners.json",
         "matchboard": "hustle/data/matchboard.json",
         "travelboard": "hustle/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/hustle/coach/",
         "digestTo": "hello@doyouhustle.co.uk",
         "digestDayUtc": 1,
@@ -1159,14 +1121,8 @@
         "indexTitle": "HYROX training guides by Bobby — Hustle Performance Centre",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from Norwich: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/hustle/styles.css",
-          "/hustle/guide.css"
-        ],
-        "scripts": [
-          "/hustle/app.js",
-          "/hustle/partners.js"
-        ],
+        "stylesheets": ["/hustle/styles.css", "/hustle/guide.css"],
+        "scripts": ["/hustle/app.js", "/hustle/partners.js"],
         "headerHtml": "<a href=\"/hustle/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">H<span class=\"o\">U</span>STLE <span class=\"sig\" aria-label=\"by Bobby Harrison\"><span class=\"sig-text\">by Bobby Harrison</span></span></span></h1></a><p class=\"city\">Norwich</p>",
         "nav": [
           {
@@ -1387,12 +1343,7 @@
         "partners": "hyroxdoncaster/data/partners.json",
         "matchboard": "hyroxdoncaster/data/matchboard.json",
         "travelboard": "hyroxdoncaster/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/hyroxdoncaster/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -1418,10 +1369,7 @@
           "/hyroxdoncaster/styles.css",
           "/hyroxdoncaster/guide.css"
         ],
-        "scripts": [
-          "/hyroxdoncaster/app.js",
-          "/hyroxdoncaster/partners.js"
-        ],
+        "scripts": ["/hyroxdoncaster/app.js", "/hyroxdoncaster/partners.js"],
         "headerHtml": "<a href=\"/hyroxdoncaster/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">HYROX D<span class=\"o\">O</span>NCASTER <span class=\"sig\" aria-label=\"by Nigel Wood\"><span class=\"sig-text\">by Nigel Wood</span></span></span></h1></a><p class=\"city\">Doncaster</p>",
         "nav": [
           {
@@ -1494,10 +1442,7 @@
     {
       "tenant_id": "kore",
       "vertical": "coaching",
-      "hostnames": [
-        "kore.localhost",
-        "demo-kore.localhost"
-      ],
+      "hostnames": ["kore.localhost", "demo-kore.localhost"],
       "canonicalHost": "kore.localhost",
       "currency": "gbp",
       "language": "en",
@@ -1638,12 +1583,7 @@
         "partners": "kore/data/partners.json",
         "matchboard": "kore/data/matchboard.json",
         "travelboard": "kore/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/kore/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -1665,14 +1605,8 @@
         "indexTitle": "HYROX training guides by Coach — KORE",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from Newport: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/kore/styles.css",
-          "/kore/guide.css"
-        ],
-        "scripts": [
-          "/kore/app.js",
-          "/kore/partners.js"
-        ],
+        "stylesheets": ["/kore/styles.css", "/kore/guide.css"],
+        "scripts": ["/kore/app.js", "/kore/partners.js"],
         "headerHtml": "<a href=\"/kore/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">K<span class=\"o\">O</span>RE <span class=\"sig\" aria-label=\"by the KORE coaching team\"><span class=\"sig-text\">by the KORE coaching team</span></span></span></h1></a><p class=\"city\">Newport</p>",
         "nav": [
           {
@@ -1741,10 +1675,7 @@
     {
       "tenant_id": "nutrifit",
       "vertical": "coaching",
-      "hostnames": [
-        "nutrifit.localhost",
-        "demo-nutrifit.localhost"
-      ],
+      "hostnames": ["nutrifit.localhost", "demo-nutrifit.localhost"],
       "canonicalHost": "nutrifit.localhost",
       "currency": "gbp",
       "language": "en",
@@ -1885,12 +1816,7 @@
         "partners": "nutrifit/data/partners.json",
         "matchboard": "nutrifit/data/matchboard.json",
         "travelboard": "nutrifit/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/nutrifit/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -1912,14 +1838,8 @@
         "indexTitle": "HYROX training guides by Coach — NutriFit Gym",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from Liverpool: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/nutrifit/styles.css",
-          "/nutrifit/guide.css"
-        ],
-        "scripts": [
-          "/nutrifit/app.js",
-          "/nutrifit/partners.js"
-        ],
+        "stylesheets": ["/nutrifit/styles.css", "/nutrifit/guide.css"],
+        "scripts": ["/nutrifit/app.js", "/nutrifit/partners.js"],
         "headerHtml": "<a href=\"/nutrifit/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">NUTRI<span class=\"o\">FIT</span> GYM <span class=\"sig\" aria-label=\"by the NutriFit coaching team\"><span class=\"sig-text\">by the NutriFit coaching team</span></span></span></h1></a><p class=\"city\">Liverpool</p>",
         "nav": [
           {
@@ -1988,10 +1908,7 @@
     {
       "tenant_id": "pacegym",
       "vertical": "coaching",
-      "hostnames": [
-        "pacegym.localhost",
-        "demo-pacegym.localhost"
-      ],
+      "hostnames": ["pacegym.localhost", "demo-pacegym.localhost"],
       "canonicalHost": "pacegym.localhost",
       "currency": "gbp",
       "language": "en",
@@ -2132,12 +2049,7 @@
         "partners": "pacegym/data/partners.json",
         "matchboard": "pacegym/data/matchboard.json",
         "travelboard": "pacegym/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/pacegym/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -2159,14 +2071,8 @@
         "indexTitle": "HYROX training guides by Simon — Pace Gym",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from Chichester: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/pacegym/styles.css",
-          "/pacegym/guide.css"
-        ],
-        "scripts": [
-          "/pacegym/app.js",
-          "/pacegym/partners.js"
-        ],
+        "stylesheets": ["/pacegym/styles.css", "/pacegym/guide.css"],
+        "scripts": ["/pacegym/app.js", "/pacegym/partners.js"],
         "headerHtml": "<a href=\"/pacegym/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">P<span class=\"o\">A</span>CE GYM <span class=\"sig\" aria-label=\"by Simon Wenham\"><span class=\"sig-text\">by Simon Wenham</span></span></span></h1></a><p class=\"city\">Chichester</p>",
         "nav": [
           {
@@ -2235,10 +2141,7 @@
     {
       "tenant_id": "racetoframe",
       "vertical": "coaching",
-      "hostnames": [
-        "racetoframe.localhost",
-        "demo-racetoframe.localhost"
-      ],
+      "hostnames": ["racetoframe.localhost", "demo-racetoframe.localhost"],
       "canonicalHost": "racetoframe.localhost",
       "currency": "GBP",
       "language": "en",
@@ -2379,12 +2282,7 @@
         "partners": "racetoframe/data/partners.json",
         "matchboard": "racetoframe/data/matchboard.json",
         "travelboard": "racetoframe/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/racetoframe/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -2406,14 +2304,8 @@
         "indexTitle": "HYROX training guides by Gregor & Hattie — Gregor & Hattie",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from UK: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/racetoframe/styles.css",
-          "/racetoframe/guide.css"
-        ],
-        "scripts": [
-          "/racetoframe/app.js",
-          "/racetoframe/partners.js"
-        ],
+        "stylesheets": ["/racetoframe/styles.css", "/racetoframe/guide.css"],
+        "scripts": ["/racetoframe/app.js", "/racetoframe/partners.js"],
         "headerHtml": "<a href=\"/racetoframe/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">GREG<span class=\"o\">O</span>R &amp; HATTIE <span class=\"sig\" aria-label=\"by Gregor & Hattie\"><span class=\"sig-text\">by Gregor & Hattie</span></span></span></h1></a><p class=\"city\">UK</p>",
         "nav": [
           {
@@ -2498,10 +2390,7 @@
     {
       "tenant_id": "mayaokafor",
       "vertical": "coaching",
-      "hostnames": [
-        "mayaokafor.localhost",
-        "demo-mayaokafor.localhost"
-      ],
+      "hostnames": ["mayaokafor.localhost", "demo-mayaokafor.localhost"],
       "canonicalHost": "mayaokafor.localhost",
       "currency": "gbp",
       "language": "en",
@@ -2642,12 +2531,7 @@
         "partners": "mayaokafor/data/partners.json",
         "matchboard": "mayaokafor/data/matchboard.json",
         "travelboard": "mayaokafor/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/mayaokafor/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -2669,14 +2553,8 @@
         "indexTitle": "HYROX training guides by Maya — Maya Okafor",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from Somerset: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/mayaokafor/styles.css",
-          "/mayaokafor/guide.css"
-        ],
-        "scripts": [
-          "/mayaokafor/app.js",
-          "/mayaokafor/partners.js"
-        ],
+        "stylesheets": ["/mayaokafor/styles.css", "/mayaokafor/guide.css"],
+        "scripts": ["/mayaokafor/app.js", "/mayaokafor/partners.js"],
         "headerHtml": "<a href=\"/mayaokafor/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">MAYA OKAF<span class=\"o\">O</span>R <span class=\"sig\" aria-label=\"by Maya Okafor\"><span class=\"sig-text\">by Maya Okafor</span></span></span></h1></a><p class=\"city\">Somerset</p>",
         "nav": [
           {
@@ -2761,10 +2639,7 @@
     {
       "tenant_id": "faisalpma",
       "vertical": "coaching",
-      "hostnames": [
-        "faisalpma.localhost",
-        "demo-faisalpma.localhost"
-      ],
+      "hostnames": ["faisalpma.localhost", "demo-faisalpma.localhost"],
       "canonicalHost": "faisalpma.localhost",
       "currency": "gbp",
       "language": "en",
@@ -2905,12 +2780,7 @@
         "partners": "faisalpma/data/partners.json",
         "matchboard": "faisalpma/data/matchboard.json",
         "travelboard": "faisalpma/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/faisalpma/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -2932,14 +2802,8 @@
         "indexTitle": "HYROX training guides by Faisal — Faisal Abdalla",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from United Kingdom: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/faisalpma/styles.css",
-          "/faisalpma/guide.css"
-        ],
-        "scripts": [
-          "/faisalpma/app.js",
-          "/faisalpma/partners.js"
-        ],
+        "stylesheets": ["/faisalpma/styles.css", "/faisalpma/guide.css"],
+        "scripts": ["/faisalpma/app.js", "/faisalpma/partners.js"],
         "headerHtml": "<a href=\"/faisalpma/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\"><span class=\"o\">P</span>MA <span class=\"sig\" aria-label=\"by Faisal Abdalla\"><span class=\"sig-text\">by Faisal Abdalla</span></span></span></h1></a><p class=\"city\">United Kingdom</p>",
         "nav": [
           {
@@ -3024,10 +2888,7 @@
     {
       "tenant_id": "jadeskillen",
       "vertical": "coaching",
-      "hostnames": [
-        "jadeskillen.localhost",
-        "demo-jadeskillen.localhost"
-      ],
+      "hostnames": ["jadeskillen.localhost", "demo-jadeskillen.localhost"],
       "canonicalHost": "jadeskillen.localhost",
       "currency": "gbp",
       "language": "en",
@@ -3168,12 +3029,7 @@
         "partners": "jadeskillen/data/partners.json",
         "matchboard": "jadeskillen/data/matchboard.json",
         "travelboard": "jadeskillen/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/jadeskillen/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -3195,14 +3051,8 @@
         "indexTitle": "HYROX training guides by Jade — Jade Skillen",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from United Kingdom: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/jadeskillen/styles.css",
-          "/jadeskillen/guide.css"
-        ],
-        "scripts": [
-          "/jadeskillen/app.js",
-          "/jadeskillen/partners.js"
-        ],
+        "stylesheets": ["/jadeskillen/styles.css", "/jadeskillen/guide.css"],
+        "scripts": ["/jadeskillen/app.js", "/jadeskillen/partners.js"],
         "headerHtml": "<a href=\"/jadeskillen/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\"><span class=\"o\">J</span>ADE <span class=\"sig\" aria-label=\"by Jade Skillen\"><span class=\"sig-text\">by Jade Skillen</span></span></span></h1></a><p class=\"city\">United Kingdom</p>",
         "nav": [
           {
@@ -3431,12 +3281,7 @@
         "partners": "elationfitness/data/partners.json",
         "matchboard": "elationfitness/data/matchboard.json",
         "travelboard": "elationfitness/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/elationfitness/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -3462,10 +3307,7 @@
           "/elationfitness/styles.css",
           "/elationfitness/guide.css"
         ],
-        "scripts": [
-          "/elationfitness/app.js",
-          "/elationfitness/partners.js"
-        ],
+        "scripts": ["/elationfitness/app.js", "/elationfitness/partners.js"],
         "headerHtml": "<a href=\"/elationfitness/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\"><span class=\"o\">E</span>LATION <span class=\"sig\" aria-label=\"by Graham Halliday\"><span class=\"sig-text\">by Graham Halliday</span></span></span></h1></a><p class=\"city\">Scotland</p>",
         "nav": [
           {
@@ -3550,10 +3392,7 @@
     {
       "tenant_id": "coachedbyzara",
       "vertical": "coaching",
-      "hostnames": [
-        "coachedbyzara.localhost",
-        "demo-coachedbyzara.localhost"
-      ],
+      "hostnames": ["coachedbyzara.localhost", "demo-coachedbyzara.localhost"],
       "canonicalHost": "coachedbyzara.localhost",
       "currency": "gbp",
       "language": "en",
@@ -3694,12 +3533,7 @@
         "partners": "coachedbyzara/data/partners.json",
         "matchboard": "coachedbyzara/data/matchboard.json",
         "travelboard": "coachedbyzara/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/coachedbyzara/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -3725,10 +3559,7 @@
           "/coachedbyzara/styles.css",
           "/coachedbyzara/guide.css"
         ],
-        "scripts": [
-          "/coachedbyzara/app.js",
-          "/coachedbyzara/partners.js"
-        ],
+        "scripts": ["/coachedbyzara/app.js", "/coachedbyzara/partners.js"],
         "headerHtml": "<a href=\"/coachedbyzara/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\"><span class=\"o\">Z</span>ARA <span class=\"sig\" aria-label=\"by Zara Piergianni\"><span class=\"sig-text\">by Zara Piergianni</span></span></span></h1></a><p class=\"city\">United Kingdom</p>",
         "nav": [
           {
@@ -3813,10 +3644,7 @@
     {
       "tenant_id": "htcfisher",
       "vertical": "coaching",
-      "hostnames": [
-        "htcfisher.localhost",
-        "demo-htcfisher.localhost"
-      ],
+      "hostnames": ["htcfisher.localhost", "demo-htcfisher.localhost"],
       "canonicalHost": "htcfisher.localhost",
       "currency": "gbp",
       "language": "en",
@@ -3957,12 +3785,7 @@
         "partners": "htcfisher/data/partners.json",
         "matchboard": "htcfisher/data/matchboard.json",
         "travelboard": "htcfisher/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/htcfisher/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -3984,14 +3807,8 @@
         "indexTitle": "HYROX training guides by Ross — HTC Christchurch",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from Christchurch: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/htcfisher/styles.css",
-          "/htcfisher/guide.css"
-        ],
-        "scripts": [
-          "/htcfisher/app.js",
-          "/htcfisher/partners.js"
-        ],
+        "stylesheets": ["/htcfisher/styles.css", "/htcfisher/guide.css"],
+        "scripts": ["/htcfisher/app.js", "/htcfisher/partners.js"],
         "headerHtml": "<a href=\"/htcfisher/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">HYROX TRAINING <span class=\"o\">CLUB</span> <span class=\"sig\" aria-label=\"by Ross Fisher\"><span class=\"sig-text\">by Ross Fisher</span></span></span></h1></a><p class=\"city\">Christchurch</p>",
         "nav": [
           {
@@ -4064,10 +3881,7 @@
     {
       "tenant_id": "burgonfitness",
       "vertical": "coaching",
-      "hostnames": [
-        "burgonfitness.localhost",
-        "demo-burgonfitness.localhost"
-      ],
+      "hostnames": ["burgonfitness.localhost", "demo-burgonfitness.localhost"],
       "canonicalHost": "burgonfitness.localhost",
       "currency": "gbp",
       "language": "en",
@@ -4208,12 +4022,7 @@
         "partners": "burgonfitness/data/partners.json",
         "matchboard": "burgonfitness/data/matchboard.json",
         "travelboard": "burgonfitness/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/burgonfitness/coach/",
         "digestTo": "hannahburgonpt@gmail.com",
         "digestDayUtc": 1,
@@ -4239,10 +4048,7 @@
           "/burgonfitness/styles.css",
           "/burgonfitness/guide.css"
         ],
-        "scripts": [
-          "/burgonfitness/app.js",
-          "/burgonfitness/partners.js"
-        ],
+        "scripts": ["/burgonfitness/app.js", "/burgonfitness/partners.js"],
         "headerHtml": "<a href=\"/burgonfitness/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">BURG<span class=\"o\">O</span>N FITNESS <span class=\"sig\" aria-label=\"by Hannah Burgon\"><span class=\"sig-text\">by Hannah Burgon</span></span></span></h1></a><p class=\"city\">Stockport</p>",
         "nav": [
           {
@@ -4319,10 +4125,7 @@
     {
       "tenant_id": "station9",
       "vertical": "coaching",
-      "hostnames": [
-        "station9.localhost",
-        "demo-station9.localhost"
-      ],
+      "hostnames": ["station9.localhost", "demo-station9.localhost"],
       "canonicalHost": "station9.localhost",
       "currency": "gbp",
       "language": "en",
@@ -4463,12 +4266,7 @@
         "partners": "station9/data/partners.json",
         "matchboard": "station9/data/matchboard.json",
         "travelboard": "station9/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/station9/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -4490,14 +4288,8 @@
         "indexTitle": "HYROX training guides by Station 9 — Station 9",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from the UK: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/station9/styles.css",
-          "/station9/guide.css"
-        ],
-        "scripts": [
-          "/station9/app.js",
-          "/station9/partners.js"
-        ],
+        "stylesheets": ["/station9/styles.css", "/station9/guide.css"],
+        "scripts": ["/station9/app.js", "/station9/partners.js"],
         "headerHtml": "<a href=\"/station9/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">STATION <span class=\"o\">9</span> <span class=\"sig\" aria-label=\"by Station 9\"><span class=\"sig-text\">by Station 9</span></span></span></h1></a><p class=\"city\">the UK</p>",
         "nav": [
           {
@@ -4582,10 +4374,7 @@
     {
       "tenant_id": "georgegrayson",
       "vertical": "coaching",
-      "hostnames": [
-        "georgegrayson.localhost",
-        "demo-georgegrayson.localhost"
-      ],
+      "hostnames": ["georgegrayson.localhost", "demo-georgegrayson.localhost"],
       "canonicalHost": "georgegrayson.localhost",
       "currency": "gbp",
       "language": "en",
@@ -4726,12 +4515,7 @@
         "partners": "georgegrayson/data/partners.json",
         "matchboard": "georgegrayson/data/matchboard.json",
         "travelboard": "georgegrayson/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/georgegrayson/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -4757,10 +4541,7 @@
           "/georgegrayson/styles.css",
           "/georgegrayson/guide.css"
         ],
-        "scripts": [
-          "/georgegrayson/app.js",
-          "/georgegrayson/partners.js"
-        ],
+        "scripts": ["/georgegrayson/app.js", "/georgegrayson/partners.js"],
         "headerHtml": "<a href=\"/georgegrayson/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\"><span class=\"o\">G</span>G <span class=\"sig\" aria-label=\"by George Grayson\"><span class=\"sig-text\">by George Grayson</span></span></span></h1></a><p class=\"city\">United Kingdom</p>",
         "nav": [
           {
@@ -4845,10 +4626,7 @@
     {
       "tenant_id": "jamiebarker",
       "vertical": "coaching",
-      "hostnames": [
-        "jamiebarker.localhost",
-        "demo-jamiebarker.localhost"
-      ],
+      "hostnames": ["jamiebarker.localhost", "demo-jamiebarker.localhost"],
       "canonicalHost": "jamiebarker.localhost",
       "currency": "gbp",
       "language": "en",
@@ -4989,12 +4767,7 @@
         "partners": "jamiebarker/data/partners.json",
         "matchboard": "jamiebarker/data/matchboard.json",
         "travelboard": "jamiebarker/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/jamiebarker/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -5016,14 +4789,8 @@
         "indexTitle": "HYROX training guides by Jamie — Jamie Barker",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from United Kingdom: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/jamiebarker/styles.css",
-          "/jamiebarker/guide.css"
-        ],
-        "scripts": [
-          "/jamiebarker/app.js",
-          "/jamiebarker/partners.js"
-        ],
+        "stylesheets": ["/jamiebarker/styles.css", "/jamiebarker/guide.css"],
+        "scripts": ["/jamiebarker/app.js", "/jamiebarker/partners.js"],
         "headerHtml": "<a href=\"/jamiebarker/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\"><span class=\"o\">J</span>AMIE <span class=\"sig\" aria-label=\"by Jamie Barker\"><span class=\"sig-text\">by Jamie Barker</span></span></span></h1></a><p class=\"city\">United Kingdom</p>",
         "nav": [
           {
@@ -5108,10 +4875,7 @@
     {
       "tenant_id": "getfitgabby",
       "vertical": "coaching",
-      "hostnames": [
-        "getfitgabby.localhost",
-        "demo-getfitgabby.localhost"
-      ],
+      "hostnames": ["getfitgabby.localhost", "demo-getfitgabby.localhost"],
       "canonicalHost": "getfitgabby.localhost",
       "currency": "gbp",
       "language": "en",
@@ -5252,12 +5016,7 @@
         "partners": "getfitgabby/data/partners.json",
         "matchboard": "getfitgabby/data/matchboard.json",
         "travelboard": "getfitgabby/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/getfitgabby/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -5279,14 +5038,8 @@
         "indexTitle": "HYROX training guides by Gabby — Gabriella Moriarty",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from United Kingdom: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/getfitgabby/styles.css",
-          "/getfitgabby/guide.css"
-        ],
-        "scripts": [
-          "/getfitgabby/app.js",
-          "/getfitgabby/partners.js"
-        ],
+        "stylesheets": ["/getfitgabby/styles.css", "/getfitgabby/guide.css"],
+        "scripts": ["/getfitgabby/app.js", "/getfitgabby/partners.js"],
         "headerHtml": "<a href=\"/getfitgabby/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\"><span class=\"o\">G</span>FG <span class=\"sig\" aria-label=\"by Gabriella Moriarty\"><span class=\"sig-text\">by Gabriella Moriarty</span></span></span></h1></a><p class=\"city\">United Kingdom</p>",
         "nav": [
           {
@@ -5371,10 +5124,7 @@
     {
       "tenant_id": "trainedbytr",
       "vertical": "coaching",
-      "hostnames": [
-        "trainedbytr.localhost",
-        "demo-trainedbytr.localhost"
-      ],
+      "hostnames": ["trainedbytr.localhost", "demo-trainedbytr.localhost"],
       "canonicalHost": "trainedbytr.localhost",
       "currency": "gbp",
       "language": "en",
@@ -5515,12 +5265,7 @@
         "partners": "trainedbytr/data/partners.json",
         "matchboard": "trainedbytr/data/matchboard.json",
         "travelboard": "trainedbytr/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/trainedbytr/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -5542,14 +5287,8 @@
         "indexTitle": "HYROX training guides by Tom — Tom Redmond",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from England: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/trainedbytr/styles.css",
-          "/trainedbytr/guide.css"
-        ],
-        "scripts": [
-          "/trainedbytr/app.js",
-          "/trainedbytr/partners.js"
-        ],
+        "stylesheets": ["/trainedbytr/styles.css", "/trainedbytr/guide.css"],
+        "scripts": ["/trainedbytr/app.js", "/trainedbytr/partners.js"],
         "headerHtml": "<a href=\"/trainedbytr/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">TRAINED BY <span class=\"o\">TR</span> <span class=\"sig\" aria-label=\"by Tom Redmond\"><span class=\"sig-text\">by Tom Redmond</span></span></span></h1></a><p class=\"city\">England</p>",
         "nav": [
           {
@@ -5634,10 +5373,7 @@
     {
       "tenant_id": "joshharrison",
       "vertical": "coaching",
-      "hostnames": [
-        "joshharrison.localhost",
-        "demo-joshharrison.localhost"
-      ],
+      "hostnames": ["joshharrison.localhost", "demo-joshharrison.localhost"],
       "canonicalHost": "joshharrison.localhost",
       "currency": "gbp",
       "language": "en",
@@ -5778,12 +5514,7 @@
         "partners": "joshharrison/data/partners.json",
         "matchboard": "joshharrison/data/matchboard.json",
         "travelboard": "joshharrison/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/joshharrison/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -5805,14 +5536,8 @@
         "indexTitle": "HYROX training guides by Josh — Josh Harrison",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from Worcestershire: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/joshharrison/styles.css",
-          "/joshharrison/guide.css"
-        ],
-        "scripts": [
-          "/joshharrison/app.js",
-          "/joshharrison/partners.js"
-        ],
+        "stylesheets": ["/joshharrison/styles.css", "/joshharrison/guide.css"],
+        "scripts": ["/joshharrison/app.js", "/joshharrison/partners.js"],
         "headerHtml": "<a href=\"/joshharrison/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">JOSH HARRIS<span class=\"o\">O</span>N <span class=\"sig\" aria-label=\"by Josh Harrison\"><span class=\"sig-text\">by Josh Harrison</span></span></span></h1></a><p class=\"city\">Worcestershire</p>",
         "nav": [
           {
@@ -5897,10 +5622,7 @@
     {
       "tenant_id": "michelewilder",
       "vertical": "coaching",
-      "hostnames": [
-        "michelewilder.localhost",
-        "demo-michelewilder.localhost"
-      ],
+      "hostnames": ["michelewilder.localhost", "demo-michelewilder.localhost"],
       "canonicalHost": "michelewilder.localhost",
       "currency": "gbp",
       "language": "en",
@@ -6041,12 +5763,7 @@
         "partners": "michelewilder/data/partners.json",
         "matchboard": "michelewilder/data/matchboard.json",
         "travelboard": "michelewilder/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/michelewilder/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -6072,10 +5789,7 @@
           "/michelewilder/styles.css",
           "/michelewilder/guide.css"
         ],
-        "scripts": [
-          "/michelewilder/app.js",
-          "/michelewilder/partners.js"
-        ],
+        "scripts": ["/michelewilder/app.js", "/michelewilder/partners.js"],
         "headerHtml": "<a href=\"/michelewilder/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">R<span class=\"o\">O</span>XJAYA WARRIORS <span class=\"sig\" aria-label=\"by Michele Wilder\"><span class=\"sig-text\">by Michele Wilder</span></span></span></h1></a><p class=\"city\">Maidstone</p>",
         "nav": [
           {
@@ -6306,12 +6020,7 @@
         "partners": "aceperformance/data/partners.json",
         "matchboard": "aceperformance/data/matchboard.json",
         "travelboard": "aceperformance/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/aceperformance/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -6337,10 +6046,7 @@
           "/aceperformance/styles.css",
           "/aceperformance/guide.css"
         ],
-        "scripts": [
-          "/aceperformance/app.js",
-          "/aceperformance/partners.js"
-        ],
+        "scripts": ["/aceperformance/app.js", "/aceperformance/partners.js"],
         "headerHtml": "<a href=\"/aceperformance/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">A<span class=\"o\">C</span>E <span class=\"sig\" aria-label=\"by Adam Corlett\"><span class=\"sig-text\">by Adam Corlett</span></span></span></h1></a><p class=\"city\">North West England</p>",
         "nav": [
           {
@@ -6425,10 +6131,7 @@
     {
       "tenant_id": "underdog",
       "vertical": "coaching",
-      "hostnames": [
-        "underdog.localhost",
-        "demo-underdog.localhost"
-      ],
+      "hostnames": ["underdog.localhost", "demo-underdog.localhost"],
       "canonicalHost": "underdog.localhost",
       "currency": "gbp",
       "language": "en",
@@ -6569,12 +6272,7 @@
         "partners": "underdog/data/partners.json",
         "matchboard": "underdog/data/matchboard.json",
         "travelboard": "underdog/data/travelboard.json",
-        "autoApprove": [
-          "event",
-          "news",
-          "alert",
-          "sponsor"
-        ],
+        "autoApprove": ["event", "news", "alert", "sponsor"],
         "coachPath": "/underdog/coach/",
         "digestTo": "demo@example.com",
         "digestDayUtc": 1,
@@ -6596,14 +6294,8 @@
         "indexTitle": "HYROX training guides by Fabien — Fabien Strawbridge",
         "indexHeading": "HYROX training guides",
         "indexDescription": "Practical HYROX guides from London: stations, pacing, race travel across the UK and training through winter. New guide every fortnight.",
-        "stylesheets": [
-          "/underdog/styles.css",
-          "/underdog/guide.css"
-        ],
-        "scripts": [
-          "/underdog/app.js",
-          "/underdog/partners.js"
-        ],
+        "stylesheets": ["/underdog/styles.css", "/underdog/guide.css"],
+        "scripts": ["/underdog/app.js", "/underdog/partners.js"],
         "headerHtml": "<a href=\"/underdog/\" style=\"color: inherit; text-decoration: none\"><h1><span class=\"wordmark\">UNDER<span class=\"o\">D</span>OG <span class=\"sig\" aria-label=\"by Fabien Strawbridge\"><span class=\"sig-text\">by Fabien Strawbridge</span></span></span></h1></a><p class=\"city\">London</p>",
         "nav": [
           {
@@ -6688,10 +6380,7 @@
     {
       "tenant_id": "marcdean",
       "vertical": "coaching",
-      "hostnames": [
-        "marcdean.localhost",
-        "demo-marcdean.localhost"
-      ],
+      "hostnames": ["marcdean.localhost", "demo-marcdean.localhost"],
       "canonicalHost": "marcdean.localhost",
       "currency": "gbp",
       "language": "en",

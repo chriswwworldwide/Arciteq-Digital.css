@@ -1,0 +1,2399 @@
+{
+  "updated": "2026-12-11",
+  "source": "Official HYROX results (results.hyrox.com, Indonesia / INA filter)",
+  "races": {
+    "kuala-lumpur-2026": {
+      "slug": "hasil-hyrox-kuala-lumpur-2026",
+      "name": "HYROX Kuala Lumpur 2026",
+      "dates": "10–13 December 2026",
+      "city": "Kuala Lumpur",
+      "status": "in_progress",
+      "status_note": "Data per 11 Desember 2026 (race masih berlangsung — heat Sabtu & Minggu termasuk Pro Doubles dan Relay akan dicek ulang 14 Desember).",
+      "official_url": "https://results.hyrox.com/season-9/?event_main_group=2026+Kuala+Lumpur",
+      "dina_note": "Weekend baru jalan setengah tapi kontingen Indonesia di KL udah langsung pecahin dua rekor nasional — Standy Tjandra 1:04:40 di Men Pro dan Gladys Fabiola Christanto bareng Timothy Tjahja 1:02:46 di Mixed Doubles. Cek daftar 20 besar atlet Indonesia per divisi di bawah ini; heat Sabtu–Minggu langsung aku update begitu resmi tutup.",
+      "divisions": [
+        {
+          "id": "men-pro",
+          "label": "Men Pro",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HPRO_LR3MS4JI1A31&search[sex]=M&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Standy Tjandra",
+              "ag": "25–29",
+              "time": "1:04:40",
+              "badge": "National record"
+            },
+            {
+              "athlete": "Kendrick Hardy",
+              "ag": "25–29",
+              "time": "1:07:48"
+            },
+            {
+              "athlete": "Greg Gonzalles Gunawan",
+              "ag": "30–34",
+              "time": "1:11:51"
+            },
+            {
+              "athlete": "Sebastian Ongkowijaya",
+              "ag": "25–29",
+              "time": "1:14:26"
+            },
+            {
+              "athlete": "Kevin Adinata Pandrya",
+              "ag": "35–39",
+              "time": "1:16:32"
+            },
+            {
+              "athlete": "Viro Verdiaz",
+              "ag": "16–24",
+              "time": "1:19:04"
+            },
+            {
+              "athlete": "Nyoman Dicky Surya Negara",
+              "ag": "30–34",
+              "time": "1:19:15"
+            },
+            {
+              "athlete": "Rama Astra Bramastana",
+              "ag": "30–34",
+              "time": "1:21:59"
+            },
+            {
+              "athlete": "Andi Gusmanto",
+              "ag": "25–29",
+              "time": "1:32:47"
+            },
+            {
+              "athlete": "Augustinus Windoe",
+              "ag": "35–39",
+              "time": "1:33:10"
+            },
+            {
+              "athlete": "Timo Franciscus",
+              "ag": "55–59",
+              "time": "1:33:19"
+            },
+            {
+              "athlete": "Pribadi Suwarno",
+              "ag": "16–24",
+              "time": "1:41:07"
+            },
+            {
+              "athlete": "Ryan Rahardjo",
+              "ag": "35–39",
+              "time": "1:42:59"
+            },
+            {
+              "athlete": "Irvan Muharam",
+              "ag": "35–39",
+              "time": "1:43:58"
+            },
+            {
+              "athlete": "Muhamad Sholeh",
+              "ag": "30–34",
+              "time": "1:49:53"
+            },
+            {
+              "athlete": "Timmie Fernando",
+              "ag": "30–34",
+              "time": "1:51:40"
+            },
+            {
+              "athlete": "Kevin Alfornandy",
+              "ag": "25–29",
+              "time": "1:53:59"
+            },
+            {
+              "athlete": "Maico Salassa",
+              "ag": "35–39",
+              "time": "1:56:37"
+            },
+            {
+              "athlete": "Nathanael",
+              "ag": "25–29",
+              "time": "2:38:43"
+            }
+          ]
+        },
+        {
+          "id": "women-pro",
+          "label": "Women Pro",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HPRO_LR3MS4JI1A31&search[sex]=W&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Ira Rahmadhani",
+              "ag": "30–34",
+              "time": "1:25:41"
+            },
+            {
+              "athlete": "Saraswita Wulandari",
+              "ag": "35–39",
+              "time": "1:37:43"
+            },
+            {
+              "athlete": "Trithalia",
+              "ag": "16–24",
+              "time": "1:37:46"
+            },
+            {
+              "athlete": "Cher Song",
+              "ag": "45–49",
+              "time": "1:41:34"
+            },
+            {
+              "athlete": "Farah Azmi",
+              "ag": "25–29",
+              "time": "1:41:55"
+            },
+            {
+              "athlete": "Jesiska",
+              "ag": "35–39",
+              "time": "1:45:03"
+            },
+            {
+              "athlete": "Yovita Japati",
+              "ag": "30–34",
+              "time": "1:46:10"
+            },
+            {
+              "athlete": "Gita Manohara Windoe",
+              "ag": "30–34",
+              "time": "1:47:46"
+            },
+            {
+              "athlete": "Missy Maesih",
+              "ag": "30–34",
+              "time": "1:49:50"
+            },
+            {
+              "athlete": "Nafra Faiza",
+              "ag": "16–24",
+              "time": "1:51:55"
+            },
+            {
+              "athlete": "Ghina Prawitasari",
+              "ag": "30–34",
+              "time": "2:11:06"
+            },
+            {
+              "athlete": "Amanda Catherina",
+              "ag": "25–29",
+              "time": "2:15:06"
+            },
+            {
+              "athlete": "Yasica Paramita",
+              "ag": "35–39",
+              "time": "2:33:51"
+            },
+            {
+              "athlete": "Ria Wijayanti",
+              "ag": "40–44",
+              "time": "3:02:52"
+            },
+            {
+              "athlete": "Renny Puspita Ananda",
+              "ag": "40–44",
+              "time": "3:05:24"
+            },
+            {
+              "athlete": "Nayla Hidayat",
+              "ag": "16–24",
+              "time": "4:04:24"
+            }
+          ]
+        },
+        {
+          "id": "men-open",
+          "label": "Men Open",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=H_KUL26_OVERALL&search[sex]=M&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Dickson Jourdan",
+              "ag": "16–24",
+              "time": "1:03:14"
+            },
+            {
+              "athlete": "Jeffry Lili Saputra",
+              "ag": "35–39",
+              "time": "1:07:24"
+            },
+            {
+              "athlete": "Jason Irman",
+              "ag": "16–24",
+              "time": "1:07:54"
+            },
+            {
+              "athlete": "Jackson Gae",
+              "ag": "16–24",
+              "time": "1:09:07"
+            },
+            {
+              "athlete": "Jeremiah Ranti",
+              "ag": "35–39",
+              "time": "1:14:54"
+            },
+            {
+              "athlete": "Rheza Adrian Wannee",
+              "ag": "35–39",
+              "time": "1:15:17"
+            },
+            {
+              "athlete": "Ajie Miraz Nata Rizaya",
+              "ag": "25–29",
+              "time": "1:16:24"
+            },
+            {
+              "athlete": "Naufal Ardian",
+              "ag": "25–29",
+              "time": "1:17:43"
+            },
+            {
+              "athlete": "Fernando Surya",
+              "ag": "45–49",
+              "time": "1:18:27"
+            },
+            {
+              "athlete": "Muhammad Hafizh Ragah",
+              "ag": "25–29",
+              "time": "1:19:10"
+            },
+            {
+              "athlete": "Natanael Leon",
+              "ag": "30–34",
+              "time": "1:20:11"
+            },
+            {
+              "athlete": "Tio Lukas",
+              "ag": "35–39",
+              "time": "1:21:12"
+            },
+            {
+              "athlete": "Jordan Farly Monare",
+              "ag": "25–29",
+              "time": "1:22:48"
+            },
+            {
+              "athlete": "Harival Zayuka",
+              "ag": "30–34",
+              "time": "1:22:55"
+            },
+            {
+              "athlete": "Yonathan Onibala",
+              "ag": "35–39",
+              "time": "1:23:09"
+            },
+            {
+              "athlete": "Adam Pragusti Yogastian",
+              "ag": "25–29",
+              "time": "1:23:39"
+            },
+            {
+              "athlete": "Gian Theixar",
+              "ag": "30–34",
+              "time": "1:23:56"
+            },
+            {
+              "athlete": "Indra Dewangga",
+              "ag": "30–34",
+              "time": "1:24:03"
+            },
+            {
+              "athlete": "Andra Aditya",
+              "ag": "35–39",
+              "time": "1:25:51"
+            }
+          ]
+        },
+        {
+          "id": "women-open",
+          "label": "Women Open",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=H_KUL26_OVERALL&search[sex]=W&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Sylvia Margaretha Simanjuntak",
+              "ag": "35–39",
+              "time": "1:21:25"
+            },
+            {
+              "athlete": "Stevila",
+              "ag": "25–29",
+              "time": "1:28:54"
+            },
+            {
+              "athlete": "Mely Ana",
+              "ag": "30–34",
+              "time": "1:29:22"
+            },
+            {
+              "athlete": "Veroline Kurniawan",
+              "ag": "35–39",
+              "time": "1:32:58"
+            },
+            {
+              "athlete": "La Tania Finanda Phillipe Putri",
+              "ag": "35–39",
+              "time": "1:33:23"
+            },
+            {
+              "athlete": "Mita Tri Wulandari",
+              "ag": "35–39",
+              "time": "1:33:59"
+            },
+            {
+              "athlete": "Aulia Diasputri",
+              "ag": "25–29",
+              "time": "1:37:27"
+            },
+            {
+              "athlete": "Roolin Njotosetiadi",
+              "ag": "40–44",
+              "time": "1:40:15"
+            },
+            {
+              "athlete": "Shanti Mustika",
+              "ag": "25–29",
+              "time": "1:40:41"
+            },
+            {
+              "athlete": "Siti Yanah",
+              "ag": "40–44",
+              "time": "1:41:36"
+            },
+            {
+              "athlete": "Fitrizha Rachmadea Gonta",
+              "ag": "30–34",
+              "time": "1:43:25"
+            },
+            {
+              "athlete": "Windu H",
+              "ag": "30–34",
+              "time": "1:43:38"
+            },
+            {
+              "athlete": "Mia Kurnia Dewi",
+              "ag": "25–29",
+              "time": "1:45:48"
+            },
+            {
+              "athlete": "Winda Wahyuningsih",
+              "ag": "30–34",
+              "time": "1:45:48"
+            },
+            {
+              "athlete": "Irena Sastaviyana",
+              "ag": "35–39",
+              "time": "1:46:32"
+            },
+            {
+              "athlete": "Irna Setiawati Bajumi",
+              "ag": "45–49",
+              "time": "1:47:27"
+            },
+            {
+              "athlete": "Amelia Natasha Hilal",
+              "ag": "25–29",
+              "time": "1:47:59"
+            },
+            {
+              "athlete": "Destyana Adinda Puspita",
+              "ag": "25–29",
+              "time": "1:50:16"
+            },
+            {
+              "athlete": "Novalina Simanjuntak",
+              "ag": "40–44",
+              "time": "1:50:54"
+            }
+          ]
+        },
+        {
+          "id": "mixed-doubles",
+          "label": "Mixed Doubles",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HD_KUL26_OVERALL&search[sex]=X&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Timothy Tjahja & Gladys Fabiola Christanto",
+              "ag": "30–34",
+              "time": "1:02:46",
+              "badge": "National record"
+            },
+            {
+              "athlete": "Stephen Kusuma & Ika Puspa Dewi",
+              "ag": "35–39",
+              "time": "1:04:59"
+            },
+            {
+              "athlete": "Irfan Bachdim & Jennifer Bachdim",
+              "ag": "35–39",
+              "time": "1:07:42"
+            },
+            {
+              "athlete": "Sugihyono Hantoro & Vonny Hantoro",
+              "ag": "30–34",
+              "time": "1:08:21"
+            },
+            {
+              "athlete": "Medyawati Muljono-Foerch & Thomas Foerch",
+              "ag": "45–49",
+              "time": "1:11:46"
+            },
+            {
+              "athlete": "Jeane Anata & Ade Kurniawan",
+              "ag": "40–44",
+              "time": "1:11:58"
+            },
+            {
+              "athlete": "Melia Legawaputri & Glandy Aprilyanto Abidin",
+              "ag": "30–34",
+              "time": "1:12:17"
+            },
+            {
+              "athlete": "Corina Koesliono & Andre Portilha",
+              "ag": "45–49",
+              "time": "1:14:09"
+            },
+            {
+              "athlete": "Kezia Juwita & Andre Paais",
+              "ag": "30–34",
+              "time": "1:14:22"
+            },
+            {
+              "athlete": "Faisal Ishan & Linda Septiani",
+              "ag": "40–44",
+              "time": "1:14:58"
+            },
+            {
+              "athlete": "Freddy Roeslim Liem & Henny Kusuma Dewi Sutanda",
+              "ag": "40–44",
+              "time": "1:15:53"
+            },
+            {
+              "athlete": "Surya Winata Harsono & Elisabeth Elvira Limansantoso",
+              "ag": "30–34",
+              "time": "1:17:39"
+            },
+            {
+              "athlete": "Cleveria Jessika & Fathan Ibnu",
+              "ag": "30–34",
+              "time": "1:19:44"
+            },
+            {
+              "athlete": "Muhammad Haris Silvana Hikayat & Devy Dwi Rahmani",
+              "ag": "25–29",
+              "time": "1:21:39"
+            },
+            {
+              "athlete": "Ingrid Silalahi & Agustinus Cisko",
+              "ag": "40–44",
+              "time": "1:21:51"
+            },
+            {
+              "athlete": "Carissa Cornelia Chundiawan & Andra Aditya",
+              "ag": "30–34",
+              "time": "1:21:58"
+            },
+            {
+              "athlete": "Tommy Sandy Subiakto & Nadhira Aurelia",
+              "ag": "30–34",
+              "time": "1:22:35"
+            },
+            {
+              "athlete": "Dylan Havard & Charlotte Lim Dolan",
+              "ag": "25–29",
+              "time": "1:23:01"
+            },
+            {
+              "athlete": "Catheline Low & Jordan Farly Monare",
+              "ag": "30–34",
+              "time": "1:23:15"
+            },
+            {
+              "athlete": "Gracia Natalia Hartono & Ferdinand Yeremia",
+              "ag": "30–34",
+              "time": "1:23:21"
+            }
+          ]
+        },
+        {
+          "id": "men-doubles",
+          "label": "Men Doubles",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HD_KUL26_OVERALL&search[sex]=M&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Karel Susanteo & Davit Khublaryan",
+              "ag": "25–29",
+              "time": "1:00:03"
+            },
+            {
+              "athlete": "Nathaniel Christopher Setia Japutra & Adrian Junaidi",
+              "ag": "16–24",
+              "time": "1:04:03"
+            },
+            {
+              "athlete": "Otniel Marlon & Erik Fernando Nadeak",
+              "ag": "35–39",
+              "time": "1:05:24"
+            },
+            {
+              "athlete": "Michael Henoch & Ricky Alfred",
+              "ag": "30–34",
+              "time": "1:07:04"
+            },
+            {
+              "athlete": "Nuraulia Intifadhah & Akbar Himawan Buchari",
+              "ag": "35–39",
+              "time": "1:08:35"
+            },
+            {
+              "athlete": "Allan Christian & Yulianto Tommy Putra",
+              "ag": "35–39",
+              "time": "1:08:52"
+            },
+            {
+              "athlete": "Nyoman Widyarsa & Ade Kurniawan",
+              "ag": "40–44",
+              "time": "1:10:07"
+            },
+            {
+              "athlete": "Ilham Muadin Putra & Sofa Adib",
+              "ag": "25–29",
+              "time": "1:10:39"
+            },
+            {
+              "athlete": "Ryan Andika & Muh. Aqsha Putra Abadi",
+              "ag": "16–24",
+              "time": "1:11:06"
+            },
+            {
+              "athlete": "Stephanus Jonathan Tan Wijaya & Keith Kenneth Christian",
+              "ag": "16–24",
+              "time": "1:11:35"
+            },
+            {
+              "athlete": "Hans Gozalie & Rey Muliaman",
+              "ag": "30–34",
+              "time": "1:11:59"
+            },
+            {
+              "athlete": "Oddy Nugroho & Muhammad Rizky Athallah",
+              "ag": "25–29",
+              "time": "1:12:02"
+            },
+            {
+              "athlete": "Helmy Hazairin & Nandy Juniyanto",
+              "ag": "30–34",
+              "time": "1:13:00"
+            },
+            {
+              "athlete": "Nicholas Horas & Yan Kai Tan",
+              "ag": "30–34",
+              "time": "1:13:12"
+            },
+            {
+              "athlete": "Didit Kalbu Adi & Adnan Ashart",
+              "ag": "30–34",
+              "time": "1:13:18"
+            },
+            {
+              "athlete": "Farhan Hendra Fahrodjie & I Putu GD W Gianni Pasha Sewi",
+              "ag": "25–29",
+              "time": "1:13:19"
+            },
+            {
+              "athlete": "Budi Yapardy & Antony Tjitra",
+              "ag": "35–39",
+              "time": "1:14:21"
+            },
+            {
+              "athlete": "Louis Regan & Louis Reyner",
+              "ag": "25–29",
+              "time": "1:14:21"
+            },
+            {
+              "athlete": "Vincentius Tito & Geraldo Pangalila",
+              "ag": "30–34",
+              "time": "1:14:30"
+            },
+            {
+              "athlete": "Nelson & Firnando Kuang",
+              "ag": "25–29",
+              "time": "1:14:45"
+            }
+          ]
+        },
+        {
+          "id": "women-doubles",
+          "label": "Women Doubles",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HD_KUL26_OVERALL&search[sex]=W&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Oliviana & Audrey Septian",
+              "ag": "25–29",
+              "time": "1:11:49"
+            },
+            {
+              "athlete": "Indah Lestari & Inggrid Suwandari",
+              "ag": "40–44",
+              "time": "1:12:21"
+            },
+            {
+              "athlete": "Carla Suharto & Nadia Suharto",
+              "ag": "30–34",
+              "time": "1:18:30"
+            },
+            {
+              "athlete": "Karolina Putri Pudjiadi & Shanada Julistiadi",
+              "ag": "30–34",
+              "time": "1:19:11"
+            },
+            {
+              "athlete": "Visca Sharah & Ni Putu Desi Margawati",
+              "ag": "40–44",
+              "time": "1:20:58"
+            },
+            {
+              "athlete": "Sharlyn & Bernadette Olivia Cahya",
+              "ag": "25–29",
+              "time": "1:21:57"
+            },
+            {
+              "athlete": "Maurensia & Lia Andrini Triana Putri",
+              "ag": "30–34",
+              "time": "1:24:08"
+            },
+            {
+              "athlete": "Ista Wirya Ardhiani & Ayu Sukmayani",
+              "ag": "30–34",
+              "time": "1:24:19"
+            },
+            {
+              "athlete": "Felicia Stefanie & Natasha Nissi",
+              "ag": "35–39",
+              "time": "1:26:24"
+            },
+            {
+              "athlete": "Yulia Wulandari & Leny Feulina",
+              "ag": "35–39",
+              "time": "1:27:19"
+            },
+            {
+              "athlete": "Ellen & Linda Merisa",
+              "ag": "30–34",
+              "time": "1:28:44"
+            },
+            {
+              "athlete": "Siti Masitoh & Ruth Angela Shima",
+              "ag": "40–44",
+              "time": "1:29:50"
+            },
+            {
+              "athlete": "Diana & Astrid Asriani Sunargo",
+              "ag": "40–44",
+              "time": "1:31:27"
+            },
+            {
+              "athlete": "Liza Merliani Sako & Tika Tisa Nova",
+              "ag": "35–39",
+              "time": "1:31:41"
+            },
+            {
+              "athlete": "Fidelia Yessica Maslim & Sze Yen Leong",
+              "ag": "35–39",
+              "time": "1:32:09"
+            },
+            {
+              "athlete": "Sylviana Nelanda & Refina",
+              "ag": "35–39",
+              "time": "1:32:17"
+            },
+            {
+              "athlete": "Christine Irene Lumban Tobing & Josheline Salim",
+              "ag": "25–29",
+              "time": "1:32:48"
+            },
+            {
+              "athlete": "Virginie Poetry & Maria Dede",
+              "ag": "35–39",
+              "time": "1:34:50"
+            },
+            {
+              "athlete": "Alfreda Godiva & Prisma Rahellia",
+              "ag": "25–29",
+              "time": "1:34:56"
+            },
+            {
+              "athlete": "Jesslin Sevelen Boer & Bella Karuntu",
+              "ag": "30–34",
+              "time": "1:36:18"
+            }
+          ]
+        }
+      ]
+    },
+    "singapore-2026": {
+      "slug": "hasil-hyrox-singapore-2026",
+      "name": "HYROX Singapore 2026",
+      "dates": "26–29 November 2026",
+      "city": "Singapore",
+      "status": "final",
+      "official_url": "https://results.hyrox.com/season-9/?event_main_group=2026+Singapore",
+      "dina_note": "Singapore selalu jadi race away paling rame buat anak-anak Indonesia — dekat, cepat, dan kompetitif banget. Di edisi November ini, Standy Tjandra cetak rekor nasional Men Open 1:00:58 dan bareng Stephen Kusuma tembus sub-60 di Men Pro Doubles (57:40).",
+      "divisions": [
+        {
+          "id": "men-open",
+          "label": "Men Open",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=H_SGP26_OVERALL&search[sex]=M&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Standy Tjandra",
+              "ag": "25–29",
+              "time": "1:00:58",
+              "badge": "National record"
+            },
+            {
+              "athlete": "Bhima Budiman",
+              "ag": "16–24",
+              "time": "1:09:47"
+            },
+            {
+              "athlete": "Darrell Hamdoko",
+              "ag": "16–24",
+              "time": "1:09:52"
+            },
+            {
+              "athlete": "William Poluan",
+              "ag": "35–39",
+              "time": "1:15:09"
+            },
+            {
+              "athlete": "Albert Tjahja",
+              "ag": "30–34",
+              "time": "1:16:09"
+            },
+            {
+              "athlete": "Stanley Tjondro",
+              "ag": "25–29",
+              "time": "1:16:44"
+            },
+            {
+              "athlete": "Nathan Gunawan",
+              "ag": "25–29",
+              "time": "1:18:35"
+            },
+            {
+              "athlete": "Brillian Matthew Kontaria",
+              "ag": "16–24",
+              "time": "1:19:03"
+            },
+            {
+              "athlete": "Iwan Hertono",
+              "ag": "40–44",
+              "time": "1:20:56"
+            },
+            {
+              "athlete": "Willim Martheus",
+              "ag": "35–39",
+              "time": "1:21:03"
+            },
+            {
+              "athlete": "Tio Lukas",
+              "ag": "35–39",
+              "time": "1:22:24"
+            },
+            {
+              "athlete": "Harianto",
+              "ag": "40–44",
+              "time": "1:22:33"
+            },
+            {
+              "athlete": "Singgih Arioseno",
+              "ag": "30–34",
+              "time": "1:22:40"
+            },
+            {
+              "athlete": "Wirren",
+              "ag": "35–39",
+              "time": "1:23:33"
+            },
+            {
+              "athlete": "Candra Yamin",
+              "ag": "35–39",
+              "time": "1:24:21"
+            },
+            {
+              "athlete": "Maulana Indraguna Sutowo",
+              "ag": "40–44",
+              "time": "1:25:44"
+            },
+            {
+              "athlete": "Tommy Sandy Subiakto",
+              "ag": "30–34",
+              "time": "1:25:49"
+            },
+            {
+              "athlete": "Clive Richard",
+              "ag": "30–34",
+              "time": "1:26:49"
+            },
+            {
+              "athlete": "Cruz Laime",
+              "ag": "16–24",
+              "time": "1:28:53"
+            },
+            {
+              "athlete": "Andreas Tanjaya",
+              "ag": "25–29",
+              "time": "1:31:04"
+            }
+          ]
+        },
+        {
+          "id": "women-open",
+          "label": "Women Open",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=H_SGP26_OVERALL&search[sex]=W&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Tiffany Sheryll Nirwana",
+              "ag": "16–24",
+              "time": "1:22:27"
+            },
+            {
+              "athlete": "Ko Jenny Suryani",
+              "ag": "35–39",
+              "time": "1:26:22"
+            },
+            {
+              "athlete": "Kadek Tuty Rahayu",
+              "ag": "40–44",
+              "time": "1:27:35"
+            },
+            {
+              "athlete": "Astrid Vega Septyanti",
+              "ag": "30–34",
+              "time": "1:27:58"
+            },
+            {
+              "athlete": "Carol Sutikno",
+              "ag": "16–24",
+              "time": "1:29:04"
+            },
+            {
+              "athlete": "Kitty Jeun",
+              "ag": "25–29",
+              "time": "1:29:36"
+            },
+            {
+              "athlete": "Dewi Halim",
+              "ag": "40–44",
+              "time": "1:30:56"
+            },
+            {
+              "athlete": "Cher Song",
+              "ag": "45–49",
+              "time": "1:31:02"
+            },
+            {
+              "athlete": "Jenny Minarti",
+              "ag": "40–44",
+              "time": "1:32:32"
+            },
+            {
+              "athlete": "Miftahul Janah",
+              "ag": "30–34",
+              "time": "1:32:45"
+            },
+            {
+              "athlete": "Shanti Teo",
+              "ag": "40–44",
+              "time": "1:34:31"
+            },
+            {
+              "athlete": "Rovineida Imna",
+              "ag": "30–34",
+              "time": "1:37:08"
+            },
+            {
+              "athlete": "Windu H",
+              "ag": "30–34",
+              "time": "1:39:07"
+            },
+            {
+              "athlete": "Maretta Delima",
+              "ag": "30–34",
+              "time": "1:39:43"
+            },
+            {
+              "athlete": "Diana",
+              "ag": "35–39",
+              "time": "1:39:47"
+            },
+            {
+              "athlete": "Nadhira Aurelia",
+              "ag": "25–29",
+              "time": "1:42:13"
+            },
+            {
+              "athlete": "Onny Shelvia",
+              "ag": "30–34",
+              "time": "1:43:46"
+            },
+            {
+              "athlete": "Femmy Ayu Novaryani",
+              "ag": "30–34",
+              "time": "1:47:50"
+            },
+            {
+              "athlete": "Susanti",
+              "ag": "25–29",
+              "time": "1:49:33"
+            },
+            {
+              "athlete": "Daina Nazarina Azahra",
+              "ag": "40–44",
+              "time": "1:50:57"
+            }
+          ]
+        },
+        {
+          "id": "men-pro-doubles",
+          "label": "Men Pro Doubles",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HDP_LR3MS4JI1A1C&search[sex]=M&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Standy Tjandra & Stephen Kusuma",
+              "ag": "25–29",
+              "time": "57:40",
+              "badge": "National record"
+            },
+            {
+              "athlete": "Rizki Sofyan & Baradewa Asmuharto",
+              "ag": "30–34",
+              "time": "1:16:01"
+            },
+            {
+              "athlete": "Nicholas Sugianto & Boy",
+              "ag": "35–39",
+              "time": "1:17:51"
+            },
+            {
+              "athlete": "Firnando Kuang & Henry Lutriyono",
+              "ag": "25–29",
+              "time": "1:25:13"
+            },
+            {
+              "athlete": "Victor Nyoman & Benny Gunawan",
+              "ag": "45–49",
+              "time": "1:28:12"
+            },
+            {
+              "athlete": "Muhammad Rezqa Kalifa & Aditya Zulfikar",
+              "ag": "30–34",
+              "time": "1:33:22"
+            },
+            {
+              "athlete": "Felix Kurniawan & Andra Aditya",
+              "ag": "35–39",
+              "time": "1:52:19"
+            }
+          ]
+        },
+        {
+          "id": "men-pro",
+          "label": "Men Pro",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HPRO_LR3MS4JI1A1B&search[sex]=M&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Ryan Rahardjo",
+              "ag": "35–39",
+              "time": "1:27:22"
+            },
+            {
+              "athlete": "Stevanus Christopel",
+              "ag": "35–39",
+              "time": "1:34:57"
+            },
+            {
+              "athlete": "Wendy Wijaya Sjamsudin",
+              "ag": "30–34",
+              "time": "1:38:40"
+            },
+            {
+              "athlete": "Yosef Benyamin",
+              "ag": "25–29",
+              "time": "2:08:19"
+            },
+            {
+              "athlete": "Mahyudin Hidayadinsyah Salim",
+              "ag": "35–39",
+              "time": "2:10:23"
+            },
+            {
+              "athlete": "Stevanus Nico",
+              "ag": "40–44",
+              "time": "2:12:37"
+            }
+          ]
+        },
+        {
+          "id": "men-doubles",
+          "label": "Men Doubles",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HD_SGP26_OVERALL&search[sex]=M&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "David Indra Salim & Timothy Tjahja",
+              "ag": "35–39",
+              "time": "1:01:26"
+            },
+            {
+              "athlete": "Yuuki Hashimoto & Darrell Hamdoko",
+              "ag": "16–24",
+              "time": "1:03:22"
+            },
+            {
+              "athlete": "Albert Tjahja & Stanley Yosaphat Tjondro",
+              "ag": "30–34",
+              "time": "1:04:13"
+            },
+            {
+              "athlete": "Otniel Marlon & Erick Fernando",
+              "ag": "35–39",
+              "time": "1:05:00"
+            },
+            {
+              "athlete": "Muhammad Iqbal & Mohammad Rizfaldo Akbar",
+              "ag": "25–29",
+              "time": "1:08:31"
+            },
+            {
+              "athlete": "Achmad Ardhy & Filipus Adimas",
+              "ag": "35–39",
+              "time": "1:09:18"
+            },
+            {
+              "athlete": "Stefan Sutandinata & Brandon Salim",
+              "ag": "30–34",
+              "time": "1:11:29"
+            },
+            {
+              "athlete": "Yoppie Vinson & Jian Zhong Tan",
+              "ag": "30–34",
+              "time": "1:13:28"
+            },
+            {
+              "athlete": "Billy Janson Lim & Andra Aditya",
+              "ag": "40–44",
+              "time": "1:14:44"
+            },
+            {
+              "athlete": "Cieyou Lim & Mark Garner",
+              "ag": "40–44",
+              "time": "1:15:36"
+            },
+            {
+              "athlete": "Niyoga & Sony Setiawan",
+              "ag": "35–39",
+              "time": "1:15:50"
+            },
+            {
+              "athlete": "Iqbal Taher & Rizky Sultan Naufal",
+              "ag": "25–29",
+              "time": "1:17:51"
+            },
+            {
+              "athlete": "Darwis Jap & William Howard",
+              "ag": "25–29",
+              "time": "1:19:21"
+            },
+            {
+              "athlete": "Kendrick Hardy & Sinatra Hardy",
+              "ag": "40–44",
+              "time": "1:21:07"
+            },
+            {
+              "athlete": "Charles Udjang & Aaron Sim",
+              "ag": "40–44",
+              "time": "1:22:20"
+            },
+            {
+              "athlete": "Yukianto Darmawan Wijaya & Andrea Lim",
+              "ag": "25–29",
+              "time": "1:22:37"
+            },
+            {
+              "athlete": "Hartono Sidharta & James Riady Muliawan",
+              "ag": "35–39",
+              "time": "1:23:06"
+            },
+            {
+              "athlete": "Bryant Humato & Gavin Geraldio Tanja",
+              "ag": "25–29",
+              "time": "1:24:52"
+            },
+            {
+              "athlete": "James Judihardjo & Ian Lam Zi Fong",
+              "ag": "25–29",
+              "time": "1:25:33"
+            },
+            {
+              "athlete": "Jukenly & Susanto",
+              "ag": "30–34",
+              "time": "1:25:47"
+            }
+          ]
+        },
+        {
+          "id": "women-doubles",
+          "label": "Women Doubles",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HD_SGP26_OVERALL&search[sex]=W&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Nazharia Schifra & Babs Mountain",
+              "ag": "35–39",
+              "time": "1:05:59"
+            },
+            {
+              "athlete": "Gladys Fabiola Christanto & Miyazaki Sae",
+              "ag": "30–34",
+              "time": "1:06:40"
+            },
+            {
+              "athlete": "Gavrilla Arya & Vimala Dharma Santi",
+              "ag": "25–29",
+              "time": "1:12:56"
+            },
+            {
+              "athlete": "Ainul Ismawati & Irene Tan",
+              "ag": "35–39",
+              "time": "1:17:29"
+            },
+            {
+              "athlete": "Yanti & Kaktina",
+              "ag": "35–39",
+              "time": "1:22:16"
+            },
+            {
+              "athlete": "Novita Lam & Michelle Tan",
+              "ag": "30–34",
+              "time": "1:23:33"
+            },
+            {
+              "athlete": "Mely Ana & Zu Zu",
+              "ag": "35–39",
+              "time": "1:25:25"
+            },
+            {
+              "athlete": "Agnes Reinata Sidik & Vina Runiasih",
+              "ag": "40–44",
+              "time": "1:25:28"
+            },
+            {
+              "athlete": "Eti & Miselle Ho",
+              "ag": "30–34",
+              "time": "1:26:15"
+            },
+            {
+              "athlete": "Grace Callista Paiman & Marcia Lauretta Prajoga",
+              "ag": "25–29",
+              "time": "1:27:07"
+            },
+            {
+              "athlete": "Deslya Anggraini & Amanda Arum Sari",
+              "ag": "30–34",
+              "time": "1:27:46"
+            },
+            {
+              "athlete": "Janice Callista & Myranda Eleonora Palomaria",
+              "ag": "30–34",
+              "time": "1:28:06"
+            },
+            {
+              "athlete": "Ni Putu Oktavia Vinza Rozea & Cathrine Disney",
+              "ag": "30–34",
+              "time": "1:28:06"
+            },
+            {
+              "athlete": "Stephanie Riady & Juanita Gracianti Adoe",
+              "ag": "35–39",
+              "time": "1:28:13"
+            },
+            {
+              "athlete": "Marsha Octaviene & Andita Tirtawisata",
+              "ag": "25–29",
+              "time": "1:28:42"
+            },
+            {
+              "athlete": "Julianti & Veronica Sutantio",
+              "ag": "35–39",
+              "time": "1:31:32"
+            },
+            {
+              "athlete": "Celine Margaretha Yudianto & Audrey Annisa",
+              "ag": "25–29",
+              "time": "1:31:43"
+            },
+            {
+              "athlete": "Yuli Dewi & Patricia Choo",
+              "ag": "30–34",
+              "time": "1:31:46"
+            },
+            {
+              "athlete": "Cheryl Dhungga & Bella Tantiara",
+              "ag": "30–34",
+              "time": "1:32:03"
+            },
+            {
+              "athlete": "Claudia Yunita & Chintia Kesuma Dewi",
+              "ag": "35–39",
+              "time": "1:32:26"
+            }
+          ]
+        },
+        {
+          "id": "mixed-doubles",
+          "label": "Mixed Doubles",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HD_SGP26_OVERALL&search[sex]=X&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Eka Perkasa Hadi & Yovita Japati",
+              "ag": "30–34",
+              "time": "1:11:40"
+            },
+            {
+              "athlete": "Anna Sakurai Dananjaya & Johann Claussen",
+              "ag": "30–34",
+              "time": "1:11:55"
+            },
+            {
+              "athlete": "Kisti Kumaroh & Luca Molinari",
+              "ag": "25–29",
+              "time": "1:11:56"
+            },
+            {
+              "athlete": "Nadira Diva Vitani & Adnan Ashart",
+              "ag": "30–34",
+              "time": "1:12:03"
+            },
+            {
+              "athlete": "Aiko Soekasah & Joost van Acht",
+              "ag": "40–44",
+              "time": "1:13:54"
+            },
+            {
+              "athlete": "Rahayu Astutik & Luca Alfonso",
+              "ag": "35–39",
+              "time": "1:13:58"
+            },
+            {
+              "athlete": "Jennifer Anthony & Rapha Sudarmono",
+              "ag": "16–24",
+              "time": "1:14:12"
+            },
+            {
+              "athlete": "Audilia Lukanta & Anthony Aliwarga",
+              "ag": "30–34",
+              "time": "1:14:42"
+            },
+            {
+              "athlete": "Ponnie Nurarfanah & Denis Christian Putera Prima",
+              "ag": "35–39",
+              "time": "1:15:25"
+            },
+            {
+              "athlete": "Evan Tan & Nathania Widjaja",
+              "ag": "30–34",
+              "time": "1:15:25"
+            },
+            {
+              "athlete": "Nathaniel Christopher & Jacquelyn Chandra",
+              "ag": "16–24",
+              "time": "1:15:34"
+            },
+            {
+              "athlete": "Jenni Ng & Michael Hong Toh Mak",
+              "ag": "40–44",
+              "time": "1:16:12"
+            },
+            {
+              "athlete": "Sony Setiawan & Carly Balmforth",
+              "ag": "35–39",
+              "time": "1:16:13"
+            },
+            {
+              "athlete": "Gita Manohara Windoe & Augustinus Windoe",
+              "ag": "30–34",
+              "time": "1:17:36"
+            },
+            {
+              "athlete": "Akbar Himawan Buchari & Ista Wirya Ardhiani",
+              "ag": "30–34",
+              "time": "1:18:11"
+            },
+            {
+              "athlete": "Juliette Leufke & Davide Fiacco",
+              "ag": "35–39",
+              "time": "1:19:27"
+            },
+            {
+              "athlete": "Katrin Revina & Davin Aristo Elias",
+              "ag": "25–29",
+              "time": "1:20:16"
+            },
+            {
+              "athlete": "Artista Romanika & Kenny Sinatra",
+              "ag": "40–44",
+              "time": "1:22:47"
+            },
+            {
+              "athlete": "Widya Riady & William Poluan",
+              "ag": "35–39",
+              "time": "1:22:52"
+            },
+            {
+              "athlete": "Hermanto Tanzil & Janet Jeun",
+              "ag": "25–29",
+              "time": "1:23:13"
+            }
+          ]
+        }
+      ]
+    },
+    "jakarta-2026": {
+      "slug": "hasil-hyrox-jakarta-2026",
+      "name": "HYROX Jakarta 2026",
+      "dates": "27–28 June 2026",
+      "city": "Jakarta (Nusantara International Convention Exhibition, PIK 2)",
+      "status": "final",
+      "official_url": "https://results.hyrox.com/season-9/?event_main_group=2026+Jakarta",
+      "dina_note": "Home race pertama HYROX di Indonesia, dan atmosfernya pecah banget di PIK 2. Ratusan atlet Indonesia turun perdana bareng nama-nama kuat — termasuk Ika Puspa Dewi (1:15:09 Women Pro NR), Stephen Kusuma & Standy Tjandra (55:44 Men Doubles NR), sampai ratusan finisher debutan. Lagi tunggu info edisi berikutnya? Cek panduan HYROX Jakarta 2027 di bawah.",
+      "divisions": [
+        {
+          "id": "women-pro",
+          "label": "Women Pro",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HPRO_LR3MS4JI16AA&search[sex]=W&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Ika Puspa Dewi",
+              "ag": "40–44",
+              "time": "1:15:09",
+              "badge": "National record"
+            },
+            {
+              "athlete": "Nazharia Schifra",
+              "ag": "30–34",
+              "time": "1:21:30"
+            },
+            {
+              "athlete": "Rufina Guteri Ganggus",
+              "ag": "35–39",
+              "time": "1:22:13"
+            },
+            {
+              "athlete": "Jemima Djatmiko",
+              "ag": "45–49",
+              "time": "1:24:40"
+            },
+            {
+              "athlete": "Jeane Anata Panannangan",
+              "ag": "40–44",
+              "time": "1:27:49"
+            },
+            {
+              "athlete": "Ida Rosdiana",
+              "ag": "35–39",
+              "time": "1:32:27"
+            },
+            {
+              "athlete": "Adristi Bintang Az Zahra",
+              "ag": "25–29",
+              "time": "1:33:19"
+            },
+            {
+              "athlete": "Talita Setyadi",
+              "ag": "35–39",
+              "time": "1:37:11"
+            },
+            {
+              "athlete": "Farrah Shah",
+              "ag": "35–39",
+              "time": "1:40:05"
+            },
+            {
+              "athlete": "Anindah Nurhatifah",
+              "ag": "30–34",
+              "time": "1:40:22"
+            },
+            {
+              "athlete": "Shintya Audrey Lawu",
+              "ag": "25–29",
+              "time": "1:40:36"
+            },
+            {
+              "athlete": "Veroline Kurniawan",
+              "ag": "35–39",
+              "time": "1:42:48"
+            },
+            {
+              "athlete": "Alisha Nursita",
+              "ag": "35–39",
+              "time": "1:43:26"
+            },
+            {
+              "athlete": "Desca Thenzil",
+              "ag": "25–29",
+              "time": "1:43:26"
+            },
+            {
+              "athlete": "Puti Ayu Lestari",
+              "ag": "30–34",
+              "time": "1:43:55"
+            },
+            {
+              "athlete": "Regina Sahara Kosasi",
+              "ag": "40–44",
+              "time": "1:44:43"
+            },
+            {
+              "athlete": "Nimas Utama",
+              "ag": "40–44",
+              "time": "1:49:07"
+            },
+            {
+              "athlete": "Nurul Trisusanti",
+              "ag": "40–44",
+              "time": "1:50:40"
+            },
+            {
+              "athlete": "Devi Utami",
+              "ag": "30–34",
+              "time": "1:53:14"
+            },
+            {
+              "athlete": "Nafra Faiza",
+              "ag": "16–24",
+              "time": "1:56:09"
+            }
+          ]
+        },
+        {
+          "id": "men-pro",
+          "label": "Men Pro",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HPRO_LR3MS4JI16AA&search[sex]=M&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Standy Tjandra",
+              "ag": "25–29",
+              "time": "1:09:41"
+            },
+            {
+              "athlete": "Kendrick Hardy",
+              "ag": "25–29",
+              "time": "1:10:21"
+            },
+            {
+              "athlete": "Kevin Adinata Pandrya",
+              "ag": "30–34",
+              "time": "1:14:48"
+            },
+            {
+              "athlete": "Sebastian Ongkowijaya",
+              "ag": "25–29",
+              "time": "1:15:58"
+            },
+            {
+              "athlete": "Horlix Leo",
+              "ag": "35–39",
+              "time": "1:23:23"
+            },
+            {
+              "athlete": "Fernando Surya",
+              "ag": "40–44",
+              "time": "1:23:56"
+            },
+            {
+              "athlete": "Hari Santika",
+              "ag": "30–34",
+              "time": "1:26:35"
+            },
+            {
+              "athlete": "Shandy Wijaya",
+              "ag": "30–34",
+              "time": "1:31:20"
+            },
+            {
+              "athlete": "Ryan Rahardjo",
+              "ag": "35–39",
+              "time": "1:31:57"
+            },
+            {
+              "athlete": "Timotheus Cristanto",
+              "ag": "55–59",
+              "time": "1:32:16"
+            },
+            {
+              "athlete": "William Bong",
+              "ag": "25–29",
+              "time": "1:32:49"
+            },
+            {
+              "athlete": "Oktariandi Khairul Pata",
+              "ag": "35–39",
+              "time": "1:34:40"
+            },
+            {
+              "athlete": "Ralph Gian",
+              "ag": "30–34",
+              "time": "1:34:52"
+            },
+            {
+              "athlete": "Viro Verdiaz",
+              "ag": "16–24",
+              "time": "1:35:23"
+            },
+            {
+              "athlete": "Ian Christian Darmawan",
+              "ag": "30–34",
+              "time": "1:37:54"
+            },
+            {
+              "athlete": "Rendra Darmawan",
+              "ag": "40–44",
+              "time": "1:39:34"
+            },
+            {
+              "athlete": "Adnan Ashart",
+              "ag": "25–29",
+              "time": "1:40:26"
+            },
+            {
+              "athlete": "Alvin Saputra",
+              "ag": "30–34",
+              "time": "1:41:08"
+            },
+            {
+              "athlete": "Victor Nyoman",
+              "ag": "40–44",
+              "time": "1:42:04"
+            },
+            {
+              "athlete": "Ferdy Candrajaya",
+              "ag": "25–29",
+              "time": "1:42:39"
+            }
+          ]
+        },
+        {
+          "id": "women-open",
+          "label": "Women Open",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=H_LR3MS4JI16AB&search[sex]=W&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Gladys Fabiola Christanto",
+              "ag": "25–29",
+              "time": "1:12:14"
+            },
+            {
+              "athlete": "Ana Hidayati",
+              "ag": "30–34",
+              "time": "1:18:53"
+            },
+            {
+              "athlete": "Ponnie Nurarfanah",
+              "ag": "40–44",
+              "time": "1:19:12"
+            },
+            {
+              "athlete": "Calysta Sunuwati",
+              "ag": "25–29",
+              "time": "1:19:25"
+            },
+            {
+              "athlete": "Natasha Capirossi",
+              "ag": "30–34",
+              "time": "1:19:56"
+            },
+            {
+              "athlete": "Steffi Audynia",
+              "ag": "35–39",
+              "time": "1:19:56"
+            },
+            {
+              "athlete": "Regina Patricia Panie",
+              "ag": "25–29",
+              "time": "1:22:35"
+            },
+            {
+              "athlete": "Jennifer Bachdim",
+              "ag": "35–39",
+              "time": "1:22:37"
+            },
+            {
+              "athlete": "Mona Uli Magenda",
+              "ag": "40–44",
+              "time": "1:24:01"
+            },
+            {
+              "athlete": "Gavrilla Arya",
+              "ag": "25–29",
+              "time": "1:24:24"
+            },
+            {
+              "athlete": "Medyawati Muljono-Förch",
+              "ag": "50–54",
+              "time": "1:24:42"
+            },
+            {
+              "athlete": "Tiffany Sheryll",
+              "ag": "16–24",
+              "time": "1:24:49"
+            },
+            {
+              "athlete": "Ista Wirya Ardhiani",
+              "ag": "25–29",
+              "time": "1:25:24"
+            },
+            {
+              "athlete": "Astri Dewi Anindhita Fitriani",
+              "ag": "35–39",
+              "time": "1:26:14"
+            },
+            {
+              "athlete": "Sofie Chandra",
+              "ag": "35–39",
+              "time": "1:27:16"
+            },
+            {
+              "athlete": "Diana Rahayu",
+              "ag": "25–29",
+              "time": "1:27:38"
+            },
+            {
+              "athlete": "Michelle Tabitha",
+              "ag": "16–24",
+              "time": "1:27:57"
+            },
+            {
+              "athlete": "Stella Felisha Utama",
+              "ag": "25–29",
+              "time": "1:28:09"
+            },
+            {
+              "athlete": "Hildegard Steffanie",
+              "ag": "25–29",
+              "time": "1:28:23"
+            },
+            {
+              "athlete": "Bernadetha Astrid Octaviani",
+              "ag": "30–34",
+              "time": "1:28:35"
+            }
+          ]
+        },
+        {
+          "id": "men-open",
+          "label": "Men Open",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=H_LR3MS4JI16AA&search[sex]=M&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Graha Rizky Taruna",
+              "ag": "16–24",
+              "time": "1:04:30"
+            },
+            {
+              "athlete": "Irfan Bachdim",
+              "ag": "35–39",
+              "time": "1:05:21"
+            },
+            {
+              "athlete": "Dickson Jourdan",
+              "ag": "16–24",
+              "time": "1:05:40"
+            },
+            {
+              "athlete": "Euvann Audry Vianata",
+              "ag": "16–24",
+              "time": "1:07:22"
+            },
+            {
+              "athlete": "Jason Irman",
+              "ag": "16–24",
+              "time": "1:08:10"
+            },
+            {
+              "athlete": "Stephen Kusuma",
+              "ag": "30–34",
+              "time": "1:08:33"
+            },
+            {
+              "athlete": "Alexius Atmadja",
+              "ag": "16–24",
+              "time": "1:08:44"
+            },
+            {
+              "athlete": "Philip Suriaputra",
+              "ag": "30–34",
+              "time": "1:09:04"
+            },
+            {
+              "athlete": "Irsyad Majid",
+              "ag": "16–24",
+              "time": "1:11:21"
+            },
+            {
+              "athlete": "Romario P Parasiung",
+              "ag": "30–34",
+              "time": "1:11:44"
+            },
+            {
+              "athlete": "Purnama Suherman",
+              "ag": "30–34",
+              "time": "1:12:14"
+            },
+            {
+              "athlete": "Lucky Bagus Waskito",
+              "ag": "35–39",
+              "time": "1:12:26"
+            },
+            {
+              "athlete": "Hugo Kusuma",
+              "ag": "16–24",
+              "time": "1:12:34"
+            },
+            {
+              "athlete": "Bastian Tandean",
+              "ag": "25–29",
+              "time": "1:12:54"
+            },
+            {
+              "athlete": "Savero Vasya Jendriza",
+              "ag": "25–29",
+              "time": "1:13:23"
+            },
+            {
+              "athlete": "Jeffry Lili Saputra",
+              "ag": "35–39",
+              "time": "1:13:30"
+            },
+            {
+              "athlete": "Yodi Adianto",
+              "ag": "40–44",
+              "time": "1:13:49"
+            },
+            {
+              "athlete": "Kevin Tandrianto",
+              "ag": "16–24",
+              "time": "1:13:51"
+            },
+            {
+              "athlete": "Rama Astra Bramastana",
+              "ag": "30–34",
+              "time": "1:14:51"
+            },
+            {
+              "athlete": "Nuraulia Intifadhah",
+              "ag": "30–34",
+              "time": "1:14:55"
+            }
+          ]
+        },
+        {
+          "id": "men-doubles",
+          "label": "Men Doubles",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HD_LR3MS4JI16AA&search[sex]=M&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Stephen Kusuma & Standy Tjandra",
+              "ag": "25–29",
+              "time": "55:44",
+              "badge": "National record"
+            },
+            {
+              "athlete": "Josea Setiadi & Johnny Tieu",
+              "ag": "35–39",
+              "time": "57:12"
+            },
+            {
+              "athlete": "Euvann Vianata & Jason Irman",
+              "ag": "16–24",
+              "time": "57:29"
+            },
+            {
+              "athlete": "David Indra Salim & Davit Khublaryan",
+              "ag": "25–29",
+              "time": "58:13"
+            },
+            {
+              "athlete": "Irfan Bachdim & Kim Kurniawan",
+              "ag": "35–39",
+              "time": "58:30"
+            },
+            {
+              "athlete": "Rudi Febriade & Kent Wijaya",
+              "ag": "30–34",
+              "time": "59:29"
+            },
+            {
+              "athlete": "Marcelinus Lindinau & Philip Suriaputra",
+              "ag": "25–29",
+              "time": "1:00:35"
+            },
+            {
+              "athlete": "Bastian Tandean & Dick Keefe",
+              "ag": "30–34",
+              "time": "1:00:48"
+            },
+            {
+              "athlete": "Jeffry Lili Saputra & Lucky Bagus Waskito",
+              "ag": "35–39",
+              "time": "1:01:10"
+            },
+            {
+              "athlete": "Enrico Ticoalu & Nizar Monza",
+              "ag": "16–24",
+              "time": "1:01:24"
+            },
+            {
+              "athlete": "Roberto Prans & Ronaldo Hutauruk",
+              "ag": "30–34",
+              "time": "1:02:13"
+            },
+            {
+              "athlete": "Evan Tan & Elius Pribadi",
+              "ag": "30–34",
+              "time": "1:04:02"
+            },
+            {
+              "athlete": "Jeremiah Ranti & Nam Park",
+              "ag": "35–39",
+              "time": "1:05:42"
+            },
+            {
+              "athlete": "Dickson Jourdan & Justin Ko",
+              "ag": "16–24",
+              "time": "1:05:53"
+            },
+            {
+              "athlete": "Nathaniel Christopher Setia & Adrian Junaidi",
+              "ag": "16–24",
+              "time": "1:06:00"
+            },
+            {
+              "athlete": "Nyoman Widyarsa & Ade Kurniawan",
+              "ag": "35–39",
+              "time": "1:06:45"
+            },
+            {
+              "athlete": "Albert Supangi & Wilson Ardiyanto",
+              "ag": "40–44",
+              "time": "1:06:58"
+            },
+            {
+              "athlete": "Emeraldo Salim & Yosia Hartono",
+              "ag": "25–29",
+              "time": "1:07:04"
+            },
+            {
+              "athlete": "Stanley Tjondro & Julio Andre",
+              "ag": "25–29",
+              "time": "1:07:19"
+            },
+            {
+              "athlete": "Haritsa Sakha & Edwardo Senaen",
+              "ag": "30–34",
+              "time": "1:07:44"
+            }
+          ]
+        },
+        {
+          "id": "women-doubles",
+          "label": "Women Doubles",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HD_LR3MS4JI16AA&search[sex]=W&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Stephany Widjaya & Stephanie Angkiriwang",
+              "ag": "30–34",
+              "time": "1:07:29",
+              "badge": "National record"
+            },
+            {
+              "athlete": "Ida Rosdiana & Aiko Sukasah",
+              "ag": "35–39",
+              "time": "1:11:20"
+            },
+            {
+              "athlete": "Sally Tanudjaja & Ika Puspa Dewi",
+              "ag": "40–44",
+              "time": "1:11:37"
+            },
+            {
+              "athlete": "Daisy Haryono & Karlita Amaliasari",
+              "ag": "30–34",
+              "time": "1:12:59"
+            },
+            {
+              "athlete": "Melissa Sancaka & Henny Kusumadewi Sutanda",
+              "ag": "35–39",
+              "time": "1:13:13"
+            },
+            {
+              "athlete": "Maria Eleonora & Avelea Isada",
+              "ag": "30–34",
+              "time": "1:13:26"
+            },
+            {
+              "athlete": "Jessica Wijaya & Leonard Steffi",
+              "ag": "30–34",
+              "time": "1:13:49"
+            },
+            {
+              "athlete": "Chyntia Octaviani & Emily Chrystalyn",
+              "ag": "25–29",
+              "time": "1:13:49"
+            },
+            {
+              "athlete": "Evina Tami Roriris & Evani Tama Rumiris",
+              "ag": "30–34",
+              "time": "1:14:03"
+            },
+            {
+              "athlete": "Veronica Aileen Kurniasih Sulaba & Miftahul Janah",
+              "ag": "25–29",
+              "time": "1:15:29"
+            },
+            {
+              "athlete": "Bianca Intan & Irenne",
+              "ag": "30–34",
+              "time": "1:15:51"
+            },
+            {
+              "athlete": "Regita Precillia Massaid & Shevanya Raina Kinanti Putri",
+              "ag": "16–24",
+              "time": "1:16:45"
+            },
+            {
+              "athlete": "Sherly Meilisa & Natasha Nazamil",
+              "ag": "30–34",
+              "time": "1:17:12"
+            },
+            {
+              "athlete": "Ello Zahra & Sella Windi Yunika Putri",
+              "ag": "35–39",
+              "time": "1:17:50"
+            },
+            {
+              "athlete": "Sarah Sentoso & Asta Anggono",
+              "ag": "25–29",
+              "time": "1:18:04"
+            },
+            {
+              "athlete": "Dellaneira Debra Rarum & Amelinda Gusrianti Harahap",
+              "ag": "25–29",
+              "time": "1:18:38"
+            },
+            {
+              "athlete": "Leonora Agustine Wiryo & Christy Prawira",
+              "ag": "40–44",
+              "time": "1:18:43"
+            },
+            {
+              "athlete": "Saeka Minami Kalpika & Ratu Salza Handayani",
+              "ag": "25–29",
+              "time": "1:18:50"
+            },
+            {
+              "athlete": "Cinta Laura Kiehl & Maria Andrea Feraldho",
+              "ag": "30–34",
+              "time": "1:18:58"
+            },
+            {
+              "athlete": "Abelia Anjani & Keisha Garnette",
+              "ag": "25–29",
+              "time": "1:19:29"
+            }
+          ]
+        },
+        {
+          "id": "mixed-doubles",
+          "label": "Mixed Doubles",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HD_LR3MS4JI16AA&search[sex]=X&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "I Komang Agus Cahya Buana & Imogen Crew",
+              "ag": "30–34",
+              "time": "1:03:10"
+            },
+            {
+              "athlete": "Gladys Fabiola Christanto & Timothy Tjahja",
+              "ag": "30–34",
+              "time": "1:07:19"
+            },
+            {
+              "athlete": "Vanessa Taruna & Kent Wijaya",
+              "ag": "30–34",
+              "time": "1:08:05"
+            },
+            {
+              "athlete": "Yovita Japati & Tuan Nguyen",
+              "ag": "35–39",
+              "time": "1:09:05"
+            },
+            {
+              "athlete": "Saeka Minami Kalpika & Fauzi Hestia Prayitno",
+              "ag": "25–29",
+              "time": "1:09:13"
+            },
+            {
+              "athlete": "Alexius Atmadja & Adelia Cahya Mutiara",
+              "ag": "16–24",
+              "time": "1:09:44"
+            },
+            {
+              "athlete": "Helena Faustine & Glandy Aprilyanto Abidin",
+              "ag": "30–34",
+              "time": "1:10:56"
+            },
+            {
+              "athlete": "Alberto Louis Junior Bura & Maria Stephany Yohana Hering",
+              "ag": "25–29",
+              "time": "1:11:27"
+            },
+            {
+              "athlete": "Aiko Soekasah & Kemal Harris",
+              "ag": "30–34",
+              "time": "1:12:03"
+            },
+            {
+              "athlete": "Albert Tjahja & Chia Ying Pan",
+              "ag": "30–34",
+              "time": "1:12:04"
+            },
+            {
+              "athlete": "Indah Lestari & Matteo Meacci",
+              "ag": "40–44",
+              "time": "1:12:04"
+            },
+            {
+              "athlete": "Corina Koesliono & Andre Portilha",
+              "ag": "45–49",
+              "time": "1:12:42"
+            },
+            {
+              "athlete": "Erlangga Sali & Nadira Diva",
+              "ag": "35–39",
+              "time": "1:12:43"
+            },
+            {
+              "athlete": "Stephanie Angkiriwang & Alvin Lim",
+              "ag": "30–34",
+              "time": "1:12:46"
+            },
+            {
+              "athlete": "Jason Kristian & Sherin Gracienta",
+              "ag": "25–29",
+              "time": "1:12:59"
+            },
+            {
+              "athlete": "Kitty Jeun & Wendy Wijaya Sjamsudin",
+              "ag": "25–29",
+              "time": "1:14:12"
+            },
+            {
+              "athlete": "Aidil Ramadhana & Hianiwati",
+              "ag": "40–44",
+              "time": "1:14:26"
+            },
+            {
+              "athlete": "Kevin Tandrianto & Eleanor Cicely",
+              "ag": "16–24",
+              "time": "1:14:49"
+            },
+            {
+              "athlete": "Dimas Wibisono & Ria Lestari",
+              "ag": "40–44",
+              "time": "1:14:57"
+            },
+            {
+              "athlete": "Yulie Limiyati Salim & Savvy Sudjono",
+              "ag": "35–39",
+              "time": "1:15:18"
+            }
+          ]
+        }
+      ]
+    },
+    "seoul-2026": {
+      "slug": "hasil-hyrox-seoul-2026",
+      "name": "HYROX Seoul 2026",
+      "dates": "13–15 November 2026",
+      "city": "Seoul",
+      "status": "final",
+      "compact": true,
+      "official_url": "https://results.hyrox.com/season-9/?event_main_group=2026+Seoul",
+      "dina_note": "Kontingen Indonesia ke Seoul memang lebih kecil dibanding Singapore atau KL, tapi semua yang terbang kasih performa solid — dipimpin Kevin Lanov (1:15:16 Men Open), Sherlia (1:31:09 Women Open), plus Eliza & Silvia Chandra (1:08:31 Women Doubles).",
+      "divisions": [
+        {
+          "id": "men-open",
+          "label": "Men Open",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=H_GMP26_OVERALL&search[sex]=M&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Kevin Lanov",
+              "ag": "30–34",
+              "time": "1:15:16"
+            },
+            {
+              "athlete": "Ha Kwang Chung",
+              "ag": "25–29",
+              "time": "1:18:21"
+            },
+            {
+              "athlete": "Irwan Nur Ichsan",
+              "ag": "35–39",
+              "time": "1:21:02"
+            },
+            {
+              "athlete": "Angga Aditya Reza",
+              "ag": "30–34",
+              "time": "1:23:26"
+            },
+            {
+              "athlete": "Freddy Roeslim Liem",
+              "ag": "40–44",
+              "time": "1:23:27"
+            },
+            {
+              "athlete": "Steven Wijaya Gunawan",
+              "ag": "30–34",
+              "time": "1:32:09"
+            },
+            {
+              "athlete": "Adrian Bonar",
+              "ag": "25–29",
+              "time": "1:33:51"
+            },
+            {
+              "athlete": "Adriel Setyawan",
+              "ag": "35–39",
+              "time": "1:35:45"
+            },
+            {
+              "athlete": "Reza Atmaja",
+              "ag": "35–39",
+              "time": "1:41:15"
+            },
+            {
+              "athlete": "Bondan Rajasya",
+              "ag": "25–29",
+              "time": "1:50:05"
+            },
+            {
+              "athlete": "Youdikha Yoseph",
+              "ag": "30–34",
+              "time": "1:54:57"
+            },
+            {
+              "athlete": "Wilson Septrudy Purba",
+              "ag": "30–34",
+              "time": "1:57:00"
+            },
+            {
+              "athlete": "Hafiz Rijal",
+              "ag": "45–49",
+              "time": "1:59:33"
+            },
+            {
+              "athlete": "Fincent Sumiko",
+              "ag": "30–34",
+              "time": "2:07:30"
+            },
+            {
+              "athlete": "Riza Uripto",
+              "ag": "35–39",
+              "time": "2:09:20"
+            },
+            {
+              "athlete": "Rakean Aruman Gandapradja",
+              "ag": "40–44",
+              "time": "2:26:32"
+            }
+          ]
+        },
+        {
+          "id": "women-open",
+          "label": "Women Open",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=H_GMP26_OVERALL&search[sex]=W&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Sherlia",
+              "ag": "40–44",
+              "time": "1:31:09"
+            },
+            {
+              "athlete": "Dee S",
+              "ag": "35–39",
+              "time": "1:51:38"
+            },
+            {
+              "athlete": "Fakhrana Nur Shadrina",
+              "ag": "25–29",
+              "time": "1:52:17"
+            },
+            {
+              "athlete": "Imelda Ismet",
+              "ag": "45–49",
+              "time": "2:04:10"
+            },
+            {
+              "athlete": "Vanya Anandita",
+              "ag": "25–29",
+              "time": "2:05:19"
+            },
+            {
+              "athlete": "Kent Aulia",
+              "ag": "30–34",
+              "time": "2:08:30"
+            },
+            {
+              "athlete": "Fiona Natalia",
+              "ag": "30–34",
+              "time": "2:43:45"
+            },
+            {
+              "athlete": "Beryl Nydia Novian",
+              "ag": "35–39",
+              "time": "2:56:03"
+            }
+          ]
+        },
+        {
+          "id": "pro-singles",
+          "label": "Pro Singles (Men & Women)",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HPRO_LR3MS4JI19A3&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Farrah Shah",
+              "ag": "Women Pro · 40–44",
+              "time": "1:39:47"
+            },
+            {
+              "athlete": "Rio Wirjosoekarto",
+              "ag": "Men Pro · 30–34",
+              "time": "1:42:29"
+            },
+            {
+              "athlete": "Catharina Ervianti Putri",
+              "ag": "Women Pro · 35–39",
+              "time": "1:56:43"
+            }
+          ]
+        },
+        {
+          "id": "doubles",
+          "label": "Doubles (Men, Women & Mixed)",
+          "official_url": "https://results.hyrox.com/season-9/?pid=list&event=HD_GMP26_OVERALL&search[nation]=INA",
+          "results": [
+            {
+              "athlete": "Kevin Lanov & 진태 김",
+              "ag": "Men Doubles · 30–34",
+              "time": "1:06:07"
+            },
+            {
+              "athlete": "Eliza Chandra & Silvia Chandra",
+              "ag": "Women Doubles · 35–39",
+              "time": "1:08:31"
+            },
+            {
+              "athlete": "Juliana Eka Putri & Pedro Tirado",
+              "ag": "Mixed Doubles · 30–34",
+              "time": "1:08:44"
+            },
+            {
+              "athlete": "Saraswita Wulandari & Siska Antolis",
+              "ag": "Women Doubles · 35–39",
+              "time": "1:11:27"
+            },
+            {
+              "athlete": "Jennifer Anthony Tjong & Melissa Anthony",
+              "ag": "Women Doubles · 25–29",
+              "time": "1:20:44"
+            },
+            {
+              "athlete": "Yohannes Ferdinand Siburian & Prima Kharisma Indra Yahya",
+              "ag": "Men Doubles · 35–39",
+              "time": "1:22:36"
+            },
+            {
+              "athlete": "Gita Hapsari & 현지 권",
+              "ag": "Women Doubles · 30–34",
+              "time": "1:23:19"
+            },
+            {
+              "athlete": "Kiki Taher & Aiko Soekasah",
+              "ag": "Mixed Doubles · 45–49",
+              "time": "1:26:16"
+            },
+            {
+              "athlete": "Janice Valentinus & Raymond Honggo",
+              "ag": "Mixed Doubles · 30–34",
+              "time": "1:31:02"
+            },
+            {
+              "athlete": "Yani Febriyanti & Layla Sabira",
+              "ag": "Women Doubles · 25–29",
+              "time": "1:34:34"
+            },
+            {
+              "athlete": "Indra Priawan Djokosoetono & Nikita Purnama Willy",
+              "ag": "Mixed Doubles · 30–34",
+              "time": "1:35:30"
+            },
+            {
+              "athlete": "Nervilia Fransisca & Tereza Horakova",
+              "ag": "Women Doubles · 30–34",
+              "time": "1:35:54"
+            },
+            {
+              "athlete": "Laura Yurista Dewanti & Cindy Christina Gulla",
+              "ag": "Women Doubles · 30–34",
+              "time": "1:36:14"
+            },
+            {
+              "athlete": "Canisha Adistyaini & Gabrielle",
+              "ag": "Women Doubles · 30–34",
+              "time": "1:37:17"
+            },
+            {
+              "athlete": "Stella Tjoa & Catherine Soebroto",
+              "ag": "Women Doubles · 35–39",
+              "time": "1:38:45"
+            },
+            {
+              "athlete": "Hendi Putra Hartanto & Jessica Devina Surya Wijaya",
+              "ag": "Mixed Doubles · 30–34",
+              "time": "1:39:06"
+            },
+            {
+              "athlete": "Yudis Phang & Mira Sutra Sari",
+              "ag": "Women Doubles · 40–44",
+              "time": "1:40:43"
+            },
+            {
+              "athlete": "Tan Sukianto & Andry Suriaputra",
+              "ag": "Men Doubles · 35–39",
+              "time": "1:41:10"
+            },
+            {
+              "athlete": "Margaretha & Adrianus Alen",
+              "ag": "Mixed Doubles · 30–34",
+              "time": "1:41:58"
+            },
+            {
+              "athlete": "Kevin Krisandi & Florence Senjaya",
+              "ag": "Mixed Doubles · 30–34",
+              "time": "1:42:36"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

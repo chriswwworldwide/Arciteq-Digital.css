@@ -138,6 +138,32 @@ describe("inbox candidates", () => {
     });
     expect(quiet.subject).toBe("Roxjaya: nothing needs you this week");
   });
+
+  it("supports uppercase weekly subject and standing results-board update job", () => {
+    const d = buildDigest({
+      brand: "Roxjaya Warriors Jakarta",
+      siteUrl: "https://roxjaya.com",
+      coachPath: "/roxjaya/coach/",
+      subjectUppercase: true,
+      resultsDeskPath: "/roxjaya/results-desk/",
+      resultsSourceUrl:
+        "https://results.hyrox.com/season-9/?pid=list&search[nation]=INA",
+      counts: { race_result: 2 },
+    });
+    expect(d.subject).toBe(d.subject.toUpperCase());
+    expect(d.subject).toContain("WEEKLY UPDATE");
+    expect(d.subject).toContain("ROXJAYA WARRIORS JAKARTA");
+    expect(
+      d.actions.some(
+        (a) => a.href === "https://roxjaya.com/roxjaya/results-desk/",
+      ),
+    ).toBe(true);
+    expect(d.text).toContain("Update the results board");
+    expect(d.text).toContain(
+      "https://results.hyrox.com/season-9/?pid=list&search[nation]=INA",
+    );
+    expect(d.text).toContain("2 finish times sent in");
+  });
 });
 
 describe("hyrox-sync parsing", () => {

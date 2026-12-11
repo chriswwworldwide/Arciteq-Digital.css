@@ -56,6 +56,9 @@ function tenantAutomation(tenant) {
     digestTo: String(a?.digestTo || "").trim(),
     digestDayUtc: Number.isInteger(a?.digestDayUtc) ? a.digestDayUtc : 1,
     digestHourUtc: Number.isInteger(a?.digestHourUtc) ? a.digestHourUtc : 0,
+    digestSubjectUppercase: a?.digestSubjectUppercase === true,
+    resultsDeskPath: String(a?.resultsDeskPath || "").trim(),
+    resultsSourceUrl: String(a?.resultsSourceUrl || "").trim(),
     welcomePath: String(a?.welcomePath || "").trim(),
     welcomeIntro: String(a?.welcomeIntro || "").trim(),
     autoApprove:
@@ -255,11 +258,17 @@ async function collectDigest(siteUrl, tenant, cfg, days) {
     pending: pendingItems(readInbox(cfg)),
     counts,
     traffic,
+    subjectUppercase: cfg.digestSubjectUppercase,
+    resultsDeskPath: cfg.resultsDeskPath,
+    resultsSourceUrl: cfg.resultsSourceUrl,
   });
   if (cfg.welcomePath && !(await digestSentBefore(tenantId))) {
     const url = `${String(siteUrl).replace(/\/+$/, "")}${cfg.welcomePath}`;
     digest.first = true;
-    digest.subject = `${digest.subject.split(":")[0]}: your new website — start here`;
+    const welcomeSubject = `${digest.subject.split(":")[0]}: your new website — start here`;
+    digest.subject = cfg.digestSubjectUppercase
+      ? welcomeSubject.toUpperCase()
+      : welcomeSubject;
     digest.text = `${String(cfg.welcomeIntro || "Your welcome guide:").trim()}\n${url}\n\n— This week —\n\n${digest.text}`;
   }
   return digest;
@@ -277,7 +286,7 @@ async function digestSentBefore(tenantId) {
   }
 }
 
-async function lastDigestAt(tenantId) {
+async function lastDigestAt(tenantId, fallback = Date.now()) {
   try {
     const r = await dbQuery(
       "SELECT max(at) AS at FROM email_events WHERE tenant_id = $1 AND type = 'digest_sent'",
@@ -286,7 +295,7 @@ async function lastDigestAt(tenantId) {
     const at = r?.rows?.[0]?.at;
     return at ? new Date(at).getTime() : 0;
   } catch {
-    return Date.now();
+    return fallback;
   }
 }
 
@@ -481,6 +490,21 @@ export function createInboxRouter(deps) {
       : resolveTenantFromRequest(req);
     const cfg = tenantAutomation(tenant);
     if (!cfg) return res.status(404).json({ error: "Inbox not enabled" });
+    const force =
+      req.query?.force === "1" || String(req.query?.force || "") === "true";
+    if (!force) {
+      const last = await lastDigestAt(
+        String(tenant?.tenant_id || "default"),
+        0,
+      );
+      if (last && Date.now() - last < 6 * 864e5) {
+        return res.json({
+          ok: true,
+          sent: false,
+          reason: "recently_sent",
+        });
+      }
+    }
     const result = await sendDigestFor(
       siteUrlFromRequest(req),
       tenant,

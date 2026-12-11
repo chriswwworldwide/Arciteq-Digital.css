@@ -46,8 +46,8 @@ jobs:
 
   digest:
     runs-on: ubuntu-latest
-    # On hold (owner on leave): set ROXJAYA_DIGEST_ENABLED=true to resume.
-    if: vars.ROXJAYA_DIGEST_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 0 * * 1')
+    # Weekly jobs update routed to Chris (chriswworldwide@outlook.com) while Dina is on leave.
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 0 * * 1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1

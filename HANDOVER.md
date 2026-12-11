@@ -2,6 +2,58 @@
 
 This file catches a new session up on exactly where we are, what is live, and what must happen next.
 
+## Roxjaya Search Console + Results board — findings and plan, 11 December 2026 (READ THIS FIRST for Roxjaya SEO/Results work)
+
+Chris shared Roxjaya's Google Search Console (last 3 months) on 11 Dec 2026. This section records what it showed, what we checked and the direction agreed. **Nothing below is built yet.** Chris still has to give the go-ahead for each step.
+
+**Read before acting:** `AGENTS.md`, `.devin/rules/platform-build-and-video.md`, `ROXJAYA-SEO-STATE.md` (24 Nov SEO/automation state), `roxjaya/HANDBOOK.md`, `roxjaya/VOICE.md`, then the code: `roxjaya/results.html`, `roxjaya/results.js`, `roxjaya/data/results.json`, `roxjaya/data/roundups.json`, `roxjaya/hyrox-jakarta.html`, `roxjaya/automation/hyrox-sync.js` (results reminder at "Results reminder"), `.github/workflows/roxjaya-sync.yml`, `server/desk-lock.js` and `roxjaya/coach-view.js`.
+
+### Search Console (3 months to 11 Dec)
+
+|                  | All search | Google AI answers only |
+| ---------------- | ---------- | ---------------------- |
+| Clicks           | 17         | 8                      |
+| Impressions      | 420        | 70                     |
+| Click rate       | 4%         | 11.4%                  |
+| Average position | 9.6        | —                      |
+
+- **Countries:** Indonesia 12 clicks / 224 impressions (5.4%). Malaysia (34), USA (30) and Singapore (29) impressions gave 0 clicks.
+- **"hyrox jakarta 2027":** 1 click / 101 impressions, position 9.4. Almost all impressions came mid-Sep to 7 Oct, then stopped. "jakarta hyrox 2027" (9 impressions) followed the same pattern.
+- **Around then:** the canonical host moved www → apex on 10 Oct, and the homepage title changed in the Bahasa rewrite on 11 Oct. We can't tell how much of the drop was the host move and how much was early buzz fading.
+- **AI answers:** `https://roxjaya.com/roxjaya/results/` alone brings 6 of the 8 AI-answer clicks (53 impressions, 11.3%), rising since mid-Nov. Results is the site's most quoted page.
+- **Correction to advice given in chat:** I suggested building a "HYROX Jakarta 2027" page. One already exists and is live (`roxjaya/hyrox-jakarta.html` → `/roxjaya/hyrox-jakarta/`, in the sitemap, with 2027 FAQ schema). `cities.json` also has Jakarta as `status: "tbc"`, "expected mid-2027". Improve and link that page; don't build a duplicate.
+
+### Results board — the gap
+
+- The board is hand-built: 16 rows across 6 divisions, `"updated": "2026-09-21"`, last data commit 11 Oct. The page still says "updated after each race".
+- **A reminder already exists.** `hyrox-sync.js` posts an inbox alert 2–10 days after each confirmed race ("copy Indonesian finishers into results.json"), and it reaches Chris through the Monday digest. Nobody acted on the Seoul, Singapore or KL reminders, partly because it asks for a code edit. Dina is also on reduced work until about March (baby due late January).
+- **Missed since 21 Sep:** Seoul (13–15 Nov), Singapore (26–29 Nov) and Kuala Lumpur (10–13 Dec, still running on 11 Dec).
+- **Indonesian results** (official site, Indonesia filter, a team counts once): Seoul about 56, Singapore about 430, KL about 520 by 11 Dec.
+- **New Indonesian national records not on the board** (from hyranking.com, 11 Dec):
+  - Men Pro: Standy Tjandra 1:04:40, KL, 11 Dec (board shows 1:09:41).
+  - Men Open: Standy Tjandra 1:00:58, Singapore, 26 Nov (board 1:01:49).
+  - Men Pro Doubles: Standy Tjandra & Stephen Kusuma 57:40, Singapore, 28 Nov (board 57:43).
+  - Mixed Doubles Open: Gladys Fabiola Christanto & Timothy Tjahja 1:02:46, KL, 10 Dec (board 1:03:56).
+
+### Can results be read automatically?
+
+All three sites can be read by a program, and all three forbid automated collection unless they give permission. Do not build a scraper.
+
+| Site                            | Readable                                                                  | Rules                                                                                                 |
+| ------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| results.hyrox.com (mika:timing) | Yes. The list supports a `search[nation]=INA` filter                      | robots.txt ends `User-agent: * Disallow: /`, with Content-Signal `ai-train=no`                        |
+| hyranking.com                   | Yes. `/hyrox-national-records/indonesia` (and per division) is plain HTML | Terms §5: no scraping or automated download without prior written consent, and no bulk redistribution |
+| hyresult.com                    | Partly (Next.js)                                                          | Terms §8: no automated access unless expressly permitted                                              |
+
+### Agreed direction (proposed to Chris; build only once he says go)
+
+1. **Catch-up, after KL finishes (Mon 14 Dec):** add the 4 records and any new personal bests to `results.json`, add Seoul/Singapore/KL roundups to `roundups.json`, and bump `updated`.
+2. **Paste-and-approve in the Desk:** the Today card links to the official results filtered to Indonesia. Dina or Chris copies the page and pastes it into a Desk tool. The tool works out the changes ("2 new national records, 3 faster PBs"), and one Approve updates the board and its date. Athlete "send us your time" submissions go into the same approve list. Change the existing `hyrox-sync.js` alert to point at this tool instead of asking for a code edit.
+3. **One page per race:** "Hasil HYROX <city> <year>: atlet Indonesia", with tap-to-open lists per division. Show the top 20 Indonesians per division plus a "full official results" link, not the whole list; copying the full official list each race carries the most rights risk. The main Results page stays the fastest-Indonesians board and links to each race page. Each race page ends with "Train for the next one with Dina".
+4. **Ask hyranking (ALZ Software Ltd) for written permission** to read the Indonesia records page weekly, with a credit link back. Rough odds 50/50; hyresult would probably want a paid deal; official HYROX is unlikely. If hyranking agrees, step 2's paste for records becomes automatic.
+5. **Side fix:** the hidden Desk toolbar markup ("The Desk / Your coaching tools / Finance / Campaigns…") is in the public HTML for signed-out visitors. Strip it server-side for them without weakening the Desk lock.
+6. **SEO follow-ups:** mention 2027 in the homepage and Events titles, link Results → `/roxjaya/hyrox-jakarta/`, and add short Q&A blocks to the top guides, the style AI answers quote.
+
 ## Deliverability + funnel findings — 5 November 2026 (READ THIS FIRST for outreach work)
 
 **Read `scripts/reskin/OUTREACH-LOG-2026-11-05.md` before any send, nudge,

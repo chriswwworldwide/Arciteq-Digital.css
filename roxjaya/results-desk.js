@@ -339,12 +339,17 @@ async function loadQueue() {
   renderList();
 }
 
-["rdesk-division", "rdesk-subcat", "rdesk-event", "rdesk-date", "rdesk-city", "rdesk-paste"].forEach(
-  (id) => {
-    $(id)?.addEventListener("input", renderList);
-    $(id)?.addEventListener("change", renderList);
-  },
-);
+[
+  "rdesk-division",
+  "rdesk-subcat",
+  "rdesk-event",
+  "rdesk-date",
+  "rdesk-city",
+  "rdesk-paste",
+].forEach((id) => {
+  $(id)?.addEventListener("input", renderList);
+  $(id)?.addEventListener("change", renderList);
+});
 
 $("rdesk-clear")?.addEventListener("click", () => {
   $("rdesk-paste").value = "";

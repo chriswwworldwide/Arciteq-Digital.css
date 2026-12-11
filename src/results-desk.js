@@ -96,20 +96,27 @@ export function parseOfficialResultsPaste(
   const seen = new Set();
 
   const timeRe = /\b(\d{1,2}:\d{2}:\d{2}|\d{2}:\d{2})\b/;
-  const agRe = /\b(16-24|25-29|30-34|35-39|40-44|45-49|50-54|55-59|60-64|65-69|70\+)\b/;
+  const agRe =
+    /\b(16-24|25-29|30-34|35-39|40-44|45-49|50-54|55-59|60-64|65-69|70\+)\b/;
 
   const pushRow = (nameRaw, timeRaw, agRaw = "") => {
     const secs = parseTimeToSeconds(timeRaw);
     const athlete = normalizeAthleteName(nameRaw);
     if (!athlete || secs === null || secs < 2400 || secs > 18000) return;
-    if (/^(athlete|athletes|name|rank|total|time|division|age group)$/i.test(athlete))
+    if (
+      /^(athlete|athletes|name|rank|total|time|division|age group)$/i.test(
+        athlete,
+      )
+    )
       return;
     const formatted = formatChipTime(secs);
     const dedupe = `${athleteKey(athlete)}|${formatted}`;
     if (seen.has(dedupe)) return;
     seen.add(dedupe);
     const agClean = agRaw ? agRaw.replace("-", "–") : "";
-    const catParts = [subCategory, agClean ? `AG ${agClean}` : ""].filter(Boolean);
+    const catParts = [subCategory, agClean ? `AG ${agClean}` : ""].filter(
+      Boolean,
+    );
     out.push({
       division,
       athlete,
@@ -286,7 +293,8 @@ export function diffAgainstBoard(board, candidates) {
  */
 export function applyBoardChanges(board, approvedChanges, updatedDate) {
   const next = JSON.parse(JSON.stringify(board || { divisions: {} }));
-  if (!next.divisions || typeof next.divisions !== "object") next.divisions = {};
+  if (!next.divisions || typeof next.divisions !== "object")
+    next.divisions = {};
 
   for (const ch of approvedChanges || []) {
     const div = next.divisions[ch.division];

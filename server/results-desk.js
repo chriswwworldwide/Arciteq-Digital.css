@@ -8,11 +8,7 @@ import express from "express";
 import fs from "node:fs";
 import path from "node:path";
 import { dbQuery } from "../db.js";
-import {
-  ROOT_DIR,
-  safeReadJsonFile,
-  safeWriteJsonFile,
-} from "./data-files.js";
+import { ROOT_DIR, safeReadJsonFile, safeWriteJsonFile } from "./data-files.js";
 import { applyBoardChanges, parseTimeToSeconds } from "../src/results-desk.js";
 
 function resultsPathsFor(tenant) {

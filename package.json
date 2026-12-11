@@ -80,7 +80,7 @@
     "@vitest/ui": "4.1.12",
     "coverage-badges": "^1.0.7",
     "eslint": "^9.39.1",
-    "eslint-config-prettier": "^9.1.0",
+    "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.2.1",
     "globals": "^16.5.0",
     "husky": "^9.1.0",

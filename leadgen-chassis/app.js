@@ -194,16 +194,21 @@
       setStatus("", "");
     }
 
+    const UK_POSTCODE_RE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
+    const UK_OUTWARD_RE = /^[A-Z]{1,2}\d[A-Z\d]?$/i;
+
     form.querySelectorAll("[data-next-step]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const next = btn.getAttribute("data-next-step");
         if (next === "2") {
           const pc = String(
             form.querySelector('input[name="postcode"]')?.value || "",
-          ).trim();
-          if (pc.length < 3) {
+          )
+            .trim()
+            .replace(/\s+/g, " ");
+          if (!UK_POSTCODE_RE.test(pc) && !UK_OUTWARD_RE.test(pc)) {
             setStatus(
-              "Please enter your UK office postcode first.",
+              "Please enter a valid UK office postcode (e.g. RG1 3EU).",
               "is-error",
             );
             return;

@@ -383,6 +383,10 @@ a:hover {
   margin-top: 1rem;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .lg-field {
   display: flex;
   flex-direction: column;

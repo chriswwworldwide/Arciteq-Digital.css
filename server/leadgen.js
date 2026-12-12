@@ -268,18 +268,25 @@ export function createLeadgenRouter({
       const matchedLocation = pack.locationMap.get(locSlug) || null;
       const matchedRegion =
         !matchedLocation && locSlug ? pack.regionMap?.get(locSlug) : null;
-      const location =
-        matchedLocation ||
-        (matchedRegion?.status === "live" &&
-        matchedRegion.hourlyLow != null &&
-        matchedRegion.hourlyHigh != null
-          ? {
-              pricing: {
+      const regionPricing =
+        matchedRegion?.status === "live"
+          ? matchedRegion.hourlyLow != null && matchedRegion.hourlyHigh != null
+            ? {
                 hourlyLow: matchedRegion.hourlyLow,
                 hourlyHigh: matchedRegion.hourlyHigh,
-              },
-            }
-          : null);
+              }
+            : matchedRegion.projectLow != null &&
+                matchedRegion.projectHigh != null
+              ? {
+                  projectLow: matchedRegion.projectLow,
+                  projectHigh: matchedRegion.projectHigh,
+                }
+              : matchedRegion.low != null && matchedRegion.high != null
+                ? { low: matchedRegion.low, high: matchedRegion.high }
+                : null
+          : null;
+      const location =
+        matchedLocation || (regionPricing ? { pricing: regionPricing } : null);
 
       const checked = validateLeadgenEnquiry(req.body, {
         site: pack.site,

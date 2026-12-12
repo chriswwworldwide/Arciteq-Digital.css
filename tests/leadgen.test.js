@@ -1572,7 +1572,7 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
     await withServer(appWithKey, async (request) => {
       const res = await request("/api/leadgen/desk/indexnow", {
         method: "POST",
-        host: "cleandeskuk.co.uk",
+        host: "localhost:3100",
       });
       expect(res.status).toBe(200);
       const data = JSON.parse(res.body);

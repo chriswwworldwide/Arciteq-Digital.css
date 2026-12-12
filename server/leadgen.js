@@ -611,7 +611,12 @@ export function createLeadgenRouter({
         return res.status(500).json({ error: "Fetch client unavailable" });
       }
       const now = typeof getNow === "function" ? getNow() : new Date();
-      const origin = requestOrigin(req, tenant);
+      const canonicalHost = String(tenant?.canonicalHost || "")
+        .trim()
+        .toLowerCase();
+      const origin = canonicalHost
+        ? `https://${canonicalHost}`
+        : trustedBaseUrlForTenant(tenant?.tenant_id);
       const host = new URL(origin).host;
       const entries = buildLeadgenSitemapPaths(pack, now);
       const urlList = entries.map((e) => `${origin}${e.path}`);

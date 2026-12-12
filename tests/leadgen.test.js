@@ -17,6 +17,7 @@ import {
 import {
   renderLeadgenHome,
   renderLeadgenCalculatorPage,
+  renderLeadgenRegionPage,
   renderLeadgenLocationPage,
   renderLeadgenGuidePage,
   renderLeadgenDeskPage,
@@ -75,28 +76,39 @@ async function withServer(app, fn) {
 }
 
 describe("leadgen config & anti-doorway validation (Hub #1)", () => {
-  it("loads cleandesksoutheast with 10 distinct South East hubs and 5 guides", () => {
-    const pack = loadLeadgenSite(ROOT, "cleandesksoutheast");
+  it("loads cleandeskuk with 1 live region, 4 planned regions, 10 distinct South East hubs and 5 guides", () => {
+    const pack = loadLeadgenSite(ROOT, "cleandeskuk");
     expect(pack).toBeTruthy();
+    expect(pack.site.brandName).toBe("CleanDesk UK");
+    expect(pack.liveRegions.map((r) => r.slug)).toEqual(["south-east"]);
+    expect(pack.plannedRegions.map((r) => r.slug)).toEqual([
+      "south-west",
+      "east-of-england",
+      "midlands",
+      "north-west-yorkshire",
+    ]);
     expect(pack.locations).toHaveLength(10);
     expect(pack.guides).toHaveLength(5);
 
-    const check = validateLocationUniqueness(pack.locations);
+    const check = validateLocationUniqueness(pack.locations, pack.regions);
     expect(check.errors).toEqual([]);
     expect(check.ok).toBe(true);
 
     const sitemap = buildLeadgenSitemapPaths(pack);
-    // /, /calculator/, /areas/, /guides/, 10 areas, 5 guides, /privacy/, /terms/ = 21
-    expect(sitemap).toHaveLength(21);
+    // /, /calculator/, /areas/, /guides/, 1 live region (/south-east/), 10 areas, 5 guides, /privacy/, /terms/ = 22
+    expect(sitemap).toHaveLength(22);
+    expect(sitemap.some((u) => u.path === "/south-east/")).toBe(true);
+    expect(sitemap.some((u) => u.path === "/south-west/")).toBe(false);
+    expect(sitemap.some((u) => u.path === "/midlands/")).toBe(false);
     expect(sitemap.some((u) => u.path === "/areas/reading/")).toBe(true);
     expect(sitemap.some((u) => u.path === "/areas/southampton/")).toBe(true);
     expect(sitemap.some((u) => u.path === "/desk/")).toBe(false);
   });
 
   it("blocks raw leadgen-sites JSON files in static guard", () => {
-    expect(
-      isPrivateStaticPath("/leadgen-sites/cleandesksoutheast/site.json"),
-    ).toBe(true);
+    expect(isPrivateStaticPath("/leadgen-sites/cleandeskuk/site.json")).toBe(
+      true,
+    );
     expect(isPrivateStaticPath("/leadgen-chassis/styles.css")).toBe(false);
   });
 });
@@ -134,7 +146,7 @@ describe("leadgen calculator (strict B2B)", () => {
 });
 
 describe("leadgen validation, scoring & email formatting", () => {
-  const pack = loadLeadgenSite(ROOT, "cleandesksoutheast");
+  const pack = loadLeadgenSite(ROOT, "cleandeskuk");
   const reading = pack.locationMap.get("reading");
 
   it("silently accepts honeypot spam without error", () => {
@@ -193,7 +205,7 @@ describe("leadgen validation, scoring & email formatting", () => {
     const alert = formatOwnerAlertEmail({
       site: pack.site,
       enquiry: strong.enquiry,
-      deskUrl: "https://cleandesksoutheast.co.uk/desk/",
+      deskUrl: "https://cleandeskuk.co.uk/desk/",
     });
     expect(alert.subject).toContain("RG1 3EU");
     expect(alert.body).toContain("Thames Tech Ltd");
@@ -209,57 +221,70 @@ describe("leadgen validation, scoring & email formatting", () => {
 });
 
 describe("SSR SEO rendering & multi-tenant isolation", () => {
-  const pack = loadLeadgenSite(ROOT, "cleandesksoutheast");
+  const pack = loadLeadgenSite(ROOT, "cleandeskuk");
 
-  it("renders SSR canonical, OG, and JSON-LD on home, calculator, location, guide, and noindex on desk", () => {
+  it("renders SSR canonical, OG, and JSON-LD on home, calculator, region, location, guide, and noindex on desk", () => {
     const home = renderLeadgenHome({
       pack,
       basePath: "",
-      origin: "https://cleandesksoutheast.co.uk",
+      origin: "https://cleandeskuk.co.uk",
     });
     expect(home).toContain(
-      '<link rel="canonical" href="https://cleandesksoutheast.co.uk/" />',
+      '<link rel="canonical" href="https://cleandeskuk.co.uk/" />',
     );
+    expect(home).toContain("CleanDesk UK");
     expect(home).toContain('"@type":"Service"');
     expect(home).toContain('"@type":"FAQPage"');
 
     const calc = renderLeadgenCalculatorPage({
       pack,
       basePath: "",
-      origin: "https://cleandesksoutheast.co.uk",
+      origin: "https://cleandeskuk.co.uk",
     });
     expect(calc).toContain('"@type":"WebApplication"');
+
+    const regionHtml = renderLeadgenRegionPage({
+      pack,
+      region: pack.regionMap.get("south-east"),
+      basePath: "",
+      origin: "https://cleandeskuk.co.uk",
+    });
+    expect(regionHtml).toContain("South East England");
+    expect(regionHtml).toContain(
+      '<link rel="canonical" href="https://cleandeskuk.co.uk/south-east/" />',
+    );
 
     const loc = renderLeadgenLocationPage({
       pack,
       location: pack.locationMap.get("reading"),
       basePath: "",
-      origin: "https://cleandesksoutheast.co.uk",
+      origin: "https://cleandeskuk.co.uk",
     });
     expect(loc).toContain("Thames Valley Park");
+    expect(loc).toContain("/south-east/");
     expect(loc).toContain(
-      '<link rel="canonical" href="https://cleandesksoutheast.co.uk/areas/reading/" />',
+      '<link rel="canonical" href="https://cleandeskuk.co.uk/areas/reading/" />',
     );
 
     const guide = renderLeadgenGuidePage({
       pack,
       guide: pack.guides[0],
       basePath: "",
-      origin: "https://cleandesksoutheast.co.uk",
+      origin: "https://cleandeskuk.co.uk",
     });
     expect(guide).toContain('"@type":"Article"');
 
     const desk = renderLeadgenDeskPage({
       pack,
       basePath: "",
-      origin: "https://cleandesksoutheast.co.uk",
+      origin: "https://cleandeskuk.co.uk",
     });
     expect(desk).toContain(
       '<meta name="robots" content="noindex, nofollow" />',
     );
   });
 
-  it("keeps PawVigil, Station 9, Roxjaya, and CleanDesk South East strictly isolated by host", async () => {
+  it("keeps PawVigil, Station 9, Roxjaya, and CleanDesk UK strictly isolated by host", async () => {
     const pvTenant = resolveTenantFromRequest({
       headers: { host: "pawvigil.com" },
     });
@@ -288,14 +313,14 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
     expect(roxTenant.tenant_id).toBe("roxjaya");
 
     const lgTenant = resolveTenantFromRequest({
-      headers: { host: "cleandesksoutheast.co.uk" },
+      headers: { host: "cleandeskuk.co.uk" },
     });
-    expect(lgTenant.tenant_id).toBe("cleandesksoutheast");
+    expect(lgTenant.tenant_id).toBe("cleandeskuk");
     expect(lgTenant.vertical).toBe("leadgen");
-    expect(getLeadgenSlug(lgTenant)).toBe("cleandesksoutheast");
+    expect(getLeadgenSlug(lgTenant)).toBe("cleandeskuk");
     expect(
       isDedicatedStorefrontHost(
-        { headers: { host: "cleandesksoutheast.co.uk" } },
+        { headers: { host: "cleandeskuk.co.uk" } },
         lgTenant,
       ),
     ).toBe(false);
@@ -323,40 +348,53 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
       expect(s9.body).toBe("STATION9_HOME");
 
       const www = await get("/areas/reading/", {
-        host: "www.cleandesksoutheast.co.uk",
+        host: "www.cleandeskuk.co.uk",
       });
       expect(www.status).toBe(301);
       expect(www.headers.location).toBe(
-        "http://cleandesksoutheast.co.uk/areas/reading/",
+        "http://cleandeskuk.co.uk/areas/reading/",
       );
 
-      const lgHome = await get("/", { host: "cleandesksoutheast.co.uk" });
+      const lgHome = await get("/", { host: "cleandeskuk.co.uk" });
       expect(lgHome.status).toBe(200);
-      expect(lgHome.body).toContain("CleanDesk South East");
+      expect(lgHome.body).toContain("CleanDesk UK");
 
-      const lgPreview = await get("/cleandesksoutheast/areas/reading/", {
+      const liveRegion = await get("/south-east/", {
+        host: "cleandeskuk.co.uk",
+      });
+      expect(liveRegion.status).toBe(200);
+      expect(liveRegion.body).toContain("South East England");
+
+      const plannedRegion = await get("/south-west/", {
+        host: "cleandeskuk.co.uk",
+      });
+      expect(plannedRegion.status).toBe(404);
+
+      const lgPreview = await get("/cleandeskuk/areas/reading/", {
         host: "localhost:3000",
       });
       expect(lgPreview.status).toBe(200);
       expect(lgPreview.body).toContain("Thames Valley Park");
 
       const sm = await get("/sitemap.xml", {
-        host: "cleandesksoutheast.co.uk",
+        host: "cleandeskuk.co.uk",
       });
       expect(sm.status).toBe(200);
-      expect(sm.body).toContain("cleandesksoutheast.co.uk/areas/reading/");
+      expect(sm.body).toContain("cleandeskuk.co.uk/south-east/");
+      expect(sm.body).toContain("cleandeskuk.co.uk/areas/reading/");
+      expect(sm.body).not.toContain("cleandeskuk.co.uk/south-west/");
       expect(sm.body).not.toContain("/shop.html");
       expect(sm.body).toMatch(/<\/loc><lastmod>[^<]+<\/lastmod><changefreq>/);
 
       const robots = await get("/robots.txt", {
-        host: "cleandesksoutheast.co.uk",
+        host: "cleandeskuk.co.uk",
       });
       expect(robots.body).toContain("Disallow: /desk");
     });
   });
 
   it("records authoritative GDPR wording and includes shift requirement in emails", () => {
-    const pack = loadLeadgenSite(ROOT, "cleandesksoutheast");
+    const pack = loadLeadgenSite(ROOT, "cleandeskuk");
     const checked = validateLeadgenEnquiry(
       {
         premisesType: "office",

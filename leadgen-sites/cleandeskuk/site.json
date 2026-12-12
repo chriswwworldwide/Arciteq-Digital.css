@@ -1,0 +1,128 @@
+{
+  "tenantId": "cleandeskuk",
+  "slug": "cleandeskuk",
+  "brandName": "CleanDesk UK",
+  "brandMark": "CD",
+  "countryName": "United Kingdom",
+  "regionName": "South East England",
+  "calculatorType": "office-cleaning",
+  "b2bOnly": true,
+  "updatedAt": "2026-12-12",
+  "contactEmail": "enquiries@cleandeskuk.co.uk",
+  "serviceName": "UK Commercial Office Cleaning Quote Comparison",
+  "homeTitle": "Commercial Office Cleaning UK — 2026/27 Cost Calculator & B2B Quotes | CleanDesk UK",
+  "metaDescription": "Benchmark 2026/27 UK commercial office cleaning costs with our instant B2B calculator and compare up to 3 vetted local contractors — live now across 10 South East England business hubs.",
+  "heroEyebrow": "UK Commercial B2B Workspaces · Live Now in South East England",
+  "heroTitle": "Benchmark your UK office cleaning cost, then compare up to 3 vetted local contractors",
+  "heroSubtitle": "Built for UK office and facilities managers. Calculate a realistic monthly contract range by square footage or desk count before sharing your specification once — launching across 10 South East England business hubs.",
+  "trustPoints": [
+    "Strictly B2B commercial offices — no domestic noise",
+    "Transparent 2026/27 UK regional hourly benchmarks",
+    "Up to 3 vetted local specialists per enquiry",
+    "Explicit UK GDPR consent — never sold to brokers"
+  ],
+  "independenceNotice": "CleanDesk UK is an independent UK B2B pricing benchmark and quote-matching service. We are not a cleaning contractor; with your explicit consent we introduce your office specification to up to 3 vetted commercial cleaning companies covering your postcode.",
+  "gdprConsentText": "I agree to my commercial enquiry being shared with up to 3 vetted local office cleaning specialists covering my postcode so they can provide like-for-like quotes.",
+  "defaultPricing": {
+    "hourlyLow": 20.5,
+    "hourlyHigh": 27.0
+  },
+  "regions": [
+    {
+      "slug": "south-east",
+      "name": "South East England",
+      "status": "live",
+      "counties": [
+        "Berkshire",
+        "Surrey",
+        "Buckinghamshire",
+        "Oxfordshire",
+        "East Sussex",
+        "West Sussex",
+        "Hampshire",
+        "Kent"
+      ],
+      "hourlyLow": 19.5,
+      "hourlyHigh": 28.0,
+      "summary": "Our Wave 1 launch region covering 10 major commercial corridors outside central London — from Thames Valley Park and Milton Keynes to Brighton, Crawley/Gatwick, and Southampton.",
+      "seoTitle": "Commercial Office Cleaning South East England — 10 Local Hubs & Rates | CleanDesk UK",
+      "seoDescription": "Compare 2026/27 commercial office cleaning rates across 10 South East England hubs including Reading, Guildford, Milton Keynes, Oxford, Brighton, and Southampton."
+    },
+    {
+      "slug": "south-west",
+      "name": "South West England",
+      "status": "planned",
+      "counties": [
+        "Bristol",
+        "Gloucestershire",
+        "Devon",
+        "Dorset",
+        "Somerset",
+        "Wiltshire"
+      ],
+      "summary": "Planned for Wave 2 (Bristol, Bath, Exeter, Swindon, Bournemouth & Poole)."
+    },
+    {
+      "slug": "east-of-england",
+      "name": "East of England",
+      "status": "planned",
+      "counties": [
+        "Cambridgeshire",
+        "Hertfordshire",
+        "Essex",
+        "Norfolk",
+        "Suffolk",
+        "Bedfordshire"
+      ],
+      "summary": "Planned for Wave 2 (Cambridge, St Albans, Chelmsford, Norwich, Ipswich, Watford)."
+    },
+    {
+      "slug": "midlands",
+      "name": "Midlands",
+      "status": "planned",
+      "counties": [
+        "West Midlands",
+        "Warwickshire",
+        "Nottinghamshire",
+        "Leicestershire",
+        "Derbyshire"
+      ],
+      "summary": "Planned for Wave 2 (Birmingham, Solihull, Coventry, Nottingham, Leicester, Derby)."
+    },
+    {
+      "slug": "north-west-yorkshire",
+      "name": "North West & Yorkshire",
+      "status": "planned",
+      "counties": [
+        "Greater Manchester",
+        "West Yorkshire",
+        "South Yorkshire",
+        "Merseyside",
+        "Cheshire"
+      ],
+      "summary": "Planned for Wave 2 (Manchester, Leeds, Sheffield, Liverpool, Warrington, York)."
+    }
+  ],
+  "homeFaqs": [
+    {
+      "q": "How much does commercial office cleaning cost in the UK in 2026/27?",
+      "a": "Across major UK regional business hubs outside central London, regular commercial office cleaning contracts typically sit between £19.50 and £28.00 per cleaner-hour + VAT depending on town, out-of-hours key-holding, and supervision. For a 2,500 sq ft office cleaned 5 evenings a week, expect roughly £820–£1,280 per month + VAT."
+    },
+    {
+      "q": "Which UK regions does CleanDesk UK currently cover?",
+      "a": "Wave 1 is live now across 10 major South East England business hubs (Reading, Guildford, Milton Keynes, Oxford, Slough & Windsor, Brighton & Hove, Basingstoke, Maidstone, Crawley & Gatwick, and Southampton). South West England, East of England, the Midlands, and North West & Yorkshire will join next on the same platform."
+    },
+    {
+      "q": "Are you a cleaning company or an independent comparison hub?",
+      "a": "CleanDesk UK is an independent B2B pricing hub and quote-matching service. We do not employ cleaners directly; instead, we help office managers benchmark fair local rates and match their specification with up to 3 vetted commercial contractors covering their business park."
+    },
+    {
+      "q": "Do you quote for domestic house cleaning or residential end-of-tenancy cleans?",
+      "a": "No. We operate strictly for commercial offices, serviced workspaces, clinics, and business-park units. Domestic requests are filtered out so commercial cleaning contractors receive genuine workplace briefs."
+    },
+    {
+      "q": "What happens if we already have cleaners and want to switch contractors (TUPE)?",
+      "a": "When switching commercial cleaning contractors in the UK, existing site-assigned cleaners may be protected under TUPE (Transfer of Undertakings). Note your current headcount in the quote form so matched contractors price TUPE consultation and payroll transfer accurately from day one."
+    }
+  ]
+}

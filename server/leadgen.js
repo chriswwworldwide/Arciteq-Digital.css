@@ -23,6 +23,7 @@ import {
   renderLeadgenHome,
   renderLeadgenCalculatorPage,
   renderLeadgenAreasIndex,
+  renderLeadgenRegionPage,
   renderLeadgenLocationPage,
   renderLeadgenGuidesIndex,
   renderLeadgenGuidePage,
@@ -136,6 +137,16 @@ function serveLeadgenRoute(
       noindex: true,
     });
   }
+  const regionSlug = clean.slice(1).toLowerCase();
+  if (regionSlug && !regionSlug.includes("/")) {
+    const region = pack.regionMap?.get(regionSlug);
+    if (region && region.status === "live") {
+      if (needsSlash) return res.redirect(301, `${basePath}/${region.slug}/`);
+      return sendHtml(
+        renderLeadgenRegionPage({ pack, region, basePath, origin }),
+      );
+    }
+  }
   return next();
 }
 
@@ -186,6 +197,7 @@ export function validateLeadgenForward({ enquiry, partner }) {
   if (
     partnerLocs.length > 0 &&
     enquiryLoc &&
+    enquiryLoc !== "uk" &&
     enquiryLoc !== "south-east" &&
     !partnerLocs.includes(enquiryLoc)
   ) {
@@ -464,7 +476,7 @@ export function createLeadgenRouter({
       return next();
     }
 
-    // 1) Host-matched leadgen tenant (e.g. cleandesksoutheast.co.uk or cleandesksoutheast.localhost)
+    // 1) Host-matched leadgen tenant (e.g. cleandeskuk.co.uk or cleandeskuk.localhost)
     const hostTenant = resolveTenantFromRequest(req);
     if (hostTenant?.vertical === "leadgen") {
       const slug = getLeadgenSlug(hostTenant);
@@ -478,7 +490,7 @@ export function createLeadgenRouter({
       });
     }
 
-    // 2) Path-mounted local/shared preview (e.g. localhost:3000/cleandesksoutheast/...)
+    // 2) Path-mounted local/shared preview (e.g. localhost:3000/cleandeskuk/...)
     const seg = p.split("/")[1]?.toLowerCase() || "";
     if (!seg || !/^[a-z0-9-]+$/.test(seg)) return next();
     const tenants = loadTenantsData().list;

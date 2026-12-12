@@ -17,6 +17,7 @@ import {
   getLeadgenSlug,
   loadLeadgenSite,
   isEnquiryInLiveRegion,
+  isGuideLive,
 } from "../src/leadgen-config.js";
 import {
   validateLeadgenEnquiry,
@@ -72,11 +73,20 @@ function serveLeadgenRoute(
   req,
   res,
   next,
-  { tenant, pack, subPath, basePath },
+  { tenant, pack, subPath, basePath, now = new Date() },
 ) {
   const origin = requestOrigin(req, tenant);
   const clean = String(subPath || "/").replace(/\/+$/, "") || "/";
   const needsSlash = clean !== "/" && !String(subPath || "").endsWith("/");
+
+  const indexNowKey = String(pack.site?.indexNowKey || "").trim();
+  if (
+    indexNowKey &&
+    /^[a-zA-Z0-9-]{8,128}$/.test(indexNowKey) &&
+    clean === `/${indexNowKey}.txt`
+  ) {
+    return res.type("text/plain; charset=utf-8").send(indexNowKey);
+  }
 
   const sendHtml = (html, { noindex = false } = {}) => {
     if (noindex) {
@@ -87,7 +97,7 @@ function serveLeadgenRoute(
   };
 
   if (clean === "/") {
-    return sendHtml(renderLeadgenHome({ pack, basePath, origin }));
+    return sendHtml(renderLeadgenHome({ pack, basePath, origin, now }));
   }
   if (clean === "/calculator") {
     if (needsSlash) return res.redirect(301, `${basePath}/calculator/`);
@@ -111,17 +121,19 @@ function serveLeadgenRoute(
   }
   if (clean === "/guides") {
     if (needsSlash) return res.redirect(301, `${basePath}/guides/`);
-    return sendHtml(renderLeadgenGuidesIndex({ pack, basePath, origin }));
+    return sendHtml(renderLeadgenGuidesIndex({ pack, basePath, origin, now }));
   }
   if (clean.startsWith("/guides/")) {
     const slug = clean.slice("/guides/".length).toLowerCase();
     if (!slug || slug.includes("/")) return next();
     const guide = pack.guideMap.get(slug);
-    if (!guide)
+    if (!guide || !isGuideLive(guide, now))
       return res.status(404).type("text/plain").send("Guide not found");
     if (needsSlash)
       return res.redirect(301, `${basePath}/guides/${guide.slug}/`);
-    return sendHtml(renderLeadgenGuidePage({ pack, guide, basePath, origin }));
+    return sendHtml(
+      renderLeadgenGuidePage({ pack, guide, basePath, origin, now }),
+    );
   }
   if (clean === "/privacy") {
     if (needsSlash) return res.redirect(301, `${basePath}/privacy/`);
@@ -137,7 +149,7 @@ function serveLeadgenRoute(
   }
   if (clean === "/desk") {
     if (needsSlash) return res.redirect(301, `${basePath}/desk/`);
-    return sendHtml(renderLeadgenDeskPage({ pack, basePath, origin }), {
+    return sendHtml(renderLeadgenDeskPage({ pack, basePath, origin, now }), {
       noindex: true,
     });
   }
@@ -238,6 +250,7 @@ export function createLeadgenRouter({
   requireDeskAccess,
   submissionLimiter,
   alertEmailTo = "",
+  getNow = () => new Date(),
 } = {}) {
   const router = express.Router();
 
@@ -521,6 +534,8 @@ export function createLeadgenRouter({
       return next();
     }
 
+    const now = typeof getNow === "function" ? getNow() : new Date();
+
     // 1) Host-matched leadgen tenant (e.g. cleandeskuk.co.uk or cleandeskuk.localhost)
     const hostTenant = resolveTenantFromRequest(req);
     if (hostTenant?.vertical === "leadgen") {
@@ -532,6 +547,7 @@ export function createLeadgenRouter({
         pack,
         subPath: p,
         basePath: "",
+        now,
       });
     }
 
@@ -555,6 +571,7 @@ export function createLeadgenRouter({
       pack,
       subPath,
       basePath: `/${seg}`,
+      now,
     });
   });
 

@@ -107,7 +107,46 @@ export function loadLeadgenSite(rootDir, slug) {
   return data;
 }
 
-export function buildLeadgenSitemapPaths(pack) {
+function resolveNowMs(now = new Date()) {
+  if (now instanceof Date) {
+    const ms = now.getTime();
+    return Number.isFinite(ms) ? ms : Date.now();
+  }
+  if (typeof now === "number" && Number.isFinite(now)) return now;
+  const parsed = Date.parse(String(now ?? ""));
+  return Number.isFinite(parsed) ? parsed : Date.now();
+}
+
+export function isGuideLive(guide, now = new Date()) {
+  if (!guide || typeof guide !== "object") return false;
+  const raw = String(guide.publishAt || "").trim();
+  if (!raw) return true;
+  const publishMs = Date.parse(raw);
+  if (!Number.isFinite(publishMs)) return false;
+  return publishMs <= resolveNowMs(now);
+}
+
+export function getLiveGuides(guides, now = new Date()) {
+  if (!Array.isArray(guides)) return [];
+  const nowMs = resolveNowMs(now);
+  return guides.filter((g) => isGuideLive(g, nowMs));
+}
+
+export function getScheduledGuides(guides, now = new Date()) {
+  if (!Array.isArray(guides)) return [];
+  const nowMs = resolveNowMs(now);
+  return guides
+    .filter((g) => {
+      if (!g || typeof g !== "object") return false;
+      const raw = String(g.publishAt || "").trim();
+      if (!raw) return false;
+      const publishMs = Date.parse(raw);
+      return Number.isFinite(publishMs) && publishMs > nowMs;
+    })
+    .sort((a, b) => Date.parse(a.publishAt) - Date.parse(b.publishAt));
+}
+
+export function buildLeadgenSitemapPaths(pack, now = new Date()) {
   if (!pack) return [];
   const updated = String(pack.site?.updatedAt || "").slice(0, 10);
   const entries = [
@@ -150,12 +189,15 @@ export function buildLeadgenSitemapPaths(pack) {
     });
   }
 
-  for (const guide of pack.guides || []) {
+  for (const guide of getLiveGuides(pack.guides, now)) {
     entries.push({
       path: `/guides/${guide.slug}/`,
       priority: "0.8",
       changefreq: "monthly",
-      lastmod: String(guide.updatedAt || updated).slice(0, 10),
+      lastmod: String(guide.updatedAt || guide.publishAt || updated).slice(
+        0,
+        10,
+      ),
     });
   }
 

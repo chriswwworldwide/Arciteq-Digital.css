@@ -180,7 +180,9 @@ export function createSeoRouter(deps) {
 
       if (tenant?.vertical === "leadgen") {
         const pack = loadLeadgenSite(ROOT_DIR, getLeadgenSlug(tenant));
-        const urls = buildLeadgenSitemapPaths(pack)
+        const now =
+          typeof ctx.getNow === "function" ? ctx.getNow() : new Date();
+        const urls = buildLeadgenSitemapPaths(pack, now)
           .map((u) => {
             const lastmodXml = u.lastmod
               ? `<lastmod>${xmlEscape(u.lastmod)}</lastmod>`

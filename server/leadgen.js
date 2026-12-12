@@ -338,8 +338,8 @@ export function createLeadgenRouter({
           outOfRegion: !inLiveRegion,
           confirmationMessage: `We already have your enquiry logged under ${existingRef} within the last 24 hours — there's no need to resubmit.`,
           estimate: {
-            low: existing.estimate_low ?? checked.enquiry.estimate_low,
-            high: existing.estimate_high ?? checked.enquiry.estimate_high,
+            low: checked.enquiry.estimate_low,
+            high: checked.enquiry.estimate_high,
             unit: estimateUnit,
           },
         });

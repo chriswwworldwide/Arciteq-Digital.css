@@ -263,6 +263,9 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
     expect(loc).toContain("Thames Valley Park");
     expect(loc).toContain("/south-east/");
     expect(loc).toContain(
+      '<option value="uk" data-low="20.5" data-high="27">Other UK commercial location</option>',
+    );
+    expect(loc).toContain(
       '<link rel="canonical" href="https://cleandeskuk.co.uk/areas/reading/" />',
     );
 

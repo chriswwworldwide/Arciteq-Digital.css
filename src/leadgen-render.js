@@ -95,11 +95,12 @@ function renderCalculatorWidget({
   regions = [],
   compact = false,
 }) {
-  const pricing = location?.pricing ||
-    (region?.hourlyLow && region?.hourlyHigh
-      ? { hourlyLow: region.hourlyLow, hourlyHigh: region.hourlyHigh }
-      : null) ||
+  const fallbackPricing = (region?.hourlyLow != null &&
+  region?.hourlyHigh != null
+    ? { hourlyLow: region.hourlyLow, hourlyHigh: region.hourlyHigh }
+    : null) ||
     site.defaultPricing || { hourlyLow: 20, hourlyHigh: 26 };
+  const pricing = location?.pricing || fallbackPricing;
   const activeSlug = location?.slug || "";
   const activeAreaName =
     location?.name ||
@@ -184,7 +185,7 @@ function renderCalculatorWidget({
             <div class="lg-field">
               <label for="lg-area">UK business hub</label>
               <select id="lg-area" name="locationSlug">
-                <option value="${esc(region?.slug || "uk")}"${!activeSlug ? " selected" : ""} data-low="${esc(pricing.hourlyLow ?? 20)}" data-high="${esc(pricing.hourlyHigh ?? 26)}">${region ? `Other ${esc(region.name)} location` : "Other UK commercial location"}</option>
+                <option value="${esc(region?.slug || "uk")}"${!activeSlug ? " selected" : ""} data-low="${esc(fallbackPricing.hourlyLow ?? 20)}" data-high="${esc(fallbackPricing.hourlyHigh ?? 26)}">${region ? `Other ${esc(region.name)} location` : "Other UK commercial location"}</option>
                 ${areaOptions}
               </select>
             </div>

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   TOPICS,
   buildPrompt,
+  extractGuideTitle,
   pickTopic,
   safetyError,
 } from "../scripts/pawvigil-guide-autopilot.js";
@@ -40,5 +41,23 @@ describe("PawVigil guide autopilot", () => {
     expect(prompt).toContain("Do not diagnose, treat or cure");
     expect(prompt).toContain("Do not recommend medicines, supplements");
     expect(prompt).toContain("Existing guide");
+  });
+
+  it("extracts single-line and multi-line guide titles cleanly", () => {
+    expect(
+      extractGuideTitle(
+        "<title>Night Walk Safety for Dogs | PawVigil</title>",
+        "fallback.html",
+      ),
+    ).toBe("Night Walk Safety for Dogs");
+    expect(
+      extractGuideTitle(
+        "<title>\n      QR Code Dog ID Tags\n      | PawVigil\n    </title>",
+        "fallback.html",
+      ),
+    ).toBe("QR Code Dog ID Tags");
+    expect(extractGuideTitle("<html></html>", "fallback.html")).toBe(
+      "fallback.html",
+    );
   });
 });

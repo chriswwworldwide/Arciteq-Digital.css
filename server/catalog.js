@@ -3,7 +3,11 @@
 // the server-rendered product page, and storefront APIs (tenant config,
 // shipping estimate, free-shipping progress, related products).
 
-import { requireAdmin, resolveTenantFromRequest } from "./tenancy.js";
+import {
+  isDedicatedStorefrontHost,
+  requireAdmin,
+  resolveTenantFromRequest,
+} from "./tenancy.js";
 import path from "path";
 import {
   safeReadJsonFile,
@@ -553,8 +557,14 @@ export function createCatalogRouter(deps) {
       .filter(Boolean);
     const paymentMethods =
       rawPaymentMethods.length > 0 ? rawPaymentMethods : ["card"];
+    const homePath =
+      String(tenant.tenant_id || "default") === "default" &&
+      isDedicatedStorefrontHost(req, tenant)
+        ? "/"
+        : "/index.html";
     return res.json({
       tenant_id: String(tenant.tenant_id || "default"),
+      homePath,
       currency: String(tenant.currency || ""),
       language: String(tenant.language || ""),
       catalog,

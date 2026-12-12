@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import {
+  isDedicatedStorefrontHost,
   requireAdmin,
   resolveTenantFromRequest,
   resolveTenantForPublicWrite,
@@ -76,6 +77,41 @@ describe("tenant resolution", () => {
       referer: "http://roxjaya.com/pacegym/",
     });
     expect(resolveTenantForPublicWrite(r, "pacegym").tenant_id).toBe("roxjaya");
+  });
+
+  it("identifies dedicated storefront hostnames without hijacking localhost or shared demo hosts", () => {
+    const pvReq = req({ host: "pawvigil.com" });
+    expect(
+      isDedicatedStorefrontHost(pvReq, resolveTenantFromRequest(pvReq)),
+    ).toBe(true);
+
+    const wwwReq = req({ host: "www.pawvigil.com" });
+    expect(
+      isDedicatedStorefrontHost(wwwReq, resolveTenantFromRequest(wwwReq)),
+    ).toBe(true);
+
+    const localReq = req({ host: "localhost:3000" });
+    expect(
+      isDedicatedStorefrontHost(localReq, resolveTenantFromRequest(localReq)),
+    ).toBe(false);
+
+    const loopbackReq = req({ host: "127.0.0.1:3000" });
+    expect(
+      isDedicatedStorefrontHost(
+        loopbackReq,
+        resolveTenantFromRequest(loopbackReq),
+      ),
+    ).toBe(false);
+
+    const demoReq = req({ host: "station9-demos.up.railway.app" });
+    expect(
+      isDedicatedStorefrontHost(demoReq, resolveTenantFromRequest(demoReq)),
+    ).toBe(false);
+
+    const coachReq = req({ host: "roxjaya.com" });
+    expect(
+      isDedicatedStorefrontHost(coachReq, resolveTenantFromRequest(coachReq)),
+    ).toBe(false);
   });
 });
 

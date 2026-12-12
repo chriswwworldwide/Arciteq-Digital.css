@@ -120,6 +120,17 @@ function staticState() {
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
+export function extractGuideTitle(html, fallback = "") {
+  const match = String(html || "").match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  if (!match) return fallback;
+  const cleaned = match[1]
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\s*[|—–-]\s*PawVigil\s*$/i, "")
+    .trim();
+  return cleaned || fallback;
+}
+
 function renderStaticGuide(guide, date) {
   const canonical = `https://pawvigil.com/content/${guide.slug}.html`;
   const schema = JSON.stringify({
@@ -185,7 +196,7 @@ function publishStatic(guide, topic, state) {
     )
     .map((file) => {
       const html = fs.readFileSync(path.join(root, "content", file), "utf8");
-      const title = html.match(/<title>(.*?)\s*[|—]/i)?.[1] || file;
+      const title = extractGuideTitle(html, file);
       return `<li><a href="/content/${file}">${esc(title)}</a></li>`;
     })
     .join("");

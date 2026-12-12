@@ -352,6 +352,7 @@ function renderLayout({
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3ECD%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="/leadgen-chassis/styles.css" />
     ${jsonLdTags}
   </head>
@@ -1041,10 +1042,14 @@ export function renderLeadgenDeskPage({ pack, basePath, origin }) {
       <div class="lg-container">
         <div class="lg-card" data-desk-auth>
           <h2>Sign in to Lead Desk</h2>
-          <p class="lg-muted">Enter the platform admin key or site desk key (or sign in via Desk password cookie).</p>
+          <p class="lg-muted">Sign in with your Desk password, or unlock using the platform admin / site desk API key.</p>
           <div class="lg-desk-auth-row">
+            <input type="password" id="lg-desk-password" placeholder="Desk password" autocomplete="current-password" />
+            <button type="button" class="lg-btn lg-btn-primary" data-desk-password-login>Sign in with password</button>
+          </div>
+          <div class="lg-desk-auth-row" style="margin-top:0.65rem">
             <input type="password" id="lg-desk-key" placeholder="Admin or Desk API key" autocomplete="off" />
-            <button type="button" class="lg-btn lg-btn-primary" data-desk-unlock>Unlock Desk</button>
+            <button type="button" class="lg-btn lg-btn-ghost" data-desk-unlock>Unlock with API key</button>
           </div>
           <p class="lg-form-status" data-desk-auth-msg role="status"></p>
         </div>
@@ -1082,8 +1087,9 @@ export function renderLeadgenDeskPage({ pack, basePath, origin }) {
               <div data-desk-partners>Loading partners…</div>
             </div>
             <div class="lg-card">
-              <h2>Add / Update Partner</h2>
+              <h2 data-partner-form-title>Add / Update Partner</h2>
               <form data-partner-form>
+                <input type="hidden" name="id" value="" />
                 <div class="lg-field"><label>Company name *</label><input name="company_name" required /></div>
                 <div class="lg-field"><label>Contact name</label><input name="contact_name" /></div>
                 <div class="lg-field"><label>Email *</label><input name="email" type="email" required /></div>
@@ -1106,7 +1112,10 @@ export function renderLeadgenDeskPage({ pack, basePath, origin }) {
                   </div>
                 </div>
                 <div class="lg-field"><label>Notes</label><textarea name="notes" rows="2"></textarea></div>
-                <button type="submit" class="lg-btn lg-btn-primary">Save partner</button>
+                <div class="lg-form-actions">
+                  <button type="submit" class="lg-btn lg-btn-primary">Save partner</button>
+                  <button type="button" class="lg-btn lg-btn-ghost" data-partner-cancel hidden>Cancel edit</button>
+                </div>
                 <p class="lg-form-status" data-partner-status role="status"></p>
               </form>
             </div>

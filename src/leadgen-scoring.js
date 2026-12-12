@@ -115,8 +115,7 @@ export function validateLeadgenEnquiry(body, { site, location } = {}) {
   }
 
   const consentText = cleanText(
-    body.consentText ||
-      site?.gdprConsentText ||
+    site?.gdprConsentText ||
       "I agree to my enquiry being shared with up to 3 vetted local commercial specialists to provide quotes.",
     400,
   );
@@ -226,6 +225,7 @@ export function formatOwnerAlertEmail({ site, enquiry, deskUrl }) {
     `Timeframe: ${enquiry.timeframe}`,
     "",
     `Scope: ${spec.premisesType || "office"}, ~${spec.sqFt || "?"} sq ft (${spec.desks || "?"} desks), ${spec.visitsPerWeek || "?"}x/week, ${spec.washrooms ?? "?"} washrooms, ${spec.kitchens ?? "?"} kitchens`,
+    `Shift: ${spec.outOfHours ? "Out-of-hours (early morning / evening)" : "Standard business hours"}`,
     spec.addons?.length
       ? `Add-ons: ${spec.addons.join(", ")}`
       : "Add-ons: none",
@@ -257,6 +257,7 @@ export function formatPartnerForwardEmail({ site, enquiry, partner }) {
     `Estimated monthly budget shown on calculator: £${enquiry.estimate_low}–£${enquiry.estimate_high}/month`,
     `Premises: ${spec.premisesType || "office"}, approx. ${spec.sqFt || "?"} sq ft (~${spec.desks || "?"} desks)`,
     `Frequency: ${spec.visitsPerWeek || "?"} visits/week | Washrooms: ${spec.washrooms ?? "?"} | Kitchens: ${spec.kitchens ?? "?"}`,
+    `Shift: ${spec.outOfHours ? "Out-of-hours (early morning / evening)" : "Standard business hours"}`,
     spec.addons?.length ? `Requested add-ons: ${spec.addons.join(", ")}` : "",
     enquiry.notes ? `Additional notes: ${enquiry.notes}` : "",
     "",

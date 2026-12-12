@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS leadgen_enquiries (
   status TEXT NOT NULL DEFAULT 'new',
   partner_id TEXT REFERENCES leadgen_partners(id) ON DELETE SET NULL,
   forwarded_at TIMESTAMPTZ,
+  forwarded_partners JSONB NOT NULL DEFAULT '[]'::jsonb,
   billed_amount_gbp INTEGER,
   consent_text TEXT NOT NULL,
   consent_at TIMESTAMPTZ NOT NULL DEFAULT now(),

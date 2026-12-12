@@ -27,7 +27,10 @@ import {
   isDedicatedStorefrontHost,
 } from "../server/tenancy.js";
 import { canonicalHostRedirect } from "../server/middleware.js";
-import { createLeadgenRouter } from "../server/leadgen.js";
+import {
+  createLeadgenRouter,
+  validateLeadgenForward,
+} from "../server/leadgen.js";
 import { createSeoRouter } from "../server/seo.js";
 
 const ROOT = process.cwd();
@@ -343,11 +346,137 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
       expect(sm.status).toBe(200);
       expect(sm.body).toContain("cleandesksoutheast.co.uk/areas/reading/");
       expect(sm.body).not.toContain("/shop.html");
+      expect(sm.body).toMatch(/<\/loc><lastmod>[^<]+<\/lastmod><changefreq>/);
 
       const robots = await get("/robots.txt", {
         host: "cleandesksoutheast.co.uk",
       });
       expect(robots.body).toContain("Disallow: /desk");
     });
+  });
+
+  it("records authoritative GDPR wording and includes shift requirement in emails", () => {
+    const pack = loadLeadgenSite(ROOT, "cleandesksoutheast");
+    const checked = validateLeadgenEnquiry(
+      {
+        premisesType: "office",
+        locationSlug: "reading",
+        postcode: "RG1 3EU",
+        companyName: "Thames Valley Tech Ltd",
+        contactName: "Alex Patel",
+        email: "alex@thamesvalleytech.co.uk",
+        phone: "0118 900 1234",
+        timeframe: "within-30-days",
+        gdprConsent: true,
+        consentText: "Tampered client consent wording",
+        calculator: {
+          sizeMode: "sqft",
+          sqFt: 2500,
+          visitsPerWeek: 5,
+          washrooms: 2,
+          kitchens: 1,
+          outOfHours: true,
+        },
+      },
+      { site: pack.site, location: pack.locationMap.get("reading") },
+    );
+    expect(checked.ok).toBe(true);
+    expect(checked.enquiry.consent_text).toBe(pack.site.gdprConsentText);
+
+    const ownerMail = formatOwnerAlertEmail({
+      site: pack.site,
+      enquiry: checked.enquiry,
+    });
+    expect(ownerMail.body).toContain(
+      "Shift: Out-of-hours (early morning / evening)",
+    );
+
+    const partnerMail = formatPartnerForwardEmail({
+      site: pack.site,
+      enquiry: checked.enquiry,
+      partner: { company_name: "Berkshire Commercial Clean" },
+    });
+    expect(partnerMail.body).toContain(
+      "Shift: Out-of-hours (early morning / evening)",
+    );
+  });
+
+  it("enforces partner coverage, active status, duplicate check, and 3-contractor consent cap", () => {
+    const baseEnquiry = {
+      id: "enq-1",
+      location_slug: "reading",
+      status: "new",
+      forwarded_partners: [],
+    };
+    const readingPartner = {
+      id: "p1",
+      company_name: "Reading Clean",
+      locations: ["reading", "basingstoke"],
+      active: true,
+    };
+    const brightonPartner = {
+      id: "p2",
+      company_name: "Brighton Clean",
+      locations: ["brighton"],
+      active: true,
+    };
+    const inactivePartner = {
+      id: "p3",
+      company_name: "Paused Clean",
+      locations: ["reading"],
+      active: false,
+    };
+
+    expect(
+      validateLeadgenForward({
+        enquiry: baseEnquiry,
+        partner: readingPartner,
+      }).ok,
+    ).toBe(true);
+
+    const wrongArea = validateLeadgenForward({
+      enquiry: baseEnquiry,
+      partner: brightonPartner,
+    });
+    expect(wrongArea.ok).toBeUndefined();
+    expect(wrongArea.status).toBe(400);
+
+    const inactive = validateLeadgenForward({
+      enquiry: baseEnquiry,
+      partner: inactivePartner,
+    });
+    expect(inactive.status).toBe(400);
+
+    const dup = validateLeadgenForward({
+      enquiry: {
+        ...baseEnquiry,
+        forwarded_partners: [{ partner_id: "p1" }],
+      },
+      partner: readingPartner,
+    });
+    expect(dup.status).toBe(409);
+
+    const legacyDup = validateLeadgenForward({
+      enquiry: {
+        ...baseEnquiry,
+        partner_id: "p1",
+        forwarded_partners: [],
+      },
+      partner: readingPartner,
+    });
+    expect(legacyDup.status).toBe(409);
+
+    const overCap = validateLeadgenForward({
+      enquiry: {
+        ...baseEnquiry,
+        forwarded_partners: [
+          { partner_id: "a" },
+          { partner_id: "b" },
+          { partner_id: "c" },
+        ],
+      },
+      partner: readingPartner,
+    });
+    expect(overCap.status).toBe(409);
   });
 });

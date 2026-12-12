@@ -185,7 +185,7 @@ export function createSeoRouter(deps) {
             const lastmodXml = u.lastmod
               ? `<lastmod>${xmlEscape(u.lastmod)}</lastmod>`
               : "";
-            return `  <url><loc>${xmlEscape(baseUrl + u.path)}</loc><changefreq>${xmlEscape(u.changefreq || "monthly")}</changefreq><priority>${xmlEscape(u.priority || "0.8")}</priority>${lastmodXml}</url>`;
+            return `  <url><loc>${xmlEscape(baseUrl + u.path)}</loc>${lastmodXml}<changefreq>${xmlEscape(u.changefreq || "monthly")}</changefreq><priority>${xmlEscape(u.priority || "0.8")}</priority></url>`;
           })
           .join("\n");
         const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;

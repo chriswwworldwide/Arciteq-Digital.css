@@ -45,6 +45,7 @@ export async function ensureLeadgenTables() {
       status TEXT NOT NULL DEFAULT 'new',
       partner_id TEXT REFERENCES leadgen_partners(id) ON DELETE SET NULL,
       forwarded_at TIMESTAMPTZ,
+      forwarded_partners JSONB NOT NULL DEFAULT '[]'::jsonb,
       billed_amount_gbp INTEGER,
       consent_text TEXT NOT NULL,
       consent_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -52,6 +53,10 @@ export async function ensureLeadgenTables() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
     )
+  `);
+  await dbQuery(`
+    ALTER TABLE leadgen_enquiries
+    ADD COLUMN IF NOT EXISTS forwarded_partners JSONB NOT NULL DEFAULT '[]'::jsonb
   `);
   ensured = true;
 }
@@ -149,6 +154,10 @@ export async function updateLeadgenEnquiry(tenantId, id, patch) {
     params.push(patch.forwarded_at);
     sets.push(`forwarded_at = $${params.length}`);
   }
+  if (patch.forwarded_partners !== undefined) {
+    params.push(JSON.stringify(patch.forwarded_partners || []));
+    sets.push(`forwarded_partners = $${params.length}::jsonb`);
+  }
   if (patch.billed_amount_gbp !== undefined) {
     const amt = Number.parseInt(String(patch.billed_amount_gbp), 10);
     params.push(Number.isFinite(amt) && amt >= 0 ? amt : null);
@@ -158,6 +167,95 @@ export async function updateLeadgenEnquiry(tenantId, id, patch) {
   const result = await dbQuery(
     `UPDATE leadgen_enquiries SET ${sets.join(", ")} WHERE tenant_id = $1 AND id = $2 RETURNING *`,
     params,
+  );
+  return result?.rows?.[0] || null;
+}
+
+export async function reserveLeadgenForwardSlot(
+  tenantId,
+  id,
+  entry,
+  maxPartners = 3,
+) {
+  await ensureLeadgenTables();
+  const result = await dbQuery(
+    `UPDATE leadgen_enquiries
+     SET forwarded_partners = (
+           CASE
+             WHEN jsonb_array_length(forwarded_partners) > 0 THEN forwarded_partners
+             WHEN partner_id IS NOT NULL THEN jsonb_build_array(
+               jsonb_build_object(
+                 'partner_id', partner_id,
+                 'company_name', '',
+                 'email', '',
+                 'forwarded_at', forwarded_at
+               )
+             )
+             ELSE '[]'::jsonb
+           END
+         ) || $3::jsonb,
+         partner_id = COALESCE(partner_id, $4),
+         forwarded_at = COALESCE(forwarded_at, $5::timestamptz),
+         status = CASE
+           WHEN status IN ('billed', 'archived') THEN status
+           ELSE 'sent_to_partner'
+         END,
+         updated_at = now()
+     WHERE tenant_id = $1
+       AND id = $2
+       AND (
+         CASE
+           WHEN jsonb_array_length(forwarded_partners) > 0 THEN jsonb_array_length(forwarded_partners)
+           WHEN partner_id IS NOT NULL THEN 1
+           ELSE 0
+         END
+       ) < $6
+       AND (partner_id IS DISTINCT FROM $4 OR jsonb_array_length(forwarded_partners) > 0)
+       AND NOT EXISTS (
+         SELECT 1
+         FROM jsonb_array_elements(forwarded_partners) elem
+         WHERE elem->>'partner_id' = $4
+       )
+     RETURNING *`,
+    [
+      tenantId,
+      id,
+      JSON.stringify([entry]),
+      String(entry.partner_id),
+      entry.forwarded_at,
+      maxPartners,
+    ],
+  );
+  return result?.rows?.[0] || null;
+}
+
+export async function releaseLeadgenForwardSlot(
+  tenantId,
+  id,
+  partnerId,
+  previousStatus,
+) {
+  await ensureLeadgenTables();
+  const result = await dbQuery(
+    `UPDATE leadgen_enquiries
+     SET forwarded_partners = COALESCE(
+           (
+             SELECT jsonb_agg(elem)
+             FROM jsonb_array_elements(forwarded_partners) elem
+             WHERE elem->>'partner_id' <> $3
+           ),
+           '[]'::jsonb
+         ),
+         partner_id = CASE WHEN partner_id = $3 THEN NULL ELSE partner_id END,
+         forwarded_at = CASE WHEN partner_id = $3 THEN NULL ELSE forwarded_at END,
+         status = CASE
+           WHEN status IN ('billed', 'archived') THEN status
+           ELSE $4
+         END,
+         updated_at = now()
+     WHERE tenant_id = $1 AND id = $2
+     RETURNING *`,
+    [tenantId, id, String(partnerId), String(previousStatus || "new")],
   );
   return result?.rows?.[0] || null;
 }
@@ -194,10 +292,12 @@ export async function upsertLeadgenPartner(tenantId, partner) {
     : [];
   const billingModel =
     partner.billing_model === "retainer" ? "retainer" : "per_lead";
-  const priceGbp = Math.max(
-    0,
-    Number.parseInt(String(partner.price_gbp ?? 75), 10) || 75,
-  );
+  const rawPrice = partner.price_gbp;
+  const parsedPrice =
+    rawPrice === "" || rawPrice === null || rawPrice === undefined
+      ? 75
+      : Number.parseInt(String(rawPrice), 10);
+  const priceGbp = Number.isFinite(parsedPrice) ? Math.max(0, parsedPrice) : 75;
   const active = partner.active !== false;
 
   const result = await dbQuery(

@@ -128,7 +128,14 @@
     const loc = String(locationSlug || "")
       .trim()
       .toLowerCase();
-    if (!loc || loc === "uk" || loc === "south-east") return true;
+    const regionSlugs = Array.isArray(cfg.regions)
+      ? cfg.regions.map((r) => String(r || "").toLowerCase())
+      : [];
+    const isBroadRegion =
+      !loc ||
+      loc === "uk" ||
+      (regionSlugs.length ? regionSlugs.includes(loc) : loc === "south-east");
+    if (isBroadRegion) return true;
     return locs.includes(loc);
   }
 

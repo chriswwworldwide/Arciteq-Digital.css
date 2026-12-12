@@ -6,6 +6,7 @@ import {
   buildLeadgenSitemapPaths,
   validateLocationUniqueness,
   getLeadgenSlug,
+  isEnquiryInLiveRegion,
 } from "../src/leadgen-config.js";
 import { runLeadgenCalculator } from "../src/leadgen-calculator.js";
 import {
@@ -519,5 +520,232 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
       partner: readingPartner,
     });
     expect(overCap.status).toBe(409);
+  });
+
+  it("supports a non-office homeowner hub (b2bOnly: false) and a second live region cleanly", () => {
+    const homeownerSite = {
+      slug: "septicsure",
+      tenantId: "septicsure",
+      brandName: "SepticSure UK",
+      brandMark: "SS",
+      calculatorType: "project-estimate",
+      estimateUnit: "project",
+      b2bOnly: false,
+      serviceLabel: "Septic tank & sewage treatment upgrade",
+      specialistLabel: "vetted local drainage & sewage treatment installers",
+      gdprConsentText:
+        "I agree to my enquiry being shared with up to 3 vetted local drainage installers to provide quotes.",
+      defaultPricing: { projectLow: 5500, projectHigh: 12000 },
+      homeTitle: "SepticSure UK | Septic Tank & Sewage Treatment Quotes",
+      metaDescription: "UK septic tank upgrade costs and vetted local quotes.",
+      heroTitle: "UK Septic Tank & Sewage Treatment Costs",
+      heroSubtitle: "Compare compliant sewage treatment plant quotes.",
+      regions: [
+        {
+          slug: "south-east",
+          name: "South East England",
+          status: "live",
+          projectLow: 5500,
+          projectHigh: 11500,
+          summary: "Rural off-mains properties across the South East.",
+        },
+        {
+          slug: "south-west",
+          name: "South West England",
+          status: "live",
+          projectLow: 5800,
+          projectHigh: 12500,
+          summary:
+            "High-density rural off-mains homes across Devon, Somerset & Cornwall.",
+        },
+      ],
+      ui: {
+        faviconBg: "#1b4332",
+        navCtaLabel: "Get 3 Installer Quotes",
+        areasNavLabel: "UK Areas",
+        footerCalcLabel: "Septic Upgrade Cost Calculator",
+        footerAreasLabel: "UK Coverage Areas",
+        footerGuidesLabel: "Compliance & GBR Guides",
+        calculatorEyebrow: "UK Project Cost Estimator",
+        calculatorTitleSuffix: "Septic Cost Calculator",
+        areasHeading: "UK Septic & Sewage Treatment Areas",
+        areasDek:
+          "Select your UK county for local soil and installer benchmarks.",
+        regionHeadingPrefix: "Septic Tank Upgrades in",
+      },
+    };
+
+    const homeownerLocations = [
+      {
+        slug: "winchester",
+        name: "Winchester",
+        county: "Hampshire",
+        region: "south-east",
+        postcodes: ["SO21", "SO22", "SO23"],
+        pricing: { projectLow: 5800, projectHigh: 11800 },
+        localHighlights: [
+          "Chalk aquifer source protection zones",
+          "Itchen Valley rural parishes",
+          "Winchester Downs",
+        ],
+        localOverview:
+          "Winchester and surrounding chalk-stream villages have strict Environment Agency General Binding Rules requiring compliant sewage treatment plants rather than old soakaway septic tanks.",
+        cardSummary:
+          "Chalk-stream GBR compliance and rural sewage plant installs.",
+        heroSummary:
+          "Compare compliant septic upgrade quotes around Winchester.",
+        faqs: [
+          {
+            q: "Do I need a permit?",
+            a: "Depends on discharge point and SPZ.",
+          },
+          {
+            q: "How long does installation take?",
+            a: "Typically 3 to 5 days.",
+          },
+          { q: "What size plant do I need?", a: "Sized by bedroom count." },
+        ],
+      },
+      {
+        slug: "exeter",
+        name: "Exeter",
+        county: "Devon",
+        region: "south-west",
+        postcodes: ["EX1", "EX2", "EX5"],
+        pricing: { projectLow: 6000, projectHigh: 12800 },
+        localHighlights: [
+          "Heavy clay drainage fields",
+          "East Devon rural cottages",
+          "Exe Valley",
+        ],
+        localOverview:
+          "Heavy Devon clay around Exeter frequently fails percolation tests, making packaged sewage treatment plants discharging to a watercourse the standard compliant upgrade route.",
+        cardSummary: "Clay-soil percolation alternatives across East Devon.",
+        heroSummary: "Compare local Devon sewage treatment plant installers.",
+        faqs: [
+          {
+            q: "Can I use a soakaway in clay?",
+            a: "Often not; percolation tests decide.",
+          },
+          {
+            q: "Is Building Control needed?",
+            a: "Yes, for new treatment plants.",
+          },
+          { q: "How often is servicing required?", a: "Usually once a year." },
+        ],
+      },
+    ];
+
+    const uniqueCheck = validateLocationUniqueness(
+      homeownerLocations,
+      homeownerSite.regions,
+    );
+    expect(uniqueCheck.errors).toEqual([]);
+    expect(uniqueCheck.ok).toBe(true);
+
+    const calc = runLeadgenCalculator(
+      "project-estimate",
+      { propertySize: "large", projectScope: "full-upgrade" },
+      homeownerLocations[1].pricing,
+    );
+    expect(calc.ok).toBe(true);
+    expect(calc.estimate.unit).toBe("project");
+    expect(calc.estimate.low).toBeGreaterThan(6000);
+
+    const checked = validateLeadgenEnquiry(
+      {
+        locationSlug: "exeter",
+        postcode: "EX5 1AA",
+        propertySize: "medium",
+        projectScope: "standard",
+        timeframe: "within-30-days",
+        contactName: "Sam Homeowner",
+        email: "sam.homeowner@gmail.com",
+        phone: "07700 900123",
+        gdprConsent: true,
+      },
+      {
+        tenantId: "septicsure",
+        site: homeownerSite,
+        pricing: homeownerLocations[1].pricing,
+      },
+    );
+    expect(checked.ok).toBe(true);
+    expect(checked.enquiry.company_name).toBe("");
+
+    const ownerMail = formatOwnerAlertEmail({
+      site: homeownerSite,
+      enquiry: checked.enquiry,
+    });
+    const partnerMail = formatPartnerForwardEmail({
+      site: homeownerSite,
+      enquiry: checked.enquiry,
+      partner: { company_name: "Devon Drainage Ltd" },
+    });
+    expect(ownerMail.body).toContain("project guide");
+    expect(ownerMail.body).not.toContain("/month");
+    expect(partnerMail.body).toContain("project guide");
+    expect(partnerMail.body).not.toContain("/month");
+
+    const regionMap = new Map(homeownerSite.regions.map((r) => [r.slug, r]));
+    const pack = {
+      site: homeownerSite,
+      locations: homeownerLocations,
+      guides: [],
+      regions: homeownerSite.regions,
+      liveRegions: homeownerSite.regions,
+      plannedRegions: [],
+      regionMap,
+      locationMap: new Map(homeownerLocations.map((l) => [l.slug, l])),
+      locationsByRegion: new Map([
+        ["south-east", [homeownerLocations[0]]],
+        ["south-west", [homeownerLocations[1]]],
+      ]),
+    };
+
+    const html = renderLeadgenCalculatorPage({
+      pack,
+      basePath: "",
+      origin: "https://septicsure.co.uk",
+    });
+    expect(html).toContain("Septic Upgrade Cost Calculator");
+    expect(html).toContain("Get 3 Installer Quotes");
+    expect(html).not.toContain("Office Cleaning Calculator");
+    expect(html).not.toContain("%3ECD%3C");
+    expect(html).toContain("%3ESS%3C");
+    expect(html).not.toContain('name="companyName"');
+
+    // Dynamic Wave 2 region fallback in partner validation
+    const swForward = validateLeadgenForward({
+      enquiry: {
+        id: "e-sw",
+        location_slug: "south-west",
+        forwarded_partners: [],
+      },
+      partner: {
+        id: "p-sw",
+        active: true,
+        locations: ["exeter"],
+      },
+      pack,
+    });
+    expect(swForward.ok).toBe(true);
+
+    // Out-of-region postcode check on CleanDesk UK (only South East is live)
+    const cdPack = loadLeadgenSite(ROOT, "cleandeskuk");
+    expect(
+      isEnquiryInLiveRegion({
+        pack: cdPack,
+        locationSlug: "uk",
+        postcode: "RG1 3EU",
+      }),
+    ).toBe(true);
+    expect(
+      isEnquiryInLiveRegion({
+        pack: cdPack,
+        locationSlug: "uk",
+        postcode: "LS1 4AP",
+      }),
+    ).toBe(false);
   });
 });

@@ -149,19 +149,80 @@ export function calculateOfficeCleaningEstimate(input = {}, options = {}) {
       high: Math.round(hoursHigh * monthlyVisits),
     },
     hourlyRateBand: { low: regionalHourlyLow, high: regionalHourlyHigh },
+    estimate: { low: monthlyLow, high: monthlyHigh, unit: "month" },
     monthlyEstimate: { low: monthlyLow, high: monthlyHigh },
     annualEstimate: { low: monthlyLow * 12, high: monthlyHigh * 12 },
   };
 }
 
+// Sector-agnostic one-off project estimator used by homeowner/project hubs
+// (e.g. septic tank upgrades, conservatory warm-roof replacements) unless a
+// dedicated calculatorType handler is registered.
+export function calculateProjectEstimate(input = {}, options = {}) {
+  const projectScope = String(input.projectScope || "standard")
+    .trim()
+    .toLowerCase();
+  const propertySize = String(input.propertySize || "medium")
+    .trim()
+    .toLowerCase();
+
+  const sizeMultiplier =
+    propertySize === "small" ? 0.85 : propertySize === "large" ? 1.25 : 1.0;
+  const scopeMultiplier =
+    projectScope === "full-upgrade"
+      ? 1.2
+      : projectScope === "survey-only"
+        ? 0.75
+        : 1.0;
+
+  const baseLow =
+    Number(options.projectLow ?? options.low ?? options.hourlyLow) || 4500;
+  const baseHigh =
+    Number(options.projectHigh ?? options.high ?? options.hourlyHigh) || 9500;
+
+  const low = Math.max(
+    500,
+    Math.round((baseLow * sizeMultiplier * scopeMultiplier) / 50) * 50,
+  );
+  const high = Math.max(
+    low + 500,
+    Math.round((baseHigh * sizeMultiplier * scopeMultiplier) / 50) * 50,
+  );
+
+  return {
+    ok: true,
+    calculatorType: String(input.calculatorType || "project-estimate"),
+    currency: "GBP",
+    inputs: {
+      projectScope,
+      propertySize,
+    },
+    estimate: { low, high, unit: "project" },
+    monthlyEstimate: { low, high },
+  };
+}
+
+const CALCULATOR_REGISTRY = new Map([
+  ["office-cleaning", calculateOfficeCleaningEstimate],
+  ["project-estimate", calculateProjectEstimate],
+]);
+
+export function registerLeadgenCalculator(calculatorType, fn) {
+  if (calculatorType && typeof fn === "function") {
+    CALCULATOR_REGISTRY.set(String(calculatorType), fn);
+  }
+}
+
 export function runLeadgenCalculator(calculatorType, input, options) {
-  if (calculatorType === "office-cleaning") {
-    return calculateOfficeCleaningEstimate(input, options);
+  const type = String(calculatorType || "");
+  const handler = CALCULATOR_REGISTRY.get(type);
+  if (handler) {
+    return handler({ ...(input || {}), calculatorType: type }, options);
   }
   return {
     ok: false,
     blockedReason: "unsupported",
-    message: `Unsupported calculator type: ${String(calculatorType || "")}`,
+    message: `Unsupported calculator type: ${type}`,
   };
 }
 

@@ -177,8 +177,58 @@ export function buildLeadgenSitemapPaths(pack) {
   return entries;
 }
 
+// Checks whether an enquiry's chosen locationSlug or postcode prefix falls
+// inside a currently live region of the hub pack. Used to set honest
+// confirmation messaging when Wave 2 demand arrives from outside live regions.
+export function isEnquiryInLiveRegion({ pack, locationSlug, postcode }) {
+  if (!pack) return true;
+  const slug = String(locationSlug || "")
+    .trim()
+    .toLowerCase();
+  if (slug && pack.locationMap?.has(slug)) return true;
+  const reg = slug ? pack.regionMap?.get(slug) : null;
+  if (reg && reg.status === "live") return true;
+
+  // If no regions are configured or no locations have postcodes, treat as covered.
+  const liveRegionSlugs = new Set(
+    (pack.liveRegions || []).map((r) => String(r.slug || "").toLowerCase()),
+  );
+  const livePostcodes = [];
+  for (const loc of pack.locations || []) {
+    if (
+      liveRegionSlugs.size > 0 &&
+      loc.region &&
+      !liveRegionSlugs.has(String(loc.region).toLowerCase())
+    ) {
+      continue;
+    }
+    for (const pc of loc.postcodes || []) {
+      const m = String(pc || "")
+        .trim()
+        .toUpperCase()
+        .match(/^[A-Z]{1,2}\d?[A-Z]?/);
+      if (m) livePostcodes.push(m[0]);
+    }
+  }
+  if (!livePostcodes.length) return true;
+
+  const outward = String(postcode || "")
+    .trim()
+    .toUpperCase()
+    .split(/\s+/)[0];
+  if (!outward) return false;
+
+  const outwardArea = outward.match(/^[A-Z]{1,2}/)?.[0] || "";
+  return livePostcodes.some((district) => {
+    const dArea = district.match(/^[A-Z]{1,2}/)?.[0] || "";
+    return (
+      outward.startsWith(district) || (outwardArea && dArea === outwardArea)
+    );
+  });
+}
+
 // Anti-doorway check: verifies every location page carries genuinely distinct
-// local data (parks/estates, pricing bands, postcodes, local FAQs, sector mix)
+// local data (local highlights/parks, pricing bands, postcodes, local FAQs)
 // and belongs to a live region when regions are configured.
 export function validateLocationUniqueness(locations, regions = []) {
   const errors = [];
@@ -220,8 +270,10 @@ export function validateLocationUniqueness(locations, regions = []) {
     }
     seenIntros.add(introKey);
 
-    if (!Array.isArray(loc.businessParks) || loc.businessParks.length < 3) {
-      errors.push(`${loc.slug}: needs at least 3 named local areas/parks`);
+    const localHighlights =
+      loc.localHighlights || loc.businessParks || loc.localAreas;
+    if (!Array.isArray(localHighlights) || localHighlights.length < 3) {
+      errors.push(`${loc.slug}: needs at least 3 named local areas/highlights`);
     }
     if (!Array.isArray(loc.postcodes) || loc.postcodes.length < 2) {
       errors.push(`${loc.slug}: needs at least 2 postcode districts`);
@@ -229,10 +281,17 @@ export function validateLocationUniqueness(locations, regions = []) {
     if (!Array.isArray(loc.faqs) || loc.faqs.length < 3) {
       errors.push(`${loc.slug}: needs at least 3 area-specific FAQs`);
     }
-    if (
-      !Number.isFinite(Number(loc.pricing?.hourlyLow)) ||
-      !Number.isFinite(Number(loc.pricing?.hourlyHigh))
-    ) {
+
+    const p = loc.pricing || {};
+    const hasHourly =
+      Number.isFinite(Number(p.hourlyLow)) &&
+      Number.isFinite(Number(p.hourlyHigh));
+    const hasProject =
+      Number.isFinite(Number(p.projectLow)) &&
+      Number.isFinite(Number(p.projectHigh));
+    const hasGeneric =
+      Number.isFinite(Number(p.low)) && Number.isFinite(Number(p.high));
+    if (!hasHourly && !hasProject && !hasGeneric) {
       errors.push(`${loc.slug}: missing numeric local pricing band`);
     }
   }

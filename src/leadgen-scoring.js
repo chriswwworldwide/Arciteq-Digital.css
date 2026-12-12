@@ -64,22 +64,25 @@ export function validateLeadgenEnquiry(body, { site, location } = {}) {
     return { honeypot: true };
   }
 
+  const b2bOnly = site?.b2bOnly !== false;
+  const calculatorType = site?.calculatorType || "office-cleaning";
+
   const premisesType = cleanText(
-    body.premisesType || body.calculator?.premisesType || "office",
+    body.premisesType ||
+      body.calculator?.premisesType ||
+      (b2bOnly ? "office" : "residential"),
     40,
   ).toLowerCase();
-  if (
-    site?.b2bOnly &&
-    ["domestic", "residential", "home"].includes(premisesType)
-  ) {
+  if (b2bOnly && ["domestic", "residential", "home"].includes(premisesType)) {
     return {
       error:
-        "This hub only matches commercial business enquiries — we cannot quote for domestic house cleaning.",
+        site?.b2bBlockedError ||
+        "This hub only matches commercial business enquiries — we cannot quote for domestic residential requests.",
     };
   }
 
   const companyName = cleanText(body.companyName, 120);
-  if (site?.b2bOnly && companyName.length < 2) {
+  if (b2bOnly && companyName.length < 2) {
     return { error: "Please enter your company or organisation name." };
   }
 
@@ -116,19 +119,19 @@ export function validateLeadgenEnquiry(body, { site, location } = {}) {
 
   const consentText = cleanText(
     site?.gdprConsentText ||
-      "I agree to my enquiry being shared with up to 3 vetted local commercial specialists to provide quotes.",
+      "I agree to my enquiry being shared with up to 3 vetted local specialists to provide quotes.",
     400,
   );
 
   const timeframe = cleanText(body.timeframe || "within-30-days", 40);
   const notes = cleanText(body.notes, 1000);
   const locationSlug = cleanText(
-    body.locationSlug || location?.slug || "south-east",
+    body.locationSlug || location?.slug || "uk",
     60,
   ).toLowerCase();
 
   const calcResult = runLeadgenCalculator(
-    site?.calculatorType || "office-cleaning",
+    calculatorType,
     { ...(body.calculator || {}), premisesType },
     location?.pricing || site?.defaultPricing || {},
   );
@@ -136,14 +139,21 @@ export function validateLeadgenEnquiry(body, { site, location } = {}) {
     return { error: calcResult.message || "Invalid calculator inputs." };
   }
 
+  const estimate = calcResult.estimate || {
+    low: calcResult.monthlyEstimate?.low,
+    high: calcResult.monthlyEstimate?.high,
+    unit: site?.estimateUnit || "month",
+  };
+
   const scoring = scoreLeadgenEnquiry({
     email,
     companyName,
     timeframe,
-    estimateLow: calcResult.monthlyEstimate.low,
-    estimateHigh: calcResult.monthlyEstimate.high,
+    estimateLow: estimate.low,
+    estimateHigh: estimate.high,
+    estimateUnit: estimate.unit || site?.estimateUnit || "month",
     notes,
-    b2bOnly: Boolean(site?.b2bOnly),
+    b2bOnly,
   });
 
   return {
@@ -158,8 +168,8 @@ export function validateLeadgenEnquiry(body, { site, location } = {}) {
       timeframe,
       notes,
       calculator_payload: calcResult.inputs,
-      estimate_low: calcResult.monthlyEstimate.low,
-      estimate_high: calcResult.monthlyEstimate.high,
+      estimate_low: estimate.low,
+      estimate_high: estimate.high,
       lead_score: scoring.score,
       score_breakdown: scoring.breakdown,
       consent_text: consentText,
@@ -173,11 +183,12 @@ export function scoreLeadgenEnquiry({
   companyName,
   timeframe,
   estimateLow,
+  estimateUnit = "month",
   notes,
   b2bOnly = true,
 }) {
   const breakdown = {};
-  let score = 20;
+  let score = b2bOnly ? 20 : 35;
 
   if (b2bOnly) {
     const workEmail = isBusinessEmail(email);
@@ -187,12 +198,20 @@ export function scoreLeadgenEnquiry({
     score += breakdown.company_named;
   }
 
-  const monthly = Number(estimateLow) || 0;
-  if (monthly >= 1500) breakdown.contract_value = 25;
-  else if (monthly >= 800) breakdown.contract_value = 20;
-  else if (monthly >= 450) breakdown.contract_value = 14;
-  else breakdown.contract_value = 8;
-  score += breakdown.contract_value;
+  const val = Number(estimateLow) || 0;
+  if (estimateUnit === "project") {
+    if (val >= 10000) breakdown.project_value = 35;
+    else if (val >= 6000) breakdown.project_value = 28;
+    else if (val >= 3000) breakdown.project_value = 20;
+    else breakdown.project_value = 12;
+    score += breakdown.project_value;
+  } else {
+    if (val >= 1500) breakdown.contract_value = 25;
+    else if (val >= 800) breakdown.contract_value = 20;
+    else if (val >= 450) breakdown.contract_value = 14;
+    else breakdown.contract_value = 8;
+    score += breakdown.contract_value;
+  }
 
   const tf = String(timeframe || "").toLowerCase();
   if (tf === "asap" || tf === "within-14-days") breakdown.urgency = 15;
@@ -207,28 +226,92 @@ export function scoreLeadgenEnquiry({
   return { score: Math.min(100, score), breakdown };
 }
 
+function getEstimateLabels(site) {
+  const unit =
+    site?.estimateUnit ||
+    (site?.calculatorType === "office-cleaning" ? "month" : "project");
+  if (unit === "project") {
+    return {
+      shortSuffix: " guide",
+      longSuffix: " (project guide)",
+      partnerBudgetLabel: "Estimated project budget shown on calculator",
+    };
+  }
+  return {
+    shortSuffix: "/mo",
+    longSuffix: "/month",
+    partnerBudgetLabel: "Estimated monthly budget shown on calculator",
+  };
+}
+
+function formatScopeLines(
+  calculatorType,
+  spec = {},
+  { forPartner = false } = {},
+) {
+  if (calculatorType === "office-cleaning") {
+    const lines = forPartner
+      ? [
+          `Premises: ${spec.premisesType || "office"}, approx. ${spec.sqFt || "?"} sq ft (~${spec.desks || "?"} desks)`,
+          `Frequency: ${spec.visitsPerWeek || "?"} visits/week | Washrooms: ${spec.washrooms ?? "?"} | Kitchens: ${spec.kitchens ?? "?"}`,
+        ]
+      : [
+          `Scope: ${spec.premisesType || "office"}, ~${spec.sqFt || "?"} sq ft (${spec.desks || "?"} desks), ${spec.visitsPerWeek || "?"}x/week, ${spec.washrooms ?? "?"} washrooms, ${spec.kitchens ?? "?"} kitchens`,
+        ];
+    lines.push(
+      `Shift: ${spec.outOfHours ? "Out-of-hours (early morning / evening)" : "Standard business hours"}`,
+    );
+    if (forPartner) {
+      if (spec.addons?.length) {
+        lines.push(`Requested add-ons: ${spec.addons.join(", ")}`);
+      }
+    } else {
+      lines.push(
+        spec.addons?.length
+          ? `Add-ons: ${spec.addons.join(", ")}`
+          : "Add-ons: none",
+      );
+    }
+    return lines;
+  }
+
+  const entries = Object.entries(spec || {}).filter(
+    ([, v]) => v !== undefined && v !== null && v !== "",
+  );
+  if (!entries.length) return ["Scope: standard enquiry"];
+  return [
+    `Scope: ${entries
+      .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : String(v)}`)
+      .join(" | ")}`,
+  ];
+}
+
 export function formatOwnerAlertEmail({ site, enquiry, deskUrl }) {
   const brand = site?.brandName || "Lead-Gen Hub";
-  const subject = `[${brand}] New lead (Score ${enquiry.lead_score}/100) — ${enquiry.postcode} (£${enquiry.estimate_low}–£${enquiry.estimate_high}/mo)`;
+  const b2bOnly = site?.b2bOnly !== false;
+  const calculatorType = site?.calculatorType || "office-cleaning";
+  const est = getEstimateLabels(site);
+  const subject = `[${brand}] New lead (Score ${enquiry.lead_score}/100) — ${enquiry.postcode} (£${enquiry.estimate_low}–£${enquiry.estimate_high}${est.shortSuffix})`;
   const spec = enquiry.calculator_payload || {};
+  const emailTag = b2bOnly
+    ? ` (${isBusinessEmail(enquiry.email) ? "Work email" : "Freemail"})`
+    : "";
   const lines = [
-    `New B2B enquiry received on ${brand}`,
+    `New ${b2bOnly ? "B2B" : "UK"} enquiry received on ${brand}`,
     "",
-    `Score: ${enquiry.lead_score}/100 (${isBusinessEmail(enquiry.email) ? "Work email" : "Freemail"})`,
+    `Score: ${enquiry.lead_score}/100${emailTag}`,
     `Area: ${enquiry.location_slug} | Postcode: ${enquiry.postcode}`,
-    `Ballpark: £${enquiry.estimate_low}–£${enquiry.estimate_high}/month`,
+    `Ballpark: £${enquiry.estimate_low}–£${enquiry.estimate_high}${est.longSuffix}`,
     "",
-    `Company: ${enquiry.company_name || "—"}`,
+    ...(b2bOnly || enquiry.company_name
+      ? [`Company: ${enquiry.company_name || "—"}`]
+      : []),
     `Contact: ${enquiry.contact_name}`,
     `Email: ${enquiry.email}`,
     `Phone: ${enquiry.phone}`,
     `Timeframe: ${enquiry.timeframe}`,
     "",
-    `Scope: ${spec.premisesType || "office"}, ~${spec.sqFt || "?"} sq ft (${spec.desks || "?"} desks), ${spec.visitsPerWeek || "?"}x/week, ${spec.washrooms ?? "?"} washrooms, ${spec.kitchens ?? "?"} kitchens`,
-    `Shift: ${spec.outOfHours ? "Out-of-hours (early morning / evening)" : "Standard business hours"}`,
-    spec.addons?.length
-      ? `Add-ons: ${spec.addons.join(", ")}`
-      : "Add-ons: none",
+    ...formatScopeLines(calculatorType, spec, { forPartner: false }),
     enquiry.notes ? `Notes: ${enquiry.notes}` : "Notes: none",
     "",
     `GDPR consent logged: ${enquiry.consent_text}`,
@@ -240,28 +323,41 @@ export function formatOwnerAlertEmail({ site, enquiry, deskUrl }) {
 
 export function formatPartnerForwardEmail({ site, enquiry, partner }) {
   const brand = site?.brandName || "Lead-Gen Hub";
+  const b2bOnly = site?.b2bOnly !== false;
+  const calculatorType = site?.calculatorType || "office-cleaning";
+  const serviceLabel =
+    site?.serviceLabel ||
+    site?.serviceName ||
+    (calculatorType === "office-cleaning"
+      ? "Commercial office cleaning"
+      : "UK specialist quote");
+  const specialistLabel =
+    site?.specialistLabel ||
+    (b2bOnly
+      ? "vetted local commercial specialists"
+      : "vetted local specialists");
+  const est = getEstimateLabels(site);
   const spec = enquiry.calculator_payload || {};
-  const subject = `Commercial office cleaning enquiry (${enquiry.postcode}) — via ${brand}`;
+  const subject = `${serviceLabel} enquiry (${enquiry.postcode}) — via ${brand}`;
   const lines = [
     `Hi ${partner.contact_name || partner.company_name},`,
     "",
-    `Here is a new verified B2B commercial cleaning enquiry from ${brand}:`,
+    `Here is a new verified ${b2bOnly ? "B2B " : ""}${serviceLabel.toLowerCase()} enquiry from ${brand}:`,
     "",
-    `Company: ${enquiry.company_name || "—"}`,
+    ...(b2bOnly || enquiry.company_name
+      ? [`Company: ${enquiry.company_name || "—"}`]
+      : []),
     `Contact: ${enquiry.contact_name}`,
     `Phone: ${enquiry.phone}`,
     `Email: ${enquiry.email}`,
     `Postcode: ${enquiry.postcode} (Area: ${enquiry.location_slug})`,
     `Target start: ${enquiry.timeframe}`,
     "",
-    `Estimated monthly budget shown on calculator: £${enquiry.estimate_low}–£${enquiry.estimate_high}/month`,
-    `Premises: ${spec.premisesType || "office"}, approx. ${spec.sqFt || "?"} sq ft (~${spec.desks || "?"} desks)`,
-    `Frequency: ${spec.visitsPerWeek || "?"} visits/week | Washrooms: ${spec.washrooms ?? "?"} | Kitchens: ${spec.kitchens ?? "?"}`,
-    `Shift: ${spec.outOfHours ? "Out-of-hours (early morning / evening)" : "Standard business hours"}`,
-    spec.addons?.length ? `Requested add-ons: ${spec.addons.join(", ")}` : "",
+    `${est.partnerBudgetLabel}: £${enquiry.estimate_low}–£${enquiry.estimate_high}${est.longSuffix}`,
+    ...formatScopeLines(calculatorType, spec, { forPartner: true }),
     enquiry.notes ? `Additional notes: ${enquiry.notes}` : "",
     "",
-    "The enquirer explicitly consented to be contacted by up to 3 vetted local commercial cleaning specialists.",
+    `The enquirer explicitly consented to be contacted by up to 3 ${specialistLabel}.`,
     "",
     `Sent via ${brand}`,
   ].filter((l) => l !== "");

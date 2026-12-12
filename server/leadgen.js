@@ -13,7 +13,11 @@ import {
   trustedBaseUrlForTenant,
 } from "./tenancy.js";
 import { sendAlertEmail } from "./email.js";
-import { getLeadgenSlug, loadLeadgenSite } from "../src/leadgen-config.js";
+import {
+  getLeadgenSlug,
+  loadLeadgenSite,
+  isEnquiryInLiveRegion,
+} from "../src/leadgen-config.js";
 import {
   validateLeadgenEnquiry,
   formatOwnerAlertEmail,
@@ -172,7 +176,7 @@ export function getForwardedPartners(enquiry) {
   return [];
 }
 
-export function validateLeadgenForward({ enquiry, partner }) {
+export function validateLeadgenForward({ enquiry, partner, pack = null }) {
   if (!enquiry) return { status: 404, error: "Enquiry not found" };
   if (!partner) return { status: 404, error: "Partner not found" };
   if (partner.active === false) {
@@ -185,6 +189,11 @@ export function validateLeadgenForward({ enquiry, partner }) {
   const enquiryLoc = String(enquiry.location_slug || "")
     .trim()
     .toLowerCase();
+  const isBroadRegion =
+    enquiryLoc === "uk" ||
+    (pack?.regionMap
+      ? pack.regionMap.has(enquiryLoc)
+      : enquiryLoc === "south-east");
   const partnerLocs = Array.isArray(partner.locations)
     ? partner.locations
         .map((s) =>
@@ -197,8 +206,7 @@ export function validateLeadgenForward({ enquiry, partner }) {
   if (
     partnerLocs.length > 0 &&
     enquiryLoc &&
-    enquiryLoc !== "uk" &&
-    enquiryLoc !== "south-east" &&
+    !isBroadRegion &&
     !partnerLocs.includes(enquiryLoc)
   ) {
     return {
@@ -310,9 +318,20 @@ export function createLeadgenRouter({
         });
       }
 
+      const inLiveRegion = isEnquiryInLiveRegion({
+        pack,
+        locationSlug: checked.enquiry.location_slug,
+        postcode: checked.enquiry.postcode,
+      });
+
       return res.status(201).json({
         ok: true,
         id: saved.id,
+        outOfRegion: !inLiveRegion,
+        confirmationMessage: inLiveRegion
+          ? undefined
+          : pack.site?.outOfRegionNotice ||
+            "Thank you — your enquiry is logged. Your postcode is outside our currently live regional hubs, so we have recorded your brief for upcoming Wave 2 regional coverage rather than promising immediate local quotes.",
         estimate: {
           low: checked.enquiry.estimate_low,
           high: checked.enquiry.estimate_high,
@@ -379,7 +398,12 @@ export function createLeadgenRouter({
         getLeadgenEnquiry(tenantId, leadId),
         getLeadgenPartner(tenantId, partnerId),
       ]);
-      const check = validateLeadgenForward({ enquiry, partner });
+      const forwardPack = loadLeadgenSite(ROOT_DIR, getLeadgenSlug(tenant));
+      const check = validateLeadgenForward({
+        enquiry,
+        partner,
+        pack: forwardPack,
+      });
       if (!check.ok) {
         return res.status(check.status).json({ error: check.error });
       }

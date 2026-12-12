@@ -201,11 +201,15 @@
       btn.addEventListener("click", () => {
         const next = btn.getAttribute("data-next-step");
         if (next === "2") {
-          const pc = String(
+          const compact = String(
             form.querySelector('input[name="postcode"]')?.value || "",
           )
-            .trim()
-            .replace(/\s+/g, " ");
+            .toUpperCase()
+            .replace(/[^A-Z0-9]/g, "");
+          const pc =
+            compact.length > 3
+              ? `${compact.slice(0, -3)} ${compact.slice(-3)}`
+              : compact;
           if (!UK_POSTCODE_RE.test(pc) && !UK_OUTWARD_RE.test(pc)) {
             setStatus(
               "Please enter a valid UK office postcode (e.g. RG1 3EU).",

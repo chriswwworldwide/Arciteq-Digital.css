@@ -171,6 +171,95 @@ export async function updateLeadgenEnquiry(tenantId, id, patch) {
   return result?.rows?.[0] || null;
 }
 
+export async function reserveLeadgenForwardSlot(
+  tenantId,
+  id,
+  entry,
+  maxPartners = 3,
+) {
+  await ensureLeadgenTables();
+  const result = await dbQuery(
+    `UPDATE leadgen_enquiries
+     SET forwarded_partners = (
+           CASE
+             WHEN jsonb_array_length(forwarded_partners) > 0 THEN forwarded_partners
+             WHEN partner_id IS NOT NULL THEN jsonb_build_array(
+               jsonb_build_object(
+                 'partner_id', partner_id,
+                 'company_name', '',
+                 'email', '',
+                 'forwarded_at', forwarded_at
+               )
+             )
+             ELSE '[]'::jsonb
+           END
+         ) || $3::jsonb,
+         partner_id = COALESCE(partner_id, $4),
+         forwarded_at = COALESCE(forwarded_at, $5::timestamptz),
+         status = CASE
+           WHEN status IN ('billed', 'archived') THEN status
+           ELSE 'sent_to_partner'
+         END,
+         updated_at = now()
+     WHERE tenant_id = $1
+       AND id = $2
+       AND (
+         CASE
+           WHEN jsonb_array_length(forwarded_partners) > 0 THEN jsonb_array_length(forwarded_partners)
+           WHEN partner_id IS NOT NULL THEN 1
+           ELSE 0
+         END
+       ) < $6
+       AND (partner_id IS DISTINCT FROM $4 OR jsonb_array_length(forwarded_partners) > 0)
+       AND NOT EXISTS (
+         SELECT 1
+         FROM jsonb_array_elements(forwarded_partners) elem
+         WHERE elem->>'partner_id' = $4
+       )
+     RETURNING *`,
+    [
+      tenantId,
+      id,
+      JSON.stringify([entry]),
+      String(entry.partner_id),
+      entry.forwarded_at,
+      maxPartners,
+    ],
+  );
+  return result?.rows?.[0] || null;
+}
+
+export async function releaseLeadgenForwardSlot(
+  tenantId,
+  id,
+  partnerId,
+  previousStatus,
+) {
+  await ensureLeadgenTables();
+  const result = await dbQuery(
+    `UPDATE leadgen_enquiries
+     SET forwarded_partners = COALESCE(
+           (
+             SELECT jsonb_agg(elem)
+             FROM jsonb_array_elements(forwarded_partners) elem
+             WHERE elem->>'partner_id' <> $3
+           ),
+           '[]'::jsonb
+         ),
+         partner_id = CASE WHEN partner_id = $3 THEN NULL ELSE partner_id END,
+         forwarded_at = CASE WHEN partner_id = $3 THEN NULL ELSE forwarded_at END,
+         status = CASE
+           WHEN status IN ('billed', 'archived') THEN status
+           ELSE $4
+         END,
+         updated_at = now()
+     WHERE tenant_id = $1 AND id = $2
+     RETURNING *`,
+    [tenantId, id, String(partnerId), String(previousStatus || "new")],
+  );
+  return result?.rows?.[0] || null;
+}
+
 export async function listLeadgenPartners(tenantId) {
   await ensureLeadgenTables();
   const result = await dbQuery(

@@ -143,16 +143,17 @@
     leadsEl.innerHTML = leads
       .map((l) => {
         const spec = l.calculator_payload || {};
-        const forwarded = Array.isArray(l.forwarded_partners)
-          ? l.forwarded_partners
-          : l.partner_id
-            ? [
-                {
-                  partner_id: l.partner_id,
-                  company_name: l.partner_company || l.partner_id,
-                },
-              ]
-            : [];
+        const forwarded =
+          Array.isArray(l.forwarded_partners) && l.forwarded_partners.length > 0
+            ? l.forwarded_partners
+            : l.partner_id
+              ? [
+                  {
+                    partner_id: l.partner_id,
+                    company_name: l.partner_company || l.partner_id,
+                  },
+                ]
+              : [];
         const sentIds = new Set(
           forwarded.map((f) => String(f?.partner_id || "")),
         );
@@ -257,6 +258,8 @@
       return;
     }
     if (passwordInput) passwordInput.value = "";
+    apiKey = "";
+    sessionStorage.removeItem(`lg_desk_key_${cfg.tenantId}`);
     const ok = await loadAll();
     if (!ok && authMsg) {
       authMsg.textContent = "Signed in, but could not load Desk data.";
@@ -268,9 +271,13 @@
     apiKey = String(keyInput?.value || "").trim();
     if (apiKey) sessionStorage.setItem(`lg_desk_key_${cfg.tenantId}`, apiKey);
     const ok = await loadAll();
-    if (!ok && authMsg) {
-      authMsg.textContent = "Key was not accepted.";
-      authMsg.className = "lg-form-status is-error";
+    if (!ok) {
+      apiKey = "";
+      sessionStorage.removeItem(`lg_desk_key_${cfg.tenantId}`);
+      if (authMsg) {
+        authMsg.textContent = "Key was not accepted.";
+        authMsg.className = "lg-form-status is-error";
+      }
     }
   });
 

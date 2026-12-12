@@ -456,6 +456,16 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
     });
     expect(dup.status).toBe(409);
 
+    const legacyDup = validateLeadgenForward({
+      enquiry: {
+        ...baseEnquiry,
+        partner_id: "p1",
+        forwarded_partners: [],
+      },
+      partner: readingPartner,
+    });
+    expect(legacyDup.status).toBe(409);
+
     const overCap = validateLeadgenForward({
       enquiry: {
         ...baseEnquiry,

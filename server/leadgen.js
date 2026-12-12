@@ -34,6 +34,8 @@ import {
   listLeadgenEnquiries,
   getLeadgenEnquiry,
   updateLeadgenEnquiry,
+  reserveLeadgenForwardSlot,
+  releaseLeadgenForwardSlot,
   listLeadgenPartners,
   getLeadgenPartner,
   upsertLeadgenPartner,
@@ -140,7 +142,10 @@ function serveLeadgenRoute(
 export const MAX_FORWARD_PARTNERS = 3;
 
 export function getForwardedPartners(enquiry) {
-  if (Array.isArray(enquiry?.forwarded_partners)) {
+  if (
+    Array.isArray(enquiry?.forwarded_partners) &&
+    enquiry.forwarded_partners.length > 0
+  ) {
     return enquiry.forwarded_partners;
   }
   if (enquiry?.partner_id) {
@@ -353,6 +358,24 @@ export function createLeadgenRouter({
         return res.status(check.status).json({ error: check.error });
       }
 
+      const nowIso = new Date().toISOString();
+      const reserved = await reserveLeadgenForwardSlot(
+        tenantId,
+        leadId,
+        {
+          partner_id: partner.id,
+          company_name: partner.company_name,
+          email: partner.email,
+          forwarded_at: nowIso,
+        },
+        MAX_FORWARD_PARTNERS,
+      );
+      if (!reserved) {
+        return res.status(409).json({
+          error: `Consent limit reached or already forwarded to this partner (max ${MAX_FORWARD_PARTNERS}).`,
+        });
+      }
+
       const pack = loadLeadgenSite(ROOT_DIR, getLeadgenSlug(tenant));
       const msg = formatPartnerForwardEmail({
         site: pack?.site || { brandName: tenantId },
@@ -366,6 +389,12 @@ export function createLeadgenRouter({
         body: msg.body,
       });
       if (!sent?.ok) {
+        await releaseLeadgenForwardSlot(
+          tenantId,
+          leadId,
+          partner.id,
+          enquiry.status,
+        );
         return res.status(502).json({
           error:
             sent?.error ||
@@ -373,32 +402,10 @@ export function createLeadgenRouter({
         });
       }
 
-      const nowIso = new Date().toISOString();
-      const nextForwarded = [
-        ...check.forwarded,
-        {
-          partner_id: partner.id,
-          company_name: partner.company_name,
-          email: partner.email,
-          forwarded_at: nowIso,
-        },
-      ];
-      const nextStatus =
-        enquiry.status === "billed" || enquiry.status === "archived"
-          ? enquiry.status
-          : "sent_to_partner";
-
-      const updated = await updateLeadgenEnquiry(tenantId, leadId, {
-        status: nextStatus,
-        partner_id: enquiry.partner_id || partner.id,
-        forwarded_at: enquiry.forwarded_at || nowIso,
-        forwarded_partners: nextForwarded,
-      });
-
       return res.json({
         ok: true,
         emailed: true,
-        enquiry: updated,
+        enquiry: reserved,
       });
     } catch (err) {
       console.error("Leadgen desk forward failed", err);

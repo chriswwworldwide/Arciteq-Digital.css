@@ -17,6 +17,8 @@ import {
   isBusinessEmail,
   formatOwnerAlertEmail,
   formatPartnerForwardEmail,
+  formatBuyerConfirmationEmail,
+  sanitizeAttribution,
 } from "../src/leadgen-scoring.js";
 import {
   renderLeadgenHome,
@@ -386,6 +388,16 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
       });
       expect(lgPreview.status).toBe(200);
       expect(lgPreview.body).toContain("Thames Valley Park");
+
+      // Slashless landing URLs must preserve Bing/UTM query params across the 301 redirect
+      const slashless = await get(
+        "/areas/reading?utm_source=bing&utm_term=reading+office+cleaning&msclkid=abc123",
+        { host: "cleandeskuk.co.uk" },
+      );
+      expect(slashless.status).toBe(301);
+      expect(slashless.headers.location).toBe(
+        "/areas/reading/?utm_source=bing&utm_term=reading+office+cleaning&msclkid=abc123",
+      );
 
       const sm = await get("/sitemap.xml", {
         host: "cleandeskuk.co.uk",
@@ -769,6 +781,304 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
         postcode: "LS1 4AP",
       }),
     ).toBe(false);
+    expect(
+      isEnquiryInLiveRegion({
+        pack: cdPack,
+        locationSlug: "southampton",
+        postcode: "PO15 7AD",
+      }),
+    ).toBe(true);
+    // Uncovered postcode entered on a preselected live town page must still be flagged out-of-region
+    expect(
+      isEnquiryInLiveRegion({
+        pack: cdPack,
+        locationSlug: "reading",
+        postcode: "LS1 4AP",
+      }),
+    ).toBe(false);
+  });
+
+  it("persists paid/organic attribution, situation, and preferredContact in payload & emails", () => {
+    const pack = loadLeadgenSite(ROOT, "cleandeskuk");
+    const checked = validateLeadgenEnquiry(
+      {
+        premisesType: "office",
+        locationSlug: "reading",
+        postcode: "RG1 3EU",
+        companyName: "Thames Valley Tech Ltd",
+        contactName: "Alex Patel",
+        email: "alex@thamesvalleytech.co.uk",
+        phone: "0118 900 1234",
+        timeframe: "within-30-days",
+        situation: "switching",
+        preferredContact: "email-first",
+        gdprConsent: true,
+        sourcePath: "/calculator/",
+        attribution: {
+          utm_source: "bing",
+          utm_medium: "cpc",
+          utm_campaign: "se-office-calc",
+          utm_term: "office cleaning cost reading",
+          msclkid: "msclk_abc123",
+          referrer: "https://www.bing.com/",
+          landing_path: "/areas/reading/",
+          ignored_extra: "should-not-persist",
+        },
+        calculator: {
+          sizeMode: "desks",
+          desks: 50,
+          visitsPerWeek: 5,
+          washrooms: 3,
+          kitchens: 1,
+          outOfHours: true,
+        },
+      },
+      { site: pack.site, location: pack.locationMap.get("reading") },
+    );
+
+    expect(checked.ok).toBe(true);
+    const payload = checked.enquiry.calculator_payload;
+    expect(payload.situation).toBe("switching");
+    expect(payload.preferredContact).toBe("email-first");
+    expect(payload.attribution).toEqual({
+      utm_source: "bing",
+      utm_medium: "cpc",
+      utm_campaign: "se-office-calc",
+      utm_term: "office cleaning cost reading",
+      msclkid: "msclk_abc123",
+      referrer: "https://www.bing.com/",
+      landing_path: "/areas/reading/",
+    });
+    expect(sanitizeAttribution({})).toBeNull();
+
+    const ownerMail = formatOwnerAlertEmail({
+      site: pack.site,
+      enquiry: checked.enquiry,
+      deskUrl: "https://cleandeskuk.co.uk/desk/",
+    });
+    expect(ownerMail.body).toContain("Bing Ads");
+    expect(ownerMail.body).toContain('keyword: "office cleaning cost reading"');
+    expect(ownerMail.body).toContain(
+      "Current situation: Switching current contractor",
+    );
+    expect(ownerMail.body).toContain("Preferred contact: Email first");
+
+    const partnerMail = formatPartnerForwardEmail({
+      site: pack.site,
+      enquiry: checked.enquiry,
+      partner: { company_name: "Berkshire Commercial Clean" },
+    });
+    expect(partnerMail.body).toContain(
+      "Current situation: Switching current contractor",
+    );
+    expect(partnerMail.body).toContain("Preferred contact: Email first");
+
+    // Buyer confirmation email: in-region vs out-of-region
+    const inRegionMail = formatBuyerConfirmationEmail({
+      site: pack.site,
+      enquiry: checked.enquiry,
+      refId: "REF-1234ABCD",
+      inLiveRegion: true,
+    });
+    expect(inRegionMail.subject).toContain("REF-1234ABCD");
+    expect(inRegionMail.body).toContain("Reference: REF-1234ABCD");
+    expect(inRegionMail.body).toContain("Saved guide estimate:");
+    expect(inRegionMail.body).toContain("What happens next:");
+    expect(inRegionMail.body).toContain("up to 3 vetted local firms");
+    expect(inRegionMail.body).not.toContain("Wave 2 regional coverage");
+
+    const outOfRegionMail = formatBuyerConfirmationEmail({
+      site: pack.site,
+      enquiry: checked.enquiry,
+      refId: "REF-9999ZZZZ",
+      inLiveRegion: false,
+    });
+    expect(outOfRegionMail.body).toContain("Wave 2 regional coverage");
+  });
+
+  it("renders desks-first toggle, desk presets, CRO copy, vetting strip, Confirmation Card, and zero 'sold' wording", () => {
+    const pack = loadLeadgenSite(ROOT, "cleandeskuk");
+    const html = renderLeadgenHome({
+      pack,
+      basePath: "",
+      origin: "https://cleandeskuk.co.uk",
+    });
+
+    // Desks-first segmented toggle + 1-tap presets
+    expect(html).toContain('data-size-toggle="desks"');
+    expect(html).toContain('data-size-toggle="sqft"');
+    expect(html).toContain(
+      'id="lg-size-mode" name="sizeMode" type="hidden" value="desks"',
+    );
+    expect(html).toContain('data-desk-preset="10"');
+    expect(html).toContain('data-desk-preset="25"');
+    expect(html).toContain('data-desk-preset="50"');
+    expect(html).toContain('data-desk-preset="100"');
+
+    // Step 1/2/3 CRO copy & qualifiers
+    expect(html).toContain("Check local availability →");
+    expect(html).toContain("Takes 30 seconds · 100% free");
+    expect(html).toContain("Current situation");
+    expect(html).toContain("Switching current contractor");
+    expect(html).toContain("Preferred contact");
+    expect(html).toContain("Email first");
+    expect(html).toContain(
+      "100% free, no obligation · Max 3 local firms · No spam calls",
+    );
+
+    // Trust strip + Confirmation Card + copy hygiene
+    expect(html).toContain("How we vet local partners");
+    expect(html).toContain(
+      "Public liability &amp; employer&#39;s insurance verified",
+    );
+    expect(html).toContain("data-lg-confirm");
+    expect(html).toContain("Calculate another estimate");
+    expect(html).toContain(
+      "Explicit UK GDPR consent — shared only with up to 3 matched local firms",
+    );
+    expect(html.toLowerCase()).not.toMatch(/\bsold\b/);
+  });
+
+  it("enforces 24-hour duplicate-submission guard and sends non-blocking buyer confirmation email", async () => {
+    const stored = [];
+    const sentEmails = [];
+
+    const app = express();
+    app.use(express.json());
+    app.use(
+      createLeadgenRouter({
+        alertEmailTo: "owner@cleandeskuk.co.uk",
+        findRecentEnquiry: async (tenantId, { email, postcode }) => {
+          const normPc = postcode.toUpperCase().replace(/[\s-]+/g, "");
+          return (
+            stored.find(
+              (r) =>
+                r.tenant_id === tenantId &&
+                r.email.toLowerCase() === email.toLowerCase() &&
+                r.postcode.toUpperCase().replace(/[\s-]+/g, "") === normPc,
+            ) || null
+          );
+        },
+        insertEnquiry: async (tenantId, enquiry) => {
+          const row = {
+            id: "11111111-2222-3333-4444-555555555555",
+            tenant_id: tenantId,
+            ...enquiry,
+          };
+          stored.push(row);
+          return row;
+        },
+        sendEmail: async (payload) => {
+          sentEmails.push(payload);
+          if (payload.to === "buyer@thamesvalleytech.co.uk") {
+            throw new Error("Simulated transient mail failure");
+          }
+        },
+      }),
+    );
+
+    const postEnquiry = (port, body) =>
+      new Promise((resolve, reject) => {
+        const data = JSON.stringify(body);
+        const req = http.request(
+          {
+            hostname: "127.0.0.1",
+            port,
+            path: "/api/leadgen/enquiry",
+            method: "POST",
+            headers: {
+              Host: "cleandeskuk.co.uk",
+              "Content-Type": "application/json",
+              "Content-Length": Buffer.byteLength(data),
+            },
+          },
+          (res) => {
+            let raw = "";
+            res.on("data", (c) => (raw += c));
+            res.on("end", () =>
+              resolve({ status: res.statusCode, body: JSON.parse(raw) }),
+            );
+          },
+        );
+        req.on("error", reject);
+        req.write(data);
+        req.end();
+      });
+
+    const server = await new Promise((resolve) => {
+      const s = app.listen(0, "127.0.0.1", () => resolve(s));
+    });
+    const { port } = server.address();
+
+    try {
+      const validBody = {
+        tenant_id: "cleandeskuk",
+        locationSlug: "reading",
+        premisesType: "office",
+        postcode: "RG1 3EU",
+        timeframe: "within-30-days",
+        situation: "switching",
+        preferredContact: "email-first",
+        companyName: "Thames Valley Tech Ltd",
+        contactName: "Alex Patel",
+        email: "Buyer@ThamesValleyTech.co.uk",
+        phone: "0118 900 1234",
+        gdprConsent: true,
+        attribution: {
+          utm_source: "bing",
+          utm_medium: "cpc",
+          utm_term: "reading office cleaning quotes",
+          msclkid: "msclk_999",
+        },
+        calculator: {
+          sizeMode: "desks",
+          desks: 25,
+          visitsPerWeek: 5,
+          washrooms: 2,
+          kitchens: 1,
+          outOfHours: true,
+        },
+      };
+
+      // First submission: 201 Created, inserts 1 row, sends owner + buyer emails (even though buyer mail rejects)
+      const first = await postEnquiry(port, validBody);
+      expect(first.status).toBe(201);
+      expect(first.body.ok).toBe(true);
+      expect(first.body.duplicate).toBe(false);
+      expect(first.body.ref).toBe("REF-11111111");
+      expect(stored).toHaveLength(1);
+      expect(sentEmails).toHaveLength(2);
+      expect(
+        sentEmails.some(
+          (m) =>
+            m.to !== "buyer@thamesvalleytech.co.uk" &&
+            m.body.includes("New B2B enquiry received on CleanDesk UK"),
+        ),
+      ).toBe(true);
+      expect(
+        sentEmails.some(
+          (m) =>
+            m.to === "buyer@thamesvalleytech.co.uk" &&
+            m.subject.includes("REF-11111111"),
+        ),
+      ).toBe(true);
+
+      // Repeat submission within 24h (different email case + postcode spacing): 200 OK, no new row, no extra emails
+      const second = await postEnquiry(port, {
+        ...validBody,
+        email: "buyer@thamesvalleytech.co.uk",
+        postcode: "rg13eu",
+      });
+      expect(second.status).toBe(200);
+      expect(second.body.ok).toBe(true);
+      expect(second.body.duplicate).toBe(true);
+      expect(second.body.id).toBe(first.body.id);
+      expect(second.body.ref).toBe("REF-11111111");
+      expect(stored).toHaveLength(1);
+      expect(sentEmails).toHaveLength(2);
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+    }
   });
 });
 

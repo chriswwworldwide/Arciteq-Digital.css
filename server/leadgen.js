@@ -23,6 +23,7 @@ import {
   validateLeadgenEnquiry,
   formatOwnerAlertEmail,
   formatPartnerForwardEmail,
+  formatBuyerConfirmationEmail,
 } from "../src/leadgen-scoring.js";
 import {
   renderLeadgenHome,
@@ -36,6 +37,7 @@ import {
   renderLeadgenDeskPage,
 } from "../src/leadgen-render.js";
 import {
+  findRecentLeadgenEnquiry,
   insertLeadgenEnquiry,
   listLeadgenEnquiries,
   getLeadgenEnquiry,
@@ -78,6 +80,11 @@ function serveLeadgenRoute(
   const origin = requestOrigin(req, tenant);
   const clean = String(subPath || "/").replace(/\/+$/, "") || "/";
   const needsSlash = clean !== "/" && !String(subPath || "").endsWith("/");
+  const rawUrl = String(req.originalUrl || req.url || "");
+  const qIndex = rawUrl.indexOf("?");
+  const querySuffix = qIndex >= 0 ? rawUrl.slice(qIndex) : "";
+  const redirectWithSlash = (target) =>
+    res.redirect(301, `${target}${querySuffix}`);
 
   const indexNowKey = String(pack.site?.indexNowKey || "").trim();
   if (
@@ -100,11 +107,11 @@ function serveLeadgenRoute(
     return sendHtml(renderLeadgenHome({ pack, basePath, origin, now }));
   }
   if (clean === "/calculator") {
-    if (needsSlash) return res.redirect(301, `${basePath}/calculator/`);
+    if (needsSlash) return redirectWithSlash(`${basePath}/calculator/`);
     return sendHtml(renderLeadgenCalculatorPage({ pack, basePath, origin }));
   }
   if (clean === "/areas") {
-    if (needsSlash) return res.redirect(301, `${basePath}/areas/`);
+    if (needsSlash) return redirectWithSlash(`${basePath}/areas/`);
     return sendHtml(renderLeadgenAreasIndex({ pack, basePath, origin }));
   }
   if (clean.startsWith("/areas/")) {
@@ -114,13 +121,13 @@ function serveLeadgenRoute(
     if (!location)
       return res.status(404).type("text/plain").send("Area not found");
     if (needsSlash)
-      return res.redirect(301, `${basePath}/areas/${location.slug}/`);
+      return redirectWithSlash(`${basePath}/areas/${location.slug}/`);
     return sendHtml(
       renderLeadgenLocationPage({ pack, location, basePath, origin }),
     );
   }
   if (clean === "/guides") {
-    if (needsSlash) return res.redirect(301, `${basePath}/guides/`);
+    if (needsSlash) return redirectWithSlash(`${basePath}/guides/`);
     return sendHtml(renderLeadgenGuidesIndex({ pack, basePath, origin, now }));
   }
   if (clean.startsWith("/guides/")) {
@@ -130,25 +137,25 @@ function serveLeadgenRoute(
     if (!guide || !isGuideLive(guide, now))
       return res.status(404).type("text/plain").send("Guide not found");
     if (needsSlash)
-      return res.redirect(301, `${basePath}/guides/${guide.slug}/`);
+      return redirectWithSlash(`${basePath}/guides/${guide.slug}/`);
     return sendHtml(
       renderLeadgenGuidePage({ pack, guide, basePath, origin, now }),
     );
   }
   if (clean === "/privacy") {
-    if (needsSlash) return res.redirect(301, `${basePath}/privacy/`);
+    if (needsSlash) return redirectWithSlash(`${basePath}/privacy/`);
     return sendHtml(
       renderLeadgenLegalPage({ pack, kind: "privacy", basePath, origin }),
     );
   }
   if (clean === "/terms") {
-    if (needsSlash) return res.redirect(301, `${basePath}/terms/`);
+    if (needsSlash) return redirectWithSlash(`${basePath}/terms/`);
     return sendHtml(
       renderLeadgenLegalPage({ pack, kind: "terms", basePath, origin }),
     );
   }
   if (clean === "/desk") {
-    if (needsSlash) return res.redirect(301, `${basePath}/desk/`);
+    if (needsSlash) return redirectWithSlash(`${basePath}/desk/`);
     return sendHtml(renderLeadgenDeskPage({ pack, basePath, origin, now }), {
       noindex: true,
     });
@@ -157,7 +164,7 @@ function serveLeadgenRoute(
   if (regionSlug && !regionSlug.includes("/")) {
     const region = pack.regionMap?.get(regionSlug);
     if (region && region.status === "live") {
-      if (needsSlash) return res.redirect(301, `${basePath}/${region.slug}/`);
+      if (needsSlash) return redirectWithSlash(`${basePath}/${region.slug}/`);
       return sendHtml(
         renderLeadgenRegionPage({ pack, region, basePath, origin }),
       );
@@ -246,10 +253,21 @@ export function validateLeadgenForward({ enquiry, partner, pack = null }) {
   return { ok: true, forwarded };
 }
 
+function formatShortRef(id) {
+  const clean = String(id || "")
+    .replace(/[^a-zA-Z0-9]/g, "")
+    .slice(0, 8)
+    .toUpperCase();
+  return clean ? `REF-${clean}` : "REF-LOGGED";
+}
+
 export function createLeadgenRouter({
   requireDeskAccess,
   submissionLimiter,
   alertEmailTo = "",
+  findRecentEnquiry = findRecentLeadgenEnquiry,
+  insertEnquiry = insertLeadgenEnquiry,
+  sendEmail = sendAlertEmail,
   getNow = () => new Date(),
 } = {}) {
   const router = express.Router();
@@ -312,9 +330,43 @@ export function createLeadgenRouter({
         return res.status(400).json({ error: checked.error });
       }
 
-      const saved = await insertLeadgenEnquiry(tenantId, checked.enquiry);
+      const inLiveRegion = isEnquiryInLiveRegion({
+        pack,
+        locationSlug: checked.enquiry.location_slug,
+        postcode: checked.enquiry.postcode,
+      });
+      const estimateUnit = pack.site?.estimateUnit || "month";
+      const outOfRegionMessage =
+        pack.site?.outOfRegionNotice ||
+        "Thank you — your enquiry is logged. Your postcode is outside our currently live regional hubs, so we have recorded your brief for upcoming Wave 2 regional coverage rather than promising immediate local quotes.";
 
-      // Instant owner alert email via existing Resend/sendmail stack.
+      // 24-hour duplicate-submission guard (same tenant + lowercased email + normalised postcode).
+      const existing = await findRecentEnquiry(tenantId, {
+        email: checked.enquiry.email,
+        postcode: checked.enquiry.postcode,
+        windowHours: 24,
+      });
+      if (existing) {
+        const existingRef = formatShortRef(existing.id);
+        return res.status(200).json({
+          ok: true,
+          id: existing.id,
+          ref: existingRef,
+          duplicate: true,
+          outOfRegion: !inLiveRegion,
+          confirmationMessage: `We already have your enquiry logged under ${existingRef} within the last 24 hours — there's no need to resubmit.`,
+          estimate: {
+            low: checked.enquiry.estimate_low,
+            high: checked.enquiry.estimate_high,
+            unit: estimateUnit,
+          },
+        });
+      }
+
+      const saved = await insertEnquiry(tenantId, checked.enquiry);
+      const refId = formatShortRef(saved.id);
+
+      // Instant owner alert email via existing Resend/sendmail stack (non-blocking).
       const notifyTo = String(
         tenant.leadgen?.alertEmail ||
           alertEmailTo ||
@@ -329,32 +381,45 @@ export function createLeadgenRouter({
           enquiry: checked.enquiry,
           deskUrl,
         });
-        sendAlertEmail({
-          to: notifyTo,
-          subject: emailPayload.subject,
-          body: emailPayload.body,
-        }).catch((err) => {
+        Promise.resolve(
+          sendEmail({
+            to: notifyTo,
+            subject: emailPayload.subject,
+            body: emailPayload.body,
+          }),
+        ).catch((err) => {
           console.error("Leadgen owner alert email failed", err);
         });
       }
 
-      const inLiveRegion = isEnquiryInLiveRegion({
-        pack,
-        locationSlug: checked.enquiry.location_slug,
-        postcode: checked.enquiry.postcode,
+      // Instant buyer confirmation email (non-blocking — mail errors never fail submission).
+      const buyerEmail = formatBuyerConfirmationEmail({
+        site: pack.site,
+        enquiry: { ...checked.enquiry, id: saved.id },
+        refId,
+        inLiveRegion,
+      });
+      Promise.resolve(
+        sendEmail({
+          to: checked.enquiry.email,
+          subject: buyerEmail.subject,
+          body: buyerEmail.body,
+        }),
+      ).catch((err) => {
+        console.error("Leadgen buyer confirmation email failed", err);
       });
 
       return res.status(201).json({
         ok: true,
         id: saved.id,
+        ref: refId,
+        duplicate: false,
         outOfRegion: !inLiveRegion,
-        confirmationMessage: inLiveRegion
-          ? undefined
-          : pack.site?.outOfRegionNotice ||
-            "Thank you — your enquiry is logged. Your postcode is outside our currently live regional hubs, so we have recorded your brief for upcoming Wave 2 regional coverage rather than promising immediate local quotes.",
+        confirmationMessage: inLiveRegion ? undefined : outOfRegionMessage,
         estimate: {
           low: checked.enquiry.estimate_low,
           high: checked.enquiry.estimate_high,
+          unit: estimateUnit,
         },
       });
     } catch (err) {

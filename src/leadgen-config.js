@@ -248,11 +248,8 @@ export function isEnquiryInLiveRegion({ pack, locationSlug, postcode }) {
   const slug = String(locationSlug || "")
     .trim()
     .toLowerCase();
-  if (slug && pack.locationMap?.has(slug)) return true;
-  const reg = slug ? pack.regionMap?.get(slug) : null;
-  if (reg && reg.status === "live") return true;
 
-  // If no regions are configured or no locations have postcodes, treat as covered.
+  // Build live postcode coverage across currently live regions.
   const liveRegionSlugs = new Set(
     (pack.liveRegions || []).map((r) => String(r.slug || "").toLowerCase()),
   );
@@ -287,27 +284,36 @@ export function isEnquiryInLiveRegion({ pack, locationSlug, postcode }) {
       liveRanges.push({ area, min: range.min, max: range.max });
     }
   }
-  if (!liveDistricts.size) return true;
 
+  // When a postcode is supplied and live postcode districts are configured,
+  // check the postcode first so an uncovered postcode entered on a preselected
+  // town page (e.g. LS1 4AP on /areas/reading/) still receives the Wave 2 notice.
   const cleaned = String(postcode || "")
     .trim()
     .toUpperCase()
     .replace(/[\s-]+/g, "");
-  if (!cleaned) return false;
-  // Strip UK inward code (e.g. "3EU") if present, leaving the outward district (e.g. "RG1", "MK7", "MK40").
-  const outward =
-    cleaned.length > 4 && /\d[A-Z]{2}$/.test(cleaned)
-      ? cleaned.slice(0, -3)
-      : cleaned;
-  if (liveDistricts.has(outward)) return true;
+  if (cleaned && liveDistricts.size > 0) {
+    // Strip UK inward code (e.g. "3EU") if present, leaving the outward district (e.g. "RG1", "MK7", "MK40").
+    const outward =
+      cleaned.length > 4 && /\d[A-Z]{2}$/.test(cleaned)
+        ? cleaned.slice(0, -3)
+        : cleaned;
+    if (liveDistricts.has(outward)) return true;
 
-  const outMatch = outward.match(/^([A-Z]{1,2})(\d+)$/);
-  if (!outMatch) return false;
-  const outArea = outMatch[1];
-  const outNum = Number(outMatch[2]);
-  return liveRanges.some(
-    (r) => r.area === outArea && outNum >= r.min && outNum <= r.max,
-  );
+    const outMatch = outward.match(/^([A-Z]{1,2})(\d+)$/);
+    if (!outMatch) return false;
+    const outArea = outMatch[1];
+    const outNum = Number(outMatch[2]);
+    return liveRanges.some(
+      (r) => r.area === outArea && outNum >= r.min && outNum <= r.max,
+    );
+  }
+
+  if (slug && pack.locationMap?.has(slug)) return true;
+  const reg = slug ? pack.regionMap?.get(slug) : null;
+  if (reg && reg.status === "live") return true;
+
+  return !liveDistricts.size;
 }
 
 // Anti-doorway check: verifies every location page carries genuinely distinct

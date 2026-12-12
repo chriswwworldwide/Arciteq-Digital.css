@@ -54,6 +54,72 @@ export function normalizeUkPostcode(value) {
   return cleanText(value, 16).toUpperCase();
 }
 
+const ATTRIBUTION_KEYS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_term",
+  "utm_content",
+  "msclkid",
+  "gclid",
+  "referrer",
+  "landing_path",
+];
+
+export function sanitizeAttribution(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const out = {};
+  for (const key of ATTRIBUTION_KEYS) {
+    const val = cleanText(raw[key], key === "referrer" ? 300 : 160);
+    if (val) out[key] = val;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+function formatPreferredContactLabel(value) {
+  return String(value || "").toLowerCase() === "email-first"
+    ? "Email first"
+    : "Phone or email";
+}
+
+function formatSituationLabel(site, value) {
+  const clean = cleanText(value, 80);
+  if (!clean) return "";
+  const match = (site?.situationOptions || []).find(
+    (opt) => String(opt.value || "").toLowerCase() === clean.toLowerCase(),
+  );
+  return match?.label || clean;
+}
+
+function formatAttributionSummary(attribution, sourcePath) {
+  if (!attribution || typeof attribution !== "object") {
+    return sourcePath ? `Organic / Direct (${sourcePath})` : "Organic / Direct";
+  }
+  const parts = [];
+  if (attribution.msclkid || attribution.utm_source === "bing") {
+    parts.push("Bing Ads");
+  } else if (attribution.gclid || attribution.utm_source === "google") {
+    parts.push("Google Ads");
+  } else if (attribution.utm_source) {
+    parts.push(
+      attribution.utm_medium
+        ? `${attribution.utm_source} / ${attribution.utm_medium}`
+        : attribution.utm_source,
+    );
+  }
+  if (attribution.utm_campaign)
+    parts.push(`campaign: ${attribution.utm_campaign}`);
+  if (attribution.utm_term) parts.push(`keyword: "${attribution.utm_term}"`);
+  if (attribution.msclkid) parts.push("msclkid");
+  if (attribution.gclid) parts.push("gclid");
+  if (!parts.length && attribution.referrer) {
+    parts.push(`ref: ${attribution.referrer}`);
+  }
+  const landing = attribution.landing_path || sourcePath;
+  if (landing) parts.push(`landing: ${landing}`);
+  return parts.join(" · ") || "Organic / Direct";
+}
+
 export function validateLeadgenEnquiry(body, { site, location } = {}) {
   if (!body || typeof body !== "object") {
     return { error: "Invalid request payload" };
@@ -156,6 +222,21 @@ export function validateLeadgenEnquiry(body, { site, location } = {}) {
     b2bOnly,
   });
 
+  const situation = cleanText(body.situation || "", 80);
+  const preferredContactRaw = String(body.preferredContact || "")
+    .trim()
+    .toLowerCase();
+  const preferredContact =
+    preferredContactRaw === "email-first" ? "email-first" : "phone-or-email";
+  const attribution = sanitizeAttribution(body.attribution);
+
+  const calculatorPayload = {
+    ...(calcResult.inputs || {}),
+    ...(situation ? { situation } : {}),
+    preferredContact,
+    ...(attribution ? { attribution } : {}),
+  };
+
   return {
     ok: true,
     enquiry: {
@@ -167,7 +248,7 @@ export function validateLeadgenEnquiry(body, { site, location } = {}) {
       phone,
       timeframe,
       notes,
-      calculator_payload: calcResult.inputs,
+      calculator_payload: calculatorPayload,
       estimate_low: estimate.low,
       estimate_high: estimate.high,
       lead_score: scoring.score,
@@ -275,8 +356,14 @@ function formatScopeLines(
     return lines;
   }
 
+  const META_SPEC_KEYS = new Set([
+    "situation",
+    "preferredContact",
+    "attribution",
+  ]);
   const entries = Object.entries(spec || {}).filter(
-    ([, v]) => v !== undefined && v !== null && v !== "",
+    ([k, v]) =>
+      !META_SPEC_KEYS.has(k) && v !== undefined && v !== null && v !== "",
   );
   if (!entries.length) return ["Scope: standard enquiry"];
   return [
@@ -296,12 +383,22 @@ export function formatOwnerAlertEmail({ site, enquiry, deskUrl }) {
   const emailTag = b2bOnly
     ? ` (${isBusinessEmail(enquiry.email) ? "Work email" : "Freemail"})`
     : "";
+  const situationLabel = formatSituationLabel(site, spec.situation);
+  const preferredContactLabel = formatPreferredContactLabel(
+    spec.preferredContact,
+  );
+  const attributionLine = formatAttributionSummary(
+    spec.attribution,
+    enquiry.source_path,
+  );
+
   const lines = [
     `New ${b2bOnly ? "B2B" : "UK"} enquiry received on ${brand}`,
     "",
     `Score: ${enquiry.lead_score}/100${emailTag}`,
     `Area: ${enquiry.location_slug} | Postcode: ${enquiry.postcode}`,
     `Ballpark: £${enquiry.estimate_low}–£${enquiry.estimate_high}${est.longSuffix}`,
+    `Source: ${attributionLine}`,
     "",
     ...(b2bOnly || enquiry.company_name
       ? [`Company: ${enquiry.company_name || "—"}`]
@@ -309,7 +406,9 @@ export function formatOwnerAlertEmail({ site, enquiry, deskUrl }) {
     `Contact: ${enquiry.contact_name}`,
     `Email: ${enquiry.email}`,
     `Phone: ${enquiry.phone}`,
+    `Preferred contact: ${preferredContactLabel}`,
     `Timeframe: ${enquiry.timeframe}`,
+    ...(situationLabel ? [`Current situation: ${situationLabel}`] : []),
     "",
     ...formatScopeLines(calculatorType, spec, { forPartner: false }),
     enquiry.notes ? `Notes: ${enquiry.notes}` : "Notes: none",
@@ -338,6 +437,10 @@ export function formatPartnerForwardEmail({ site, enquiry, partner }) {
       : "vetted local specialists");
   const est = getEstimateLabels(site);
   const spec = enquiry.calculator_payload || {};
+  const situationLabel = formatSituationLabel(site, spec.situation);
+  const preferredContactLabel = formatPreferredContactLabel(
+    spec.preferredContact,
+  );
   const subject = `${serviceLabel} enquiry (${enquiry.postcode}) — via ${brand}`;
   const lines = [
     `Hi ${partner.contact_name || partner.company_name},`,
@@ -350,8 +453,10 @@ export function formatPartnerForwardEmail({ site, enquiry, partner }) {
     `Contact: ${enquiry.contact_name}`,
     `Phone: ${enquiry.phone}`,
     `Email: ${enquiry.email}`,
+    `Preferred contact: ${preferredContactLabel}`,
     `Postcode: ${enquiry.postcode} (Area: ${enquiry.location_slug})`,
     `Target start: ${enquiry.timeframe}`,
+    ...(situationLabel ? [`Current situation: ${situationLabel}`] : []),
     "",
     `${est.partnerBudgetLabel}: £${enquiry.estimate_low}–£${enquiry.estimate_high}${est.longSuffix}`,
     ...formatScopeLines(calculatorType, spec, { forPartner: true }),
@@ -361,6 +466,64 @@ export function formatPartnerForwardEmail({ site, enquiry, partner }) {
     "",
     `Sent via ${brand}`,
   ].filter((l) => l !== "");
+
+  return { subject, body: lines.join("\n") };
+}
+
+export function formatBuyerConfirmationEmail({
+  site,
+  enquiry,
+  refId,
+  inLiveRegion = true,
+}) {
+  const brand = site?.brandName || "Lead-Gen Hub";
+  const calculatorType = site?.calculatorType || "office-cleaning";
+  const est = getEstimateLabels(site);
+  const spec = enquiry.calculator_payload || {};
+  const situationLabel = formatSituationLabel(site, spec.situation);
+  const preferredContactLabel = formatPreferredContactLabel(
+    spec.preferredContact,
+  );
+  const reference =
+    refId ||
+    String(enquiry.id || "")
+      .slice(0, 8)
+      .toUpperCase() ||
+    "LOGGED";
+  const subject = `Your ${brand} quote request (Ref: ${reference})`;
+
+  const nextSteps = inLiveRegion
+    ? [
+        "What happens next:",
+        "1. We review your brief to ensure it matches local specialists covering your postcode.",
+        "2. We introduce your specification to up to 3 vetted local firms (never more than 3).",
+        `3. Matched firms contact you (${preferredContactLabel.toLowerCase()}) to confirm details and provide like-for-like quotes.`,
+      ]
+    : [
+        "What happens next:",
+        site?.outOfRegionNotice ||
+          "Your postcode is outside our currently live regional hubs, so we have logged your brief for upcoming Wave 2 regional coverage rather than promising immediate local quotes.",
+      ];
+
+  const lines = [
+    `Hi ${enquiry.contact_name},`,
+    "",
+    `Thank you for using ${brand}. We have logged your enquiry.`,
+    "",
+    `Reference: ${reference}`,
+    `Postcode: ${enquiry.postcode}`,
+    `Saved guide estimate: £${enquiry.estimate_low}–£${enquiry.estimate_high}${est.longSuffix}`,
+    `Target timeframe: ${enquiry.timeframe}`,
+    ...(situationLabel ? [`Current situation: ${situationLabel}`] : []),
+    `Preferred contact: ${preferredContactLabel}`,
+    "",
+    ...formatScopeLines(calculatorType, spec, { forPartner: false }),
+    "",
+    ...nextSteps,
+    "",
+    `Questions? Reply or email ${site?.contactEmail || "enquiries@cleandeskuk.co.uk"}.`,
+    `${brand}`,
+  ];
 
   return { subject, body: lines.join("\n") };
 }

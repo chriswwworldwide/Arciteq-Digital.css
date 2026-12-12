@@ -61,6 +61,33 @@ export async function ensureLeadgenTables() {
   ensured = true;
 }
 
+export async function findRecentLeadgenEnquiry(
+  tenantId,
+  { email, postcode, windowHours = 24 } = {},
+) {
+  await ensureLeadgenTables();
+  const cleanEmail = String(email || "")
+    .trim()
+    .toLowerCase();
+  const cleanPostcode = String(postcode || "")
+    .trim()
+    .toUpperCase()
+    .replace(/[\s-]+/g, "");
+  if (!cleanEmail || !cleanPostcode) return null;
+  const hours = Math.max(1, Math.min(168, Number(windowHours) || 24));
+  const result = await dbQuery(
+    `SELECT * FROM leadgen_enquiries
+     WHERE tenant_id = $1
+       AND LOWER(email) = $2
+       AND UPPER(REPLACE(REPLACE(postcode, ' ', ''), '-', '')) = $3
+       AND created_at >= now() - ($4::int * interval '1 hour')
+     ORDER BY created_at DESC
+     LIMIT 1`,
+    [tenantId, cleanEmail, cleanPostcode, hours],
+  );
+  return result?.rows?.[0] || null;
+}
+
 export async function insertLeadgenEnquiry(tenantId, enquiry) {
   await ensureLeadgenTables();
   const id = crypto.randomUUID();

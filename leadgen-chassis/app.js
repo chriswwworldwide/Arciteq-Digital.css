@@ -14,6 +14,78 @@
     });
   }
 
+  // Capture paid/organic attribution on first page load and persist across
+  // session navigation (e.g. /areas/reading/ -> /calculator/) so Bing Ads
+  // click parameters (utm_term, msclkid, etc.) are never lost.
+  const ATTR_STORAGE_KEY = "lg_attribution_v1";
+  const ATTR_PARAMS = [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_term",
+    "utm_content",
+    "msclkid",
+    "gclid",
+  ];
+
+  function captureAttribution() {
+    let stored = null;
+    try {
+      const raw = sessionStorage.getItem(ATTR_STORAGE_KEY);
+      if (raw) stored = JSON.parse(raw);
+    } catch {
+      stored = null;
+    }
+
+    const qs = new URLSearchParams(window.location.search || "");
+    const fresh = {};
+    for (const key of ATTR_PARAMS) {
+      const val = String(qs.get(key) || "").trim();
+      if (val) fresh[key] = val.slice(0, 160);
+    }
+    const hasFreshPaid = Boolean(
+      fresh.utm_source || fresh.msclkid || fresh.gclid,
+    );
+
+    let next = stored && typeof stored === "object" ? { ...stored } : {};
+    if (hasFreshPaid) {
+      next = {
+        ...fresh,
+        landing_path: window.location.pathname,
+      };
+      if (document.referrer) {
+        next.referrer = String(document.referrer).slice(0, 300);
+      }
+    } else if (!next.landing_path) {
+      next = {
+        ...fresh,
+        landing_path: window.location.pathname,
+      };
+      if (document.referrer) {
+        next.referrer = String(document.referrer).slice(0, 300);
+      }
+    }
+
+    try {
+      sessionStorage.setItem(ATTR_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage quota/privacy mode errors
+    }
+    return next;
+  }
+
+  function getAttribution() {
+    try {
+      const raw = sessionStorage.getItem(ATTR_STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {
+      // Fall through
+    }
+    return captureAttribution();
+  }
+
+  captureAttribution();
+
   const OFFICE_ADDONS = {
     consumables: { low: 45, high: 95 },
     "deep-clean": { low: 85, high: 160 },
@@ -51,7 +123,7 @@
           Number(selectedOpt?.dataset?.low) || Number(cfg.hourlyLow) || 20;
         const hourlyHigh =
           Number(selectedOpt?.dataset?.high) || Number(cfg.hourlyHigh) || 26;
-        const sizeMode = sizeModeEl?.value || "sqft";
+        const sizeMode = sizeModeEl?.value || "desks";
         const desks = Math.max(4, Math.min(1500, Number(desksEl?.value) || 25));
         const sqFt =
           sizeMode === "desks"
@@ -92,6 +164,7 @@
         const liveBox = shell.querySelector("[data-lg-result]");
         const blockedBox = shell.querySelector("[data-lg-blocked]");
         const form = shell.querySelector("[data-lg-form]");
+        const confirmCard = shell.querySelector("[data-lg-confirm]");
         const monthlyEl = shell.querySelector("[data-lg-monthly]");
         const annualEl = shell.querySelector("[data-lg-annual]");
         const hoursEl = shell.querySelector("[data-lg-hours]");
@@ -102,16 +175,29 @@
           sqFtPanel.hidden = c.sizeMode !== "sqft";
           desksPanel.hidden = c.sizeMode !== "desks";
         }
+        shell.querySelectorAll("[data-size-toggle]").forEach((btn) => {
+          const active = btn.getAttribute("data-size-toggle") === c.sizeMode;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+        shell.querySelectorAll("[data-desk-preset]").forEach((btn) => {
+          const active =
+            Number(btn.getAttribute("data-desk-preset")) === c.desks;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
 
         if (v.premisesType === "domestic") {
           if (liveBox) liveBox.hidden = true;
           if (form) form.hidden = true;
+          if (confirmCard) confirmCard.hidden = true;
           if (blockedBox) blockedBox.hidden = false;
           return;
         }
 
+        const confirmVisible = Boolean(confirmCard && !confirmCard.hidden);
         if (liveBox) liveBox.hidden = false;
-        if (form) form.hidden = false;
+        if (form) form.hidden = confirmVisible;
         if (blockedBox) blockedBox.hidden = true;
 
         const baseHours = c.sqFt / 1450 + c.washrooms * 0.2 + c.kitchens * 0.17;
@@ -235,6 +321,7 @@
       CALCULATORS[cfg.calculatorType] || CALCULATORS["project-estimate"];
 
     const form = shell.querySelector("[data-lg-form]");
+    const confirmCard = shell.querySelector("[data-lg-confirm]");
     const statusEl = shell.querySelector("[data-lg-status]");
     const submitBtn = shell.querySelector("[data-lg-submit]");
 
@@ -242,6 +329,32 @@
       const v = calcImpl.readInputs(shell, cfg);
       calcImpl.recalc(shell, cfg, v);
     }
+
+    // Touch-friendly segmented toggle (By desks | By sq ft)
+    shell.querySelectorAll("[data-size-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-size-toggle");
+        const modeInput = shell.querySelector("#lg-size-mode");
+        if (modeInput && mode) {
+          modeInput.value = mode;
+          recalc();
+        }
+      });
+    });
+
+    // 1-tap quick desk presets (10, 25, 50, 100 desks)
+    shell.querySelectorAll("[data-desk-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const preset = Number(btn.getAttribute("data-desk-preset"));
+        const desksInput = shell.querySelector("#lg-desks");
+        const modeInput = shell.querySelector("#lg-size-mode");
+        if (modeInput) modeInput.value = "desks";
+        if (desksInput && Number.isFinite(preset)) {
+          desksInput.value = String(preset);
+          recalc();
+        }
+      });
+    });
 
     shell.addEventListener("input", recalc);
     shell.addEventListener("change", recalc);
@@ -303,6 +416,72 @@
       });
     });
 
+    function showConfirmationCard(data) {
+      if (!confirmCard) return;
+      const titleEl = confirmCard.querySelector("[data-confirm-title]");
+      const refEl = confirmCard.querySelector("[data-confirm-ref]");
+      const estEl = confirmCard.querySelector("[data-confirm-estimate]");
+      const msgEl = confirmCard.querySelector("[data-confirm-message]");
+      const stepsEl = confirmCard.querySelector("[data-confirm-steps]");
+
+      const refText =
+        data.ref ||
+        (data.id
+          ? `REF-${String(data.id).slice(0, 8).toUpperCase()}`
+          : "LOGGED");
+      const low = data.estimate?.low;
+      const high = data.estimate?.high;
+      const isProject = data.estimate?.unit === "project";
+      const estText =
+        low != null && high != null
+          ? `${fmt(low)}–${fmt(high)}${isProject ? " guide range" : "/month + VAT"}`
+          : "Saved on file";
+
+      if (titleEl) {
+        titleEl.textContent = data.duplicate
+          ? "Enquiry already logged"
+          : "Enquiry received";
+      }
+      if (refEl) refEl.textContent = refText;
+      if (estEl) estEl.textContent = estText;
+      if (msgEl) {
+        msgEl.textContent =
+          data.confirmationMessage ||
+          (data.outOfRegion
+            ? "Thank you — your enquiry is logged. Your postcode is outside our currently live regional hubs, so we have recorded your brief for upcoming Wave 2 regional coverage."
+            : "We've sent a confirmation email with your saved estimate and specification.");
+      }
+      if (stepsEl) {
+        const steps = data.outOfRegion
+          ? [
+              "We've emailed a copy of your saved specification and guide range.",
+              "Your postcode is logged for upcoming Wave 2 regional coverage.",
+              "We will notify you when vetted local specialists open in your area.",
+            ]
+          : [
+              "Check your inbox for your instant confirmation and saved estimate.",
+              "We match your brief with up to 3 vetted local firms covering your postcode.",
+              "Matched firms contact you using your preferred method for like-for-like quotes.",
+            ];
+        stepsEl.innerHTML = steps.map((s) => `<li>${s}</li>`).join("");
+      }
+
+      form.hidden = true;
+      confirmCard.hidden = false;
+      confirmCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    const resetBtn = confirmCard?.querySelector("[data-confirm-reset]");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        if (confirmCard) confirmCard.hidden = true;
+        form.reset();
+        form.hidden = false;
+        showStep("1");
+        recalc();
+      });
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       setStatus("Submitting your enquiry…", "");
@@ -316,6 +495,10 @@
         premisesType: calc.premisesType,
         postcode: String(fd.get("postcode") || "").trim(),
         timeframe: String(fd.get("timeframe") || "within-30-days"),
+        situation: String(fd.get("situation") || "").trim(),
+        preferredContact: String(
+          fd.get("preferredContact") || "email-first",
+        ).trim(),
         notes: String(fd.get("notes") || "").trim(),
         companyName: String(fd.get("companyName") || "").trim(),
         contactName: String(fd.get("contactName") || "").trim(),
@@ -325,6 +508,7 @@
         gdprConsent: Boolean(fd.get("gdprConsent")),
         consentText: cfg.consentText,
         sourcePath: window.location.pathname,
+        attribution: getAttribution(),
         calculator: calc.calculator,
       };
 
@@ -343,15 +527,17 @@
           if (submitBtn) submitBtn.disabled = false;
           return;
         }
-        form.reset();
-        showStep("1");
-        setStatus(
-          data.confirmationMessage ||
-            (data.outOfRegion
-              ? "Thank you — your enquiry is logged. Your postcode is outside our currently live regional hubs, so we have recorded your brief for upcoming Wave 2 regional coverage."
-              : "Thank you — your enquiry is logged. Up to 3 vetted local specialists covering your postcode will be matched shortly."),
-          "is-ok",
-        );
+        setStatus("", "");
+        if (confirmCard) {
+          showConfirmationCard(data);
+        } else {
+          form.reset();
+          showStep("1");
+          setStatus(
+            data.confirmationMessage || "Thank you — your enquiry is logged.",
+            "is-ok",
+          );
+        }
       } catch {
         setStatus(
           "Network error sending your enquiry. Please try again in a moment.",

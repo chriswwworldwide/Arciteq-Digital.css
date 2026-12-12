@@ -1712,5 +1712,42 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
     expect(r4.queueEmptyAlertSent).toBe(false);
     expect(fetchCalls).toHaveLength(2);
     expect(emails).toHaveLength(1);
+
+    // Transient provider failures release claims so the next visit retries cleanly
+    const retrySeen = new Set();
+    const retryClaim = async (t, k) => {
+      const id = `${t}:${k}`;
+      if (retrySeen.has(id)) return false;
+      retrySeen.add(id);
+      return true;
+    };
+    const retryRelease = async (t, k) => {
+      retrySeen.delete(`${t}:${k}`);
+    };
+    const failRes = await processLeadgenScheduledGuideEvents({
+      tenant,
+      pack: packWithKey,
+      now: afterAll,
+      alertEmailTo: "owner@example.com",
+      sendEmail: async () => ({ sent: false, reason: "resend_500" }),
+      fetchImpl: async () => ({ ok: false, status: 503 }),
+      claimEvent: retryClaim,
+      releaseEvent: retryRelease,
+    });
+    expect(failRes.indexNowPinged).toHaveLength(0);
+    expect(failRes.queueEmptyAlertSent).toBe(false);
+
+    const retryOk = await processLeadgenScheduledGuideEvents({
+      tenant,
+      pack: packWithKey,
+      now: afterAll,
+      alertEmailTo: "owner@example.com",
+      sendEmail: async () => ({ sent: true }),
+      fetchImpl: async () => ({ ok: true, status: 202 }),
+      claimEvent: retryClaim,
+      releaseEvent: retryRelease,
+    });
+    expect(retryOk.indexNowPinged).toHaveLength(5);
+    expect(retryOk.queueEmptyAlertSent).toBe(true);
   });
 });

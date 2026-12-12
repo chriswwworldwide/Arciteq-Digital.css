@@ -98,6 +98,22 @@ export async function claimLeadgenEvent(tenantId, eventKey) {
   }
 }
 
+export async function releaseLeadgenEvent(tenantId, eventKey) {
+  const cleanTenant = String(tenantId || "").trim();
+  const cleanKey = String(eventKey || "").trim();
+  if (!cleanTenant || !cleanKey) return;
+  claimedEventsMemory.delete(`${cleanTenant}:${cleanKey}`);
+  try {
+    await ensureLeadgenTables();
+    await dbQuery(
+      `DELETE FROM leadgen_events WHERE tenant_id = $1 AND event_key = $2`,
+      [cleanTenant, cleanKey],
+    );
+  } catch {
+    // Ignore when Postgres is not configured
+  }
+}
+
 export async function findRecentLeadgenEnquiry(
   tenantId,
   { email, postcode, windowHours = 24 } = {},

@@ -50,6 +50,7 @@ import {
   getLeadgenPartner,
   upsertLeadgenPartner,
   claimLeadgenEvent,
+  releaseLeadgenEvent,
 } from "./leadgen-db.js";
 import { isValidEmail, normalizeEmail } from "../src/data-stitch.js";
 
@@ -281,6 +282,7 @@ export async function processLeadgenScheduledGuideEvents({
   sendEmail = sendAlertEmail,
   fetchImpl = globalThis.fetch,
   claimEvent = claimLeadgenEvent,
+  releaseEvent = releaseLeadgenEvent,
 } = {}) {
   if (!tenant || !pack || !Array.isArray(pack.guides)) {
     return { indexNowPinged: [], queueEmptyAlertSent: false };
@@ -303,17 +305,22 @@ export async function processLeadgenScheduledGuideEvents({
     typeof fetchImpl === "function";
 
   if (autoIndexNowEnabled) {
-    const newlyLiveUrls = [];
+    const claimedItems = [];
     for (const guide of scheduledWithDate) {
       if (!isGuideLive(guide, now)) continue;
       const eventKey = `indexnow:guide:${guide.slug}:${String(guide.publishAt).trim()}`;
       const claimed = await claimEvent(tenantId, eventKey);
       if (claimed) {
-        newlyLiveUrls.push(`${origin}/guides/${guide.slug}/`);
+        claimedItems.push({
+          eventKey,
+          url: `${origin}/guides/${guide.slug}/`,
+        });
       }
     }
-    if (newlyLiveUrls.length > 0) {
+    if (claimedItems.length > 0) {
+      const newlyLiveUrls = claimedItems.map((i) => i.url);
       const urlList = [`${origin}/`, `${origin}/guides/`, ...newlyLiveUrls];
+      let ok = false;
       try {
         const res = await fetchImpl("https://api.indexnow.org/indexnow", {
           method: "POST",
@@ -325,11 +332,16 @@ export async function processLeadgenScheduledGuideEvents({
             urlList,
           }),
         });
-        if (res?.ok) {
-          indexNowPinged.push(...newlyLiveUrls);
-        }
+        ok = Boolean(res?.ok);
       } catch (err) {
         console.error("Leadgen auto IndexNow ping failed", err);
+      }
+      if (ok) {
+        indexNowPinged.push(...newlyLiveUrls);
+      } else {
+        for (const item of claimedItems) {
+          await releaseEvent(tenantId, item.eventKey);
+        }
       }
     }
   }
@@ -353,21 +365,32 @@ export async function processLeadgenScheduledGuideEvents({
       .map((g) => String(g.publishAt || "").trim())
       .sort()
       .pop();
-    const claimed = await claimEvent(tenantId, `queue_empty:${lastPublishAt}`);
+    const emptyEventKey = `queue_empty:${lastPublishAt}`;
+    const claimed = await claimEvent(tenantId, emptyEventKey);
     if (claimed) {
       const brand = pack.site?.brandName || tenantId;
-      await sendEmail({
-        to: recipient,
-        subject: `[${brand}] Guide queue empty — ready for next 4–6 guides or Wave 2 check`,
-        body: [
-          `All scheduled guides for ${brand} are now live (last scheduled publishAt: ${lastPublishAt}).`,
-          "",
-          "Guide queue empty — ready to queue next 4–6 guides or check Wave 2 gates.",
-          "",
-          `Lead Desk: ${origin}/desk/`,
-        ].join("\n"),
-      });
-      queueEmptyAlertSent = true;
+      let mailOk = false;
+      try {
+        const mailRes = await sendEmail({
+          to: recipient,
+          subject: `[${brand}] Guide queue empty — ready for next 4–6 guides or Wave 2 check`,
+          body: [
+            `All scheduled guides for ${brand} are now live (last scheduled publishAt: ${lastPublishAt}).`,
+            "",
+            "Guide queue empty — ready to queue next 4–6 guides or check Wave 2 gates.",
+            "",
+            `Lead Desk: ${origin}/desk/`,
+          ].join("\n"),
+        });
+        mailOk = mailRes?.sent !== false && mailRes?.ok !== false;
+      } catch (err) {
+        console.error("Leadgen empty-queue owner alert failed", err);
+      }
+      if (mailOk) {
+        queueEmptyAlertSent = true;
+      } else {
+        await releaseEvent(tenantId, emptyEventKey);
+      }
     }
   }
 
@@ -385,6 +408,7 @@ export function createLeadgenRouter({
   fetchImpl = globalThis.fetch,
   loadPack = (slug) => loadLeadgenSite(ROOT_DIR, slug),
   claimEvent = claimLeadgenEvent,
+  releaseEvent = releaseLeadgenEvent,
 } = {}) {
   const router = express.Router();
 
@@ -789,6 +813,7 @@ export function createLeadgenRouter({
         sendEmail,
         fetchImpl,
         claimEvent,
+        releaseEvent,
       }).catch((err) => {
         console.error("Leadgen scheduled guide hook failed", err);
       });

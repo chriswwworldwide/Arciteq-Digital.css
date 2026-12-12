@@ -745,6 +745,13 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
       isEnquiryInLiveRegion({
         pack: cdPack,
         locationSlug: "uk",
+        postcode: "MK7 6AA",
+      }),
+    ).toBe(true);
+    expect(
+      isEnquiryInLiveRegion({
+        pack: cdPack,
+        locationSlug: "uk",
         postcode: "MK40 1AA",
       }),
     ).toBe(false);

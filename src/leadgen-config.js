@@ -194,6 +194,7 @@ export function isEnquiryInLiveRegion({ pack, locationSlug, postcode }) {
     (pack.liveRegions || []).map((r) => String(r.slug || "").toLowerCase()),
   );
   const liveDistricts = new Set();
+  const liveRanges = [];
   for (const loc of pack.locations || []) {
     if (
       liveRegionSlugs.size > 0 &&
@@ -202,12 +203,25 @@ export function isEnquiryInLiveRegion({ pack, locationSlug, postcode }) {
     ) {
       continue;
     }
+    const perArea = new Map();
     for (const pc of loc.postcodes || []) {
       const m = String(pc || "")
         .trim()
         .toUpperCase()
-        .match(/^[A-Z]{1,2}\d[A-Z\d]?/);
-      if (m) liveDistricts.add(m[0]);
+        .match(/^([A-Z]{1,2})(\d+)([A-Z]?)$/);
+      if (!m) continue;
+      liveDistricts.add(m[0]);
+      if (!m[3]) {
+        const area = m[1];
+        const num = Number(m[2]);
+        const cur = perArea.get(area) || { min: num, max: num };
+        cur.min = Math.min(cur.min, num);
+        cur.max = Math.max(cur.max, num);
+        perArea.set(area, cur);
+      }
+    }
+    for (const [area, range] of perArea.entries()) {
+      liveRanges.push({ area, min: range.min, max: range.max });
     }
   }
   if (!liveDistricts.size) return true;
@@ -217,12 +231,20 @@ export function isEnquiryInLiveRegion({ pack, locationSlug, postcode }) {
     .toUpperCase()
     .replace(/[\s-]+/g, "");
   if (!cleaned) return false;
-  // Strip UK inward code (e.g. "3EU") if present, leaving the exact outward district (e.g. "RG1", "MK40").
+  // Strip UK inward code (e.g. "3EU") if present, leaving the outward district (e.g. "RG1", "MK7", "MK40").
   const outward =
     cleaned.length > 4 && /\d[A-Z]{2}$/.test(cleaned)
       ? cleaned.slice(0, -3)
       : cleaned;
-  return liveDistricts.has(outward);
+  if (liveDistricts.has(outward)) return true;
+
+  const outMatch = outward.match(/^([A-Z]{1,2})(\d+)$/);
+  if (!outMatch) return false;
+  const outArea = outMatch[1];
+  const outNum = Number(outMatch[2]);
+  return liveRanges.some(
+    (r) => r.area === outArea && outNum >= r.min && outNum <= r.max,
+  );
 }
 
 // Anti-doorway check: verifies every location page carries genuinely distinct

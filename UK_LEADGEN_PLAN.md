@@ -189,4 +189,34 @@ If we want to pull the first paying retainers forward by **2–3 months** and te
 | **Months 19–24** (Jul–Dec '28) | £8,000–£14,500/mo | **£8,500–£15,500/mo** | 3 mature England-wide hubs (~100–160 qualified leads/mo combined). |
 | **Est. 24-Month Cumulative Net** | **~£85k–£145k** | **~£95k–£160k** | **~£10k–£15k extra net profit** for £1,200 upfront — main win is speed and certainty in Months 2–6. |
 
+---
+
+## 7. Launch Timing & Automated Freshness Cadence (Months 1–6)
+
+### Launch Now, Drip-Feed Authority Guides (Not Towns)
+- **Launch immediately once the core CRO PR lands:** Do not delay registering `.co.uk` domains and submitting `/sitemap.xml` to add more pages first — every week waited delays Google's 3–6 month domain-seasoning clock.
+- **Day-1 launch footprint per hub:** Homepage + interactive calculator + **10 deeply written South East pages** + **3–4 core authority guides** + Privacy/Terms.
+- **What drips automatically during Months 1–4:** **1–2 genuinely helpful, pre-verified authority guides per month** (every 2–3 weeks) linking back to the calculator and South East pages. **Never** drip extra town/region pages early — Wave 2 regions stay locked behind Section 5C Gates 1–3.
+
+### Optimal Zero-Maintenance Automation: Scheduled `publishAt` Guide Queue
+Rather than running an unattended live AI writer (which risks thin content or inaccurate UK legal/Environment Agency claims), each hub pre-queues **6–8 thoroughly researched, human-reviewed guides** in `guides.json` using an ISO `publishAt` date:
+- **3–4 guides live on Day 1** (`publishAt` omitted or in the past).
+- **4–6 guides scheduled** to unlock automatically **every 14–21 days** over Months 1–4 (e.g. Weeks 3, 6, 9, 12, 16, 20).
+- **Automatic runtime behaviour when `now >= guide.publishAt`:**
+  1. Guide URL switches automatically from `404` to `200` (full SSR HTML + `Article` & `FAQPage` JSON-LD).
+  2. Guide appears automatically on `/guides/`, homepage featured guides, and `/sitemap.xml` with its exact `<lastmod>` date.
+  3. Zero manual deploys, zero hallucination risk, and a clean natural freshness signal to Google & Bing while the domain seasons.
+- **Seasonal / annual refresh hooks (hands-off):**
+  - **April UK National Living Wage / pricing-band review** (especially for CleanDesk UK — UK cleaning rates re-price every April, making an *"April 2027 UK Office Cleaning Rate Update"* guide a natural high-intent search spike).
+  - **Optional IndexNow ping** (free Bing/Yandex instant indexing endpoint) whenever a newly scheduled guide becomes live.
+
+### Example 4-Month Scheduled Guide Drip (CleanDesk UK)
+1. **Day 1 (Live):** South East Office Cleaning Pricing Guide, TUPE Contractor Switching Guide, COSHH/RAMS/Insurance Checklist, Hybrid 3×/Week Cleaning Schedule Guide.
+2. **Week 3 (Auto):** *Office Handover & End-of-Lease Commercial Cleaning Checklist (UK Tenants)*.
+3. **Week 6 (Auto):** *What Should Be in a Commercial Office Cleaning SLA & Specification?*.
+4. **Week 9 (Auto):** *Washroom Hygiene, Consumables & Duty-of-Care Rules for UK Offices*.
+5. **Week 12 (Auto):** *2027 UK National Living Wage Impact on Office Cleaning Contract Rates*.
+6. **Week 16 (Auto):** *Key-Holding, Alarm Protocols & DBS Vetting for Out-of-Hours Office Cleaners*.
+
+
 

@@ -4,6 +4,18 @@
 // authority guide, privacy, terms, and Lead Desk (noindex).
 
 import { ADDON_MONTHLY_GBP } from "./leadgen-calculator.js";
+import { getLiveGuides, getScheduledGuides } from "./leadgen-config.js";
+
+function sortLiveGuidesNewestFirst(liveGuides) {
+  return liveGuides
+    .map((g, idx) => ({
+      g,
+      idx,
+      ts: Date.parse(String(g.publishAt || g.updatedAt || "")) || 0,
+    }))
+    .sort((a, b) => b.ts - a.ts || a.idx - b.idx)
+    .map((x) => x.g);
+}
 
 function esc(value) {
   return String(value ?? "")
@@ -748,8 +760,14 @@ function renderLayout({
 </html>`;
 }
 
-export function renderLeadgenHome({ pack, basePath, origin }) {
+export function renderLeadgenHome({
+  pack,
+  basePath,
+  origin,
+  now = new Date(),
+}) {
   const { site, locations, guides } = pack;
+  const liveGuides = sortLiveGuidesNewestFirst(getLiveGuides(guides, now));
   const areaCards = locations
     .map(
       (loc) => `
@@ -765,8 +783,8 @@ export function renderLeadgenHome({ pack, basePath, origin }) {
     )
     .join("");
 
-  const guideCards = guides
-    .slice(0, 5)
+  const guideCards = liveGuides
+    .slice(0, 6)
     .map(
       (g) => `
       <a class="lg-card lg-guide-card" href="${esc(joinPrefix(basePath, `/guides/${g.slug}/`))}">
@@ -1296,8 +1314,14 @@ export function renderLeadgenLocationPage({
   });
 }
 
-export function renderLeadgenGuidesIndex({ pack, basePath, origin }) {
+export function renderLeadgenGuidesIndex({
+  pack,
+  basePath,
+  origin,
+  now = new Date(),
+}) {
   const { site, guides } = pack;
+  const liveGuides = sortLiveGuidesNewestFirst(getLiveGuides(guides, now));
   const crumbs = renderBreadcrumbs(
     [
       { label: "Home", path: "/" },
@@ -1306,7 +1330,7 @@ export function renderLeadgenGuidesIndex({ pack, basePath, origin }) {
     { basePath, origin },
   );
 
-  const cards = guides
+  const cards = liveGuides
     .map(
       (g) => `
       <a class="lg-card lg-guide-card" href="${esc(joinPrefix(basePath, `/guides/${g.slug}/`))}">
@@ -1345,8 +1369,19 @@ export function renderLeadgenGuidesIndex({ pack, basePath, origin }) {
   });
 }
 
-export function renderLeadgenGuidePage({ pack, guide, basePath, origin }) {
+export function renderLeadgenGuidePage({
+  pack,
+  guide,
+  basePath,
+  origin,
+  now = new Date(),
+}) {
   const { site, locations, guides } = pack;
+  const liveGuides = sortLiveGuidesNewestFirst(getLiveGuides(guides, now));
+  const displayDate =
+    guide.updatedAt || guide.publishAt || site.updatedAt || "2026-12-12";
+  const publishedDate =
+    guide.publishAt || guide.updatedAt || site.updatedAt || "2026-12-12";
   const crumbs = renderBreadcrumbs(
     [
       { label: "Home", path: "/" },
@@ -1372,14 +1407,24 @@ export function renderLeadgenGuidePage({ pack, guide, basePath, origin }) {
     .join("");
 
   const faq = renderFaqSection(guide.faqs || [], "Key questions");
-  const relatedGuides = guides.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const relatedGuides = liveGuides
+    .filter((g) => g.slug !== guide.slug)
+    .slice(0, 3);
+  const featuredLocations =
+    Array.isArray(guide.relatedLocations) && guide.relatedLocations.length
+      ? guide.relatedLocations
+          .map((slug) =>
+            pack.locationMap?.get(String(slug || "").toLowerCase()),
+          )
+          .filter(Boolean)
+      : locations.slice(0, 6);
 
   const bodyHtml = `
     <article>
       <section class="lg-subhero">
         <div class="lg-container">
           ${crumbs.html}
-          <div class="lg-eyebrow">${esc(guide.category || "B2B Guide")} · Updated ${esc(guide.updatedAt || site.updatedAt || "2026-12-12")} · ${esc(guide.readMinutes || 5)} min read</div>
+          <div class="lg-eyebrow">${esc(guide.category || "B2B Guide")} · Updated ${esc(displayDate)} · ${esc(guide.readMinutes || 5)} min read</div>
           <h1>${esc(guide.title)}</h1>
           <p class="lg-hero-dek">${esc(guide.summary)}</p>
         </div>
@@ -1416,8 +1461,7 @@ export function renderLeadgenGuidePage({ pack, guide, basePath, origin }) {
           <div>
             <h2>Local South East pricing hubs</h2>
             <div class="lg-link-chips">
-              ${locations
-                .slice(0, 6)
+              ${featuredLocations
                 .map(
                   (loc) =>
                     `<a class="lg-chip-link" href="${esc(joinPrefix(basePath, `/areas/${loc.slug}/`))}">${esc(loc.name)}</a>`,
@@ -1434,8 +1478,8 @@ export function renderLeadgenGuidePage({ pack, guide, basePath, origin }) {
     "@type": "Article",
     headline: guide.title,
     description: guide.summary,
-    dateModified: guide.updatedAt || site.updatedAt || "2026-12-12",
-    datePublished: guide.updatedAt || site.updatedAt || "2026-12-12",
+    dateModified: displayDate,
+    datePublished: publishedDate,
     author: { "@type": "Organization", name: site.brandName },
     publisher: { "@type": "Organization", name: site.brandName, url: origin },
   };
@@ -1511,15 +1555,55 @@ export function renderLeadgenLegalPage({ pack, kind, basePath, origin }) {
   });
 }
 
-export function renderLeadgenDeskPage({ pack, basePath, origin }) {
+export function renderLeadgenDeskPage({
+  pack,
+  basePath,
+  origin,
+  now = new Date(),
+}) {
   const { site, locations } = pack;
   const tenantId = site.tenantId || site.slug;
+  const liveGuides = getLiveGuides(pack.guides, now);
+  const scheduledGuides = getScheduledGuides(pack.guides, now);
+  const nextScheduled = scheduledGuides[0] || null;
   const deskConfig = {
     tenantId,
     brandName: site.brandName,
     locations: locations.map((l) => ({ slug: l.slug, name: l.name })),
     regions: (pack.regions || []).map((r) => r.slug),
+    liveGuideCount: liveGuides.length,
+    scheduledGuideCount: scheduledGuides.length,
+    nextGuidePublishAt: nextScheduled ? String(nextScheduled.publishAt) : null,
   };
+  const scheduledSummaryHtml = `
+          <div class="lg-card" data-desk-scheduled-guides style="margin-bottom:1.25rem">
+            <div class="lg-area-card-top">
+              <strong>Scheduled Guides</strong>
+              <span class="lg-badge">${esc(scheduledGuides.length)} queued · ${esc(liveGuides.length)} live</span>
+            </div>
+            <p class="lg-small lg-muted" style="margin:0.4rem 0 0">
+              ${
+                nextScheduled
+                  ? `Next publish: <strong>${esc(nextScheduled.publishAt)}</strong> — ${esc(nextScheduled.title)}`
+                  : "No future guides queued. Add a <code>publishAt</code> ISO date in <code>guides.json</code> to schedule upcoming guides."
+              }
+            </p>
+            ${
+              scheduledGuides.length > 0
+                ? `<details style="margin-top:0.5rem">
+                    <summary class="lg-small" style="cursor:pointer">View drip queue (${esc(scheduledGuides.length)})</summary>
+                    <ul class="lg-plain-links lg-small" style="margin-top:0.4rem">
+                      ${scheduledGuides
+                        .map(
+                          (g) =>
+                            `<li><strong>${esc(g.publishAt)}</strong> — ${esc(g.title)}</li>`,
+                        )
+                        .join("")}
+                    </ul>
+                  </details>`
+                : ""
+            }
+          </div>`;
 
   const bodyHtml = `
     <section class="lg-subhero">
@@ -1547,6 +1631,7 @@ export function renderLeadgenDeskPage({ pack, basePath, origin }) {
         </div>
 
         <div data-desk-app hidden>
+          ${scheduledSummaryHtml}
           <div class="lg-desk-toolbar">
             <div class="lg-field">
               <label for="lg-filter-status">Status</label>

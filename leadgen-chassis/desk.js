@@ -139,6 +139,36 @@
     return locs.includes(loc);
   }
 
+  function renderAttributionBadge(spec, sourcePath) {
+    const attr = spec?.attribution;
+    if (attr && typeof attr === "object") {
+      const isBing = Boolean(attr.msclkid || attr.utm_source === "bing");
+      const isGoogle = Boolean(attr.gclid || attr.utm_source === "google");
+      const isPaid = Boolean(
+        isBing || isGoogle || attr.utm_medium === "cpc" || attr.utm_source,
+      );
+      if (isPaid) {
+        const channel = isBing
+          ? "Bing Ads"
+          : isGoogle
+            ? "Google Ads"
+            : attr.utm_medium
+              ? `${attr.utm_source} / ${attr.utm_medium}`
+              : attr.utm_source;
+        const details = [];
+        if (attr.utm_campaign) details.push(attr.utm_campaign);
+        if (attr.utm_term) details.push(`"${attr.utm_term}"`);
+        const label = details.length
+          ? `${channel} · ${details.join(" · ")}`
+          : channel;
+        return `<span class="lg-badge lg-badge-paid">${esc(label)}</span>`;
+      }
+      const landing = attr.landing_path || sourcePath || "/";
+      return `<span class="lg-badge lg-badge-organic">Organic · ${esc(landing)}</span>`;
+    }
+    return `<span class="lg-badge lg-badge-organic">Organic · ${esc(sourcePath || "/")}</span>`;
+  }
+
   function renderLeads(leads) {
     if (!leadsEl) return;
     if (!leads.length) {
@@ -150,6 +180,15 @@
     leadsEl.innerHTML = leads
       .map((l) => {
         const spec = l.calculator_payload || {};
+        const attrBadge = renderAttributionBadge(spec, l.source_path);
+        const prefLabel =
+          spec.preferredContact === "email-first"
+            ? "Email first"
+            : "Phone or email";
+        const scopeSummary =
+          spec.sqFt || spec.visitsPerWeek
+            ? `Ballpark: £${esc(l.estimate_low)}–£${esc(l.estimate_high)}/mo · ${esc(spec.sqFt || "?")} sq ft${spec.desks ? ` (${esc(spec.desks)} desks)` : ""} · ${esc(spec.visitsPerWeek || "?")}×/wk · ${esc(spec.washrooms ?? "?")} washrooms · ${spec.outOfHours ? "Out-of-hours" : "Business hours"}`
+            : `Ballpark: £${esc(l.estimate_low)}–£${esc(l.estimate_high)} guide`;
         const forwarded =
           Array.isArray(l.forwarded_partners) && l.forwarded_partners.length > 0
             ? l.forwarded_partners
@@ -186,16 +225,17 @@
               <strong>${esc(l.company_name || l.contact_name)}</strong>
               <span class="lg-small lg-muted"> · ${esc(l.postcode)} (${esc(l.location_slug)})</span>
             </div>
-            <div>
+            <div class="lg-lead-badges">
+              ${attrBadge}
               <span class="lg-badge">Score ${esc(l.lead_score)}/100</span>
               <span class="lg-badge">${esc(l.status)}</span>
             </div>
           </div>
           <div class="lg-small">
-            <strong>${esc(l.contact_name)}</strong> · ${esc(l.email)} · ${esc(l.phone)} · Start: ${esc(l.timeframe)}
+            <strong>${esc(l.contact_name)}</strong> · ${esc(l.email)} · ${esc(l.phone)} · Start: ${esc(l.timeframe)} · Pref: ${esc(prefLabel)}${spec.situation ? ` · Situation: ${esc(spec.situation)}` : ""}
           </div>
           <div class="lg-small lg-muted">
-            Ballpark: £${esc(l.estimate_low)}–£${esc(l.estimate_high)}/mo · ${esc(spec.sqFt || "?")} sq ft · ${esc(spec.visitsPerWeek || "?")}×/wk · ${esc(spec.washrooms ?? "?")} washrooms · ${spec.outOfHours ? "Out-of-hours" : "Business hours"}
+            ${scopeSummary}
           </div>
           ${l.notes ? `<div class="lg-small">Notes: ${esc(l.notes)}</div>` : ""}
           ${forwardedSummary}

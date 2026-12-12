@@ -219,22 +219,29 @@ function renderOfficeCleaningInputs({
               </select>
             </div>
 
-            <div class="lg-field">
-              <label for="lg-size-mode">Measure office by</label>
-              <select id="lg-size-mode" name="sizeMode">
-                <option value="sqft" selected>Floor area (sq ft)</option>
-                <option value="desks">Number of desks / workstations</option>
-              </select>
+            <div class="lg-field lg-field-span">
+              <span class="lg-label" id="lg-size-mode-label">Measure office by</span>
+              <div class="lg-seg-toggle" role="group" aria-labelledby="lg-size-mode-label">
+                <button type="button" class="lg-seg-btn is-active" data-size-toggle="desks" aria-pressed="true">By desks</button>
+                <button type="button" class="lg-seg-btn" data-size-toggle="sqft" aria-pressed="false">By sq ft</button>
+              </div>
+              <input id="lg-size-mode" name="sizeMode" type="hidden" value="desks" />
             </div>
 
-            <div class="lg-field" data-size-panel="sqft">
+            <div class="lg-field lg-field-span" data-size-panel="desks">
+              <label for="lg-desks">Approx. number of desks / staff</label>
+              <div class="lg-preset-row" role="group" aria-label="Quick desk presets">
+                <button type="button" class="lg-preset-btn" data-desk-preset="10" aria-pressed="false">10 desks</button>
+                <button type="button" class="lg-preset-btn is-active" data-desk-preset="25" aria-pressed="true">25 desks</button>
+                <button type="button" class="lg-preset-btn" data-desk-preset="50" aria-pressed="false">50 desks</button>
+                <button type="button" class="lg-preset-btn" data-desk-preset="100" aria-pressed="false">100 desks</button>
+              </div>
+              <input id="lg-desks" name="desks" type="number" min="4" max="1500" step="1" value="25" inputmode="numeric" />
+            </div>
+
+            <div class="lg-field lg-field-span" data-size-panel="sqft" hidden>
               <label for="lg-sqft">Approx. floor area (sq ft)</label>
               <input id="lg-sqft" name="sqFt" type="number" min="400" max="150000" step="100" value="2500" inputmode="numeric" />
-            </div>
-
-            <div class="lg-field" data-size-panel="desks" hidden>
-              <label for="lg-desks">Approx. number of desks</label>
-              <input id="lg-desks" name="desks" type="number" min="4" max="1500" step="1" value="25" inputmode="numeric" />
             </div>
 
             <div class="lg-field">
@@ -470,6 +477,50 @@ function renderCalculatorWidget({
               </div>`
     : "";
 
+  const defaultSituations =
+    calculatorType === "office-cleaning"
+      ? [
+          { value: "switching", label: "Switching current contractor" },
+          { value: "moving", label: "Moving into a new office" },
+          { value: "first-time", label: "First-time commercial cleaner" },
+          { value: "renewal", label: "Budgeting for renewal" },
+        ]
+      : [
+          { value: "replacing", label: "Replacing existing system" },
+          { value: "property-sale", label: "Buying / selling a property" },
+          { value: "new-upgrade", label: "Planning a new upgrade" },
+          { value: "budgeting", label: "Early budgeting / research" },
+        ];
+  const situationOptions =
+    Array.isArray(site.situationOptions) && site.situationOptions.length
+      ? site.situationOptions
+      : defaultSituations;
+  const situationChipsHtml = situationOptions
+    .map(
+      (opt, idx) => `
+                <label class="lg-radio-chip">
+                  <input type="radio" name="situation" value="${esc(opt.value)}"${idx === 0 ? " checked" : ""} />
+                  <span>${esc(opt.label)}</span>
+                </label>`,
+    )
+    .join("");
+
+  const vettingPoints =
+    Array.isArray(site.vettingPoints) && site.vettingPoints.length
+      ? site.vettingPoints
+      : [
+          "Public liability insurance checked",
+          "Verified local regional teams",
+          "Matched to up to 3 specialists max",
+        ];
+  const vettingStripHtml = `
+      <div class="lg-vetting-strip" aria-label="How we vet local partners">
+        <div class="lg-vetting-title">How we vet local partners</div>
+        <ul class="lg-vetting-list">
+          ${vettingPoints.map((pt) => `<li><span class="lg-vetting-tick" aria-hidden="true">✓</span> ${esc(pt)}</li>`).join("")}
+        </ul>
+      </div>`;
+
   return `
     <div class="lg-calc-shell${compact ? " lg-calc-compact" : ""}" data-lg-calc='${esc(JSON.stringify(widgetConfig))}'>
       <div class="lg-calc-grid">
@@ -493,10 +544,15 @@ function renderCalculatorWidget({
                 <label for="lg-postcode">${esc(renderer.postcodeLabel || "Postcode")} <span aria-hidden="true">*</span></label>
                 <input id="lg-postcode" name="postcode" type="text" placeholder="e.g. RG1 3EU" autocomplete="postal-code" required />
               </div>
-              <button type="button" class="lg-btn lg-btn-primary lg-btn-block" data-next-step="2">Continue to timing →</button>
+              <button type="button" class="lg-btn lg-btn-primary lg-btn-block" data-next-step="2">Check local availability →</button>
+              <p class="lg-helper-note">Takes 30 seconds · 100% free</p>
             </div>
 
             <div class="lg-step" data-step="2" hidden>
+              <fieldset class="lg-choice-fieldset">
+                <legend class="lg-label">Current situation</legend>
+                <div class="lg-radio-grid">${situationChipsHtml}</div>
+              </fieldset>
               <div class="lg-field">
                 <label for="lg-timeframe">${esc(renderer.timeframeLabel || "Preferred timeframe")}</label>
                 <select id="lg-timeframe" name="timeframe">
@@ -531,6 +587,20 @@ function renderCalculatorWidget({
                 <input id="lg-phone" name="phone" type="tel" autocomplete="tel" placeholder="0118 ... or 07..." required />
               </div>
 
+              <fieldset class="lg-choice-fieldset">
+                <legend class="lg-label">Preferred contact</legend>
+                <div class="lg-radio-row">
+                  <label class="lg-radio-chip">
+                    <input type="radio" name="preferredContact" value="email-first" checked />
+                    <span>Email first</span>
+                  </label>
+                  <label class="lg-radio-chip">
+                    <input type="radio" name="preferredContact" value="phone-or-email" />
+                    <span>Phone or email</span>
+                  </label>
+                </div>
+              </fieldset>
+
               <div class="lg-hp" aria-hidden="true">
                 <label for="lg-website">Leave blank</label>
                 <input id="lg-website" name="website_url" type="text" tabindex="-1" autocomplete="off" />
@@ -545,12 +615,32 @@ function renderCalculatorWidget({
                 <button type="button" class="lg-btn lg-btn-ghost" data-prev-step="2">← Back</button>
                 <button type="submit" class="lg-btn lg-btn-primary" data-lg-submit>Request up to 3 quotes</button>
               </div>
+              <p class="lg-reassurance">100% free, no obligation · Max 3 local firms · No spam calls</p>
             </div>
 
             <p class="lg-form-status" data-lg-status role="status" aria-live="polite"></p>
           </form>
+
+          <div class="lg-confirm-card" data-lg-confirm hidden role="status" aria-live="polite">
+            <div class="lg-confirm-icon" aria-hidden="true">✓</div>
+            <h3 class="lg-confirm-title" data-confirm-title>Enquiry received</h3>
+            <p class="lg-confirm-meta">
+              Reference: <strong data-confirm-ref>—</strong> · Saved estimate: <strong data-confirm-estimate>—</strong>
+            </p>
+            <p class="lg-confirm-msg" data-confirm-message></p>
+            <div class="lg-confirm-next">
+              <div class="lg-confirm-next-title">What happens next</div>
+              <ol class="lg-confirm-steps" data-confirm-steps>
+                <li>We've emailed a copy of your specification and guide range.</li>
+                <li>We match your postcode with up to 3 vetted local firms.</li>
+                <li>Matched firms contact you using your preferred method for like-for-like quotes.</li>
+              </ol>
+            </div>
+            <button type="button" class="lg-confirm-reset" data-confirm-reset>Calculate another estimate</button>
+          </div>
         </div>
       </div>
+      ${vettingStripHtml}
     </div>`;
 }
 

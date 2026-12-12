@@ -36,7 +36,18 @@
     "Strictly B2B commercial offices — no domestic noise",
     "Transparent 2026/27 UK regional hourly benchmarks",
     "Up to 3 vetted local specialists per enquiry",
-    "Explicit UK GDPR consent — never sold to brokers"
+    "Explicit UK GDPR consent — shared only with up to 3 matched local firms"
+  ],
+  "vettingPoints": [
+    "Public liability & employer's insurance verified",
+    "Dedicated local South East commercial cleaning teams",
+    "Proven B2B office & workplace track record"
+  ],
+  "situationOptions": [
+    { "value": "switching", "label": "Switching current contractor" },
+    { "value": "moving", "label": "Moving into a new office" },
+    { "value": "first-time", "label": "First-time commercial cleaner" },
+    { "value": "renewal", "label": "Budgeting for renewal" }
   ],
   "independenceNotice": "CleanDesk UK is an independent UK B2B pricing benchmark and quote-matching service. We are not a cleaning contractor; with your explicit consent we introduce your office specification to up to 3 vetted commercial cleaning companies covering your postcode.",
   "gdprConsentText": "I agree to my commercial enquiry being shared with up to 3 vetted local office cleaning specialists covering my postcode so they can provide like-for-like quotes.",

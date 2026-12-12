@@ -257,7 +257,21 @@ export function createLeadgenRouter({
       }
 
       const locSlug = String(req.body?.locationSlug || "").toLowerCase();
-      const location = pack.locationMap.get(locSlug) || null;
+      const matchedLocation = pack.locationMap.get(locSlug) || null;
+      const matchedRegion =
+        !matchedLocation && locSlug ? pack.regionMap?.get(locSlug) : null;
+      const location =
+        matchedLocation ||
+        (matchedRegion?.status === "live" &&
+        matchedRegion.hourlyLow != null &&
+        matchedRegion.hourlyHigh != null
+          ? {
+              pricing: {
+                hourlyLow: matchedRegion.hourlyLow,
+                hourlyHigh: matchedRegion.hourlyHigh,
+              },
+            }
+          : null);
 
       const checked = validateLeadgenEnquiry(req.body, {
         site: pack.site,

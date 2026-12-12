@@ -7,6 +7,7 @@ is doing.
 
 ## Companion strategy files
 
+- [UK Regional Lead-Gen Plan & Chassis Handover (12 Dec 2026)](UK_LEADGEN_PLAN.md) — full decision background (PawVigil, high-ticket UK dropshipping options, live Oct–Nov 2026 UK search/SERP data), the 3-hub South East lead-gen strategy (Commercial Office Cleaning, Septic/Sewage Treatment, Conservatory Warm Roofs), combined profit curve, and technical chassis brief.
 - [Gym builds and pitches](GYM_BUILDS_AND_PITCHES.md) — active lead generation, campaign-agent subscription tiers, automated advertising, data stitching, competitors and the first gym pilot. Future strategy, not an instruction to build.
 
 ## What we're actually building

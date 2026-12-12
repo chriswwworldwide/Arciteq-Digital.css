@@ -2,6 +2,15 @@
 
 This file catches a new session up on exactly where we are, what is live, and what must happen next.
 
+## PawVigil live fixes & UK Regional Lead-Gen Chassis Handover — 12 December 2026 (READ THIS FIRST for Lead-Gen Chassis build)
+
+- **PawVigil live fixes merged & deployed:** [PR #125](https://github.com/chriswwworldwide/Arciteq-Digital.css/pull/125) and [PR #126](https://github.com/chriswwworldwide/Arciteq-Digital.css/pull/126) are merged and live on `https://pawvigil.com/` (`www.` 301s to apex, 29-URL sitemap submitted in Google Search Console, SSR canonicals/titles/descriptions live, `/guides/` redirects cleanly to `/content/pet-safety-guides.html`). PawVigil remains running at near-zero cost while seasoning.
+- **New direction agreed (build in a fresh session):** Reusable `vertical: "leadgen"` chassis on this multi-tenant Express/Postgres codebase to launch **three South East England regional lead-gen hubs** (starting with 10 genuinely distinct town/county pages + interactive cost/compliance calculator each):
+  1. **Commercial Office Cleaning** (South East business hubs — B2B-only cost calculator)
+  2. **Septic Tank & Sewage Treatment Upgrades** (South East rural counties — gov.uk General Binding Rules compliance & cost checker)
+  3. **Conservatory Warm-Roof Replacement** (South East counties — warm-roof cost calculator)
+- **Full decision background, live UK SERP/Keyword Planner data, ruled-out dropshipping options, profit curves, and technical build brief:** See [`UK_LEADGEN_PLAN.md`](UK_LEADGEN_PLAN.md).
+
 ## Roxjaya Search Console + Results board — findings and plan, 11 December 2026 (READ THIS FIRST for Roxjaya SEO/Results work)
 
 Chris shared Roxjaya's Google Search Console (last 3 months) on 11 Dec 2026. All 7 planned tasks plus Chris's weekly-update routing request were implemented on 11 Dec 2026 as separate focused PRs (awaiting Chris's review, merge and Railway deploy — none merged or deployed yet, no external email sent).

@@ -779,10 +779,15 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       { slug: "jan-guide", title: "Jan Guide", publishAt: "2027-01-05" },
       { slug: "feb-guide", title: "Feb Guide", publishAt: "2027-02-16" },
       { slug: "bad-date", title: "Bad Date", publishAt: "not-a-date" },
+      {
+        slug: "impossible-date",
+        title: "Impossible Date",
+        publishAt: "2027-02-29",
+      },
     ];
     const beforeJan = new Date("2027-01-04T23:59:59Z");
     const onJan = new Date("2027-01-05T00:00:00Z");
-    const afterFeb = new Date("2027-03-01T00:00:00Z");
+    const afterFeb = new Date("2027-03-05T00:00:00Z");
 
     expect(getLiveGuides(guides, beforeJan).map((g) => g.slug)).toEqual([
       "always-live",
@@ -792,6 +797,7 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       "feb-guide",
     ]);
     expect(isGuideLive(guides[3], afterFeb)).toBe(false);
+    expect(isGuideLive(guides[4], afterFeb)).toBe(false);
 
     expect(getLiveGuides(guides, onJan).map((g) => g.slug)).toEqual([
       "always-live",

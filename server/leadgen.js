@@ -79,6 +79,11 @@ function serveLeadgenRoute(
   const origin = requestOrigin(req, tenant);
   const clean = String(subPath || "/").replace(/\/+$/, "") || "/";
   const needsSlash = clean !== "/" && !String(subPath || "").endsWith("/");
+  const rawUrl = String(req.originalUrl || req.url || "");
+  const qIndex = rawUrl.indexOf("?");
+  const querySuffix = qIndex >= 0 ? rawUrl.slice(qIndex) : "";
+  const redirectWithSlash = (target) =>
+    res.redirect(301, `${target}${querySuffix}`);
 
   const sendHtml = (html, { noindex = false } = {}) => {
     if (noindex) {
@@ -92,11 +97,11 @@ function serveLeadgenRoute(
     return sendHtml(renderLeadgenHome({ pack, basePath, origin }));
   }
   if (clean === "/calculator") {
-    if (needsSlash) return res.redirect(301, `${basePath}/calculator/`);
+    if (needsSlash) return redirectWithSlash(`${basePath}/calculator/`);
     return sendHtml(renderLeadgenCalculatorPage({ pack, basePath, origin }));
   }
   if (clean === "/areas") {
-    if (needsSlash) return res.redirect(301, `${basePath}/areas/`);
+    if (needsSlash) return redirectWithSlash(`${basePath}/areas/`);
     return sendHtml(renderLeadgenAreasIndex({ pack, basePath, origin }));
   }
   if (clean.startsWith("/areas/")) {
@@ -106,13 +111,13 @@ function serveLeadgenRoute(
     if (!location)
       return res.status(404).type("text/plain").send("Area not found");
     if (needsSlash)
-      return res.redirect(301, `${basePath}/areas/${location.slug}/`);
+      return redirectWithSlash(`${basePath}/areas/${location.slug}/`);
     return sendHtml(
       renderLeadgenLocationPage({ pack, location, basePath, origin }),
     );
   }
   if (clean === "/guides") {
-    if (needsSlash) return res.redirect(301, `${basePath}/guides/`);
+    if (needsSlash) return redirectWithSlash(`${basePath}/guides/`);
     return sendHtml(renderLeadgenGuidesIndex({ pack, basePath, origin }));
   }
   if (clean.startsWith("/guides/")) {
@@ -122,23 +127,23 @@ function serveLeadgenRoute(
     if (!guide)
       return res.status(404).type("text/plain").send("Guide not found");
     if (needsSlash)
-      return res.redirect(301, `${basePath}/guides/${guide.slug}/`);
+      return redirectWithSlash(`${basePath}/guides/${guide.slug}/`);
     return sendHtml(renderLeadgenGuidePage({ pack, guide, basePath, origin }));
   }
   if (clean === "/privacy") {
-    if (needsSlash) return res.redirect(301, `${basePath}/privacy/`);
+    if (needsSlash) return redirectWithSlash(`${basePath}/privacy/`);
     return sendHtml(
       renderLeadgenLegalPage({ pack, kind: "privacy", basePath, origin }),
     );
   }
   if (clean === "/terms") {
-    if (needsSlash) return res.redirect(301, `${basePath}/terms/`);
+    if (needsSlash) return redirectWithSlash(`${basePath}/terms/`);
     return sendHtml(
       renderLeadgenLegalPage({ pack, kind: "terms", basePath, origin }),
     );
   }
   if (clean === "/desk") {
-    if (needsSlash) return res.redirect(301, `${basePath}/desk/`);
+    if (needsSlash) return redirectWithSlash(`${basePath}/desk/`);
     return sendHtml(renderLeadgenDeskPage({ pack, basePath, origin }), {
       noindex: true,
     });
@@ -147,7 +152,7 @@ function serveLeadgenRoute(
   if (regionSlug && !regionSlug.includes("/")) {
     const region = pack.regionMap?.get(regionSlug);
     if (region && region.status === "live") {
-      if (needsSlash) return res.redirect(301, `${basePath}/${region.slug}/`);
+      if (needsSlash) return redirectWithSlash(`${basePath}/${region.slug}/`);
       return sendHtml(
         renderLeadgenRegionPage({ pack, region, basePath, origin }),
       );

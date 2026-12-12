@@ -382,6 +382,16 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
       expect(lgPreview.status).toBe(200);
       expect(lgPreview.body).toContain("Thames Valley Park");
 
+      // Slashless landing URLs must preserve Bing/UTM query params across the 301 redirect
+      const slashless = await get(
+        "/areas/reading?utm_source=bing&utm_term=reading+office+cleaning&msclkid=abc123",
+        { host: "cleandeskuk.co.uk" },
+      );
+      expect(slashless.status).toBe(301);
+      expect(slashless.headers.location).toBe(
+        "/areas/reading/?utm_source=bing&utm_term=reading+office+cleaning&msclkid=abc123",
+      );
+
       const sm = await get("/sitemap.xml", {
         host: "cleandeskuk.co.uk",
       });

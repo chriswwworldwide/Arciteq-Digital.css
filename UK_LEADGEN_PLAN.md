@@ -153,3 +153,40 @@ Generic blog posts rarely earn links; **free, no-login UK calculators** do, beca
 2. **Wait 6–8 weeks & re-check Gate 1:** Confirm Wave 2 pages index cleanly before adding **Wave 3** (Midlands), then **Wave 4** (North West & Yorkshire).
 3. **If a site stalls at Gate 1 (pages stuck unindexed after 90 days):** Do **not** add more towns — instead, deepen the existing 10 pages with stronger local specifics, add 2–3 helpful guides, and build 3–5 more UK citations/mentions first.
 
+---
+
+## 6. Paid Acquisition Strategy — Optional Microsoft/Bing Ads Seed Sprint
+
+### Why We Do NOT Run Ongoing Google Search Ads
+- Live UK Google Ads clicks in these three niches cost **£7–£17.50/click**, which translates to **£110–£220 per enquiry** — higher than our **£75–£95/lead** partner sale price.
+- Trying to arbitrage permanent Google Ads traffic erodes the ~90% organic margin and creates negative unit economics. **Default paid spend on Google Ads: £0.**
+
+### The Sweet Spot: One-Off £300–£450 Microsoft/Bing Ads Seed Sprint per Site (Months 2–3)
+If we want to pull the first paying retainers forward by **2–3 months** and test real conversion rates before Wave 2, **Microsoft / Bing Ads** is the highest-leverage minimal spend:
+- **40–60% cheaper UK clicks** than Google (typically **£2–£5/click** → **~£35–£65 per enquiry**).
+- **Exact UK buyer demographics:** Windows/Edge office desktops (office & facilities managers for **CleanDesk UK**) and older UK homeowners (rural **Septic** and **Conservatory Roof** buyers).
+
+### Exact Sprint Rules & Rollout Sequence
+1. **Start at £0 ads** until all three UK-wide domains are live, indexed cleanly, and calculator/lead-desk flows are verified.
+2. **Test CleanDesk UK first (£300–£400 total cap):** Run **£10–£15/day for 30 days** pointed straight at the South East cost calculator on exact/phrase-match long-tail cost queries (*"office cleaning cost Reading"*, *"commercial office cleaning quotes Guildford"*, etc.) — never broad national terms.
+3. **Target outcomes from the 30-day sprint:**
+   - Generate **5–12 real enquiries in Month 2–3** (instead of waiting until Month 5–6).
+   - Validate calculator completion and form conversion rates with real UK buyers before building Wave 2.
+   - Hand **2–3 free test leads** to a South East cleaning partner early — one signed **£500/month retainer** pays back the entire £400 test in Month 1.
+4. **Decide on Hubs #2 & #3 next:** Only run the same £300–£450 Bing sprint on Septic and Conservatory Roofs once CleanDesk proves the calculator-to-retainer loop.
+5. **Switch off after 30 days:** Pause the sprint once live conversion is proven (only retaining any individual Bing keyword staying consistently under **~£45/lead**) so free organic SEO carries the business at ~90% margin.
+
+### Updated 24-Month Combined Net Profit Arc (3 UK-Wide Domains, Gated 4–5 Regions)
+*Scenarios are estimates, not guarantees (~25% realism haircut assuming 1 breakout, 1 solid, 1 slower; Bing-seeded column already deducts the £1,200 total ad sprint across all 3 sites):*
+
+| Period (from Dec 2026) | Organic Only (£0 Ads) | With £1,200 Bing Seed Sprint (Mo 2–3) | What Changes |
+| :--- | :--- | :--- | :--- |
+| **Months 1–3** (Jan–Mar '27) | -£30 to £0 | **-£1,230 to -£500** *(net)* | 15–35 early leads across the 3 sites; forms conversion-tuned; first 1–2 retainers signed early. |
+| **Months 4–6** (Apr–Jun '27) | £500–£1,400/mo | **£1,400–£2,800/mo** | First SE retainers already active as organic kicks in; ad sprint paid back by Month 4. |
+| **Months 7–9** (Jul–Sep '27) | £2,000–£3,800/mo | **£2,800–£4,800/mo** | Wave 2 (South West / East of England) launches ~2 months sooner on seasoned domains. |
+| **Months 10–12** (Oct–Dec '27) | £3,500–£6,200/mo | **£4,200–£7,200/mo** | Wave 3 (Midlands) rolls out on top 2 sites; ads off except any <£45/lead Bing winners. |
+| **Months 13–18** (Jan–Jun '28) | £5,500–£10,000/mo | **£6,000–£10,800/mo** | Wave 4 (North West & Yorkshire) rolls out; mostly free organic SEO at ~90% margin. |
+| **Months 19–24** (Jul–Dec '28) | £8,000–£14,500/mo | **£8,500–£15,500/mo** | 3 mature England-wide hubs (~100–160 qualified leads/mo combined). |
+| **Est. 24-Month Cumulative Net** | **~£85k–£145k** | **~£95k–£160k** | **~£10k–£15k extra net profit** for £1,200 upfront — main win is speed and certainty in Months 2–6. |
+
+

@@ -7,6 +7,9 @@ import {
   validateLocationUniqueness,
   getLeadgenSlug,
   isEnquiryInLiveRegion,
+  getLiveGuides,
+  getScheduledGuides,
+  isGuideLive,
 } from "../src/leadgen-config.js";
 import { runLeadgenCalculator } from "../src/leadgen-calculator.js";
 import {
@@ -20,6 +23,7 @@ import {
   renderLeadgenCalculatorPage,
   renderLeadgenRegionPage,
   renderLeadgenLocationPage,
+  renderLeadgenGuidesIndex,
   renderLeadgenGuidePage,
   renderLeadgenDeskPage,
 } from "../src/leadgen-render.js";
@@ -77,7 +81,8 @@ async function withServer(app, fn) {
 }
 
 describe("leadgen config & anti-doorway validation (Hub #1)", () => {
-  it("loads cleandeskuk with 1 live region, 4 planned regions, 10 distinct South East hubs and 5 guides", () => {
+  it("loads cleandeskuk with 1 live region, 4 planned regions, 10 distinct South East hubs, 5 Day-1 live guides and 5 scheduled 2027 guides", () => {
+    const dayOne = new Date("2026-12-15T12:00:00Z");
     const pack = loadLeadgenSite(ROOT, "cleandeskuk");
     expect(pack).toBeTruthy();
     expect(pack.site.brandName).toBe("CleanDesk UK");
@@ -89,14 +94,16 @@ describe("leadgen config & anti-doorway validation (Hub #1)", () => {
       "north-west-yorkshire",
     ]);
     expect(pack.locations).toHaveLength(10);
-    expect(pack.guides).toHaveLength(5);
+    expect(pack.guides).toHaveLength(10);
+    expect(getLiveGuides(pack.guides, dayOne)).toHaveLength(5);
+    expect(getScheduledGuides(pack.guides, dayOne)).toHaveLength(5);
 
     const check = validateLocationUniqueness(pack.locations, pack.regions);
     expect(check.errors).toEqual([]);
     expect(check.ok).toBe(true);
 
-    const sitemap = buildLeadgenSitemapPaths(pack);
-    // /, /calculator/, /areas/, /guides/, 1 live region (/south-east/), 10 areas, 5 guides, /privacy/, /terms/ = 22
+    const sitemap = buildLeadgenSitemapPaths(pack, dayOne);
+    // /, /calculator/, /areas/, /guides/, 1 live region (/south-east/), 10 areas, 5 Day-1 live guides, /privacy/, /terms/ = 22
     expect(sitemap).toHaveLength(22);
     expect(sitemap.some((u) => u.path === "/south-east/")).toBe(true);
     expect(sitemap.some((u) => u.path === "/south-west/")).toBe(false);
@@ -762,5 +769,293 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
         postcode: "LS1 4AP",
       }),
     ).toBe(false);
+  });
+});
+
+describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared chassis)", () => {
+  it("filters live vs future guides dynamically and fails closed on invalid dates", () => {
+    const guides = [
+      { slug: "always-live", title: "Always Live" },
+      { slug: "jan-guide", title: "Jan Guide", publishAt: "2027-01-05" },
+      { slug: "feb-guide", title: "Feb Guide", publishAt: "2027-02-16" },
+      { slug: "bad-date", title: "Bad Date", publishAt: "not-a-date" },
+      {
+        slug: "impossible-date",
+        title: "Impossible Date",
+        publishAt: "2027-02-29",
+      },
+    ];
+    const beforeJan = new Date("2027-01-04T23:59:59Z");
+    const onJan = new Date("2027-01-05T00:00:00Z");
+    const afterFeb = new Date("2027-03-05T00:00:00Z");
+
+    expect(getLiveGuides(guides, beforeJan).map((g) => g.slug)).toEqual([
+      "always-live",
+    ]);
+    expect(getScheduledGuides(guides, beforeJan).map((g) => g.slug)).toEqual([
+      "jan-guide",
+      "feb-guide",
+    ]);
+    expect(isGuideLive(guides[3], afterFeb)).toBe(false);
+    expect(isGuideLive(guides[4], afterFeb)).toBe(false);
+
+    expect(getLiveGuides(guides, onJan).map((g) => g.slug)).toEqual([
+      "always-live",
+      "jan-guide",
+    ]);
+    expect(getScheduledGuides(guides, onJan).map((g) => g.slug)).toEqual([
+      "feb-guide",
+    ]);
+    expect(getLiveGuides(guides, afterFeb).map((g) => g.slug)).toEqual([
+      "always-live",
+      "jan-guide",
+      "feb-guide",
+    ]);
+  });
+
+  it("404s future publishAt guides, excludes them from /sitemap.xml, /guides/, home and related links, then publishes automatically on rollover without cache clear", async () => {
+    let clock = new Date("2026-12-20T12:00:00Z");
+    const app = express();
+    app.use(createLeadgenRouter({ getNow: () => clock }));
+    app.use(
+      createSeoRouter({
+        publicBaseUrl: "https://cleandeskuk.co.uk",
+        getNow: () => clock,
+      }),
+    );
+
+    const futureSlug = "office-handover-end-of-lease-cleaning-checklist-uk";
+    const host = "cleandeskuk.co.uk";
+
+    await withServer(app, async (request) => {
+      // Before publishAt (2027-01-05): 404 on both slash and slashless URLs
+      const futureRes = await request(`/guides/${futureSlug}/`, { host });
+      expect(futureRes.status).toBe(404);
+      const futureNoSlash = await request(`/guides/${futureSlug}`, { host });
+      expect(futureNoSlash.status).toBe(404);
+
+      const guidesIndexBefore = await request("/guides/", { host });
+      expect(guidesIndexBefore.status).toBe(200);
+      expect(guidesIndexBefore.body).not.toContain(futureSlug);
+
+      const homeBefore = await request("/", { host });
+      expect(homeBefore.status).toBe(200);
+      expect(homeBefore.body).not.toContain(futureSlug);
+
+      const liveGuideBefore = await request(
+        "/guides/office-cleaning-cost-guide-south-east/",
+        { host },
+      );
+      expect(liveGuideBefore.status).toBe(200);
+      expect(liveGuideBefore.body).not.toContain(futureSlug);
+
+      const sitemapBefore = await request("/sitemap.xml", { host });
+      expect(sitemapBefore.status).toBe(200);
+      expect(sitemapBefore.body).not.toContain(futureSlug);
+
+      const deskBefore = await request("/desk/", { host });
+      expect(deskBefore.status).toBe(200);
+      expect(deskBefore.body).toContain("Scheduled Guides");
+      expect(deskBefore.body).toContain("5 queued · 5 live");
+      expect(deskBefore.body).toContain("2027-01-05");
+
+      // Roll the clock forward past 2027-01-05 without clearing cache or restarting
+      clock = new Date("2027-01-05T00:00:01Z");
+
+      const futureResAfter = await request(`/guides/${futureSlug}/`, { host });
+      expect(futureResAfter.status).toBe(200);
+      expect(futureResAfter.body).toContain(
+        "Office Handover &amp; End-of-Lease Commercial Cleaning Checklist",
+      );
+
+      const guidesIndexAfter = await request("/guides/", { host });
+      expect(guidesIndexAfter.status).toBe(200);
+      expect(guidesIndexAfter.body).toContain(futureSlug);
+
+      const homeAfter = await request("/", { host });
+      expect(homeAfter.status).toBe(200);
+      expect(homeAfter.body).toContain(futureSlug);
+
+      const sitemapAfter = await request("/sitemap.xml", { host });
+      expect(sitemapAfter.status).toBe(200);
+      expect(sitemapAfter.body).toContain(
+        `/guides/${futureSlug}/</loc><lastmod>2027-01-05</lastmod>`,
+      );
+
+      const deskAfter = await request("/desk/", { host });
+      expect(deskAfter.status).toBe(200);
+      expect(deskAfter.body).toContain("4 queued · 6 live");
+      expect(deskAfter.body).toContain("2027-01-26");
+    });
+  });
+
+  it("works identically for a generic non-CleanDesk leadgen tenant pack and supports optional IndexNow key files", async () => {
+    const genericSite = {
+      tenantId: "warmroofuk",
+      slug: "warmroofuk",
+      brandName: "WarmRoof UK",
+      brandMark: "WR",
+      b2bOnly: false,
+      updatedAt: "2026-12-12",
+      indexNowKey: "warmroof-indexnow-key-2027",
+      serviceLabel: "Conservatory warm roof",
+      homeTitle: "Conservatory Warm Roof Quotes UK | WarmRoof UK",
+      metaDescription: "Compare UK solid conservatory roof quotes.",
+      heroTitle: "Compare UK conservatory warm roof quotes",
+      heroSubtitle: "Local solid roof specialists.",
+      regions: [{ slug: "south-west", name: "South West", status: "live" }],
+    };
+    const genericLocations = [
+      {
+        slug: "bristol",
+        name: "Bristol",
+        county: "Bristol",
+        region: "south-west",
+        postcodes: ["BS1", "BS8"],
+        localHighlights: ["Clifton", "Redland", "Filton"],
+        cardSummary: "Local Bristol roof installers.",
+        localOverview:
+          "Detailed local Bristol conservatory warm roof overview.",
+        pricing: { projectLow: 6500, projectHigh: 11500 },
+        faqs: [],
+      },
+    ];
+    const genericGuides = [
+      {
+        slug: "building-regs-solid-conservatory-roof",
+        category: "Regulations",
+        readMinutes: 5,
+        updatedAt: "2026-12-12",
+        title: "Building Regulations for Solid Conservatory Roofs in England",
+        summary: "What LABC approval covers.",
+        sections: [
+          { heading: "Part L rules", paragraphs: ["Check U-values."] },
+        ],
+        faqs: [],
+      },
+      {
+        slug: "tiled-vs-insulated-panel-roof-2027",
+        category: "Comparison",
+        readMinutes: 6,
+        publishAt: "2027-02-01",
+        title: "Tiled vs Insulated Panel Conservatory Roofs (2027 Guide)",
+        summary: "Weight, thermal value, and cost comparison.",
+        sections: [
+          {
+            heading: "Thermal U-values",
+            paragraphs: ["Compare 0.15 vs 0.18."],
+          },
+        ],
+        faqs: [],
+      },
+    ];
+    const genericPack = {
+      slug: "warmroofuk",
+      site: genericSite,
+      regions: genericSite.regions,
+      liveRegions: genericSite.regions,
+      plannedRegions: [],
+      regionMap: new Map(genericSite.regions.map((r) => [r.slug, r])),
+      locations: genericLocations,
+      locationMap: new Map(genericLocations.map((l) => [l.slug, l])),
+      locationsByRegion: new Map([["south-west", genericLocations]]),
+      guides: genericGuides,
+      guideMap: new Map(genericGuides.map((g) => [g.slug, g])),
+    };
+
+    const before = new Date("2027-01-15T12:00:00Z");
+    const after = new Date("2027-02-01T00:00:00Z");
+
+    // Sitemap gates future guide cleanly for non-CleanDesk hub
+    const smBefore = buildLeadgenSitemapPaths(genericPack, before);
+    expect(
+      smBefore.some(
+        (u) => u.path === "/guides/tiled-vs-insulated-panel-roof-2027/",
+      ),
+    ).toBe(false);
+    const smAfter = buildLeadgenSitemapPaths(genericPack, after);
+    const publishedEntry = smAfter.find(
+      (u) => u.path === "/guides/tiled-vs-insulated-panel-roof-2027/",
+    );
+    expect(publishedEntry).toBeTruthy();
+    expect(publishedEntry.lastmod).toBe("2027-02-01");
+
+    // Home, guides index, related links, and Desk all respond dynamically to now
+    expect(
+      renderLeadgenHome({
+        pack: genericPack,
+        basePath: "",
+        origin: "https://warmroofuk.co.uk",
+        now: before,
+      }),
+    ).not.toContain("tiled-vs-insulated-panel-roof-2027");
+    expect(
+      renderLeadgenHome({
+        pack: genericPack,
+        basePath: "",
+        origin: "https://warmroofuk.co.uk",
+        now: after,
+      }),
+    ).toContain("tiled-vs-insulated-panel-roof-2027");
+    expect(
+      renderLeadgenGuidesIndex({
+        pack: genericPack,
+        basePath: "",
+        origin: "https://warmroofuk.co.uk",
+        now: before,
+      }),
+    ).not.toContain("tiled-vs-insulated-panel-roof-2027");
+    expect(
+      renderLeadgenGuidePage({
+        pack: genericPack,
+        guide: genericGuides[0],
+        basePath: "",
+        origin: "https://warmroofuk.co.uk",
+        now: before,
+      }),
+    ).not.toContain("tiled-vs-insulated-panel-roof-2027");
+
+    const deskBefore = renderLeadgenDeskPage({
+      pack: genericPack,
+      basePath: "",
+      origin: "https://warmroofuk.co.uk",
+      now: before,
+    });
+    expect(deskBefore).toContain("Scheduled Guides");
+    expect(deskBefore).toContain("1 queued · 1 live");
+    expect(deskBefore).toContain("2027-02-01");
+
+    const deskAfter = renderLeadgenDeskPage({
+      pack: genericPack,
+      basePath: "",
+      origin: "https://warmroofuk.co.uk",
+      now: after,
+    });
+    expect(deskAfter).toContain("0 queued · 2 live");
+
+    // IndexNow key-file route works when site.indexNowKey is set on a cached pack
+    const cdPack = loadLeadgenSite(ROOT, "cleandeskuk");
+    const prevKey = cdPack.site.indexNowKey;
+    cdPack.site.indexNowKey = "cd-indexnow-test-key-9999";
+    try {
+      const app = express();
+      app.use(createLeadgenRouter());
+      await withServer(app, async (request) => {
+        const okRes = await request("/cd-indexnow-test-key-9999.txt", {
+          host: "cleandeskuk.co.uk",
+        });
+        expect(okRes.status).toBe(200);
+        expect(okRes.headers["content-type"]).toContain("text/plain");
+        expect(okRes.body).toBe("cd-indexnow-test-key-9999");
+
+        const wrongRes = await request("/wrong-key-12345678.txt", {
+          host: "cleandeskuk.co.uk",
+        });
+        expect(wrongRes.status).toBe(404);
+      });
+    } finally {
+      if (prevKey === undefined) delete cdPack.site.indexNowKey;
+      else cdPack.site.indexNowKey = prevKey;
+    }
   });
 });

@@ -107,7 +107,67 @@ export function loadLeadgenSite(rootDir, slug) {
   return data;
 }
 
-export function buildLeadgenSitemapPaths(pack) {
+function resolveNowMs(now = new Date()) {
+  if (now instanceof Date) {
+    const ms = now.getTime();
+    return Number.isFinite(ms) ? ms : Date.now();
+  }
+  if (typeof now === "number" && Number.isFinite(now)) return now;
+  const parsed = Date.parse(String(now ?? ""));
+  return Number.isFinite(parsed) ? parsed : Date.now();
+}
+
+function parsePublishAtMs(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return NaN;
+  const isoDatePrefix = /^(\d{4})-(\d{2})-(\d{2})(?:$|T)/.exec(s);
+  if (isoDatePrefix) {
+    const year = Number(isoDatePrefix[1]);
+    const month = Number(isoDatePrefix[2]);
+    const day = Number(isoDatePrefix[3]);
+    const check = new Date(Date.UTC(year, month - 1, day));
+    if (
+      check.getUTCFullYear() !== year ||
+      check.getUTCMonth() !== month - 1 ||
+      check.getUTCDate() !== day
+    ) {
+      return NaN;
+    }
+  }
+  const ms = Date.parse(s);
+  return Number.isFinite(ms) ? ms : NaN;
+}
+
+export function isGuideLive(guide, now = new Date()) {
+  if (!guide || typeof guide !== "object") return false;
+  const raw = String(guide.publishAt || "").trim();
+  if (!raw) return true;
+  const publishMs = parsePublishAtMs(raw);
+  if (!Number.isFinite(publishMs)) return false;
+  return publishMs <= resolveNowMs(now);
+}
+
+export function getLiveGuides(guides, now = new Date()) {
+  if (!Array.isArray(guides)) return [];
+  const nowMs = resolveNowMs(now);
+  return guides.filter((g) => isGuideLive(g, nowMs));
+}
+
+export function getScheduledGuides(guides, now = new Date()) {
+  if (!Array.isArray(guides)) return [];
+  const nowMs = resolveNowMs(now);
+  return guides
+    .filter((g) => {
+      if (!g || typeof g !== "object") return false;
+      const publishMs = parsePublishAtMs(g.publishAt);
+      return Number.isFinite(publishMs) && publishMs > nowMs;
+    })
+    .sort(
+      (a, b) => parsePublishAtMs(a.publishAt) - parsePublishAtMs(b.publishAt),
+    );
+}
+
+export function buildLeadgenSitemapPaths(pack, now = new Date()) {
   if (!pack) return [];
   const updated = String(pack.site?.updatedAt || "").slice(0, 10);
   const entries = [
@@ -150,12 +210,15 @@ export function buildLeadgenSitemapPaths(pack) {
     });
   }
 
-  for (const guide of pack.guides || []) {
+  for (const guide of getLiveGuides(pack.guides, now)) {
     entries.push({
       path: `/guides/${guide.slug}/`,
       priority: "0.8",
       changefreq: "monthly",
-      lastmod: String(guide.updatedAt || updated).slice(0, 10),
+      lastmod: String(guide.updatedAt || guide.publishAt || updated).slice(
+        0,
+        10,
+      ),
     });
   }
 

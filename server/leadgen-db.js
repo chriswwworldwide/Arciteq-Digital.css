@@ -1,0 +1,247 @@
+// server/leadgen-db.js
+// Runtime table bootstrap + Postgres queries for vertical: "leadgen" hubs.
+
+import crypto from "node:crypto";
+import { dbQuery } from "../db.js";
+
+let ensured = false;
+
+export async function ensureLeadgenTables() {
+  if (ensured) return;
+  await dbQuery(`
+    CREATE TABLE IF NOT EXISTS leadgen_partners (
+      id TEXT PRIMARY KEY,
+      tenant_id TEXT NOT NULL,
+      company_name TEXT NOT NULL,
+      contact_name TEXT,
+      email TEXT NOT NULL,
+      phone TEXT,
+      locations TEXT[] NOT NULL DEFAULT '{}',
+      billing_model TEXT NOT NULL DEFAULT 'per_lead',
+      price_gbp INTEGER NOT NULL DEFAULT 75,
+      active BOOLEAN NOT NULL DEFAULT true,
+      notes TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )
+  `);
+  await dbQuery(`
+    CREATE TABLE IF NOT EXISTS leadgen_enquiries (
+      id TEXT PRIMARY KEY,
+      tenant_id TEXT NOT NULL,
+      location_slug TEXT NOT NULL,
+      postcode TEXT NOT NULL,
+      company_name TEXT,
+      contact_name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      timeframe TEXT NOT NULL,
+      notes TEXT,
+      calculator_payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+      estimate_low INTEGER NOT NULL DEFAULT 0,
+      estimate_high INTEGER NOT NULL DEFAULT 0,
+      lead_score INTEGER NOT NULL DEFAULT 0,
+      score_breakdown JSONB NOT NULL DEFAULT '{}'::jsonb,
+      status TEXT NOT NULL DEFAULT 'new',
+      partner_id TEXT REFERENCES leadgen_partners(id) ON DELETE SET NULL,
+      forwarded_at TIMESTAMPTZ,
+      billed_amount_gbp INTEGER,
+      consent_text TEXT NOT NULL,
+      consent_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      source_path TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )
+  `);
+  ensured = true;
+}
+
+export async function insertLeadgenEnquiry(tenantId, enquiry) {
+  await ensureLeadgenTables();
+  const id = crypto.randomUUID();
+  const result = await dbQuery(
+    `INSERT INTO leadgen_enquiries (
+      id, tenant_id, location_slug, postcode, company_name, contact_name,
+      email, phone, timeframe, notes, calculator_payload, estimate_low,
+      estimate_high, lead_score, score_breakdown, consent_text, source_path
+    ) VALUES (
+      $1, $2, $3, $4, $5, $6,
+      $7, $8, $9, $10, $11::jsonb, $12,
+      $13, $14, $15::jsonb, $16, $17
+    ) RETURNING *`,
+    [
+      id,
+      tenantId,
+      enquiry.location_slug,
+      enquiry.postcode,
+      enquiry.company_name || null,
+      enquiry.contact_name,
+      enquiry.email,
+      enquiry.phone,
+      enquiry.timeframe,
+      enquiry.notes || null,
+      JSON.stringify(enquiry.calculator_payload || {}),
+      enquiry.estimate_low,
+      enquiry.estimate_high,
+      enquiry.lead_score,
+      JSON.stringify(enquiry.score_breakdown || {}),
+      enquiry.consent_text,
+      enquiry.source_path || "/",
+    ],
+  );
+  return result?.rows?.[0] || { id, ...enquiry };
+}
+
+export async function listLeadgenEnquiries(
+  tenantId,
+  { status, locationSlug } = {},
+) {
+  await ensureLeadgenTables();
+  const clauses = ["e.tenant_id = $1"];
+  const params = [tenantId];
+  if (
+    status &&
+    ["new", "sent_to_partner", "billed", "archived"].includes(status)
+  ) {
+    params.push(status);
+    clauses.push(`e.status = $${params.length}`);
+  }
+  if (locationSlug && /^[a-z0-9-]+$/.test(locationSlug)) {
+    params.push(locationSlug);
+    clauses.push(`e.location_slug = $${params.length}`);
+  }
+  const result = await dbQuery(
+    `SELECT e.*, p.company_name AS partner_company, p.email AS partner_email
+     FROM leadgen_enquiries e
+     LEFT JOIN leadgen_partners p ON p.id = e.partner_id
+     WHERE ${clauses.join(" AND ")}
+     ORDER BY e.created_at DESC
+     LIMIT 300`,
+    params,
+  );
+  return result?.rows || [];
+}
+
+export async function getLeadgenEnquiry(tenantId, id) {
+  await ensureLeadgenTables();
+  const result = await dbQuery(
+    "SELECT * FROM leadgen_enquiries WHERE tenant_id = $1 AND id = $2",
+    [tenantId, id],
+  );
+  return result?.rows?.[0] || null;
+}
+
+export async function updateLeadgenEnquiry(tenantId, id, patch) {
+  await ensureLeadgenTables();
+  const allowedStatus = ["new", "sent_to_partner", "billed", "archived"];
+  const sets = ["updated_at = now()"];
+  const params = [tenantId, id];
+
+  if (patch.status && allowedStatus.includes(patch.status)) {
+    params.push(patch.status);
+    sets.push(`status = $${params.length}`);
+  }
+  if (patch.partner_id !== undefined) {
+    params.push(patch.partner_id || null);
+    sets.push(`partner_id = $${params.length}`);
+  }
+  if (patch.forwarded_at !== undefined) {
+    params.push(patch.forwarded_at);
+    sets.push(`forwarded_at = $${params.length}`);
+  }
+  if (patch.billed_amount_gbp !== undefined) {
+    const amt = Number.parseInt(String(patch.billed_amount_gbp), 10);
+    params.push(Number.isFinite(amt) && amt >= 0 ? amt : null);
+    sets.push(`billed_amount_gbp = $${params.length}`);
+  }
+
+  const result = await dbQuery(
+    `UPDATE leadgen_enquiries SET ${sets.join(", ")} WHERE tenant_id = $1 AND id = $2 RETURNING *`,
+    params,
+  );
+  return result?.rows?.[0] || null;
+}
+
+export async function listLeadgenPartners(tenantId) {
+  await ensureLeadgenTables();
+  const result = await dbQuery(
+    "SELECT * FROM leadgen_partners WHERE tenant_id = $1 ORDER BY active DESC, company_name ASC",
+    [tenantId],
+  );
+  return result?.rows || [];
+}
+
+export async function getLeadgenPartner(tenantId, id) {
+  await ensureLeadgenTables();
+  const result = await dbQuery(
+    "SELECT * FROM leadgen_partners WHERE tenant_id = $1 AND id = $2",
+    [tenantId, id],
+  );
+  return result?.rows?.[0] || null;
+}
+
+export async function upsertLeadgenPartner(tenantId, partner) {
+  await ensureLeadgenTables();
+  const id = partner.id || crypto.randomUUID();
+  const locations = Array.isArray(partner.locations)
+    ? partner.locations
+        .map((s) =>
+          String(s || "")
+            .trim()
+            .toLowerCase(),
+        )
+        .filter((s) => /^[a-z0-9-]+$/.test(s))
+    : [];
+  const billingModel =
+    partner.billing_model === "retainer" ? "retainer" : "per_lead";
+  const priceGbp = Math.max(
+    0,
+    Number.parseInt(String(partner.price_gbp ?? 75), 10) || 75,
+  );
+  const active = partner.active !== false;
+
+  const result = await dbQuery(
+    `INSERT INTO leadgen_partners (
+      id, tenant_id, company_name, contact_name, email, phone,
+      locations, billing_model, price_gbp, active, notes
+    ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+    ON CONFLICT (id) DO UPDATE SET
+      company_name = EXCLUDED.company_name,
+      contact_name = EXCLUDED.contact_name,
+      email = EXCLUDED.email,
+      phone = EXCLUDED.phone,
+      locations = EXCLUDED.locations,
+      billing_model = EXCLUDED.billing_model,
+      price_gbp = EXCLUDED.price_gbp,
+      active = EXCLUDED.active,
+      notes = EXCLUDED.notes,
+      updated_at = now()
+    WHERE leadgen_partners.tenant_id = $2
+    RETURNING *`,
+    [
+      id,
+      tenantId,
+      String(partner.company_name || "")
+        .trim()
+        .slice(0, 140),
+      String(partner.contact_name || "")
+        .trim()
+        .slice(0, 100) || null,
+      String(partner.email || "")
+        .trim()
+        .toLowerCase()
+        .slice(0, 160),
+      String(partner.phone || "")
+        .trim()
+        .slice(0, 40) || null,
+      locations,
+      billingModel,
+      priceGbp,
+      active,
+      String(partner.notes || "")
+        .trim()
+        .slice(0, 600) || null,
+    ],
+  );
+  return result?.rows?.[0] || null;
+}

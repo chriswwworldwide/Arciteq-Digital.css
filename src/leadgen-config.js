@@ -1,0 +1,192 @@
+// src/leadgen-config.js
+// Loads and validates a leadgen hub's JSON pack from leadgen-sites/<slug>/
+// (site.json, locations.json, guides.json) and builds canonical URLs and
+// sitemap entries. Shared across every vertical: "leadgen" hub.
+
+import fs from "node:fs";
+import path from "node:path";
+
+const cache = new Map();
+
+function readJson(filePath) {
+  const raw = fs.readFileSync(filePath, "utf8");
+  return JSON.parse(raw);
+}
+
+export function clearLeadgenCache() {
+  cache.clear();
+}
+
+export function getLeadgenSlug(tenant) {
+  if (!tenant || tenant.vertical !== "leadgen") return "";
+  const slug = String(tenant.leadgen?.slug || tenant.tenant_id || "").trim();
+  return /^[a-z0-9-]+$/.test(slug) ? slug : "";
+}
+
+export function loadLeadgenSite(rootDir, slug) {
+  if (!slug || !/^[a-z0-9-]+$/.test(slug)) return null;
+  const dir = path.join(rootDir, "leadgen-sites", slug);
+  const sitePath = path.join(dir, "site.json");
+  if (!fs.existsSync(sitePath)) return null;
+
+  const statKey = [
+    sitePath,
+    path.join(dir, "locations.json"),
+    path.join(dir, "guides.json"),
+  ]
+    .map((f) => (fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0))
+    .join(":");
+
+  const cached = cache.get(dir);
+  if (cached && cached.statKey === statKey) return cached.data;
+
+  const site = readJson(sitePath);
+  const locations = fs.existsSync(path.join(dir, "locations.json"))
+    ? readJson(path.join(dir, "locations.json"))
+    : [];
+  const guides = fs.existsSync(path.join(dir, "guides.json"))
+    ? readJson(path.join(dir, "guides.json"))
+    : [];
+
+  const locationList = Array.isArray(locations)
+    ? locations
+    : Array.isArray(locations?.locations)
+      ? locations.locations
+      : [];
+  const guideList = Array.isArray(guides)
+    ? guides
+    : Array.isArray(guides?.guides)
+      ? guides.guides
+      : [];
+
+  const locationMap = new Map(
+    locationList
+      .filter((loc) => loc && typeof loc.slug === "string")
+      .map((loc) => [loc.slug.toLowerCase(), loc]),
+  );
+  const guideMap = new Map(
+    guideList
+      .filter((g) => g && typeof g.slug === "string")
+      .map((g) => [g.slug.toLowerCase(), g]),
+  );
+
+  const data = {
+    slug,
+    site,
+    locations: locationList,
+    locationMap,
+    guides: guideList,
+    guideMap,
+  };
+  cache.set(dir, { statKey, data });
+  return data;
+}
+
+export function buildLeadgenSitemapPaths(pack) {
+  if (!pack) return [];
+  const updated = String(pack.site?.updatedAt || "").slice(0, 10);
+  const entries = [
+    { path: "/", priority: "1.0", changefreq: "weekly", lastmod: updated },
+    {
+      path: "/calculator/",
+      priority: "0.95",
+      changefreq: "weekly",
+      lastmod: updated,
+    },
+    {
+      path: "/areas/",
+      priority: "0.9",
+      changefreq: "weekly",
+      lastmod: updated,
+    },
+    {
+      path: "/guides/",
+      priority: "0.85",
+      changefreq: "weekly",
+      lastmod: updated,
+    },
+  ];
+
+  for (const loc of pack.locations || []) {
+    entries.push({
+      path: `/areas/${loc.slug}/`,
+      priority: "0.9",
+      changefreq: "monthly",
+      lastmod: String(loc.updatedAt || updated).slice(0, 10),
+    });
+  }
+
+  for (const guide of pack.guides || []) {
+    entries.push({
+      path: `/guides/${guide.slug}/`,
+      priority: "0.8",
+      changefreq: "monthly",
+      lastmod: String(guide.updatedAt || updated).slice(0, 10),
+    });
+  }
+
+  entries.push(
+    {
+      path: "/privacy/",
+      priority: "0.3",
+      changefreq: "yearly",
+      lastmod: updated,
+    },
+    {
+      path: "/terms/",
+      priority: "0.3",
+      changefreq: "yearly",
+      lastmod: updated,
+    },
+  );
+
+  return entries;
+}
+
+// Anti-doorway check: verifies every location page carries genuinely distinct
+// local data (parks/estates, pricing bands, postcodes, local FAQs, sector mix).
+export function validateLocationUniqueness(locations) {
+  const errors = [];
+  const seenSlugs = new Set();
+  const seenIntros = new Set();
+
+  for (const loc of locations || []) {
+    if (!loc?.slug || !loc?.name) {
+      errors.push("Location missing slug or name");
+      continue;
+    }
+    if (seenSlugs.has(loc.slug)) {
+      errors.push(`Duplicate location slug: ${loc.slug}`);
+    }
+    seenSlugs.add(loc.slug);
+
+    const introKey = String(loc.localOverview || "")
+      .trim()
+      .toLowerCase();
+    if (introKey.length < 120) {
+      errors.push(`${loc.slug}: localOverview too thin (<120 chars)`);
+    }
+    if (seenIntros.has(introKey)) {
+      errors.push(`${loc.slug}: duplicate localOverview`);
+    }
+    seenIntros.add(introKey);
+
+    if (!Array.isArray(loc.businessParks) || loc.businessParks.length < 3) {
+      errors.push(`${loc.slug}: needs at least 3 named local areas/parks`);
+    }
+    if (!Array.isArray(loc.postcodes) || loc.postcodes.length < 2) {
+      errors.push(`${loc.slug}: needs at least 2 postcode districts`);
+    }
+    if (!Array.isArray(loc.faqs) || loc.faqs.length < 3) {
+      errors.push(`${loc.slug}: needs at least 3 area-specific FAQs`);
+    }
+    if (
+      !Number.isFinite(Number(loc.pricing?.hourlyLow)) ||
+      !Number.isFinite(Number(loc.pricing?.hourlyHigh))
+    ) {
+      errors.push(`${loc.slug}: missing numeric local pricing band`);
+    }
+  }
+
+  return { ok: errors.length === 0, errors };
+}

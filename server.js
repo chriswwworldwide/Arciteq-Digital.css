@@ -62,6 +62,7 @@ import { createAccountsRouter } from "./server/accounts.js";
 import { createAdminOrdersRouter } from "./server/admin-orders.js";
 import { createCheckoutRouter } from "./server/checkout.js";
 import { createPitchRouter } from "./server/pitch.js";
+import { createLeadgenRouter } from "./server/leadgen.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -166,6 +167,13 @@ deskLock.register(app);
 app.use(cachePolicy());
 app.use(deskLock.gate());
 app.use(createDeskStripMiddleware({ deskLock, rootDir: __dirname }));
+app.use(
+  createLeadgenRouter({
+    requireDeskAccess,
+    submissionLimiter,
+    alertEmailTo,
+  }),
+);
 app.use(createSeoRouter({ publicBaseUrl }));
 app.use(staticFiles(__dirname));
 

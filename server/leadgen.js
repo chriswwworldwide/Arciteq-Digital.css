@@ -18,6 +18,8 @@ import {
   loadLeadgenSite,
   isEnquiryInLiveRegion,
   isGuideLive,
+  getScheduledGuides,
+  buildLeadgenSitemapPaths,
 } from "../src/leadgen-config.js";
 import {
   validateLeadgenEnquiry,
@@ -47,6 +49,8 @@ import {
   listLeadgenPartners,
   getLeadgenPartner,
   upsertLeadgenPartner,
+  claimLeadgenEvent,
+  releaseLeadgenEvent,
 } from "./leadgen-db.js";
 import { isValidEmail, normalizeEmail } from "../src/data-stitch.js";
 
@@ -261,6 +265,138 @@ function formatShortRef(id) {
   return clean ? `REF-${clean}` : "REF-LOGGED";
 }
 
+function canonicalOriginForTenant(tenant) {
+  const canonicalHost = String(tenant?.canonicalHost || "")
+    .trim()
+    .toLowerCase();
+  return canonicalHost
+    ? `https://${canonicalHost}`
+    : trustedBaseUrlForTenant(tenant?.tenant_id);
+}
+
+export async function processLeadgenScheduledGuideEvents({
+  tenant,
+  pack,
+  now = new Date(),
+  alertEmailTo = "",
+  sendEmail = sendAlertEmail,
+  fetchImpl = globalThis.fetch,
+  claimEvent = claimLeadgenEvent,
+  releaseEvent = releaseLeadgenEvent,
+} = {}) {
+  if (!tenant || !pack || !Array.isArray(pack.guides)) {
+    return { indexNowPinged: [], queueEmptyAlertSent: false };
+  }
+  const tenantId = String(
+    tenant.tenant_id || pack.site?.tenantId || pack.slug || "",
+  ).trim();
+  const origin = canonicalOriginForTenant(tenant);
+  const host = new URL(origin).host;
+  const scheduledWithDate = pack.guides.filter(
+    (g) => g && typeof g === "object" && String(g.publishAt || "").trim(),
+  );
+
+  // 1) Auto-ping Bing IndexNow once per newly live scheduled guide
+  const indexNowPinged = [];
+  const indexNowKey = String(pack.site?.indexNowKey || "").trim();
+  const autoIndexNowEnabled =
+    Boolean(indexNowKey && /^[a-zA-Z0-9-]{8,128}$/.test(indexNowKey)) &&
+    pack.site?.autoIndexNow !== false &&
+    typeof fetchImpl === "function";
+
+  if (autoIndexNowEnabled) {
+    const claimedItems = [];
+    for (const guide of scheduledWithDate) {
+      if (!isGuideLive(guide, now)) continue;
+      const eventKey = `indexnow:guide:${guide.slug}:${String(guide.publishAt).trim()}`;
+      const claimed = await claimEvent(tenantId, eventKey);
+      if (claimed) {
+        claimedItems.push({
+          eventKey,
+          url: `${origin}/guides/${guide.slug}/`,
+        });
+      }
+    }
+    if (claimedItems.length > 0) {
+      const newlyLiveUrls = claimedItems.map((i) => i.url);
+      const urlList = [`${origin}/`, `${origin}/guides/`, ...newlyLiveUrls];
+      let ok = false;
+      try {
+        const res = await fetchImpl("https://api.indexnow.org/indexnow", {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+          body: JSON.stringify({
+            host,
+            key: indexNowKey,
+            keyLocation: `${origin}/${indexNowKey}.txt`,
+            urlList,
+          }),
+        });
+        ok = Boolean(res?.ok);
+      } catch (err) {
+        console.error("Leadgen auto IndexNow ping failed", err);
+      }
+      if (ok) {
+        indexNowPinged.push(...newlyLiveUrls);
+      } else {
+        for (const item of claimedItems) {
+          await releaseEvent(tenantId, item.eventKey);
+        }
+      }
+    }
+  }
+
+  // 2) One-time owner email alert when the last scheduled guide unlocks
+  let queueEmptyAlertSent = false;
+  const remainingScheduled = getScheduledGuides(pack.guides, now);
+  const recipient = String(
+    alertEmailTo ||
+      process.env.LEADGEN_ALERT_EMAIL ||
+      process.env.RESEND_TO ||
+      "",
+  ).trim();
+  if (
+    scheduledWithDate.length > 0 &&
+    remainingScheduled.length === 0 &&
+    recipient &&
+    typeof sendEmail === "function"
+  ) {
+    const lastPublishAt = scheduledWithDate
+      .map((g) => String(g.publishAt || "").trim())
+      .sort()
+      .pop();
+    const emptyEventKey = `queue_empty:${lastPublishAt}`;
+    const claimed = await claimEvent(tenantId, emptyEventKey);
+    if (claimed) {
+      const brand = pack.site?.brandName || tenantId;
+      let mailOk = false;
+      try {
+        const mailRes = await sendEmail({
+          to: recipient,
+          subject: `[${brand}] Guide queue empty — ready for next 4–6 guides or Wave 2 check`,
+          body: [
+            `All scheduled guides for ${brand} are now live (last scheduled publishAt: ${lastPublishAt}).`,
+            "",
+            "Guide queue empty — ready to queue next 4–6 guides or check Wave 2 gates.",
+            "",
+            `Lead Desk: ${origin}/desk/`,
+          ].join("\n"),
+        });
+        mailOk = mailRes?.sent !== false && mailRes?.ok !== false;
+      } catch (err) {
+        console.error("Leadgen empty-queue owner alert failed", err);
+      }
+      if (mailOk) {
+        queueEmptyAlertSent = true;
+      } else {
+        await releaseEvent(tenantId, emptyEventKey);
+      }
+    }
+  }
+
+  return { indexNowPinged, queueEmptyAlertSent };
+}
+
 export function createLeadgenRouter({
   requireDeskAccess,
   submissionLimiter,
@@ -269,6 +405,10 @@ export function createLeadgenRouter({
   insertEnquiry = insertLeadgenEnquiry,
   sendEmail = sendAlertEmail,
   getNow = () => new Date(),
+  fetchImpl = globalThis.fetch,
+  loadPack = (slug) => loadLeadgenSite(ROOT_DIR, slug),
+  claimEvent = claimLeadgenEvent,
+  releaseEvent = releaseLeadgenEvent,
 } = {}) {
   const router = express.Router();
 
@@ -585,6 +725,64 @@ export function createLeadgenRouter({
     }
   });
 
+  router.post("/api/leadgen/desk/indexnow", async (req, res) => {
+    try {
+      const access = await requireDeskAccess(req, res);
+      if (!access) return undefined;
+      const tenant = access.tenant;
+      const slug = getLeadgenSlug(tenant);
+      const pack = loadPack(slug);
+      if (!pack) {
+        return res.status(404).json({ error: "Leadgen hub config missing" });
+      }
+      const key = String(pack.site?.indexNowKey || "").trim();
+      if (!key || !/^[a-zA-Z0-9-]{8,128}$/.test(key)) {
+        return res.status(200).json({
+          ok: true,
+          skipped: true,
+          reason: "indexNowKey not configured",
+          submittedCount: 0,
+        });
+      }
+      if (typeof fetchImpl !== "function") {
+        return res.status(500).json({ error: "Fetch client unavailable" });
+      }
+      const now = typeof getNow === "function" ? getNow() : new Date();
+      const origin = canonicalOriginForTenant(tenant);
+      const host = new URL(origin).host;
+      const entries = buildLeadgenSitemapPaths(pack, now);
+      const urlList = entries.map((e) => `${origin}${e.path}`);
+      const upstream = await fetchImpl("https://api.indexnow.org/indexnow", {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+        body: JSON.stringify({
+          host,
+          key,
+          keyLocation: `${origin}/${key}.txt`,
+          urlList,
+        }),
+      });
+      if (!upstream.ok) {
+        return res.status(502).json({
+          ok: false,
+          status: upstream.status,
+          error: `IndexNow returned HTTP ${upstream.status}`,
+          submittedCount: urlList.length,
+        });
+      }
+      return res.status(200).json({
+        ok: true,
+        skipped: false,
+        status: upstream.status,
+        host,
+        submittedCount: urlList.length,
+      });
+    } catch (err) {
+      console.error("Leadgen IndexNow ping failed", err);
+      return res.status(502).json({ error: "IndexNow ping failed" });
+    }
+  });
+
   // ---- SSR Page Routes (Dedicated Host + Path-Mounted Local Preview) ----
   router.use((req, res, next) => {
     if (req.method !== "GET" && req.method !== "HEAD") return next();
@@ -605,8 +803,20 @@ export function createLeadgenRouter({
     const hostTenant = resolveTenantFromRequest(req);
     if (hostTenant?.vertical === "leadgen") {
       const slug = getLeadgenSlug(hostTenant);
-      const pack = loadLeadgenSite(ROOT_DIR, slug);
+      const pack = loadPack(slug);
       if (!pack) return next();
+      void processLeadgenScheduledGuideEvents({
+        tenant: hostTenant,
+        pack,
+        now,
+        alertEmailTo,
+        sendEmail,
+        fetchImpl,
+        claimEvent,
+        releaseEvent,
+      }).catch((err) => {
+        console.error("Leadgen scheduled guide hook failed", err);
+      });
       return serveLeadgenRoute(req, res, next, {
         tenant: hostTenant,
         pack,

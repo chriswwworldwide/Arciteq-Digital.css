@@ -22,6 +22,8 @@
   const statusFilter = root.querySelector("[data-filter-status]");
   const areaFilter = root.querySelector("[data-filter-area]");
   const refreshBtn = root.querySelector("[data-desk-refresh]");
+  const indexNowBtn = root.querySelector("[data-desk-indexnow]");
+  const indexNowStatus = root.querySelector("[data-desk-indexnow-status]");
   const leadsEl = root.querySelector("[data-desk-leads]");
   const partnersEl = root.querySelector("[data-desk-partners]");
   const partnerForm = root.querySelector("[data-partner-form]");
@@ -429,6 +431,25 @@
     } else if (partnerStatus) {
       partnerStatus.textContent = res.data?.error || "Could not save partner.";
       partnerStatus.className = "lg-form-status is-error";
+    }
+  });
+
+  indexNowBtn?.addEventListener("click", async () => {
+    indexNowBtn.disabled = true;
+    if (indexNowStatus) {
+      indexNowStatus.textContent = "Pinging IndexNow…";
+    }
+    const res = await apiFetch("/api/leadgen/desk/indexnow", {
+      method: "POST",
+    });
+    indexNowBtn.disabled = false;
+    if (!indexNowStatus) return;
+    if (res.ok && res.data?.ok) {
+      indexNowStatus.textContent = res.data.skipped
+        ? "IndexNow key not configured."
+        : `Pinged IndexNow (${res.data.submittedCount} live URLs, HTTP ${res.data.status}).`;
+    } else {
+      indexNowStatus.textContent = res.data?.error || "IndexNow ping failed.";
     }
   });
 

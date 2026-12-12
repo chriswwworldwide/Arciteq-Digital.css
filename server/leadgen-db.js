@@ -58,7 +58,60 @@ export async function ensureLeadgenTables() {
     ALTER TABLE leadgen_enquiries
     ADD COLUMN IF NOT EXISTS forwarded_partners JSONB NOT NULL DEFAULT '[]'::jsonb
   `);
+  await dbQuery(`
+    CREATE TABLE IF NOT EXISTS leadgen_events (
+      tenant_id TEXT NOT NULL,
+      event_key TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      PRIMARY KEY (tenant_id, event_key)
+    )
+  `);
   ensured = true;
+}
+
+const claimedEventsMemory = new Set();
+
+export async function claimLeadgenEvent(tenantId, eventKey) {
+  const cleanTenant = String(tenantId || "").trim();
+  const cleanKey = String(eventKey || "").trim();
+  if (!cleanTenant || !cleanKey) return false;
+  const memKey = `${cleanTenant}:${cleanKey}`;
+  if (claimedEventsMemory.has(memKey)) return false;
+  claimedEventsMemory.add(memKey);
+
+  try {
+    await ensureLeadgenTables();
+    const res = await dbQuery(
+      `INSERT INTO leadgen_events (tenant_id, event_key)
+       VALUES ($1, $2)
+       ON CONFLICT (tenant_id, event_key) DO NOTHING
+       RETURNING event_key`,
+      [cleanTenant, cleanKey],
+    );
+    if (res && Array.isArray(res.rows)) {
+      return res.rows.length > 0;
+    }
+    return true;
+  } catch {
+    // Graceful fallback to in-memory dedupe when Postgres is not configured
+    return true;
+  }
+}
+
+export async function releaseLeadgenEvent(tenantId, eventKey) {
+  const cleanTenant = String(tenantId || "").trim();
+  const cleanKey = String(eventKey || "").trim();
+  if (!cleanTenant || !cleanKey) return;
+  claimedEventsMemory.delete(`${cleanTenant}:${cleanKey}`);
+  try {
+    await ensureLeadgenTables();
+    await dbQuery(
+      `DELETE FROM leadgen_events WHERE tenant_id = $1 AND event_key = $2`,
+      [cleanTenant, cleanKey],
+    );
+  } catch {
+    // Ignore when Postgres is not configured
+  }
 }
 
 export async function findRecentLeadgenEnquiry(

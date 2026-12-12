@@ -232,8 +232,13 @@
     "category": "Procurement & SLAs",
     "readMinutes": 6,
     "publishAt": "2027-01-26",
-    "title": "What Should Be in a Commercial Office Cleaning SLA & Specification?",
-    "summary": "How UK facilities and office managers structure Service Level Agreements, KPI audit scores, relief-cover guarantees, and cure periods so cleaning standards stay high past month three.",
+    "title": "Commercial Office Cleaning SLAs: KPI Audit Scores & Relief-Cover Guarantees",
+    "summary": "How UK facilities and office managers structure enforceable cleaning Service Level Agreements — covering monthly KPI audit scores, relief-cover guarantees, and cure windows so standards stay high past month three.",
+    "relatedGuides": [
+      "office-cleaning-specification-template",
+      "tupe-switching-office-cleaning-contractors",
+      "office-cleaning-cost-guide-south-east"
+    ],
     "relatedLocations": [
       "oxford",
       "reading",
@@ -244,9 +249,9 @@
     ],
     "sections": [
       {
-        "heading": "The difference between a task list and an enforceable SLA",
+        "heading": "How an SLA complements your room-by-room specification",
         "paragraphs": [
-          "A room-by-room specification tells cleaners what to do; a Service Level Agreement (SLA) defines how standards are measured, how fast missed items are put right, and what happens if standards dip repeatedly. Without written KPIs, switching contractors often repeats the same cycle: spotless for the first six weeks, then gradual drift once the launch supervisor moves on.",
+          "Once you have drafted your room-by-room task schedule using our office cleaning specification template (linked below), a Service Level Agreement (SLA) defines how those standards are audited, how fast missed items are put right, and how sickness cover is guaranteed. Without written KPIs, switching contractors often repeats the same cycle: spotless for the first six weeks, then gradual drift once the launch supervisor moves on.",
           "Before issuing an SLA to contractors in Oxford, Reading, Southampton, or Brighton & Hove, benchmark your realistic weekly cleaner-hours in our cost calculator so the service levels match the hours you are actually funding."
         ]
       },

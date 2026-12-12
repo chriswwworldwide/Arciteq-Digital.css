@@ -243,10 +243,17 @@
             ],
           };
         }
+        const fallbackTitle =
+          s
+            .split("-")
+            .filter(Boolean)
+            .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+            .join(" ") || "Collection";
+        const brand = String(tenant?.seo?.brandName || "Shop").trim() || "Shop";
         return {
-          title: "Collection",
-          intro: "Explore our curated collection.",
-          description: "Explore our curated collection.",
+          title: fallbackTitle,
+          intro: `Browse ${fallbackTitle.toLowerCase()} from ${brand}.`,
+          description: `Browse ${fallbackTitle.toLowerCase()} from ${brand}.`,
           guides: [],
           faqs: [],
         };

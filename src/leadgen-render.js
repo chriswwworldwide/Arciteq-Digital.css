@@ -86,33 +86,103 @@ function renderFaqSection(faqs, heading = "Frequently asked questions") {
   };
 }
 
-function renderCalculatorWidget({
-  site,
-  location,
-  region = null,
-  basePath,
-  locations,
-  regions = [],
-  compact = false,
-}) {
-  const fallbackPricing = (region?.hourlyLow != null &&
-  region?.hourlyHigh != null
-    ? { hourlyLow: region.hourlyLow, hourlyHigh: region.hourlyHigh }
-    : null) ||
-    site.defaultPricing || { hourlyLow: 20, hourlyHigh: 26 };
-  const pricing = location?.pricing || fallbackPricing;
-  const activeSlug = location?.slug || "";
-  const activeAreaName =
-    location?.name ||
-    region?.name ||
-    site.countryName ||
-    site.regionName ||
-    "UK";
-  const tenantId = site.tenantId || site.slug || "cleandeskuk";
-  const consentText =
-    site.gdprConsentText ||
-    "I agree to my enquiry being shared with up to 3 vetted local commercial office cleaning specialists to provide quotes.";
+function getSiteUi(site = {}) {
+  const ui = site.ui || {};
+  const b2b = site.b2bOnly !== false;
+  const serviceLabel =
+    site.serviceLabel || (b2b ? "Commercial office cleaning" : "Project");
+  return {
+    faviconBg: ui.faviconBg || "#0f2744",
+    navCtaLabel:
+      ui.navCtaLabel || (b2b ? "Get 3 B2B Quotes" : "Get 3 Local Quotes"),
+    areasNavLabel: ui.areasNavLabel || "UK Areas",
+    footerCalcLabel: ui.footerCalcLabel || `${serviceLabel} Cost Calculator`,
+    footerAreasLabel:
+      ui.footerAreasLabel || (b2b ? "UK Business Hubs" : "UK Coverage Areas"),
+    footerGuidesLabel: ui.footerGuidesLabel || "Cost & Planning Guides",
+    calculatorEyebrow:
+      ui.calculatorEyebrow ||
+      (b2b ? "Commercial B2B Cost Estimator" : "UK Project Cost Estimator"),
+    calculatorTitleSuffix: ui.calculatorTitleSuffix || "Cost Calculator",
+    areasHeading: ui.areasHeading || `UK ${serviceLabel} Areas`,
+    areasDek:
+      ui.areasDek ||
+      "Select your UK region and town for local benchmarks, area notes, and vetted specialist quotes.",
+    regionHeadingPrefix: ui.regionHeadingPrefix || `${serviceLabel} in`,
+  };
+}
 
+function formatPriceBadge(pricing = {}) {
+  if (pricing.hourlyLow != null && pricing.hourlyHigh != null) {
+    return `£${pricing.hourlyLow}–£${pricing.hourlyHigh}/hr`;
+  }
+  const low = pricing.projectLow ?? pricing.low;
+  const high = pricing.projectHigh ?? pricing.high;
+  if (low != null && high != null) {
+    return `£${Number(low).toLocaleString("en-GB")}–£${Number(high).toLocaleString("en-GB")}`;
+  }
+  return "";
+}
+
+function getLocalHighlights(loc = {}) {
+  return loc.localHighlights || loc.businessParks || loc.localAreas || [];
+}
+
+function buildAreaOptions({ locations, regions, activeSlug, pricing }) {
+  const liveRegions = (regions || []).filter((r) => r?.status === "live");
+  const getLow = (loc) =>
+    loc.pricing?.hourlyLow ??
+    loc.pricing?.projectLow ??
+    loc.pricing?.low ??
+    pricing.hourlyLow ??
+    pricing.projectLow ??
+    pricing.low ??
+    20;
+  const getHigh = (loc) =>
+    loc.pricing?.hourlyHigh ??
+    loc.pricing?.projectHigh ??
+    loc.pricing?.high ??
+    pricing.hourlyHigh ??
+    pricing.projectHigh ??
+    pricing.high ??
+    26;
+
+  if (liveRegions.length > 0) {
+    return liveRegions
+      .map((reg) => {
+        const regLocs = (locations || []).filter(
+          (l) =>
+            String(l.region || "").toLowerCase() === reg.slug.toLowerCase(),
+        );
+        if (!regLocs.length) return "";
+        const opts = regLocs
+          .map(
+            (loc) =>
+              `<option value="${esc(loc.slug)}"${loc.slug === activeSlug ? " selected" : ""} data-low="${esc(getLow(loc))}" data-high="${esc(getHigh(loc))}">${esc(loc.name)}</option>`,
+          )
+          .join("");
+        return `<optgroup label="${esc(reg.name)}">${opts}</optgroup>`;
+      })
+      .join("");
+  }
+
+  return (locations || [])
+    .map(
+      (loc) =>
+        `<option value="${esc(loc.slug)}"${loc.slug === activeSlug ? " selected" : ""} data-low="${esc(getLow(loc))}" data-high="${esc(getHigh(loc))}">${esc(loc.name)}</option>`,
+    )
+    .join("");
+}
+
+function renderOfficeCleaningInputs({
+  ui,
+  activeAreaName,
+  pricing,
+  fallbackPricing,
+  region,
+  activeSlug,
+  areaOptions,
+}) {
   const addonChecks = Object.entries(ADDON_MONTHLY_GBP)
     .map(
       ([key, info]) => `
@@ -123,50 +193,9 @@ function renderCalculatorWidget({
     )
     .join("");
 
-  const liveRegions = (regions || []).filter((r) => r?.status === "live");
-  const areaOptions =
-    liveRegions.length > 0
-      ? liveRegions
-          .map((reg) => {
-            const regLocs = (locations || []).filter(
-              (l) =>
-                String(l.region || "").toLowerCase() === reg.slug.toLowerCase(),
-            );
-            if (!regLocs.length) return "";
-            const opts = regLocs
-              .map(
-                (loc) =>
-                  `<option value="${esc(loc.slug)}"${loc.slug === activeSlug ? " selected" : ""} data-low="${esc(loc.pricing?.hourlyLow ?? pricing.hourlyLow)}" data-high="${esc(loc.pricing?.hourlyHigh ?? pricing.hourlyHigh)}">${esc(loc.name)}</option>`,
-              )
-              .join("");
-            return `<optgroup label="${esc(reg.name)}">${opts}</optgroup>`;
-          })
-          .join("")
-      : (locations || [])
-          .map(
-            (loc) =>
-              `<option value="${esc(loc.slug)}"${loc.slug === activeSlug ? " selected" : ""} data-low="${esc(loc.pricing?.hourlyLow ?? pricing.hourlyLow)}" data-high="${esc(loc.pricing?.hourlyHigh ?? pricing.hourlyHigh)}">${esc(loc.name)}</option>`,
-          )
-          .join("");
-
-  const defaultLocationSlug = activeSlug || region?.slug || "uk";
-
-  const widgetConfig = {
-    tenantId,
-    calculatorType: site.calculatorType || "office-cleaning",
-    apiEndpoint: "/api/leadgen/enquiry",
-    hourlyLow: Number(pricing.hourlyLow) || 20,
-    hourlyHigh: Number(pricing.hourlyHigh) || 26,
-    defaultLocationSlug,
-    consentText,
-  };
-
   return `
-    <div class="lg-calc-shell${compact ? " lg-calc-compact" : ""}" data-lg-calc='${esc(JSON.stringify(widgetConfig))}'>
-      <div class="lg-calc-grid">
-        <div class="lg-card lg-calc-inputs">
-          <div class="lg-eyebrow">Commercial B2B Cost Estimator</div>
-          <h2 class="lg-calc-title">${esc(activeAreaName)} Office Cleaning Calculator</h2>
+          <div class="lg-eyebrow">${esc(ui.calculatorEyebrow)}</div>
+          <h2 class="lg-calc-title">${esc(activeAreaName)} ${esc(ui.calculatorTitleSuffix)}</h2>
           <p class="lg-muted">Instant monthly ballpark based on ${esc(activeAreaName)} commercial contract rates (£${esc(pricing.hourlyLow)}–£${esc(pricing.hourlyHigh)}/cleaner-hour). Strictly commercial premises only.</p>
 
           <div class="lg-field-grid">
@@ -241,10 +270,11 @@ function renderCalculatorWidget({
           <fieldset class="lg-addons">
             <legend>Optional contract add-ons</legend>
             <div class="lg-chip-grid">${addonChecks}</div>
-          </fieldset>
-        </div>
+          </fieldset>`;
+}
 
-        <div class="lg-card lg-calc-result-card">
+function renderOfficeCleaningResult({ pricing }) {
+  return `
           <div class="lg-result-live" data-lg-result>
             <div class="lg-eyebrow">Estimated Monthly Contract</div>
             <div class="lg-price-band" data-lg-monthly>£780 – £1,180<span>/month + VAT</span></div>
@@ -259,19 +289,208 @@ function renderCalculatorWidget({
           <div class="lg-blocked-notice" data-lg-blocked hidden role="alert">
             <h3>Commercial premises only</h3>
             <p>We only match B2B office and commercial workspace contracts. We do not quote for domestic house cleaning or residential end-of-tenancy cleans.</p>
-          </div>
+          </div>`;
+}
+
+function renderProjectEstimateInputs({
+  ui,
+  activeAreaName,
+  pricing,
+  fallbackPricing,
+  region,
+  activeSlug,
+  areaOptions,
+}) {
+  const low = pricing.projectLow ?? pricing.low ?? 4500;
+  const high = pricing.projectHigh ?? pricing.high ?? 9500;
+  const fbLow = fallbackPricing.projectLow ?? fallbackPricing.low ?? low;
+  const fbHigh = fallbackPricing.projectHigh ?? fallbackPricing.high ?? high;
+  return `
+          <div class="lg-eyebrow">${esc(ui.calculatorEyebrow)}</div>
+          <h2 class="lg-calc-title">${esc(activeAreaName)} ${esc(ui.calculatorTitleSuffix)}</h2>
+          <p class="lg-muted">Instant project guide range based on ${esc(activeAreaName)} installer benchmarks (£${esc(Number(low).toLocaleString("en-GB"))}–£${esc(Number(high).toLocaleString("en-GB"))} typical).</p>
+
+          <div class="lg-field-grid">
+            <div class="lg-field">
+              <label for="lg-area">UK area</label>
+              <select id="lg-area" name="locationSlug">
+                <option value="${esc(region?.slug || "uk")}"${!activeSlug ? " selected" : ""} data-low="${esc(fbLow)}" data-high="${esc(fbHigh)}">${region ? `Other ${esc(region.name)} location` : "Other UK location"}</option>
+                ${areaOptions}
+              </select>
+            </div>
+            <div class="lg-field">
+              <label for="lg-property-size">Property / installation size</label>
+              <select id="lg-property-size" name="propertySize">
+                <option value="small">Compact / 1–2 bed</option>
+                <option value="medium" selected>Standard / 3–4 bed</option>
+                <option value="large">Large / 5+ bed or multi-unit</option>
+              </select>
+            </div>
+            <div class="lg-field">
+              <label for="lg-project-scope">Project scope</label>
+              <select id="lg-project-scope" name="projectScope">
+                <option value="survey-only">Compliance / condition survey first</option>
+                <option value="standard" selected>Standard replacement / installation</option>
+                <option value="full-upgrade">Full upgrade incl. groundwork &amp; sign-off</option>
+              </select>
+            </div>
+          </div>`;
+}
+
+function renderProjectEstimateResult({ pricing }) {
+  const low = Number(pricing.projectLow ?? pricing.low ?? 4500);
+  const high = Number(pricing.projectHigh ?? pricing.high ?? 9500);
+  return `
+          <div class="lg-result-live" data-lg-result>
+            <div class="lg-eyebrow">Estimated Project Cost</div>
+            <div class="lg-price-band" data-lg-project-price>£${esc(low.toLocaleString("en-GB"))} – £${esc(high.toLocaleString("en-GB"))}<span> guide range</span></div>
+            <p class="lg-small lg-muted">Guide range only. Exact quotes depend on site survey, ground conditions, access, and regulatory sign-off.</p>
+          </div>`;
+}
+
+const CALCULATOR_RENDERERS = new Map([
+  [
+    "office-cleaning",
+    {
+      renderInputs: renderOfficeCleaningInputs,
+      renderResult: renderOfficeCleaningResult,
+      postcodeLabel: "Office postcode",
+      timeframeLabel: "When do you want cleaning to start?",
+      notesLabel: "Access, TUPE or special requirements (optional)",
+      notesPlaceholder:
+        "e.g. Currently have 2 cleaners under TUPE, alarm code entry after 6pm, 3rd floor lift access",
+      step3Label: "3. Company",
+      emailLabel: "Work email",
+      emailPlaceholder: "name@company.co.uk",
+    },
+  ],
+  [
+    "project-estimate",
+    {
+      renderInputs: renderProjectEstimateInputs,
+      renderResult: renderProjectEstimateResult,
+      postcodeLabel: "Property postcode",
+      timeframeLabel: "When are you looking to carry out the work?",
+      notesLabel: "Property details, access or survey notes (optional)",
+      notesPlaceholder:
+        "e.g. Rural detached property, side access width, existing system or roof dimensions",
+      step3Label: "3. Details",
+      emailLabel: "Email address",
+      emailPlaceholder: "name@example.co.uk",
+    },
+  ],
+]);
+
+export function registerCalculatorRenderer(calculatorType, renderer) {
+  if (calculatorType && renderer) {
+    CALCULATOR_RENDERERS.set(String(calculatorType), renderer);
+  }
+}
+
+function renderCalculatorWidget({
+  site,
+  location,
+  region = null,
+  basePath,
+  locations,
+  regions = [],
+  compact = false,
+}) {
+  const ui = getSiteUi(site);
+  const b2bOnly = site.b2bOnly !== false;
+  const calculatorType = site.calculatorType || "office-cleaning";
+  const renderer =
+    CALCULATOR_RENDERERS.get(calculatorType) ||
+    CALCULATOR_RENDERERS.get("project-estimate");
+
+  const fallbackPricing = (region?.hourlyLow != null &&
+  region?.hourlyHigh != null
+    ? { hourlyLow: region.hourlyLow, hourlyHigh: region.hourlyHigh }
+    : region?.projectLow != null && region?.projectHigh != null
+      ? { projectLow: region.projectLow, projectHigh: region.projectHigh }
+      : null) ||
+    site.defaultPricing || { hourlyLow: 20, hourlyHigh: 26 };
+  const pricing = location?.pricing || fallbackPricing;
+  const activeSlug = location?.slug || "";
+  const activeAreaName =
+    location?.name ||
+    region?.name ||
+    site.countryName ||
+    site.regionName ||
+    "UK";
+  const tenantId = site.tenantId || site.slug || "cleandeskuk";
+  const specialistLabel =
+    site.specialistLabel ||
+    (b2bOnly
+      ? "vetted local commercial office cleaning specialists"
+      : "vetted local specialists");
+  const consentText =
+    site.gdprConsentText ||
+    `I agree to my enquiry being shared with up to 3 ${specialistLabel} to provide quotes.`;
+
+  const areaOptions = buildAreaOptions({
+    locations,
+    regions,
+    activeSlug,
+    pricing,
+  });
+
+  const defaultLocationSlug = activeSlug || region?.slug || "uk";
+
+  const widgetConfig = {
+    tenantId,
+    calculatorType,
+    b2bOnly,
+    apiEndpoint: "/api/leadgen/enquiry",
+    hourlyLow:
+      Number(pricing.hourlyLow ?? pricing.projectLow ?? pricing.low) || 20,
+    hourlyHigh:
+      Number(pricing.hourlyHigh ?? pricing.projectHigh ?? pricing.high) || 26,
+    defaultLocationSlug,
+    consentText,
+  };
+
+  const inputsHtml = renderer.renderInputs({
+    site,
+    ui,
+    activeAreaName,
+    pricing,
+    fallbackPricing,
+    region,
+    activeSlug,
+    areaOptions,
+  });
+  const resultHtml = renderer.renderResult({ site, ui, pricing });
+
+  const companyFieldHtml = b2bOnly
+    ? `
+              <div class="lg-field">
+                <label for="lg-company">Company / organisation name <span aria-hidden="true">*</span></label>
+                <input id="lg-company" name="companyName" type="text" autocomplete="organization" required />
+              </div>`
+    : "";
+
+  return `
+    <div class="lg-calc-shell${compact ? " lg-calc-compact" : ""}" data-lg-calc='${esc(JSON.stringify(widgetConfig))}'>
+      <div class="lg-calc-grid">
+        <div class="lg-card lg-calc-inputs">
+          ${inputsHtml}
+        </div>
+
+        <div class="lg-card lg-calc-result-card">
+          ${resultHtml}
 
           <form class="lg-quote-form" data-lg-form novalidate>
             <div class="lg-step-bar" aria-label="Quote request progress">
               <span class="is-active" data-step-dot="1">1. Scope</span>
               <span data-step-dot="2">2. Timing</span>
-              <span data-step-dot="3">3. Company</span>
+              <span data-step-dot="3">${esc(renderer.step3Label || "3. Details")}</span>
             </div>
 
             <div class="lg-step" data-step="1">
               <h3 class="lg-form-heading">Get up to 3 like-for-like local quotes</h3>
               <div class="lg-field">
-                <label for="lg-postcode">Office postcode <span aria-hidden="true">*</span></label>
+                <label for="lg-postcode">${esc(renderer.postcodeLabel || "Postcode")} <span aria-hidden="true">*</span></label>
                 <input id="lg-postcode" name="postcode" type="text" placeholder="e.g. RG1 3EU" autocomplete="postal-code" required />
               </div>
               <button type="button" class="lg-btn lg-btn-primary lg-btn-block" data-next-step="2">Continue to timing →</button>
@@ -279,17 +498,17 @@ function renderCalculatorWidget({
 
             <div class="lg-step" data-step="2" hidden>
               <div class="lg-field">
-                <label for="lg-timeframe">When do you want cleaning to start?</label>
+                <label for="lg-timeframe">${esc(renderer.timeframeLabel || "Preferred timeframe")}</label>
                 <select id="lg-timeframe" name="timeframe">
                   <option value="asap">As soon as possible (within 14 days)</option>
                   <option value="within-30-days" selected>Within 30 days</option>
-                  <option value="1-3-months">1–3 months (contract renewal / TUPE)</option>
-                  <option value="budgeting">Budgeting / tender research</option>
+                  <option value="1-3-months">1–3 months</option>
+                  <option value="budgeting">Budgeting / research</option>
                 </select>
               </div>
               <div class="lg-field">
-                <label for="lg-notes">Access, TUPE or special requirements (optional)</label>
-                <textarea id="lg-notes" name="notes" rows="3" placeholder="e.g. Currently have 2 cleaners under TUPE, alarm code entry after 6pm, 3rd floor lift access"></textarea>
+                <label for="lg-notes">${esc(renderer.notesLabel || "Additional requirements (optional)")}</label>
+                <textarea id="lg-notes" name="notes" rows="3" placeholder="${esc(renderer.notesPlaceholder || "")}"></textarea>
               </div>
               <div class="lg-btn-row">
                 <button type="button" class="lg-btn lg-btn-ghost" data-prev-step="1">← Back</button>
@@ -298,17 +517,14 @@ function renderCalculatorWidget({
             </div>
 
             <div class="lg-step" data-step="3" hidden>
-              <div class="lg-field">
-                <label for="lg-company">Company / organisation name <span aria-hidden="true">*</span></label>
-                <input id="lg-company" name="companyName" type="text" autocomplete="organization" required />
-              </div>
+              ${companyFieldHtml}
               <div class="lg-field">
                 <label for="lg-name">Your name <span aria-hidden="true">*</span></label>
                 <input id="lg-name" name="contactName" type="text" autocomplete="name" required />
               </div>
               <div class="lg-field">
-                <label for="lg-email">Work email <span aria-hidden="true">*</span></label>
-                <input id="lg-email" name="email" type="email" autocomplete="email" placeholder="name@company.co.uk" required />
+                <label for="lg-email">${esc(renderer.emailLabel || "Email")} <span aria-hidden="true">*</span></label>
+                <input id="lg-email" name="email" type="email" autocomplete="email" placeholder="${esc(renderer.emailPlaceholder || "name@example.co.uk")}" required />
               </div>
               <div class="lg-field">
                 <label for="lg-phone">UK phone number <span aria-hidden="true">*</span></label>
@@ -353,6 +569,9 @@ function renderLayout({
   const canonicalUrl = `${origin}${canonicalPath}`;
   const brand = site.brandName || "CleanDesk UK";
   const brandMark = site.brandMark || "CD";
+  const ui = getSiteUi(site);
+  const faviconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='${ui.faviconBg}'/><text x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='#ffffff'>${esc(brandMark).slice(0, 3)}</text></svg>`;
+  const faviconHref = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
   const jsonLdTags = jsonLd
     .filter(Boolean)
     .map(
@@ -384,7 +603,7 @@ function renderLayout({
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3ECD%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="${faviconHref}" />
     <link rel="stylesheet" href="/leadgen-chassis/styles.css" />
     ${jsonLdTags}
   </head>
@@ -399,9 +618,9 @@ function renderLayout({
         <button class="lg-nav-toggle" type="button" aria-expanded="false" aria-controls="lg-main-nav" data-nav-toggle>Menu</button>
         <nav id="lg-main-nav" class="lg-nav" aria-label="Primary">
           <a href="${esc(joinPrefix(basePath, "/calculator/"))}">Cost Calculator</a>
-          <a href="${esc(joinPrefix(basePath, "/areas/"))}">UK Areas</a>
+          <a href="${esc(joinPrefix(basePath, "/areas/"))}">${esc(ui.areasNavLabel)}</a>
           <a href="${esc(joinPrefix(basePath, "/guides/"))}">Guides &amp; Pricing</a>
-          <a class="lg-btn lg-btn-primary lg-btn-sm" href="${esc(joinPrefix(basePath, "/calculator/"))}">Get 3 B2B Quotes</a>
+          <a class="lg-btn lg-btn-primary lg-btn-sm" href="${esc(joinPrefix(basePath, "/calculator/"))}">${esc(ui.navCtaLabel)}</a>
         </nav>
       </div>
     </header>
@@ -414,14 +633,14 @@ function renderLayout({
       <div class="lg-container lg-footer-grid">
         <div>
           <p class="lg-footer-brand">${esc(brand)}</p>
-          <p class="lg-small">${esc(site.independenceNotice || `${brand} is an independent B2B pricing benchmark and quote-matching service. We are not a cleaning contractor; we match commercial enquiries with up to 3 vetted local specialists.`)}</p>
+          <p class="lg-small">${esc(site.independenceNotice || `${brand} is an independent UK pricing benchmark and quote-matching service. We are not a contractor; we match enquiries with up to 3 vetted local specialists.`)}</p>
         </div>
         <div>
           <h3>Tools &amp; Resources</h3>
           <ul>
-            <li><a href="${esc(joinPrefix(basePath, "/calculator/"))}">Office Cleaning Cost Calculator</a></li>
-            <li><a href="${esc(joinPrefix(basePath, "/areas/"))}">UK Business Hubs</a></li>
-            <li><a href="${esc(joinPrefix(basePath, "/guides/"))}">B2B Cleaning Guides</a></li>
+            <li><a href="${esc(joinPrefix(basePath, "/calculator/"))}">${esc(ui.footerCalcLabel)}</a></li>
+            <li><a href="${esc(joinPrefix(basePath, "/areas/"))}">${esc(ui.footerAreasLabel)}</a></li>
+            <li><a href="${esc(joinPrefix(basePath, "/guides/"))}">${esc(ui.footerGuidesLabel)}</a></li>
           </ul>
         </div>
         <div>
@@ -447,9 +666,9 @@ export function renderLeadgenHome({ pack, basePath, origin }) {
       <a class="lg-card lg-area-card" href="${esc(joinPrefix(basePath, `/areas/${loc.slug}/`))}">
         <div class="lg-area-card-top">
           <h3>${esc(loc.name)}</h3>
-          <span class="lg-badge">£${esc(loc.pricing.hourlyLow)}–£${esc(loc.pricing.hourlyHigh)}/hr</span>
+          <span class="lg-badge">${esc(formatPriceBadge(loc.pricing))}</span>
         </div>
-        <p class="lg-small lg-muted">${esc(loc.postcodes.join(", "))} · ${esc(loc.businessParks.slice(0, 2).join(", "))}</p>
+        <p class="lg-small lg-muted">${esc(loc.postcodes.join(", "))} · ${esc(getLocalHighlights(loc).slice(0, 2).join(", "))}</p>
         <p>${esc(loc.cardSummary)}</p>
         <span class="lg-link-arrow">View ${esc(loc.name)} rates &amp; quotes →</span>
       </a>`,
@@ -576,10 +795,11 @@ export function renderLeadgenHome({ pack, basePath, origin }) {
 
 export function renderLeadgenCalculatorPage({ pack, basePath, origin }) {
   const { site, locations } = pack;
+  const ui = getSiteUi(site);
   const crumbs = renderBreadcrumbs(
     [
       { label: "Home", path: "/" },
-      { label: "Office Cleaning Cost Calculator", path: "/calculator/" },
+      { label: ui.footerCalcLabel, path: "/calculator/" },
     ],
     { basePath, origin },
   );
@@ -588,8 +808,8 @@ export function renderLeadgenCalculatorPage({ pack, basePath, origin }) {
     <section class="lg-subhero">
       <div class="lg-container">
         ${crumbs.html}
-        <h1>Commercial Office Cleaning Cost Calculator (UK)</h1>
-        <p class="lg-hero-dek">Estimate monthly and annual contract costs by square footage or desk count, cleaning frequency, washrooms, and regional UK labour bands.</p>
+        <h1>${esc(ui.footerCalcLabel)} (UK)</h1>
+        <p class="lg-hero-dek">${esc(site.calculatorPageDek || site.heroSubtitle || "Calculate realistic UK cost ranges and request up to 3 vetted local quotes.")}</p>
       </div>
     </section>
     <section class="lg-section lg-section-tight">
@@ -599,20 +819,15 @@ export function renderLeadgenCalculatorPage({ pack, basePath, origin }) {
     </section>
     <section class="lg-section lg-section-alt">
       <div class="lg-container lg-prose">
-        <h2>How the UK office cleaning benchmark works</h2>
-        <p>Commercial cleaning contracts across UK regional business hubs are priced primarily on cleaner-hours per visit multiplied by visits per year (52 weeks ÷ 12 months), adjusted for local Living Wage &amp; employer NI costs, out-of-hours key-holding, and specialist hygiene standards (such as medical clinics or CQC-regulated rooms).</p>
-        <ul>
-          <li><strong>Typical productivity:</strong> 1,250–1,650 sq ft per cleaner-hour for standard open-plan offices, plus dedicated time for washrooms and kitchen/breakout areas.</li>
-          <li><strong>2026/27 regional hourly range:</strong> £19.50–£28.00 per cleaner-hour + VAT across Wave 1 South East hubs depending on town, shift pattern, and supervision level.</li>
-          <li><strong>Strict B2B focus:</strong> Domestic house cleaning and residential end-of-tenancy requests are filtered out so commercial contractors receive genuine workplace briefs.</li>
-        </ul>
+        <h2>How the ${esc(site.brandName)} benchmark works</h2>
+        <p>${esc(site.independenceNotice || "Our UK regional benchmarks give you a realistic cost guide before you invite local specialists to survey and quote.")}</p>
       </div>
     </section>`;
 
   const appSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: `${site.brandName} Commercial Office Cleaning Cost Calculator`,
+    name: `${site.brandName} ${ui.footerCalcLabel}`,
     url: `${origin}/calculator/`,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Any",
@@ -624,9 +839,11 @@ export function renderLeadgenCalculatorPage({ pack, basePath, origin }) {
     basePath,
     origin,
     canonicalPath: "/calculator/",
-    title: `Commercial Office Cleaning Cost Calculator (UK) | ${site.brandName}`,
+    title: `${ui.footerCalcLabel} (UK) | ${site.brandName}`,
     description:
-      "Calculate realistic monthly and annual UK B2B office cleaning costs by sq ft, desk count, visits per week, and washrooms.",
+      site.calculatorPageDek ||
+      site.metaDescription ||
+      `Calculate realistic UK costs with ${site.brandName}.`,
     bodyHtml,
     jsonLd: [crumbs.schema, appSchema],
   });
@@ -634,10 +851,11 @@ export function renderLeadgenCalculatorPage({ pack, basePath, origin }) {
 
 export function renderLeadgenAreasIndex({ pack, basePath, origin }) {
   const { site, locations, liveRegions = [], plannedRegions = [] } = pack;
+  const ui = getSiteUi(site);
   const crumbs = renderBreadcrumbs(
     [
       { label: "Home", path: "/" },
-      { label: "UK Areas", path: "/areas/" },
+      { label: ui.areasNavLabel, path: "/areas/" },
     ],
     { basePath, origin },
   );
@@ -649,11 +867,11 @@ export function renderLeadgenAreasIndex({ pack, basePath, origin }) {
       <a class="lg-card lg-area-card" href="${esc(joinPrefix(basePath, `/areas/${loc.slug}/`))}">
         <div class="lg-area-card-top">
           <h3>${esc(loc.name)}</h3>
-          <span class="lg-badge">£${esc(loc.pricing.hourlyLow)}–£${esc(loc.pricing.hourlyHigh)}/hr</span>
+          <span class="lg-badge">${esc(formatPriceBadge(loc.pricing))}</span>
         </div>
         <p class="lg-small lg-muted">${esc(loc.county)} · ${esc(loc.postcodes.join(", "))}</p>
         <p>${esc(loc.cardSummary)}</p>
-        <p class="lg-small"><strong>Key hubs:</strong> ${esc(loc.businessParks.join(", "))}</p>
+        <p class="lg-small"><strong>Key areas:</strong> ${esc(getLocalHighlights(loc).join(", "))}</p>
         <span class="lg-link-arrow">Explore ${esc(loc.name)} benchmarks →</span>
       </a>`,
       )
@@ -708,8 +926,8 @@ export function renderLeadgenAreasIndex({ pack, basePath, origin }) {
     <section class="lg-subhero">
       <div class="lg-container">
         ${crumbs.html}
-        <h1>UK Commercial Office Cleaning Hubs</h1>
-        <p class="lg-hero-dek">Select your UK region and town for local hourly rates, named business park coverage, access notes, and vetted commercial cleaning quotes.</p>
+        <h1>${esc(ui.areasHeading)}</h1>
+        <p class="lg-hero-dek">${esc(ui.areasDek)}</p>
       </div>
     </section>
     <section class="lg-section">
@@ -724,9 +942,8 @@ export function renderLeadgenAreasIndex({ pack, basePath, origin }) {
     basePath,
     origin,
     canonicalPath: "/areas/",
-    title: `UK Commercial Office Cleaning Areas & Local Rates | ${site.brandName}`,
-    description:
-      "Compare UK commercial office cleaning rates across our live regional hubs — starting with 10 distinct South East England business centres.",
+    title: `${ui.areasHeading} & Local Rates | ${site.brandName}`,
+    description: ui.areasDek,
     bodyHtml,
     jsonLd: [crumbs.schema],
   });
@@ -734,13 +951,14 @@ export function renderLeadgenAreasIndex({ pack, basePath, origin }) {
 
 export function renderLeadgenRegionPage({ pack, region, basePath, origin }) {
   const { site, locationsByRegion } = pack;
+  const ui = getSiteUi(site);
   const regionLocations =
     locationsByRegion?.get(String(region.slug || "").toLowerCase()) || [];
 
   const crumbs = renderBreadcrumbs(
     [
       { label: "Home", path: "/" },
-      { label: "UK Areas", path: "/areas/" },
+      { label: ui.areasNavLabel, path: "/areas/" },
       { label: region.name, path: `/${region.slug}/` },
     ],
     { basePath, origin },
@@ -752,22 +970,25 @@ export function renderLeadgenRegionPage({ pack, region, basePath, origin }) {
       <a class="lg-card lg-area-card" href="${esc(joinPrefix(basePath, `/areas/${loc.slug}/`))}">
         <div class="lg-area-card-top">
           <h2>${esc(loc.name)}</h2>
-          <span class="lg-badge">£${esc(loc.pricing.hourlyLow)}–£${esc(loc.pricing.hourlyHigh)}/hr</span>
+          <span class="lg-badge">${esc(formatPriceBadge(loc.pricing))}</span>
         </div>
         <p class="lg-small lg-muted">${esc(loc.county)} · ${esc(loc.postcodes.join(", "))}</p>
         <p>${esc(loc.cardSummary)}</p>
-        <p class="lg-small"><strong>Key hubs:</strong> ${esc(loc.businessParks.join(", "))}</p>
+        <p class="lg-small"><strong>Key areas:</strong> ${esc(getLocalHighlights(loc).join(", "))}</p>
         <span class="lg-link-arrow">Explore ${esc(loc.name)} benchmarks →</span>
       </a>`,
     )
     .join("");
 
+  const regBadge =
+    formatPriceBadge(region) || formatPriceBadge(site.defaultPricing);
+
   const bodyHtml = `
     <section class="lg-subhero">
       <div class="lg-container">
         ${crumbs.html}
-        <div class="lg-eyebrow">${esc(region.name)} · ${regionLocations.length} Commercial Hubs · £${esc(region.hourlyLow ?? site.defaultPricing?.hourlyLow ?? 20)}–£${esc(region.hourlyHigh ?? site.defaultPricing?.hourlyHigh ?? 27)}/hr</div>
-        <h1>Commercial Office Cleaning in ${esc(region.name)}</h1>
+        <div class="lg-eyebrow">${esc(region.name)} · ${regionLocations.length} Live Areas${regBadge ? ` · ${esc(regBadge)}` : ""}</div>
+        <h1>${esc(ui.regionHeadingPrefix)} ${esc(region.name)}</h1>
         <p class="lg-hero-dek">${esc(region.summary || "")}</p>
       </div>
     </section>
@@ -826,12 +1047,16 @@ export function renderLeadgenLocationPage({
   origin,
 }) {
   const { site, locations, guides } = pack;
+  const ui = getSiteUi(site);
+  const b2bOnly = site.b2bOnly !== false;
+  const serviceLabel =
+    site.serviceLabel || (b2bOnly ? "Commercial office cleaning" : "Project");
   const regionObj = location.region
     ? pack.regionMap?.get(String(location.region).toLowerCase())
     : null;
   const crumbItems = [
     { label: "Home", path: "/" },
-    { label: "UK Areas", path: "/areas/" },
+    { label: ui.areasNavLabel, path: "/areas/" },
   ];
   if (regionObj && regionObj.status === "live") {
     crumbItems.push({ label: regionObj.name, path: `/${regionObj.slug}/` });
@@ -846,16 +1071,23 @@ export function renderLeadgenLocationPage({
 
   const faq = renderFaqSection(
     location.faqs || [],
-    `Office cleaning FAQs in ${location.name}`,
+    `${serviceLabel} FAQs in ${location.name}`,
   );
 
-  const pricingRows = (location.exampleContracts || [])
+  const highlights = getLocalHighlights(location);
+  const priceBadge = formatPriceBadge(location.pricing);
+
+  const pricingRows = (
+    location.exampleContracts ||
+    location.exampleProjects ||
+    []
+  )
     .map(
       (row) => `
       <tr>
         <td>${esc(row.profile)}</td>
-        <td>${esc(row.frequency)}</td>
-        <td><strong>${esc(row.monthlyRange)}</strong></td>
+        <td>${esc(row.frequency || row.scope || "")}</td>
+        <td><strong>${esc(row.monthlyRange || row.priceRange || "")}</strong></td>
       </tr>`,
     )
     .join("");
@@ -865,11 +1097,11 @@ export function renderLeadgenLocationPage({
       <div class="lg-container">
         ${crumbs.html}
         <div class="lg-eyebrow">${esc(location.county)} · ${esc(location.postcodes.join(" · "))}</div>
-        <h1>Commercial Office Cleaning in ${esc(location.name)}</h1>
+        <h1>${esc(ui.regionHeadingPrefix)} ${esc(location.name)}</h1>
         <p class="lg-hero-dek">${esc(location.heroSummary)}</p>
         <div class="lg-trust-pills">
-          <span>Local benchmark: £${esc(location.pricing.hourlyLow)}–£${esc(location.pricing.hourlyHigh)}/cleaner-hr</span>
-          <span>Strict B2B commercial quotes</span>
+          ${priceBadge ? `<span>Local benchmark: ${esc(priceBadge)}</span>` : ""}
+          <span>${b2bOnly ? "Strict B2B commercial quotes" : "UK homeowner &amp; property quotes"}</span>
           <span>Up to 3 vetted local firms</span>
         </div>
       </div>
@@ -877,37 +1109,35 @@ export function renderLeadgenLocationPage({
 
     <section class="lg-section lg-section-tight" id="calculator">
       <div class="lg-container">
-        ${renderCalculatorWidget({ site, location, basePath, locations })}
+        ${renderCalculatorWidget({ site, location, basePath, locations, regions: pack.regions })}
       </div>
     </section>
 
     <section class="lg-section lg-section-alt">
       <div class="lg-container lg-two-col">
         <div class="lg-prose">
-          <h2>Local commercial landscape in ${esc(location.name)}</h2>
+          <h2>Local overview in ${esc(location.name)}</h2>
           <p>${esc(location.localOverview)}</p>
-          <h3>Business parks &amp; commercial districts covered</h3>
+          <h3>${b2bOnly ? "Business parks &amp; commercial districts covered" : "Local areas &amp; coverage highlights"}</h3>
           <ul class="lg-tag-list">
-            ${location.businessParks.map((bp) => `<li>${esc(bp)}</li>`).join("")}
+            ${highlights.map((bp) => `<li>${esc(bp)}</li>`).join("")}
           </ul>
-          <h3>Access, shift timing &amp; local contractor notes</h3>
-          <p>${esc(location.accessNotes)}</p>
+          ${location.accessNotes ? `<h3>Local site &amp; contractor notes</h3><p>${esc(location.accessNotes)}</p>` : ""}
         </div>
 
         <div>
           <div class="lg-card">
-            <h2>Typical ${esc(location.name)} office cleaning prices</h2>
-            <p class="lg-small lg-muted">Indicative 2026/27 monthly contract bands (+ VAT) for standard commercial offices in ${esc(location.postcodes.join(", "))}.</p>
+            <h2>Typical ${esc(location.name)} guide prices</h2>
+            <p class="lg-small lg-muted">Indicative 2026/27 local price bands in ${esc(location.postcodes.join(", "))}.</p>
             <div class="lg-table-wrap">
               <table class="lg-table">
                 <thead>
-                  <tr><th>Office profile</th><th>Schedule</th><th>Est. monthly</th></tr>
+                  <tr><th>Profile</th><th>${b2bOnly ? "Schedule" : "Scope"}</th><th>Guide price</th></tr>
                 </thead>
                 <tbody>${pricingRows}</tbody>
               </table>
             </div>
-            <h3>Key sectors in ${esc(location.name)}</h3>
-            <p class="lg-small">${esc(location.sectorMix)}</p>
+            ${location.sectorMix ? `<h3>Local context in ${esc(location.name)}</h3><p class="lg-small">${esc(location.sectorMix)}</p>` : ""}
           </div>
         </div>
       </div>
@@ -918,18 +1148,18 @@ export function renderLeadgenLocationPage({
     <section class="lg-section lg-section-alt">
       <div class="lg-container lg-two-col">
         <div>
-          <h2>Nearby South East hubs</h2>
+          <h2>Nearby ${esc(regionObj?.name || "UK")} areas</h2>
           <div class="lg-link-chips">
             ${nearbyLocations
               .map(
                 (n) =>
-                  `<a class="lg-chip-link" href="${esc(joinPrefix(basePath, `/areas/${n.slug}/`))}">${esc(n.name)} Office Cleaning →</a>`,
+                  `<a class="lg-chip-link" href="${esc(joinPrefix(basePath, `/areas/${n.slug}/`))}">${esc(n.name)} →</a>`,
               )
               .join("")}
           </div>
         </div>
         <div>
-          <h2>Helpful B2B cleaning guides</h2>
+          <h2>${esc(ui.footerGuidesLabel)}</h2>
           <ul class="lg-plain-links">
             ${guides
               .slice(0, 3)
@@ -1198,6 +1428,7 @@ export function renderLeadgenDeskPage({ pack, basePath, origin }) {
     tenantId,
     brandName: site.brandName,
     locations: locations.map((l) => ({ slug: l.slug, name: l.name })),
+    regions: (pack.regions || []).map((r) => r.slug),
   };
 
   const bodyHtml = `

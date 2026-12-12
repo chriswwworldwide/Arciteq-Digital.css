@@ -170,8 +170,25 @@ export function getScheduledGuides(guides, now = new Date()) {
 export function buildLeadgenSitemapPaths(pack, now = new Date()) {
   if (!pack) return [];
   const updated = String(pack.site?.updatedAt || "").slice(0, 10);
+  const liveGuides = getLiveGuides(pack.guides, now);
+  const dateCandidates = [updated];
+  for (const guide of liveGuides) {
+    const d = String(guide?.updatedAt || guide?.publishAt || "").slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) dateCandidates.push(d);
+  }
+  const latestLiveDate =
+    dateCandidates
+      .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
+      .sort()
+      .pop() || updated;
+
   const entries = [
-    { path: "/", priority: "1.0", changefreq: "weekly", lastmod: updated },
+    {
+      path: "/",
+      priority: "1.0",
+      changefreq: "weekly",
+      lastmod: latestLiveDate,
+    },
     {
       path: "/calculator/",
       priority: "0.95",
@@ -188,7 +205,7 @@ export function buildLeadgenSitemapPaths(pack, now = new Date()) {
       path: "/guides/",
       priority: "0.85",
       changefreq: "weekly",
-      lastmod: updated,
+      lastmod: latestLiveDate,
     },
   ];
 
@@ -210,7 +227,7 @@ export function buildLeadgenSitemapPaths(pack, now = new Date()) {
     });
   }
 
-  for (const guide of getLiveGuides(pack.guides, now)) {
+  for (const guide of liveGuides) {
     entries.push({
       path: `/guides/${guide.slug}/`,
       priority: "0.8",

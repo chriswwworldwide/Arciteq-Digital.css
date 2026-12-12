@@ -18,6 +18,7 @@ import {
   loadLeadgenSite,
   isEnquiryInLiveRegion,
   isGuideLive,
+  buildLeadgenSitemapPaths,
 } from "../src/leadgen-config.js";
 import {
   validateLeadgenEnquiry,
@@ -269,6 +270,8 @@ export function createLeadgenRouter({
   insertEnquiry = insertLeadgenEnquiry,
   sendEmail = sendAlertEmail,
   getNow = () => new Date(),
+  fetchImpl = globalThis.fetch,
+  loadPack = (slug) => loadLeadgenSite(ROOT_DIR, slug),
 } = {}) {
   const router = express.Router();
 
@@ -582,6 +585,64 @@ export function createLeadgenRouter({
     } catch (err) {
       console.error("Leadgen partner save failed", err);
       return res.status(500).json({ error: "Failed to save partner" });
+    }
+  });
+
+  router.post("/api/leadgen/desk/indexnow", async (req, res) => {
+    try {
+      const access = await requireDeskAccess(req, res);
+      if (!access) return undefined;
+      const tenant = access.tenant;
+      const slug = getLeadgenSlug(tenant);
+      const pack = loadPack(slug);
+      if (!pack) {
+        return res.status(404).json({ error: "Leadgen hub config missing" });
+      }
+      const key = String(pack.site?.indexNowKey || "").trim();
+      if (!key || !/^[a-zA-Z0-9-]{8,128}$/.test(key)) {
+        return res.status(200).json({
+          ok: true,
+          skipped: true,
+          reason: "indexNowKey not configured",
+          submittedCount: 0,
+        });
+      }
+      if (typeof fetchImpl !== "function") {
+        return res.status(500).json({ error: "Fetch client unavailable" });
+      }
+      const now = typeof getNow === "function" ? getNow() : new Date();
+      const origin = requestOrigin(req, tenant);
+      const host = new URL(origin).host;
+      const entries = buildLeadgenSitemapPaths(pack, now);
+      const urlList = entries.map((e) => `${origin}${e.path}`);
+      const upstream = await fetchImpl("https://api.indexnow.org/indexnow", {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+        body: JSON.stringify({
+          host,
+          key,
+          keyLocation: `${origin}/${key}.txt`,
+          urlList,
+        }),
+      });
+      if (!upstream.ok) {
+        return res.status(502).json({
+          ok: false,
+          status: upstream.status,
+          error: `IndexNow returned HTTP ${upstream.status}`,
+          submittedCount: urlList.length,
+        });
+      }
+      return res.status(200).json({
+        ok: true,
+        skipped: false,
+        status: upstream.status,
+        host,
+        submittedCount: urlList.length,
+      });
+    } catch (err) {
+      console.error("Leadgen IndexNow ping failed", err);
+      return res.status(502).json({ error: "IndexNow ping failed" });
     }
   });
 

@@ -27,6 +27,7 @@ import {
   renderLeadgenLocationPage,
   renderLeadgenGuidesIndex,
   renderLeadgenGuidePage,
+  renderLeadgenLegalPage,
   renderLeadgenDeskPage,
 } from "../src/leadgen-render.js";
 import { isPrivateStaticPath } from "../src/static-guard.js";
@@ -47,14 +48,14 @@ async function withServer(app, fn) {
   const server = app.listen(0);
   await new Promise((r) => server.once("listening", r));
   const { port } = server.address();
-  const request = (reqPath, { host } = {}) =>
+  const request = (reqPath, { host, method = "GET" } = {}) =>
     new Promise((resolve, reject) => {
       const req = http.request(
         {
           hostname: "127.0.0.1",
           port,
           path: reqPath,
-          method: "GET",
+          method,
           headers: host ? { Host: host } : {},
         },
         (res) => {
@@ -1367,5 +1368,230 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       if (prevKey === undefined) delete cdPack.site.indexNowKey;
       else cdPack.site.indexNowKey = prevKey;
     }
+  });
+
+  it("advances sitemap lastmod on / and /guides/ when scheduled guides unlock", () => {
+    const pack = loadLeadgenSite(ROOT, "cleandeskuk");
+    const day1 = new Date("2026-12-20T12:00:00Z");
+    const week6 = new Date("2027-01-26T12:00:00Z");
+
+    const smDay1 = buildLeadgenSitemapPaths(pack, day1);
+    expect(smDay1.find((u) => u.path === "/")?.lastmod).toBe("2026-12-12");
+    expect(smDay1.find((u) => u.path === "/guides/")?.lastmod).toBe(
+      "2026-12-12",
+    );
+
+    const smWeek6 = buildLeadgenSitemapPaths(pack, week6);
+    expect(smWeek6.find((u) => u.path === "/")?.lastmod).toBe("2027-01-26");
+    expect(smWeek6.find((u) => u.path === "/guides/")?.lastmod).toBe(
+      "2027-01-26",
+    );
+    expect(smWeek6.find((u) => u.path === "/calculator/")?.lastmod).toBe(
+      "2026-12-12",
+    );
+  });
+
+  it("decouples /privacy/ and /terms/ for non-cleaning homeowner hubs and removes banned wording on public pages", () => {
+    const cdPack = loadLeadgenSite(ROOT, "cleandeskuk");
+    const cdHome = renderLeadgenHome({
+      pack: cdPack,
+      basePath: "",
+      origin: "https://cleandeskuk.co.uk",
+    });
+    const cdPrivacy = renderLeadgenLegalPage({
+      pack: cdPack,
+      kind: "privacy",
+      basePath: "",
+      origin: "https://cleandeskuk.co.uk",
+    });
+    const cdTerms = renderLeadgenLegalPage({
+      pack: cdPack,
+      kind: "terms",
+      basePath: "",
+      origin: "https://cleandeskuk.co.uk",
+    });
+
+    for (const html of [cdHome, cdPrivacy, cdTerms]) {
+      const lower = html.toLowerCase();
+      expect(lower).not.toContain("sell your details");
+      expect(lower).not.toContain("data broker");
+      expect(lower).not.toContain("billing reconciliation");
+      expect(lower).not.toMatch(/\bsold\b/);
+    }
+    expect(cdPrivacy).toContain(
+      "Your details are never passed to unrelated third-party marketing lists.",
+    );
+    expect(cdPrivacy).toContain(
+      "for quote matching, service quality, and legal compliance",
+    );
+
+    const septicPack = {
+      slug: "septicupgradeuk",
+      site: {
+        tenantId: "septicupgradeuk",
+        slug: "septicupgradeuk",
+        brandName: "SepticUpgrade UK",
+        brandMark: "SU",
+        countryName: "United Kingdom",
+        b2bOnly: false,
+        estimateUnit: "project",
+        updatedAt: "2026-12-12",
+        contactEmail: "hello@septicupgradeuk.co.uk",
+        serviceLabel: "Septic tank and sewage treatment upgrades",
+        specialistLabel: "vetted local drainage & sewage treatment installers",
+      },
+      regions: [],
+      liveRegions: [],
+      plannedRegions: [],
+      locations: [],
+      guides: [],
+    };
+    const septicPrivacy = renderLeadgenLegalPage({
+      pack: septicPack,
+      kind: "privacy",
+      basePath: "",
+      origin: "https://septicupgradeuk.co.uk",
+    });
+    const septicTerms = renderLeadgenLegalPage({
+      pack: septicPack,
+      kind: "terms",
+      basePath: "",
+      origin: "https://septicupgradeuk.co.uk",
+    });
+
+    expect(septicPrivacy).toContain("SepticUpgrade UK");
+    expect(septicPrivacy).toContain("hello@septicupgradeuk.co.uk");
+    expect(septicPrivacy).toContain(
+      "vetted local drainage &amp; sewage treatment installers",
+    );
+    expect(septicPrivacy).toContain("property postcode");
+    expect(septicPrivacy).not.toContain("South East");
+    expect(septicPrivacy).not.toContain("cleaning");
+    expect(septicPrivacy).not.toContain("B2B");
+
+    expect(septicTerms).toContain("indicative project cost ranges");
+    expect(septicTerms).toContain("Eligibility &amp; project scope");
+    expect(septicTerms).not.toContain("TUPE");
+    expect(septicTerms).not.toContain("South East");
+    expect(septicTerms).not.toContain("Commercial B2B enquiries only");
+    expect(septicTerms).not.toContain("cleaning");
+  });
+
+  it("de-overlaps the Jan 26 CleanDesk SLA guide title and links to the specification template", () => {
+    const pack = loadLeadgenSite(ROOT, "cleandeskuk");
+    const slaGuide = pack.guideMap.get(
+      "commercial-office-cleaning-sla-specification-uk",
+    );
+    expect(slaGuide).toBeTruthy();
+    expect(slaGuide.title).toContain("SLA");
+    expect(slaGuide.title).toContain("KPI");
+    expect(slaGuide.title).toContain("Relief-Cover");
+    expect(slaGuide.title.toLowerCase()).not.toContain("specification");
+
+    const html = renderLeadgenGuidePage({
+      pack,
+      guide: slaGuide,
+      basePath: "",
+      origin: "https://cleandeskuk.co.uk",
+      now: new Date("2027-01-27T12:00:00Z"),
+    });
+    expect(html).toContain('/guides/office-cleaning-specification-template/"');
+  });
+
+  it("supports optional Desk-protected IndexNow ping and hides button when unconfigured", async () => {
+    const pack = loadLeadgenSite(ROOT, "cleandeskuk");
+    const deskWithoutKey = renderLeadgenDeskPage({
+      pack,
+      basePath: "",
+      origin: "https://cleandeskuk.co.uk",
+    });
+    expect(deskWithoutKey).not.toContain("data-desk-indexnow");
+
+    const packWithKey = {
+      ...pack,
+      site: { ...pack.site, indexNowKey: "cd-live-indexnow-key-2027" },
+    };
+    const deskWithKey = renderLeadgenDeskPage({
+      pack: packWithKey,
+      basePath: "",
+      origin: "https://cleandeskuk.co.uk",
+    });
+    expect(deskWithKey).toContain("data-desk-indexnow");
+
+    const fetchCalls = [];
+    const mockFetch = async (url, opts) => {
+      fetchCalls.push({ url, opts, body: JSON.parse(opts.body) });
+      return { ok: true, status: 202 };
+    };
+
+    const appNoKey = express();
+    appNoKey.use(express.json());
+    appNoKey.use(
+      createLeadgenRouter({
+        requireDeskAccess: async () => ({
+          tenant: {
+            tenant_id: "cleandeskuk",
+            vertical: "leadgen",
+            canonicalHost: "cleandeskuk.co.uk",
+          },
+        }),
+        fetchImpl: mockFetch,
+        loadPack: () => pack,
+      }),
+    );
+
+    await withServer(appNoKey, async (request) => {
+      const res = await request("/api/leadgen/desk/indexnow", {
+        method: "POST",
+        host: "cleandeskuk.co.uk",
+      });
+      expect(res.status).toBe(200);
+      const data = JSON.parse(res.body);
+      expect(data.ok).toBe(true);
+      expect(data.skipped).toBe(true);
+      expect(fetchCalls.length).toBe(0);
+    });
+
+    const appWithKey = express();
+    appWithKey.use(express.json());
+    appWithKey.use(
+      createLeadgenRouter({
+        requireDeskAccess: async () => ({
+          tenant: {
+            tenant_id: "cleandeskuk",
+            vertical: "leadgen",
+            canonicalHost: "cleandeskuk.co.uk",
+          },
+        }),
+        fetchImpl: mockFetch,
+        loadPack: () => packWithKey,
+        getNow: () => new Date("2027-01-26T12:00:00Z"),
+      }),
+    );
+
+    await withServer(appWithKey, async (request) => {
+      const res = await request("/api/leadgen/desk/indexnow", {
+        method: "POST",
+        host: "cleandeskuk.co.uk",
+      });
+      expect(res.status).toBe(200);
+      const data = JSON.parse(res.body);
+      expect(data.ok).toBe(true);
+      expect(data.skipped).toBe(false);
+      expect(data.status).toBe(202);
+      expect(fetchCalls.length).toBe(1);
+      expect(fetchCalls[0].url).toBe("https://api.indexnow.org/indexnow");
+      expect(fetchCalls[0].body.host).toBe("cleandeskuk.co.uk");
+      expect(fetchCalls[0].body.key).toBe("cd-live-indexnow-key-2027");
+      expect(fetchCalls[0].body.keyLocation).toBe(
+        "https://cleandeskuk.co.uk/cd-live-indexnow-key-2027.txt",
+      );
+      expect(fetchCalls[0].body.urlList).toContain(
+        "https://cleandeskuk.co.uk/guides/commercial-office-cleaning-sla-specification-uk/",
+      );
+      expect(fetchCalls[0].body.urlList).not.toContain(
+        "https://cleandeskuk.co.uk/guides/washroom-hygiene-consumables-duty-of-care-uk-offices/",
+      );
+    });
   });
 });

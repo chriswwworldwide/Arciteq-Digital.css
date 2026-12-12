@@ -1,0 +1,175 @@
+[
+  {
+    "slug": "office-cleaning-cost-guide-south-east",
+    "category": "Pricing Benchmark",
+    "readMinutes": 6,
+    "updatedAt": "2026-12-12",
+    "title": "Commercial Office Cleaning Costs in South East England (2026/27 Benchmarks)",
+    "summary": "Real hourly and monthly contract pricing bands across South East business hubs, what drives quote differences, and how to spot under-priced bids that fail within 90 days.",
+    "sections": [
+      {
+        "heading": "2026/27 South East hourly rate benchmarks",
+        "paragraphs": [
+          "Across South East England outside central London, properly insured, Living Wage-compliant commercial office cleaning contracts typically cost between £19.50 and £28.00 per cleaner-hour + VAT. Towns with tighter local labour markets — notably Guildford, Reading, Slough, and Oxford — sit at the upper end (£21.00–£28.50/hr), while larger grid-road or coastal hubs such as Milton Keynes, Basingstoke, Maidstone, and Southampton commonly sit between £19.50 and £25.50/hr.",
+          "If a contractor quotes £15–£17/hr in 2026/27, do the maths carefully: once you add UK National Living Wage, employer National Insurance, holiday pay (12.07%), pension auto-enrolment, COSHH chemicals, insurance, and local supervision, sub-£18/hr commercial bids almost always cut corners on hours actually worked on site."
+        ]
+      },
+      {
+        "heading": "What changes your monthly contract total",
+        "paragraphs": [
+          "Two offices of identical square footage can receive quotes 30% apart for legitimate operational reasons. Always compare quotes on total weekly cleaner-hours rather than headline monthly price alone."
+        ],
+        "bullets": [
+          "Washroom & kitchen ratio: high-traffic washrooms and coffee-bar kitchens take disproportionate time compared with open-plan desk rows.",
+          "Hybrid attendance vs daily cleaning: moving from 5× weekly to 3× weekly (Mon/Wed/Fri) typically trims 25–35% off monthly spend.",
+          "Out-of-hours key-holding: early-morning or evening alarm setting adds modest supervision and key-holding liability (~5–8%).",
+          "Bundled consumables: toilet tissue, hand towels, soap, and sanitary bins should be itemised separately so you can benchmark the labour rate cleanly."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Should commercial office cleaning quotes be priced per hour or fixed monthly?",
+        "a": "Most UK B2B contracts bill a fixed monthly fee (annualised over 52 weeks ÷ 12) underpinned by an agreed minimum number of weekly cleaner-hours. Always ask for the weekly hours to be written into the contract."
+      },
+      {
+        "q": "Is VAT charged on commercial office cleaning?",
+        "a": "Yes, UK commercial cleaning contracts are standard-rated for VAT (20%), which VAT-registered businesses reclaim as normal."
+      }
+    ]
+  },
+  {
+    "slug": "tupe-switching-office-cleaning-contractors",
+    "category": "Legal & Switching",
+    "readMinutes": 5,
+    "updatedAt": "2026-12-12",
+    "title": "TUPE Explained: How to Switch Office Cleaning Contractors Without Risk",
+    "summary": "A plain-English guide for UK office managers on when TUPE applies to cleaning staff, what information your outgoing contractor must provide, and realistic handover timelines.",
+    "sections": [
+      {
+        "heading": "When does TUPE apply to an office cleaning contract?",
+        "paragraphs": [
+          "Under UK Transfer of Undertakings (Protection of Employment) regulations, a change of cleaning contractor usually counts as a 'service provision change'. If one or more cleaners are regularly assigned specifically to your office (rather than rotating across dozens of ad-hoc sites), their employment typically transfers automatically to the incoming contractor on their existing terms.",
+          "Crucially, TUPE is handled primarily between the outgoing and incoming cleaning companies — you do not become the cleaners' employer — but as the client you must allow enough notice (usually 4–6 weeks) so the incoming firm can price accurately and consult transferred staff properly."
+        ]
+      },
+      {
+        "heading": "Practical checklist before serving notice",
+        "paragraphs": [
+          "Following a clean sequence prevents last-minute disputes or surprise price revisions after you sign."
+        ],
+        "bullets": [
+          "Check your current contract's notice period (commonly 30, 60, or 90 days) and any annual renewal rollover window.",
+          "Ask your outgoing contractor for anonymised Employee Liability Information (ELI): number of staff, weekly hours, hourly pay rate, length of service, and any pension or enhanced holiday terms.",
+          "Share the anonymised TUPE summary with all quoting contractors so every bid reflects real payroll costs.",
+          "Agree a clear snagging and re-training plan with your new contractor if poor standards were the reason for switching."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does switching under TUPE mean we are stuck with poor cleaning standards?",
+        "a": "No. Poor cleaning is frequently caused by under-allocated hours, missing equipment, or lack of area supervision rather than the individual cleaner. Incoming contractors can re-train transferred staff, supply better equipment, and manage performance under standard HR procedures."
+      }
+    ]
+  },
+  {
+    "slug": "coshh-health-safety-office-cleaning-checklist",
+    "category": "Compliance",
+    "readMinutes": 5,
+    "updatedAt": "2026-12-12",
+    "title": "COSHH, RAMS & Insurance: Compliance Checklist for UK Office Managers",
+    "summary": "The five compliance documents every vetted UK commercial cleaning contractor should hand you before their first evening shift.",
+    "sections": [
+      {
+        "heading": "Documents to verify before handing over keys",
+        "paragraphs": [
+          "Inviting an external cleaning team into your premises out of hours carries real health, safety, and security obligations. Established commercial contractors treat compliance paperwork as routine — hesitation to share it is a red flag."
+        ],
+        "bullets": [
+          "Public Liability (£5M–£10M) and Employers' Liability (£10M) certificates, plus confirmation of key-holding / alarm-loss cover.",
+          "Site-specific Risk Assessments & Method Statements (RAMS) covering lone working, slip hazards, and electrical equipment.",
+          "COSHH Safety Data Sheets (SDS) for every chemical stored in your cleaner's cupboard, with clear colour-coded microfibre zoning (red washrooms, green kitchens, blue general desks).",
+          "PAT-testing certificates for contractor-supplied vacuums, buffers, and carpet extractors.",
+          "Right-to-Work checks (and DBS certificates where your sector or landlord requires them)."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who is responsible for the cleaner's cupboard on our site?",
+        "a": "You provide a lockable storage space; the cleaning contractor is responsible for keeping chemicals properly labelled, locked away, and backed by up-to-date COSHH data sheets."
+      }
+    ]
+  },
+  {
+    "slug": "office-cleaning-frequency-guide",
+    "category": "Operations",
+    "readMinutes": 4,
+    "updatedAt": "2026-12-12",
+    "title": "Daily vs 3× Weekly Office Cleaning: Matching Schedule to Hybrid Attendance",
+    "summary": "How South East offices right-size their cleaning rota around Tuesday–Thursday hybrid peaks without letting washrooms or kitchens slip.",
+    "sections": [
+      {
+        "heading": "Matching cleaner visits to real headcount",
+        "paragraphs": [
+          "Pre-2020 offices defaulted to 5 evenings a week regardless of occupancy. Today, many South East SMEs see 70–80% of staff in on Tuesdays, Wednesdays, and Thursdays, with quiet Mondays and Fridays.",
+          "Rather than paying for empty-desk vacuuming on Friday evening, smart office managers restructure into a 3× weekly core schedule (for example Tuesday evening, Wednesday evening, and Thursday evening — or Monday, Wednesday, Friday) and reallocate part of the saving into quarterly carpet and internal glass maintenance."
+        ]
+      },
+      {
+        "heading": "Quick rule of thumb by office size",
+        "paragraphs": [
+          "Use headcount and visitor traffic — not just square footage — to pick your frequency."
+        ],
+        "bullets": [
+          "Under 15 people, low client footfall: 2× or 3× per week is usually plenty.",
+          "15–40 people, hybrid pattern: 3× per week (Tue/Wed/Thu or Mon/Wed/Fri) hits the sweet spot.",
+          "40+ people, daily client meetings, or clinical/food-prep spaces: 5× per week (Mon–Fri) remains essential for washroom and kitchen hygiene."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can we scale up or down if our hybrid policy changes later?",
+        "a": "Yes — ask quoting contractors to include a simple variation clause so adding or removing a weekly visit adjusts your monthly invoice pro-rata without renegotiating from scratch."
+      }
+    ]
+  },
+  {
+    "slug": "office-cleaning-specification-template",
+    "category": "Procurement",
+    "readMinutes": 5,
+    "updatedAt": "2026-12-12",
+    "title": "How to Write an Office Cleaning Specification (So Quotes Are Like-for-Like)",
+    "summary": "A practical room-by-room specification structure you can paste into tender emails so every contractor prices the exact same scope.",
+    "sections": [
+      {
+        "heading": "Why vague briefs produce wildly different quotes",
+        "paragraphs": [
+          "Asking three cleaning companies to 'quote for our 3,000 sq ft office' almost always yields three incomparable proposals: one assumes desk wiping only, another includes internal glass and fridge interiors, and a third guesses 2 hours less labour per week.",
+          "A crisp one-page specification separated into Every Visit, Weekly, and Monthly/Quarterly tasks removes ambiguity and gives you an objective checklist for monthly audits."
+        ]
+      },
+      {
+        "heading": "Core specification blocks to include",
+        "paragraphs": [
+          "Cover these five areas before inviting contractors for a walk-through:"
+        ],
+        "bullets": [
+          "Reception & meeting rooms: glass door fingerprints, table sanitising, chair alignment, hard-floor mopping, vacuuming.",
+          "Open-plan workspaces: clear-desk damp wiping, bin emptying & liner replacement, skirting/high-dusting weekly.",
+          "Washrooms: full toilet/urinal descaling, mirror/tap polishing, floor mopping with dedicated red kit, consumable restocking.",
+          "Kitchen & breakout: worktops, sink/taps, microwave/coffee-station wipe-down, dishwasher unloading if requested, floor degreasing.",
+          "Periodic tasks: internal partition glass, chair/carpet extraction, ventilation grille dusting (quoted monthly or quarterly)."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do commercial office cleaners load or unload dishwashers?",
+        "a": "Only if explicitly written into the specification. By default, most contractors wipe worktops and sinks but do not wash personal mugs unless agreed."
+      }
+    ]
+  }
+]

@@ -1,0 +1,353 @@
+import { describe, it, expect } from "vitest";
+import http from "node:http";
+import express from "express";
+import {
+  loadLeadgenSite,
+  buildLeadgenSitemapPaths,
+  validateLocationUniqueness,
+  getLeadgenSlug,
+} from "../src/leadgen-config.js";
+import { runLeadgenCalculator } from "../src/leadgen-calculator.js";
+import {
+  validateLeadgenEnquiry,
+  isBusinessEmail,
+  formatOwnerAlertEmail,
+  formatPartnerForwardEmail,
+} from "../src/leadgen-scoring.js";
+import {
+  renderLeadgenHome,
+  renderLeadgenCalculatorPage,
+  renderLeadgenLocationPage,
+  renderLeadgenGuidePage,
+  renderLeadgenDeskPage,
+} from "../src/leadgen-render.js";
+import { isPrivateStaticPath } from "../src/static-guard.js";
+import {
+  resolveTenantFromRequest,
+  isDedicatedStorefrontHost,
+} from "../server/tenancy.js";
+import { canonicalHostRedirect } from "../server/middleware.js";
+import { createLeadgenRouter } from "../server/leadgen.js";
+import { createSeoRouter } from "../server/seo.js";
+
+const ROOT = process.cwd();
+
+async function withServer(app, fn) {
+  const server = app.listen(0);
+  await new Promise((r) => server.once("listening", r));
+  const { port } = server.address();
+  const request = (reqPath, { host } = {}) =>
+    new Promise((resolve, reject) => {
+      const req = http.request(
+        {
+          hostname: "127.0.0.1",
+          port,
+          path: reqPath,
+          method: "GET",
+          headers: host ? { Host: host } : {},
+        },
+        (res) => {
+          let body = "";
+          res.setEncoding("utf8");
+          res.on("data", (chunk) => {
+            body += chunk;
+          });
+          res.on("end", () =>
+            resolve({
+              status: res.statusCode,
+              headers: res.headers,
+              body,
+            }),
+          );
+        },
+      );
+      req.on("error", reject);
+      req.end();
+    });
+  try {
+    return await fn(request);
+  } finally {
+    await new Promise((r) => server.close(r));
+  }
+}
+
+describe("leadgen config & anti-doorway validation (Hub #1)", () => {
+  it("loads cleandesksoutheast with 10 distinct South East hubs and 5 guides", () => {
+    const pack = loadLeadgenSite(ROOT, "cleandesksoutheast");
+    expect(pack).toBeTruthy();
+    expect(pack.locations).toHaveLength(10);
+    expect(pack.guides).toHaveLength(5);
+
+    const check = validateLocationUniqueness(pack.locations);
+    expect(check.errors).toEqual([]);
+    expect(check.ok).toBe(true);
+
+    const sitemap = buildLeadgenSitemapPaths(pack);
+    // /, /calculator/, /areas/, /guides/, 10 areas, 5 guides, /privacy/, /terms/ = 21
+    expect(sitemap).toHaveLength(21);
+    expect(sitemap.some((u) => u.path === "/areas/reading/")).toBe(true);
+    expect(sitemap.some((u) => u.path === "/areas/southampton/")).toBe(true);
+    expect(sitemap.some((u) => u.path === "/desk/")).toBe(false);
+  });
+
+  it("blocks raw leadgen-sites JSON files in static guard", () => {
+    expect(
+      isPrivateStaticPath("/leadgen-sites/cleandesksoutheast/site.json"),
+    ).toBe(true);
+    expect(isPrivateStaticPath("/leadgen-chassis/styles.css")).toBe(false);
+  });
+});
+
+describe("leadgen calculator (strict B2B)", () => {
+  it("calculates realistic monthly/annual commercial estimates", () => {
+    const res = runLeadgenCalculator(
+      "office-cleaning",
+      {
+        premisesType: "office",
+        sizeMode: "sqft",
+        sqFt: 3000,
+        visitsPerWeek: 5,
+        washrooms: 3,
+        kitchens: 1,
+        outOfHours: true,
+        addons: ["consumables"],
+      },
+      { hourlyLow: 21.5, hourlyHigh: 28.0 },
+    );
+    expect(res.ok).toBe(true);
+    expect(res.monthlyEstimate.low).toBeGreaterThan(800);
+    expect(res.monthlyEstimate.high).toBeGreaterThan(res.monthlyEstimate.low);
+    expect(res.annualEstimate.low).toBe(res.monthlyEstimate.low * 12);
+  });
+
+  it("blocks domestic / residential enquiries cleanly", () => {
+    const res = runLeadgenCalculator("office-cleaning", {
+      premisesType: "domestic",
+      sqFt: 1200,
+    });
+    expect(res.ok).toBe(false);
+    expect(res.blockedReason).toBe("domestic");
+  });
+});
+
+describe("leadgen validation, scoring & email formatting", () => {
+  const pack = loadLeadgenSite(ROOT, "cleandesksoutheast");
+  const reading = pack.locationMap.get("reading");
+
+  it("silently accepts honeypot spam without error", () => {
+    const out = validateLeadgenEnquiry(
+      { website_url: "https://spam.example" },
+      { site: pack.site, location: reading },
+    );
+    expect(out.honeypot).toBe(true);
+  });
+
+  it("rejects missing GDPR consent and domestic premises", () => {
+    const domestic = validateLeadgenEnquiry(
+      { premisesType: "domestic" },
+      { site: pack.site, location: reading },
+    );
+    expect(domestic.error).toMatch(/commercial/i);
+
+    const noConsent = validateLeadgenEnquiry(
+      {
+        premisesType: "office",
+        companyName: "Thames Tech Ltd",
+        contactName: "Sarah Patel",
+        email: "sarah@thamestech.co.uk",
+        phone: "0118 496 0123",
+        postcode: "RG1 3EU",
+        gdprConsent: false,
+      },
+      { site: pack.site, location: reading },
+    );
+    expect(noConsent.error).toMatch(/consent/i);
+  });
+
+  it("scores B2B work-email urgent enquiries higher than freemail budgeting enquiries", () => {
+    expect(isBusinessEmail("ops@thamestech.co.uk")).toBe(true);
+    expect(isBusinessEmail("someone@gmail.com")).toBe(false);
+
+    const strong = validateLeadgenEnquiry(
+      {
+        premisesType: "office",
+        companyName: "Thames Tech Ltd",
+        contactName: "Sarah Patel",
+        email: "sarah@thamestech.co.uk",
+        phone: "0118 496 0123",
+        postcode: "rg13eu",
+        timeframe: "asap",
+        notes: "Currently 2 cleaners on TUPE, evening access after 18:00.",
+        gdprConsent: true,
+        calculator: { sqFt: 5000, visitsPerWeek: 5, washrooms: 4, kitchens: 2 },
+      },
+      { site: pack.site, location: reading },
+    );
+    expect(strong.ok).toBe(true);
+    expect(strong.enquiry.postcode).toBe("RG1 3EU");
+    expect(strong.enquiry.lead_score).toBeGreaterThanOrEqual(85);
+
+    const alert = formatOwnerAlertEmail({
+      site: pack.site,
+      enquiry: strong.enquiry,
+      deskUrl: "https://cleandesksoutheast.co.uk/desk/",
+    });
+    expect(alert.subject).toContain("RG1 3EU");
+    expect(alert.body).toContain("Thames Tech Ltd");
+
+    const fwd = formatPartnerForwardEmail({
+      site: pack.site,
+      enquiry: strong.enquiry,
+      partner: { company_name: "Berkshire Clean Co", contact_name: "Mark" },
+    });
+    expect(fwd.subject).toContain("RG1 3EU");
+    expect(fwd.body).toContain("Sarah Patel");
+  });
+});
+
+describe("SSR SEO rendering & multi-tenant isolation", () => {
+  const pack = loadLeadgenSite(ROOT, "cleandesksoutheast");
+
+  it("renders SSR canonical, OG, and JSON-LD on home, calculator, location, guide, and noindex on desk", () => {
+    const home = renderLeadgenHome({
+      pack,
+      basePath: "",
+      origin: "https://cleandesksoutheast.co.uk",
+    });
+    expect(home).toContain(
+      '<link rel="canonical" href="https://cleandesksoutheast.co.uk/" />',
+    );
+    expect(home).toContain('"@type":"Service"');
+    expect(home).toContain('"@type":"FAQPage"');
+
+    const calc = renderLeadgenCalculatorPage({
+      pack,
+      basePath: "",
+      origin: "https://cleandesksoutheast.co.uk",
+    });
+    expect(calc).toContain('"@type":"WebApplication"');
+
+    const loc = renderLeadgenLocationPage({
+      pack,
+      location: pack.locationMap.get("reading"),
+      basePath: "",
+      origin: "https://cleandesksoutheast.co.uk",
+    });
+    expect(loc).toContain("Thames Valley Park");
+    expect(loc).toContain(
+      '<link rel="canonical" href="https://cleandesksoutheast.co.uk/areas/reading/" />',
+    );
+
+    const guide = renderLeadgenGuidePage({
+      pack,
+      guide: pack.guides[0],
+      basePath: "",
+      origin: "https://cleandesksoutheast.co.uk",
+    });
+    expect(guide).toContain('"@type":"Article"');
+
+    const desk = renderLeadgenDeskPage({
+      pack,
+      basePath: "",
+      origin: "https://cleandesksoutheast.co.uk",
+    });
+    expect(desk).toContain(
+      '<meta name="robots" content="noindex, nofollow" />',
+    );
+  });
+
+  it("keeps PawVigil, Station 9, Roxjaya, and CleanDesk South East strictly isolated by host", async () => {
+    const pvTenant = resolveTenantFromRequest({
+      headers: { host: "pawvigil.com" },
+    });
+    expect(pvTenant.tenant_id).toBe("default");
+    expect(
+      isDedicatedStorefrontHost(
+        { headers: { host: "pawvigil.com" } },
+        pvTenant,
+      ),
+    ).toBe(true);
+
+    const localTenant = resolveTenantFromRequest({
+      headers: { host: "localhost:3000" },
+    });
+    expect(localTenant.tenant_id).toBe("default");
+    expect(
+      isDedicatedStorefrontHost(
+        { headers: { host: "localhost:3000" } },
+        localTenant,
+      ),
+    ).toBe(false);
+
+    const roxTenant = resolveTenantFromRequest({
+      headers: { host: "roxjaya.com" },
+    });
+    expect(roxTenant.tenant_id).toBe("roxjaya");
+
+    const lgTenant = resolveTenantFromRequest({
+      headers: { host: "cleandesksoutheast.co.uk" },
+    });
+    expect(lgTenant.tenant_id).toBe("cleandesksoutheast");
+    expect(lgTenant.vertical).toBe("leadgen");
+    expect(getLeadgenSlug(lgTenant)).toBe("cleandesksoutheast");
+    expect(
+      isDedicatedStorefrontHost(
+        { headers: { host: "cleandesksoutheast.co.uk" } },
+        lgTenant,
+      ),
+    ).toBe(false);
+
+    // Mount real middleware + leadgen + seo routers and verify HTTP responses
+    const app = express();
+    app.use(canonicalHostRedirect());
+    app.use(createLeadgenRouter({}));
+    app.use(createSeoRouter({ publicBaseUrl: "http://localhost:3000" }));
+    app.get("/", (req, res) => {
+      const t = resolveTenantFromRequest(req);
+      if (t.tenant_id === "default") {
+        return res.send(
+          isDedicatedStorefrontHost(req, t) ? "PAWVIGIL_HOME" : "STATION9_HOME",
+        );
+      }
+      return res.send(`OTHER:${t.tenant_id}`);
+    });
+
+    await withServer(app, async (get) => {
+      const pv = await get("/", { host: "pawvigil.com" });
+      expect(pv.body).toBe("PAWVIGIL_HOME");
+
+      const s9 = await get("/", { host: "localhost:3000" });
+      expect(s9.body).toBe("STATION9_HOME");
+
+      const www = await get("/areas/reading/", {
+        host: "www.cleandesksoutheast.co.uk",
+      });
+      expect(www.status).toBe(301);
+      expect(www.headers.location).toBe(
+        "http://cleandesksoutheast.co.uk/areas/reading/",
+      );
+
+      const lgHome = await get("/", { host: "cleandesksoutheast.co.uk" });
+      expect(lgHome.status).toBe(200);
+      expect(lgHome.body).toContain("CleanDesk South East");
+
+      const lgPreview = await get("/cleandesksoutheast/areas/reading/", {
+        host: "localhost:3000",
+      });
+      expect(lgPreview.status).toBe(200);
+      expect(lgPreview.body).toContain("Thames Valley Park");
+
+      const sm = await get("/sitemap.xml", {
+        host: "cleandesksoutheast.co.uk",
+      });
+      expect(sm.status).toBe(200);
+      expect(sm.body).toContain("cleandesksoutheast.co.uk/areas/reading/");
+      expect(sm.body).not.toContain("/shop.html");
+
+      const robots = await get("/robots.txt", {
+        host: "cleandesksoutheast.co.uk",
+      });
+      expect(robots.body).toContain("Disallow: /desk");
+    });
+  });
+});

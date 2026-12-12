@@ -72,7 +72,8 @@ export function isDedicatedStorefrontHost(req, tenant) {
     hostname.endsWith(".localhost")
   )
     return false;
-  if (tenant?.vertical === "coaching") return false;
+  if (tenant?.vertical === "coaching" || tenant?.vertical === "leadgen")
+    return false;
   return Array.isArray(tenant?.hostnames)
     ? tenant.hostnames.map((h) => String(h).toLowerCase()).includes(hostname)
     : false;

@@ -1,0 +1,403 @@
+// server/leadgen.js
+// Reusable Express router for all vertical: "leadgen" regional hubs.
+// Serves full SSR pages on dedicated leadgen hostnames (at /) AND under
+// /<tenant_id>/ for local/shared preview without touching PawVigil, Station 9,
+// or coaching tenants. Also handles public B2B enquiry submission and
+// Desk-protected lead/partner APIs.
+
+import express from "express";
+import { ROOT_DIR, loadTenantsData } from "./data-files.js";
+import {
+  resolveTenantFromRequest,
+  resolveTenantForPublicWrite,
+  trustedBaseUrlForTenant,
+} from "./tenancy.js";
+import { sendAlertEmail } from "./email.js";
+import { getLeadgenSlug, loadLeadgenSite } from "../src/leadgen-config.js";
+import {
+  validateLeadgenEnquiry,
+  formatOwnerAlertEmail,
+  formatPartnerForwardEmail,
+} from "../src/leadgen-scoring.js";
+import {
+  renderLeadgenHome,
+  renderLeadgenCalculatorPage,
+  renderLeadgenAreasIndex,
+  renderLeadgenLocationPage,
+  renderLeadgenGuidesIndex,
+  renderLeadgenGuidePage,
+  renderLeadgenLegalPage,
+  renderLeadgenDeskPage,
+} from "../src/leadgen-render.js";
+import {
+  insertLeadgenEnquiry,
+  listLeadgenEnquiries,
+  getLeadgenEnquiry,
+  updateLeadgenEnquiry,
+  listLeadgenPartners,
+  getLeadgenPartner,
+  upsertLeadgenPartner,
+} from "./leadgen-db.js";
+import { isValidEmail, normalizeEmail } from "../src/data-stitch.js";
+
+function requestOrigin(req, tenant) {
+  const host = String(req.get("host") || "").trim();
+  const hostname = host.split(":")[0].toLowerCase();
+  const isLocal =
+    !hostname ||
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "[::1]" ||
+    hostname.endsWith(".localhost");
+  if (!isLocal && tenant?.canonicalHost) {
+    return `https://${String(tenant.canonicalHost).toLowerCase()}`;
+  }
+  const proto =
+    req.secure || req.get("x-forwarded-proto") === "https"
+      ? "https"
+      : req.protocol || "http";
+  return host
+    ? `${proto}://${host}`
+    : trustedBaseUrlForTenant(tenant?.tenant_id);
+}
+
+function serveLeadgenRoute(
+  req,
+  res,
+  next,
+  { tenant, pack, subPath, basePath },
+) {
+  const origin = requestOrigin(req, tenant);
+  const clean = String(subPath || "/").replace(/\/+$/, "") || "/";
+  const needsSlash = clean !== "/" && !String(subPath || "").endsWith("/");
+
+  const sendHtml = (html, { noindex = false } = {}) => {
+    if (noindex) {
+      res.setHeader("X-Robots-Tag", "noindex, nofollow");
+      res.setHeader("Cache-Control", "no-store, private");
+    }
+    return res.type("html").send(html);
+  };
+
+  if (clean === "/") {
+    return sendHtml(renderLeadgenHome({ pack, basePath, origin }));
+  }
+  if (clean === "/calculator") {
+    if (needsSlash) return res.redirect(301, `${basePath}/calculator/`);
+    return sendHtml(renderLeadgenCalculatorPage({ pack, basePath, origin }));
+  }
+  if (clean === "/areas") {
+    if (needsSlash) return res.redirect(301, `${basePath}/areas/`);
+    return sendHtml(renderLeadgenAreasIndex({ pack, basePath, origin }));
+  }
+  if (clean.startsWith("/areas/")) {
+    const slug = clean.slice("/areas/".length).toLowerCase();
+    if (!slug || slug.includes("/")) return next();
+    const location = pack.locationMap.get(slug);
+    if (!location)
+      return res.status(404).type("text/plain").send("Area not found");
+    if (needsSlash)
+      return res.redirect(301, `${basePath}/areas/${location.slug}/`);
+    return sendHtml(
+      renderLeadgenLocationPage({ pack, location, basePath, origin }),
+    );
+  }
+  if (clean === "/guides") {
+    if (needsSlash) return res.redirect(301, `${basePath}/guides/`);
+    return sendHtml(renderLeadgenGuidesIndex({ pack, basePath, origin }));
+  }
+  if (clean.startsWith("/guides/")) {
+    const slug = clean.slice("/guides/".length).toLowerCase();
+    if (!slug || slug.includes("/")) return next();
+    const guide = pack.guideMap.get(slug);
+    if (!guide)
+      return res.status(404).type("text/plain").send("Guide not found");
+    if (needsSlash)
+      return res.redirect(301, `${basePath}/guides/${guide.slug}/`);
+    return sendHtml(renderLeadgenGuidePage({ pack, guide, basePath, origin }));
+  }
+  if (clean === "/privacy") {
+    if (needsSlash) return res.redirect(301, `${basePath}/privacy/`);
+    return sendHtml(
+      renderLeadgenLegalPage({ pack, kind: "privacy", basePath, origin }),
+    );
+  }
+  if (clean === "/terms") {
+    if (needsSlash) return res.redirect(301, `${basePath}/terms/`);
+    return sendHtml(
+      renderLeadgenLegalPage({ pack, kind: "terms", basePath, origin }),
+    );
+  }
+  if (clean === "/desk") {
+    if (needsSlash) return res.redirect(301, `${basePath}/desk/`);
+    return sendHtml(renderLeadgenDeskPage({ pack, basePath, origin }), {
+      noindex: true,
+    });
+  }
+  return next();
+}
+
+export function createLeadgenRouter({
+  requireDeskAccess,
+  submissionLimiter,
+  alertEmailTo = "",
+} = {}) {
+  const router = express.Router();
+
+  // ---- Public B2B Lead Submission API ----
+  router.post("/api/leadgen/enquiry", async (req, res) => {
+    try {
+      const tenant = resolveTenantForPublicWrite(req, req.body?.tenant_id);
+      if (!tenant || tenant.vertical !== "leadgen") {
+        return res.status(400).json({ error: "Unknown leadgen hub" });
+      }
+      const tenantId = String(tenant.tenant_id);
+      if (
+        submissionLimiter &&
+        !submissionLimiter.check(`${tenantId}:${req.ip}`).ok
+      ) {
+        return res
+          .status(429)
+          .json({
+            error: "Too many requests — please try again in a few minutes.",
+          });
+      }
+
+      const slug = getLeadgenSlug(tenant);
+      const pack = loadLeadgenSite(ROOT_DIR, slug);
+      if (!pack) {
+        return res.status(500).json({ error: "Hub configuration missing" });
+      }
+
+      const locSlug = String(req.body?.locationSlug || "").toLowerCase();
+      const location = pack.locationMap.get(locSlug) || null;
+
+      const checked = validateLeadgenEnquiry(req.body, {
+        site: pack.site,
+        location,
+      });
+      if (checked.honeypot) {
+        return res.json({ ok: true });
+      }
+      if (checked.error) {
+        return res.status(400).json({ error: checked.error });
+      }
+
+      const saved = await insertLeadgenEnquiry(tenantId, checked.enquiry);
+
+      // Instant owner alert email via existing Resend/sendmail stack.
+      const notifyTo = String(
+        tenant.leadgen?.alertEmail ||
+          alertEmailTo ||
+          process.env.ALERT_EMAIL_TO ||
+          "",
+      ).trim();
+      if (notifyTo) {
+        const base = trustedBaseUrlForTenant(tenantId);
+        const deskUrl = `${base}/desk/`;
+        const emailPayload = formatOwnerAlertEmail({
+          site: pack.site,
+          enquiry: checked.enquiry,
+          deskUrl,
+        });
+        sendAlertEmail({
+          to: notifyTo,
+          subject: emailPayload.subject,
+          body: emailPayload.body,
+        }).catch((err) => {
+          console.error("Leadgen owner alert email failed", err);
+        });
+      }
+
+      return res.status(201).json({
+        ok: true,
+        id: saved.id,
+        estimate: {
+          low: checked.enquiry.estimate_low,
+          high: checked.enquiry.estimate_high,
+        },
+      });
+    } catch (err) {
+      console.error("Leadgen enquiry failed", err);
+      return res.status(500).json({ error: "Could not save your enquiry." });
+    }
+  });
+
+  // ---- Protected Desk APIs ----
+  router.get("/api/leadgen/desk/leads", async (req, res) => {
+    try {
+      const access = await requireDeskAccess(req, res);
+      if (!access) return undefined;
+      const tenantId = String(access.tenant?.tenant_id || "");
+      const enquiries = await listLeadgenEnquiries(tenantId, {
+        status: String(req.query?.status || "").trim(),
+        locationSlug: String(req.query?.locationSlug || "").trim(),
+      });
+      return res.json({ ok: true, tenant_id: tenantId, enquiries });
+    } catch (err) {
+      console.error("Leadgen desk list failed", err);
+      return res.status(500).json({ error: "Failed to load enquiries" });
+    }
+  });
+
+  router.patch("/api/leadgen/desk/leads/:id", async (req, res) => {
+    try {
+      const access = await requireDeskAccess(req, res);
+      if (!access) return undefined;
+      const tenantId = String(access.tenant?.tenant_id || "");
+      const updated = await updateLeadgenEnquiry(
+        tenantId,
+        String(req.params.id || ""),
+        {
+          status: req.body?.status,
+          partner_id: req.body?.partner_id,
+          billed_amount_gbp: req.body?.billed_amount_gbp,
+        },
+      );
+      if (!updated) return res.status(404).json({ error: "Enquiry not found" });
+      return res.json({ ok: true, enquiry: updated });
+    } catch (err) {
+      console.error("Leadgen desk update failed", err);
+      return res.status(500).json({ error: "Failed to update enquiry" });
+    }
+  });
+
+  router.post("/api/leadgen/desk/leads/:id/forward", async (req, res) => {
+    try {
+      const access = await requireDeskAccess(req, res);
+      if (!access) return undefined;
+      const tenant = access.tenant;
+      const tenantId = String(tenant?.tenant_id || "");
+      const leadId = String(req.params.id || "");
+      const partnerId = String(req.body?.partner_id || "").trim();
+      if (!partnerId) {
+        return res.status(400).json({ error: "partner_id is required" });
+      }
+
+      const [enquiry, partner] = await Promise.all([
+        getLeadgenEnquiry(tenantId, leadId),
+        getLeadgenPartner(tenantId, partnerId),
+      ]);
+      if (!enquiry) return res.status(404).json({ error: "Enquiry not found" });
+      if (!partner) return res.status(404).json({ error: "Partner not found" });
+
+      const pack = loadLeadgenSite(ROOT_DIR, getLeadgenSlug(tenant));
+      const msg = formatPartnerForwardEmail({
+        site: pack?.site || { brandName: tenantId },
+        enquiry,
+        partner,
+      });
+
+      const sent = await sendAlertEmail({
+        to: partner.email,
+        subject: msg.subject,
+        body: msg.body,
+      });
+
+      const updated = await updateLeadgenEnquiry(tenantId, leadId, {
+        status: "sent_to_partner",
+        partner_id: partner.id,
+        forwarded_at: new Date().toISOString(),
+      });
+
+      return res.json({
+        ok: true,
+        emailed: Boolean(sent?.ok),
+        enquiry: updated,
+      });
+    } catch (err) {
+      console.error("Leadgen desk forward failed", err);
+      return res.status(500).json({ error: "Failed to forward enquiry" });
+    }
+  });
+
+  router.get("/api/leadgen/desk/partners", async (req, res) => {
+    try {
+      const access = await requireDeskAccess(req, res);
+      if (!access) return undefined;
+      const tenantId = String(access.tenant?.tenant_id || "");
+      const partners = await listLeadgenPartners(tenantId);
+      return res.json({ ok: true, tenant_id: tenantId, partners });
+    } catch (err) {
+      console.error("Leadgen partners list failed", err);
+      return res.status(500).json({ error: "Failed to load partners" });
+    }
+  });
+
+  router.post("/api/leadgen/desk/partners", async (req, res) => {
+    try {
+      const access = await requireDeskAccess(req, res);
+      if (!access) return undefined;
+      const tenantId = String(access.tenant?.tenant_id || "");
+      const companyName = String(req.body?.company_name || "").trim();
+      const email = normalizeEmail(req.body?.email);
+      if (!companyName || !email || !isValidEmail(email)) {
+        return res
+          .status(400)
+          .json({ error: "company_name and valid email are required" });
+      }
+      const partner = await upsertLeadgenPartner(tenantId, {
+        ...req.body,
+        company_name: companyName,
+        email,
+      });
+      return res.status(201).json({ ok: true, partner });
+    } catch (err) {
+      console.error("Leadgen partner save failed", err);
+      return res.status(500).json({ error: "Failed to save partner" });
+    }
+  });
+
+  // ---- SSR Page Routes (Dedicated Host + Path-Mounted Local Preview) ----
+  router.use((req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    const p = req.path || "/";
+    if (
+      p === "/sitemap.xml" ||
+      p === "/robots.txt" ||
+      p === "/health" ||
+      p.startsWith("/api/") ||
+      p.startsWith("/leadgen-chassis/")
+    ) {
+      return next();
+    }
+
+    // 1) Host-matched leadgen tenant (e.g. cleandesksoutheast.co.uk or cleandesksoutheast.localhost)
+    const hostTenant = resolveTenantFromRequest(req);
+    if (hostTenant?.vertical === "leadgen") {
+      const slug = getLeadgenSlug(hostTenant);
+      const pack = loadLeadgenSite(ROOT_DIR, slug);
+      if (!pack) return next();
+      return serveLeadgenRoute(req, res, next, {
+        tenant: hostTenant,
+        pack,
+        subPath: p,
+        basePath: "",
+      });
+    }
+
+    // 2) Path-mounted local/shared preview (e.g. localhost:3000/cleandesksoutheast/...)
+    const seg = p.split("/")[1]?.toLowerCase() || "";
+    if (!seg || !/^[a-z0-9-]+$/.test(seg)) return next();
+    const tenants = loadTenantsData().list;
+    const pathTenant = tenants.find(
+      (t) => t?.vertical === "leadgen" && String(t.tenant_id || "") === seg,
+    );
+    if (!pathTenant) return next();
+    const pack = loadLeadgenSite(ROOT_DIR, getLeadgenSlug(pathTenant));
+    if (!pack) return next();
+
+    if (p === `/${seg}`) {
+      return res.redirect(301, `/${seg}/`);
+    }
+    const subPath = p.slice(`/${seg}`.length) || "/";
+    return serveLeadgenRoute(req, res, next, {
+      tenant: pathTenant,
+      pack,
+      subPath,
+      basePath: `/${seg}`,
+    });
+  });
+
+  return router;
+}

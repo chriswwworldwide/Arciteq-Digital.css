@@ -10,6 +10,11 @@ import { loadTenantsData, loadProductsData, ROOT_DIR } from "./data-files.js";
 import { xmlEscape } from "../src/product-utils.js";
 import { injectPageSeoHead, titleCaseSlug } from "../src/seo-head.js";
 import { tenantGuides, listGuides } from "./guides.js";
+import {
+  buildLeadgenSitemapPaths,
+  getLeadgenSlug,
+  loadLeadgenSite,
+} from "../src/leadgen-config.js";
 import express from "express";
 
 const COLLECTION_HTML = fs.readFileSync(
@@ -120,13 +125,15 @@ export function createSeoRouter(deps) {
         "roxjaya",
         "hq",
       ]);
-      // Coaching site tenants get their own /<site>/ routes — never collections.
+      // Coaching and leadgen site tenants get their own /<site>/ routes — never collections.
       for (const t of loadTenantsData().list) {
-        if (t?.vertical === "coaching") blocked.add(String(t.tenant_id));
+        if (t?.vertical === "coaching" || t?.vertical === "leadgen")
+          blocked.add(String(t.tenant_id));
       }
       if (blocked.has(nicheCategorySlug.toLowerCase())) return next();
 
       const tenant = resolveTenantFromRequest(req);
+      if (tenant?.vertical === "leadgen") return next();
       const allowedNiches = Array.isArray(tenant?.catalog?.nicheCategorySlugs)
         ? tenant.catalog.nicheCategorySlugs.map((s) =>
             String(s || "").toLowerCase(),
@@ -163,9 +170,28 @@ export function createSeoRouter(deps) {
       const tenant = resolveTenantFromRequest(req);
       const activeTenantId = String(tenant?.tenant_id || "default");
       const host = req.get("host");
+      const proto =
+        req.secure || req.get("x-forwarded-proto") === "https"
+          ? "https"
+          : req.protocol || "http";
       const baseUrl = host
-        ? `${req.protocol}://${host}`
+        ? `${proto}://${host}`
         : ctx.publicBaseUrl || "http://localhost:3000";
+
+      if (tenant?.vertical === "leadgen") {
+        const pack = loadLeadgenSite(ROOT_DIR, getLeadgenSlug(tenant));
+        const urls = buildLeadgenSitemapPaths(pack)
+          .map((u) => {
+            const lastmodXml = u.lastmod
+              ? `<lastmod>${xmlEscape(u.lastmod)}</lastmod>`
+              : "";
+            return `  <url><loc>${xmlEscape(baseUrl + u.path)}</loc><changefreq>${xmlEscape(u.changefreq || "monthly")}</changefreq><priority>${xmlEscape(u.priority || "0.8")}</priority>${lastmodXml}</url>`;
+          })
+          .join("\n");
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
+        res.set("Content-Type", "application/xml");
+        return res.send(xml);
+      }
       const allowedNiches = Array.isArray(tenant?.catalog?.nicheCategorySlugs)
         ? tenant.catalog.nicheCategorySlugs.map((s) =>
             String(s || "").toLowerCase(),
@@ -264,20 +290,36 @@ export function createSeoRouter(deps) {
   });
 
   router.get("/robots.txt", (req, res) => {
+    const tenant = resolveTenantFromRequest(req);
     const host = req.get("host");
+    const proto =
+      req.secure || req.get("x-forwarded-proto") === "https"
+        ? "https"
+        : req.protocol || "http";
     const baseUrl = host
-      ? `${req.protocol}://${host}`
+      ? `${proto}://${host}`
       : ctx.publicBaseUrl || "http://localhost:3000";
-    const text = [
-      "User-agent: *",
-      "Allow: /",
-      "Disallow: /admin",
-      "Disallow: /cart.html",
-      "",
-      `Sitemap: ${baseUrl}/sitemap.xml`,
-    ].join("\n");
+    const lines =
+      tenant?.vertical === "leadgen"
+        ? [
+            "User-agent: *",
+            "Allow: /",
+            "Disallow: /desk",
+            "Disallow: /api",
+            "Disallow: /admin",
+            "",
+            `Sitemap: ${baseUrl}/sitemap.xml`,
+          ]
+        : [
+            "User-agent: *",
+            "Allow: /",
+            "Disallow: /admin",
+            "Disallow: /cart.html",
+            "",
+            `Sitemap: ${baseUrl}/sitemap.xml`,
+          ];
     res.set("Content-Type", "text/plain");
-    res.send(text);
+    res.send(lines.join("\n"));
   });
   return router;
 }

@@ -1,0 +1,547 @@
+[
+  {
+    "slug": "reading",
+    "name": "Reading",
+    "county": "Berkshire",
+    "postcodes": ["RG1", "RG2", "RG4", "RG6", "RG7", "RG30"],
+    "updatedAt": "2026-12-12",
+    "pricing": { "hourlyLow": 21.5, "hourlyHigh": 28.0 },
+    "cardSummary": "Thames Valley tech and enterprise campuses along the M4 corridor, with high demand for out-of-hours key-holding and ISO-aligned washroom hygiene.",
+    "heroSummary": "Compare 2026/27 commercial office cleaning benchmarks across Reading town centre, Thames Valley Park, Green Park, and the M4 corridor — then match with up to 3 vetted local contractors.",
+    "metaDescription": "Commercial office cleaning costs and B2B contractor quotes in Reading (RG1–RG30), covering Thames Valley Park, Green Park, and town-centre offices.",
+    "businessParks": [
+      "Thames Valley Park",
+      "Green Park Business Park",
+      "Arlington Business Park (Theale)",
+      "Reading International Business Park",
+      "Apex Plaza & Station Hill (RG1)"
+    ],
+    "localOverview": "Reading sits at the heart of the Thames Valley tech and professional-services corridor, which means commercial cleaning rates run slightly above the wider South East average. Multi-floor glass headquarters at Green Park and Thames Valley Park typically require evening teams with security-pass clearance, dedicated washroom replenishment, and quarterly partition glass detailing, while Station Hill and RG1 serviced suites favour tight early-morning 06:00–08:30 slots before commuter arrivals.",
+    "accessNotes": "Town-centre RG1 buildings around Friar Street and Station Road rarely offer free contractor parking, so quotes for central Reading often reflect shuttle/permit costs or pedestrian-based evening supervisors. Out-of-town parks (Green Park, Arlington, Winnersh Triangle) provide easier van access for carpet extraction and consumables drops, keeping multi-visit rates more competitive.",
+    "sectorMix": "Enterprise software & SaaS headquarters, telecoms, accountancy & legal practices, pharmaceutical regional offices, and hybrid co-working floors.",
+    "exampleContracts": [
+      {
+        "profile": "1,500 sq ft RG1 suite (15 desks)",
+        "frequency": "3× / week",
+        "monthlyRange": "£460 – £690"
+      },
+      {
+        "profile": "3,500 sq ft Green Park office (35 desks)",
+        "frequency": "5× / week",
+        "monthlyRange": "£1,180 – £1,740"
+      },
+      {
+        "profile": "10,000 sq ft Thames Valley floorplate",
+        "frequency": "5× / week + consumables",
+        "monthlyRange": "£2,950 – £4,250"
+      }
+    ],
+    "nearbySlugs": ["slough-windsor", "basingstoke", "guildford", "oxford"],
+    "faqs": [
+      {
+        "q": "What is the average hourly rate for office cleaning in Reading?",
+        "a": "Most commercial office cleaning contracts in Reading fall between £21.50 and £28.00 per cleaner-hour + VAT, depending on shift timing, security vetting, and whether consumables are bundled."
+      },
+      {
+        "q": "Do Reading contractors cover Green Park and Thames Valley Park out of hours?",
+        "a": "Yes. Both parks operate primarily on evening (18:00–21:30) or early-morning (05:30–08:00) cleaning rosters with DBS-checked key-holders and electronic sign-in logs."
+      },
+      {
+        "q": "Can we reduce our Reading cleaning frequency to match Tuesday–Thursday hybrid attendance?",
+        "a": "Many Thames Valley offices now run a 3× weekly core schedule (Monday, Wednesday, Friday evenings) with a mid-week washroom and kitchen top-up, cutting monthly spend by 25–35% without standards slipping."
+      }
+    ]
+  },
+  {
+    "slug": "guildford",
+    "name": "Guildford",
+    "county": "Surrey",
+    "postcodes": ["GU1", "GU2", "GU3", "GU4"],
+    "updatedAt": "2026-12-12",
+    "pricing": { "hourlyLow": 22.0, "hourlyHigh": 28.5 },
+    "cardSummary": "Affluent Surrey commercial hub anchored by Surrey Research Park, Guildford Business Park, and gaming/life-science studios with strong quality expectations.",
+    "heroSummary": "Calculate realistic 2026/27 commercial office cleaning costs in Guildford (GU1–GU4), from Surrey Research Park labs-and-offices to High Street professional practices.",
+    "metaDescription": "Commercial office cleaning costs and vetted B2B quotes in Guildford (GU1–GU4), including Surrey Research Park, Guildford Business Park, and Slyfield.",
+    "businessParks": [
+      "Surrey Research Park",
+      "Guildford Business Park",
+      "Slyfield Industrial & Commercial Estate",
+      "North Street & Quarry Street (GU1)",
+      "Farnham Road commercial corridor"
+    ],
+    "localOverview": "Guildford has one of the tightest commercial labour markets in Surrey, pushing reliable, audited office cleaning contracts toward the upper end of South East pricing. Surrey Research Park hosts R&D, biotech, and video-game studios where anti-static desk care, secure lab-adjacent office protocols, and non-disruptive evening shifts are standard requirements. Town-centre law firms, wealth managers, and surveyors around GU1 prioritise immaculate client meeting rooms and reception glazing.",
+    "accessNotes": "GU1 period townhouses converted into offices often have narrow staircases, timber floors, and restricted loading bays off the High Street; contractors typically use backpack HEPA vacuums and compact caddies. Surrey Research Park and Guildford Business Park off the A3 have dedicated estate security gates requiring pre-registered vehicle plates for after-hours teams.",
+    "sectorMix": "Life sciences & R&D offices, video-game development studios, wealth management, legal & chartered accountancy firms, and engineering consultancies.",
+    "exampleContracts": [
+      {
+        "profile": "1,200 sq ft GU1 practice (12 desks)",
+        "frequency": "3× / week",
+        "monthlyRange": "£440 – £650"
+      },
+      {
+        "profile": "3,000 sq ft Surrey Research Park office",
+        "frequency": "5× / week",
+        "monthlyRange": "£1,090 – £1,620"
+      },
+      {
+        "profile": "8,000 sq ft Guildford Business Park HQ",
+        "frequency": "5× / week + glass",
+        "monthlyRange": "£2,550 – £3,680"
+      }
+    ],
+    "nearbySlugs": [
+      "reading",
+      "basingstoke",
+      "crawley-gatwick",
+      "slough-windsor"
+    ],
+    "faqs": [
+      {
+        "q": "Why are Guildford office cleaning rates slightly higher than coastal South East towns?",
+        "a": "Surrey wage expectations, A3/M25 travel times, and lower local cleaner availability mean reputable Guildford contractors typically charge £22.00–£28.50 per cleaner-hour + VAT to retain consistent staff and low turnover."
+      },
+      {
+        "q": "Can contractors clean sensitive R&D or gaming studios on Surrey Research Park?",
+        "a": "Yes — commercial firms serving Surrey Research Park routinely sign NDAs, use colour-coded microfibre systems, and follow strict 'clear-desk / do-not-move equipment' protocols around dual-monitor workstations."
+      },
+      {
+        "q": "Do Guildford quotes include washroom consumables and sanitary bin servicing?",
+        "a": "Standard quotes cover labour, equipment, and COSHH chemicals; paper products, soap refills, and feminine hygiene bin servicing are usually itemised separately so you can compare like-for-like."
+      }
+    ]
+  },
+  {
+    "slug": "milton-keynes",
+    "name": "Milton Keynes",
+    "county": "Buckinghamshire",
+    "postcodes": ["MK1", "MK5", "MK6", "MK9", "MK10", "MK14", "MK15"],
+    "updatedAt": "2026-12-12",
+    "pricing": { "hourlyLow": 19.5, "hourlyHigh": 25.5 },
+    "cardSummary": "Large modern grid-road business estates and Central MK glass offices with efficient mobile-crew access and highly competitive commercial rates.",
+    "heroSummary": "Estimate 2026/27 commercial office cleaning costs in Milton Keynes (MK1–MK15), covering Central MK (MK9), Linford Wood, Knowlhill, and Caldecotte.",
+    "metaDescription": "Commercial office cleaning cost calculator and B2B contractor quotes in Milton Keynes (MK1–MK15): Central MK, Linford Wood, Knowlhill, and Caldecotte.",
+    "businessParks": [
+      "Central Milton Keynes (MK9 — Midsummer & Avebury Blvd)",
+      "Linford Wood Business Park (MK14)",
+      "Knowlhill Business Estate (MK5)",
+      "Caldecotte Lake Business Park (MK7)",
+      "Kingston & Brinklow Commercial District (MK10)"
+    ],
+    "localOverview": "Milton Keynes combines one of the fastest-growing SME and national-HQ office footprints in the UK with modern, purpose-built floorplates and fast grid-road connectivity. Because mobile cleaning supervisors can move between Linford Wood, Knowlhill, and Central MK in under ten minutes without inner-city congestion, Milton Keynes offers some of the sharpest value-per-square-foot commercial cleaning pricing in the South East.",
+    "accessNotes": "Central MK (MK9) multi-tenant buildings around Midsummer Boulevard typically enforce concierge key-fob sign-in and paid surface parking during daytime hours, making evening shifts (post-18:00) markedly cheaper. Business parks at Linford Wood, Caldecotte, and Knowlhill offer direct ground-level parking for scrubber-dryers and carpet-care vans.",
+    "sectorMix": "Automotive & fintech UK headquarters, logistics & distribution offices, national call centres, engineering firms, and serviced SME suites.",
+    "exampleContracts": [
+      {
+        "profile": "2,000 sq ft Knowlhill SME office",
+        "frequency": "3× / week",
+        "monthlyRange": "£490 – £720"
+      },
+      {
+        "profile": "4,500 sq ft Central MK floor (45 desks)",
+        "frequency": "5× / week",
+        "monthlyRange": "£1,280 – £1,860"
+      },
+      {
+        "profile": "12,000 sq ft Caldecotte / Linford Wood HQ",
+        "frequency": "5× / week + consumables",
+        "monthlyRange": "£3,150 – £4,450"
+      }
+    ],
+    "nearbySlugs": ["oxford", "slough-windsor", "reading"],
+    "faqs": [
+      {
+        "q": "What do commercial office cleaners charge per hour in Milton Keynes?",
+        "a": "Regular B2B office cleaning contracts in Milton Keynes typically range from £19.50 to £25.50 per cleaner-hour + VAT, with larger 5-day contracts over 8,000 sq ft often attracting volume discounts."
+      },
+      {
+        "q": "Can Milton Keynes contractors clean combined warehouse-and-office units?",
+        "a": "Yes. Around Brinklow, Kingston, and Magna Park, many contractors offer split specifications: daily dust-free desk and washroom care in the office wing plus weekly canteen and locker-room deep cleans."
+      },
+      {
+        "q": "How quickly can a new cleaning contract start in MK?",
+        "a": "For non-TUPE sites, most local contractors can complete a site walk-through within 3–5 working days and start within 2 weeks. If TUPE applies, allow 4–6 weeks for statutory consultation."
+      }
+    ]
+  },
+  {
+    "slug": "oxford",
+    "name": "Oxford",
+    "county": "Oxfordshire",
+    "postcodes": ["OX1", "OX2", "OX3", "OX4", "OX5", "OX11", "OX14"],
+    "updatedAt": "2026-12-12",
+    "pricing": { "hourlyLow": 21.0, "hourlyHigh": 27.5 },
+    "cardSummary": "Science parks, spin-out biotech offices, publishing houses, and historic city-centre suites requiring disciplined COSHH and clean-zone standards.",
+    "heroSummary": "Benchmark 2026/27 office cleaning contracts across Oxford (OX1–OX14), including Oxford Science Park, Oxford Business Park, Kidlington, and Harwell Campus.",
+    "metaDescription": "Commercial office cleaning costs and vetted B2B quotes in Oxford (OX1–OX14), covering Oxford Science Park, Oxford Business Park, and Harwell.",
+    "businessParks": [
+      "The Oxford Science Park (OX4)",
+      "Oxford Business Park (Cowley, OX4)",
+      "Harwell Science & Innovation Campus (OX11)",
+      "Milton Park (Abingdon/Didcot, OX14)",
+      "Oxford City Centre & Botley Road (OX1–OX2)"
+    ],
+    "localOverview": "Oxford's commercial office market splits sharply between historic OX1/OX2 city-centre buildings (publishers, consultancies, legal chambers) and major ring-road and southern Oxfordshire innovation campuses (Oxford Science Park, Oxford Business Park, Milton Park, Harwell). Life-science and spin-out firms commonly require strict separation between office/breakout areas and laboratory clean zones, backed by documented COSHH data sheets and named, DBS-checked staff.",
+    "accessNotes": "Central Oxford's Zero Emission Zone (ZEZ) and traffic filters restrict diesel vans during daytime hours, so central OX1/OX2 contracts favour evening shifts or electric-fleet contractors. Ring-road parks (OX4) and Milton Park / Harwell (OX11/OX14) have straightforward perimeter parking but strict security sign-in gates.",
+    "sectorMix": "Biotech & life-science spin-outs, academic publishing, clean-tech & space-tech offices, legal & IP patent attorneys, and university-affiliated consultancies.",
+    "exampleContracts": [
+      {
+        "profile": "1,600 sq ft OX1/OX2 consultancy",
+        "frequency": "3× / week",
+        "monthlyRange": "£480 – £710"
+      },
+      {
+        "profile": "3,500 sq ft Oxford Science Park suite",
+        "frequency": "5× / week",
+        "monthlyRange": "£1,160 – £1,710"
+      },
+      {
+        "profile": "9,000 sq ft Milton Park / Harwell office wing",
+        "frequency": "5× / week + glass & consumables",
+        "monthlyRange": "£2,750 – £3,950"
+      }
+    ],
+    "nearbySlugs": [
+      "reading",
+      "milton-keynes",
+      "basingstoke",
+      "slough-windsor"
+    ],
+    "faqs": [
+      {
+        "q": "Does Oxford's Zero Emission Zone affect office cleaning quotes?",
+        "a": "For OX1 city-centre offices, daytime van visits can incur ZEZ charges unless the contractor runs an electric fleet or schedules evening shifts after 19:00. Most commercial contracts run out of hours anyway, avoiding the charge."
+      },
+      {
+        "q": "Can Oxford contractors work in office wings attached to R&D laboratories?",
+        "a": "Yes. Specialists covering Oxford Science Park, Milton Park, and Harwell are accustomed to colour-coded microfibre zoning, strict access passes, and clear boundary specs separating standard office cleaning from specialist lab decontamination."
+      },
+      {
+        "q": "What insurance level should an Oxford commercial cleaning firm carry?",
+        "a": "Look for at least £5M Public Liability (£10M for major science-park landlords), £10M Employers' Liability, and key-holding / treatment-risk cover."
+      }
+    ]
+  },
+  {
+    "slug": "slough-windsor",
+    "name": "Slough & Windsor",
+    "county": "Berkshire",
+    "postcodes": ["SL1", "SL2", "SL3", "SL4"],
+    "updatedAt": "2026-12-12",
+    "pricing": { "hourlyLow": 21.5, "hourlyHigh": 28.0 },
+    "cardSummary": "Europe's largest single-owner trading estate plus Heathrow-corridor corporate HQs and Windsor boutique professional offices.",
+    "heroSummary": "Get 2026/27 commercial office cleaning cost benchmarks and up to 3 vetted local quotes across Slough Trading Estate, Bath Road, and Windsor (SL1–SL4).",
+    "metaDescription": "Commercial office cleaning costs and B2B contractor quotes in Slough & Windsor (SL1–SL4): Slough Trading Estate, Bath Road, and Windsor town centre.",
+    "businessParks": [
+      "Slough Trading Estate (SL1)",
+      "Bath Road Corporate Corridor (SL1/SL3)",
+      "Future Works & Slough Station Quarter",
+      "Windsor Town Centre & Peascod/Thames Street (SL4)",
+      "Windsor Business Quarter (Arthur Road / Alma Road)"
+    ],
+    "localOverview": "Slough and Windsor form a high-density M4/Heathrow corporate belt. Slough Trading Estate and the Bath Road corridor host international data-centre offices, pharma HQs, and logistics hubs that often run 6- or 7-day shift patterns and demand audited SLA checklists. Just across the river, Windsor (SL4) is dominated by boutique agencies, legal/financial firms, and heritage office buildings that value discreet, long-serving evening cleaners.",
+    "accessNotes": "Slough Trading Estate offers wide industrial-grade access and free estate parking, making multi-cleaner teams and periodic floor-buffing straightforward. Windsor town centre has tight one-way streets and limited parking around SL4, so early-morning or evening key-holding slots work best.",
+    "sectorMix": "Multinational UK HQs, data-centre & tech operations, aviation/Heathrow logistics offices, pharmaceutical offices, and Windsor boutique professional firms.",
+    "exampleContracts": [
+      {
+        "profile": "1,400 sq ft Windsor SL4 agency",
+        "frequency": "3× / week",
+        "monthlyRange": "£460 – £680"
+      },
+      {
+        "profile": "4,000 sq ft Bath Road corporate floor",
+        "frequency": "5× / week",
+        "monthlyRange": "£1,340 – £1,960"
+      },
+      {
+        "profile": "10,000 sq ft Slough Trading Estate HQ",
+        "frequency": "5× / week + deep clean",
+        "monthlyRange": "£3,050 – £4,350"
+      }
+    ],
+    "nearbySlugs": ["reading", "guildford", "oxford", "crawley-gatwick"],
+    "faqs": [
+      {
+        "q": "What is the typical hourly cost of office cleaning in Slough and Windsor?",
+        "a": "Proximity to Heathrow and West London labour rates places Slough and Windsor commercial contracts around £21.50–£28.00 per cleaner-hour + VAT."
+      },
+      {
+        "q": "Can contractors support 6-day or 7-day shift offices near Heathrow and Slough Trading Estate?",
+        "a": "Yes. Many local commercial contractors operate dedicated weekend and bank-holiday rotas for aviation, logistics, and data-centre offices along the Bath Road corridor."
+      },
+      {
+        "q": "Do Windsor heritage offices need specialist floor care?",
+        "a": "Converted Georgian and Victorian offices in SL4 often mix natural stone receptions with timber or wool-carpeted meeting rooms — contractors should confirm neutral-pH chemicals on their RAMS before starting."
+      }
+    ]
+  },
+  {
+    "slug": "brighton-hove",
+    "name": "Brighton & Hove",
+    "county": "East Sussex",
+    "postcodes": ["BN1", "BN2", "BN3", "BN41"],
+    "updatedAt": "2026-12-12",
+    "pricing": { "hourlyLow": 20.0, "hourlyHigh": 26.5 },
+    "cardSummary": "Vibrant digital, creative, and fintech workspace market across New England Quarter, The Lanes, and Hove — strong appetite for eco-certified cleaning products.",
+    "heroSummary": "Benchmark 2026/27 commercial office cleaning costs in Brighton & Hove (BN1–BN3), from New England Quarter digital studios to Hove seafront offices.",
+    "metaDescription": "Commercial office cleaning costs and B2B quotes in Brighton & Hove (BN1–BN3), covering New England Quarter, Hove offices, and Sussex Innovation Centre.",
+    "businessParks": [
+      "New England Quarter & Brighton Station (BN1)",
+      "North Laine & The Lanes Creative Studios (BN1)",
+      "Hove Town Hall & Church Road Offices (BN3)",
+      "Sussex Innovation Centre (Falmer, BN1)",
+      "City Coast & Portslade Business Units (BN41)"
+    ],
+    "localOverview": "Brighton & Hove has one of the South East's highest concentrations of digital agencies, SaaS scale-ups, media studios, and financial-services offices. Unlike outer-ring business parks, many Brighton workspaces are open-plan loft studios or Regency-terrace offices with breakout kitchens, dog-friendly floors, and heavy hybrid Tuesday–Thursday peaks. Local buyers frequently ask for biodegradable, EU Ecolabel or plant-based COSHH products alongside reliable washroom and coffee-bar hygiene.",
+    "accessNotes": "Central BN1 and BN3 parking zones are expensive and tightly enforced; reputable Brighton commercial cleaners typically deploy local foot/e-cargo teams or schedule shifts after 19:00 when loading restrictions lift. Dog-friendly creative studios often add a fortnightly upholstery and hard-floor sanitisation pass.",
+    "sectorMix": "Digital & creative agencies, SaaS & fintech scale-ups, insurance & financial hubs, media production studios, and co-working spaces.",
+    "exampleContracts": [
+      {
+        "profile": "1,500 sq ft BN1 creative studio",
+        "frequency": "3× / week",
+        "monthlyRange": "£440 – £650"
+      },
+      {
+        "profile": "3,200 sq ft New England Quarter office",
+        "frequency": "5× / week",
+        "monthlyRange": "£1,020 – £1,510"
+      },
+      {
+        "profile": "7,500 sq ft Hove corporate floorplate",
+        "frequency": "5× / week + eco consumables",
+        "monthlyRange": "£2,280 – £3,320"
+      }
+    ],
+    "nearbySlugs": ["crawley-gatwick", "guildford", "southampton"],
+    "faqs": [
+      {
+        "q": "Can we specify eco-friendly cleaning chemicals for our Brighton office?",
+        "a": "Yes — most established Brighton & Hove commercial contractors offer plant-based, refillable, low-VOC cleaning systems as standard or at negligible extra cost, with full COSHH sheets supplied."
+      },
+      {
+        "q": "How do Brighton cleaners handle dog-friendly offices?",
+        "a": "Let contractors know upfront so they allow extra HEPA vacuuming time on rugs/upholstery and use pet-safe floor sanitisers in breakout areas."
+      },
+      {
+        "q": "What is the ballpark monthly cost for a 25-desk Brighton office?",
+        "a": "At 3× per week, expect roughly £550–£820/month + VAT; at 5× per week (Mon–Fri), expect £880–£1,320/month + VAT depending on washroom and kitchen count."
+      }
+    ]
+  },
+  {
+    "slug": "basingstoke",
+    "name": "Basingstoke",
+    "county": "Hampshire",
+    "postcodes": ["RG21", "RG22", "RG24", "RG25"],
+    "updatedAt": "2026-12-12",
+    "pricing": { "hourlyLow": 19.5, "hourlyHigh": 25.5 },
+    "cardSummary": "Major M3 corporate office town anchored by Basing View, Chineham Park, and Hampshire International Business Park with strong multi-floor capacity.",
+    "heroSummary": "Compare 2026/27 commercial office cleaning benchmarks in Basingstoke (RG21–RG25), covering Basing View, Chineham Park, and Hampshire International Business Park.",
+    "metaDescription": "Commercial office cleaning costs and vetted B2B quotes in Basingstoke (RG21–RG25): Basing View, Chineham Park, and Hampshire International Business Park.",
+    "businessParks": [
+      "Basing View Business District (RG21)",
+      "Chineham Business Park (RG24)",
+      "Hampshire International Business Park (RG24)",
+      "Viables Business Park (RG22)",
+      "Crockford Lane & Daneshill Commercial Area (RG24)"
+    ],
+    "localOverview": "Basingstoke is a flagship M3 corporate hub with large, modern Grade-A office campuses at Basing View and Chineham Park. Because floorplates are typically open-plan with ample contractor parking and minimal town-centre congestion, Basingstoke businesses achieve notably lower per-square-foot cleaning rates than Reading or Guildford just 20 minutes away, without sacrificing ISO 9001/14001 quality audits.",
+    "accessNotes": "Chineham Park and Hampshire International Business Park feature barrier-controlled parking and reception security desks, so evening teams work from pre-approved pass lists. Basing View offices near the station have straightforward basement loading access for consumables and periodic carpet extraction.",
+    "sectorMix": "Insurance & financial services, aerospace & defence engineering, IT & telecoms regional hubs, pharmaceutical distribution offices, and regional SME headquarters.",
+    "exampleContracts": [
+      {
+        "profile": "2,000 sq ft Viables SME office",
+        "frequency": "3× / week",
+        "monthlyRange": "£480 – £710"
+      },
+      {
+        "profile": "4,000 sq ft Chineham Park office",
+        "frequency": "5× / week",
+        "monthlyRange": "£1,190 – £1,740"
+      },
+      {
+        "profile": "10,000 sq ft Basing View floorplate",
+        "frequency": "5× / week + consumables",
+        "monthlyRange": "£2,750 – £3,950"
+      }
+    ],
+    "nearbySlugs": ["reading", "guildford", "southampton", "oxford"],
+    "faqs": [
+      {
+        "q": "How much does commercial office cleaning cost in Basingstoke?",
+        "a": "Regular Basingstoke office cleaning contracts typically sit between £19.50 and £25.50 per cleaner-hour + VAT, with competitive volume rates for larger Basing View and Chineham Park floors."
+      },
+      {
+        "q": "Do Basingstoke contractors handle TUPE transfers on larger corporate sites?",
+        "a": "Yes. Established Hampshire commercial contractors routinely manage TUPE consultations for 2–15 cleaner teams when larger Basing View or Chineham Park contracts retender."
+      },
+      {
+        "q": "Can we combine office cleaning with periodic carpet and internal glass care?",
+        "a": "Yes — bundling quarterly carpet maintenance and internal partition polishing into your monthly retainer is usually cheaper than booking ad-hoc visits."
+      }
+    ]
+  },
+  {
+    "slug": "maidstone",
+    "name": "Maidstone",
+    "county": "Kent",
+    "postcodes": ["ME14", "ME15", "ME16", "ME19", "ME20"],
+    "updatedAt": "2026-12-12",
+    "pricing": { "hourlyLow": 19.5, "hourlyHigh": 25.0 },
+    "cardSummary": "Kent's county-town commercial centre covering Turkey Mill, Eclipse Park, Vinters Business Park, and nearby Kings Hill along the M20 corridor.",
+    "heroSummary": "Calculate 2026/27 commercial office cleaning costs across Maidstone & Kings Hill (ME14–ME20), then compare up to 3 vetted Kent commercial cleaning contractors.",
+    "metaDescription": "Commercial office cleaning costs and B2B quotes in Maidstone & Kings Hill (ME14–ME20): Turkey Mill, Eclipse Park, and Vinters Business Park.",
+    "businessParks": [
+      "Kings Hill Business Park (ME19)",
+      "Turkey Mill Business Park (ME14)",
+      "Eclipse Park (Junction 7 M20, ME14)",
+      "Vinters Business Park (ME14)",
+      "Maidstone Town Centre & County Hall Quarter (ME14/ME15)"
+    ],
+    "localOverview": "Maidstone anchors Kent's mid-county commercial economy along the M20, blending heritage converted mill offices at Turkey Mill with modern corporate campuses at Eclipse Park, Vinters Business Park, and nearby Kings Hill. Commercial cleaning rates in mid-Kent remain more competitive than Surrey or Berkshire, making comprehensive 5-day schedules and bundled washroom consumables accessible even for 15–30 person SMEs.",
+    "accessNotes": "Kings Hill, Eclipse Park, and Turkey Mill offer smooth out-of-hours access and on-site parking, keeping supervisor check-in costs low. Central Maidstone offices around Week Street and Gabriels Hill have timed pedestrian restrictions, so evening or early-morning rosters are preferred.",
+    "sectorMix": "Accountancy & legal firms, construction & civil engineering HQs, insurance & financial brokers, public-sector/healthcare administration, and property consultancies.",
+    "exampleContracts": [
+      {
+        "profile": "1,500 sq ft Turkey Mill suite",
+        "frequency": "3× / week",
+        "monthlyRange": "£420 – £620"
+      },
+      {
+        "profile": "3,500 sq ft Kings Hill office",
+        "frequency": "5× / week",
+        "monthlyRange": "£1,050 – £1,540"
+      },
+      {
+        "profile": "8,500 sq ft Eclipse Park HQ",
+        "frequency": "5× / week + washrooms",
+        "monthlyRange": "£2,380 – £3,420"
+      }
+    ],
+    "nearbySlugs": ["crawley-gatwick", "brighton-hove", "guildford"],
+    "faqs": [
+      {
+        "q": "What do commercial office cleaners charge in Maidstone and Kings Hill?",
+        "a": "Typical 2026/27 commercial rates across ME14–ME20 sit between £19.50 and £25.00 per cleaner-hour + VAT for vetted, insured regular contracts."
+      },
+      {
+        "q": "Do Maidstone contractors cover Kings Hill and Aylesford as well?",
+        "a": "Yes — almost all Maidstone-based commercial cleaning firms cover the full M20 corridor including Kings Hill (ME19), Aylesford (ME20), and West Malling as part of their core patch."
+      },
+      {
+        "q": "How do we ensure consistent cover during cleaner holidays or sickness?",
+        "a": "Ask every quoting contractor whether they maintain local mobile relief cleaners in mid-Kent so your office is never skipped during staff absence."
+      }
+    ]
+  },
+  {
+    "slug": "crawley-gatwick",
+    "name": "Crawley & Gatwick",
+    "county": "West Sussex",
+    "postcodes": ["RH6", "RH10", "RH11"],
+    "updatedAt": "2026-12-12",
+    "pricing": { "hourlyLow": 20.5, "hourlyHigh": 26.5 },
+    "cardSummary": "Manor Royal Business District — one of the South East's largest business parks — plus Gatwick Diamond aviation, engineering, and corporate offices.",
+    "heroSummary": "Benchmark 2026/27 commercial office cleaning costs across Crawley, Manor Royal, and the Gatwick Diamond (RH6, RH10, RH11) with up to 3 vetted local quotes.",
+    "metaDescription": "Commercial office cleaning costs and B2B quotes in Crawley & Gatwick (RH6, RH10, RH11), covering Manor Royal Business District and City Place.",
+    "businessParks": [
+      "Manor Royal Business District (RH10)",
+      "City Place Gatwick (RH6)",
+      "Gatwick Road & Fleming Way Corporate Belt",
+      "Crawley Town Centre & The Boulevard (RH10)",
+      "Tilgate Forest Business Centre (RH11)"
+    ],
+    "localOverview": "Manor Royal Business District alone houses over 500 businesses and 30,000+ employees, making Crawley & Gatwick one of the densest commercial cleaning markets outside London. Offices range from 24/7 aviation and logistics operations around City Place to precision-engineering HQs, medical-device offices, and regional financial hubs. High contractor density in RH10 keeps pricing sharp, while airside-adjacent corporate sites often request enhanced DBS vetting and strict sign-in auditing.",
+    "accessNotes": "Manor Royal and City Place have direct A23/M23 access and dedicated business-park parking, allowing contractors to run multi-person evening crews efficiently. Sites operating 24-hour dispatch or shift desks typically opt for daytime janitor/housekeeping cover alongside evening deep-cleaning of meeting rooms and washrooms.",
+    "sectorMix": "Aviation & airline operations, global logistics & freight offices, defence & electronics engineering, medical technology, and corporate shared-service centres.",
+    "exampleContracts": [
+      {
+        "profile": "2,000 sq ft Manor Royal office unit",
+        "frequency": "3× / week",
+        "monthlyRange": "£510 – £750"
+      },
+      {
+        "profile": "4,500 sq ft City Place corporate floor",
+        "frequency": "5× / week",
+        "monthlyRange": "£1,350 – £1,960"
+      },
+      {
+        "profile": "10,000 sq ft Gatwick operations centre",
+        "frequency": "7× / week shift cover",
+        "monthlyRange": "£3,850 – £5,400"
+      }
+    ],
+    "nearbySlugs": [
+      "brighton-hove",
+      "guildford",
+      "maidstone",
+      "slough-windsor"
+    ],
+    "faqs": [
+      {
+        "q": "What is the average commercial office cleaning rate in Manor Royal and Crawley?",
+        "a": "Standard office cleaning contracts in RH6/RH10/RH11 typically range from £20.50 to £26.50 per cleaner-hour + VAT, depending on shift timing and security clearance requirements."
+      },
+      {
+        "q": "Can contractors handle 7-day aviation or logistics offices near Gatwick?",
+        "a": "Yes. Several Gatwick Diamond commercial firms run 7-day schedules and daytime washroom/kitchen top-ups specifically for shift-based operations."
+      },
+      {
+        "q": "Do Crawley contractors clean both our offices and adjacent staff canteens/locker rooms?",
+        "a": "Yes — specify your warehouse-office split in the calculator notes so contractors price appropriate hard-floor scrubbing and canteen hygiene alongside desk areas."
+      }
+    ]
+  },
+  {
+    "slug": "southampton",
+    "name": "Southampton",
+    "county": "Hampshire",
+    "postcodes": ["SO14", "SO15", "SO16", "SO17", "SO18", "SO30"],
+    "updatedAt": "2026-12-12",
+    "pricing": { "hourlyLow": 19.5, "hourlyHigh": 25.0 },
+    "cardSummary": "Solent maritime, science-park, and professional-services hub covering Chilworth Science Park, Ocean Village, Solent Business Park, and city-centre offices.",
+    "heroSummary": "Estimate 2026/27 commercial office cleaning costs in Southampton (SO14–SO30), covering Southampton Science Park, Ocean Village, and Solent Business Park.",
+    "metaDescription": "Commercial office cleaning costs and vetted B2B quotes in Southampton (SO14–SO30): Southampton Science Park, Ocean Village, and Solent Business Park.",
+    "businessParks": [
+      "Southampton Science Park (Chilworth, SO16)",
+      "Ocean Village & Waterfront Offices (SO14)",
+      "Solent Business Park (Whiteley, PO15/SO30 corridor)",
+      "Southampton City Centre & Cumberland Place (SO15)",
+      "Adanac Health & Innovation Campus (SO16)"
+    ],
+    "localOverview": "Southampton is the commercial anchor of the Solent region, combining maritime and cruise-line headquarters around Ocean Village with high-growth tech and marine-engineering firms at Southampton Science Park (Chilworth) and major corporate campuses along the M27 at Solent Business Park. Competitive Hampshire labour rates make regular 3× to 5× weekly contracts strong value compared with the M4/Surrey belt.",
+    "accessNotes": "City-centre SO14/SO15 offices near Commercial Road and Ocean Village have restricted daytime parking, favouring evening key-holding teams. Chilworth Science Park, Adanac Park, and Solent Business Park off the M27 offer easy estate parking and smooth access for periodic carpet and glazing work.",
+    "sectorMix": "Maritime, shipping & cruise-line HQs, marine & aerospace engineering, life-science & health-tech offices, legal/accountancy practices, and regional insurers.",
+    "exampleContracts": [
+      {
+        "profile": "1,800 sq ft Ocean Village suite",
+        "frequency": "3× / week",
+        "monthlyRange": "£450 – £660"
+      },
+      {
+        "profile": "3,500 sq ft Chilworth Science Park office",
+        "frequency": "5× / week",
+        "monthlyRange": "£1,050 – £1,540"
+      },
+      {
+        "profile": "9,000 sq ft Solent Business Park floor",
+        "frequency": "5× / week + consumables",
+        "monthlyRange": "£2,480 – £3,550"
+      }
+    ],
+    "nearbySlugs": ["basingstoke", "brighton-hove", "guildford"],
+    "faqs": [
+      {
+        "q": "How much does commercial office cleaning cost in Southampton?",
+        "a": "Regular commercial office cleaning in Southampton and the M27 corridor typically costs £19.50–£25.00 per cleaner-hour + VAT."
+      },
+      {
+        "q": "Do Southampton contractors cover Chilworth Science Park and Whiteley (Solent Business Park)?",
+        "a": "Yes — commercial cleaning firms serving Southampton routinely cover Chilworth (SO16), Hedge End (SO30), Eastleigh, and Solent Business Park along the M27."
+      },
+      {
+        "q": "Can we request DBS-checked cleaners for regulated healthcare or maritime offices?",
+        "a": "Yes. Mention any security or DBS vetting requirement in step 2 of the quote form so matched contractors confirm compliance upfront."
+      }
+    ]
+  }
+]

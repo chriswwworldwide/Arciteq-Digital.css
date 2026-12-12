@@ -107,3 +107,49 @@ The new session should build a **reusable, multi-tenant `leadgen` vertical/chass
 3. **Task 3:** Build Hub #2 (**Septic Tank & Sewage Treatment — South East**, 10 rural counties + gov.uk General Binding Rules compliance & cost checker + guides).
 4. **Task 4:** Build Hub #3 (**Conservatory Warm-Roof Replacement — South East**, 10 counties + warm-roof cost calculator + guides).
 5. **Task 5:** Chris registers the 3 `.co.uk` domains, points DNS to Railway, and submits all 3 sitemaps in Google Search Console so all three seasoning clocks start together.
+
+---
+
+## 5. Post-Launch Growth Playbook — Citations, Calculator Sharing & Wave Gates
+
+Once a site is live and its sitemap is submitted in Google Search Console, the code handles technical SEO — these three lightweight, £0 actions build the real-world authority that locks in `#1–#3` rankings without tripping spam filters.
+
+### A. Free UK Business Listings & Brand Citations (Months 1–2, ~1 hour per site)
+Goal: establish each brand as a real, verifiable UK online comparison/quote service so Google trusts the new `.co.uk` domain faster. **Rule:** Never invent a fake local street address or create fake Google Business Profile pins; list each site honestly as a **UK online service / quote-matching brand**.
+
+- **Core free UK brand profiles (do for all 3 sites):**
+  - **LinkedIn Company Page** (free, high-trust backlink + B2B credibility — especially valuable for CleanDesk UK).
+  - **Trustpilot Business Profile** (free tier — claims the brand page and gives a clean review destination once enquiries flow).
+  - **FreeIndex** (`freeindex.co.uk`) — strong UK business directory.
+  - **Yell.com** (free online-service listing) and **Thomson Local** (`thomsonlocal.com`).
+  - **Scoot** (`scoot.co.uk`) and **192.com** / **Hotfrog UK** (`hotfrog.co.uk`).
+  - **Bing Webmaster Tools** (import straight from Google Search Console in 2 clicks — Bing powers DuckDuckGo, Yahoo, and Copilot/ChatGPT search).
+- **Consistency rule:** Use the exact same brand name, `.co.uk` URL, contact email, and short description on every profile.
+
+### B. Sharing the Interactive Calculators to Earn Natural Links (Months 2–4)
+Generic blog posts rarely earn links; **free, no-login UK calculators** do, because people actually bookmark and reference them. Share them helpfully (never spammy link-drops):
+
+- **Hub #1 — Commercial Office Cleaning (B2B Cost Calculator):**
+  - Share in **UKBusinessForums** (`ukbusinessforums.co.uk`), **r/UKBusiness**, and LinkedIn posts answering real questions on SME office move / facilities budgeting (*"realistic weekly office cleaning cost for a 20-person South East office"*).
+  - Offer a short 1-paragraph email to **regional serviced-office blogs, commercial letting agents, and South East business-park guides** pointing to the free office-cleaning budget calculator as a resource for incoming tenants.
+- **Hub #2 — Septic Tank & Sewage Treatment (General Binding Rules Compliance & Cost Checker):**
+  - Offer the free **General Binding Rules checker** to **rural UK estate agents, rural conveyancing solicitors, and country-property blogs** (septic compliance stalls rural house sales every week — agents love a plain-English tool they can send sellers).
+  - Answer genuine homeowner questions on **r/HousingUK**, **r/DIYUK**, and **MoneySavingExpert forums** with accurate gov.uk rules and link the checker only where directly helpful.
+- **Hub #3 — Conservatory Warm-Roof Replacement (Warm-Roof Cost Calculator):**
+  - Answer genuine homeowner budget/building-regs questions on **DIYnot**, **MoneySavingExpert Home & Garden**, and **r/DIYUK** (where people regularly ask *"what does a tiled conservatory roof actually cost?"*).
+  - Share the honest cost breakdown + building-control checklist with local homeowner / renovation blogs.
+
+### C. Objective Wave-Expansion Gates (How to Know When to Launch Wave 2 & Wave 3)
+**Never dump 40–50 new town pages onto a fresh domain.** Only unlock the next region (8–10 genuinely distinct, deeply written pages) when the site clears **all three measurable gates**:
+
+| Gate | Exact Metric to Check | Pass Threshold Before Launching Next Wave |
+| :--- | :--- | :--- |
+| **1. Indexing Health** *(Google Search Console → Pages)* | % of Wave 1 pages indexed + exclusion reasons | **≥ 80% of Wave 1 pages indexed** (at least 8 of 10 local pages + calculator + homepage), with **zero** manual actions and no growing *"Crawled — currently not indexed"* pile. |
+| **2. Search Traction** *(Google Search Console → Performance)* | Impressions & average position on town/cost queries | Steady weekly impressions across **≥ 6 of the 10 South East pages**, with core cost/town queries climbing into **positions 1–20** (and first organic clicks arriving). |
+| **3. Conversion Proof** *(Lead Desk / Postgres)* | Real qualified UK enquiries | At least **3–5 genuine, qualified enquiries** received via the calculator/form — proving real buyers trust the page and complete the form before you clone the layout into new regions. |
+
+**Rollout cadence once Gates 1–3 pass (typically Month 4–6 for the fastest site):**
+1. **Wave 2 (Region #2 — 8–10 deeply written pages):** Add the strongest second region for that niche (e.g. **South West** for Septic; **East of England** or **South West** for CleanDesk & Conservatory Roofs) on the **same `.co.uk` domain**, then resubmit `/sitemap.xml`.
+2. **Wait 6–8 weeks & re-check Gate 1:** Confirm Wave 2 pages index cleanly before adding **Wave 3** (Midlands), then **Wave 4** (North West & Yorkshire).
+3. **If a site stalls at Gate 1 (pages stuck unindexed after 90 days):** Do **not** add more towns — instead, deepen the existing 10 pages with stronger local specifics, add 2–3 helpful guides, and build 3–5 more UK citations/mentions first.
+

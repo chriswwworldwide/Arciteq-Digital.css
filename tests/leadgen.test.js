@@ -774,6 +774,13 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
         postcode: "LS1 4AP",
       }),
     ).toBe(false);
+    expect(
+      isEnquiryInLiveRegion({
+        pack: cdPack,
+        locationSlug: "southampton",
+        postcode: "PO15 7AD",
+      }),
+    ).toBe(true);
     // Uncovered postcode entered on a preselected live town page must still be flagged out-of-region
     expect(
       isEnquiryInLiveRegion({

@@ -531,7 +531,7 @@
     "slug": "southampton",
     "name": "Southampton",
     "county": "Hampshire",
-    "postcodes": ["SO14", "SO15", "SO16", "SO17", "SO18", "SO30"],
+    "postcodes": ["SO14", "SO15", "SO16", "SO17", "SO18", "SO30", "PO15"],
     "updatedAt": "2026-12-12",
     "pricing": {
       "hourlyLow": 19.5,

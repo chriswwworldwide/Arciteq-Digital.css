@@ -343,7 +343,7 @@ function renderProjectEstimateResult({ pricing }) {
   return `
           <div class="lg-result-live" data-lg-result>
             <div class="lg-eyebrow">Estimated Project Cost</div>
-            <div class="lg-price-band" data-lg-monthly>£${esc(low.toLocaleString("en-GB"))} – £${esc(high.toLocaleString("en-GB"))}<span> guide range</span></div>
+            <div class="lg-price-band" data-lg-project-price>£${esc(low.toLocaleString("en-GB"))} – £${esc(high.toLocaleString("en-GB"))}<span> guide range</span></div>
             <p class="lg-small lg-muted">Guide range only. Exact quotes depend on site survey, ground conditions, access, and regulatory sign-off.</p>
           </div>`;
 }

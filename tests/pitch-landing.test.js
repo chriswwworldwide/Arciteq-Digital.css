@@ -90,7 +90,15 @@ describe("pitch landing with optional video", () => {
     expect(html).toContain("Explore Marc");
     expect(html).toContain("/marcdean/agency-bookings.html");
     expect(html).not.toMatch(
-      /LOCAL REVIEW DRAFT|Recording awaits|card-proof|preview\.js|<video/i,
+      /LOCAL REVIEW DRAFT|Recording awaits|card-proof|preview\.js/i,
     );
+    if (/<video\b/i.test(html)) {
+      expect(
+        fs.existsSync(new URL("../pitch/marcdean/video.mp4", import.meta.url)),
+      ).toBe(true);
+      expect(
+        fs.existsSync(new URL("../pitch/marcdean/poster.jpg", import.meta.url)),
+      ).toBe(true);
+    }
   });
 });

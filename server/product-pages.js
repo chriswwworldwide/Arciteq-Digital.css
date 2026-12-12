@@ -4,11 +4,17 @@
 
 import { resolveTenantFromRequest } from "./tenancy.js";
 import { loadProductsData, ROOT_DIR } from "./data-files.js";
+import { injectPageSeoHead } from "../src/seo-head.js";
+import fs from "node:fs";
 import path from "path";
 import express from "express";
 
 // Live values still owned by server.js, linked in when the router mounts.
 const ctx = {};
+const PRODUCT_HTML = fs.readFileSync(
+  path.join(ROOT_DIR, "product.html"),
+  "utf8",
+);
 
 export function createProductPagesRouter(deps) {
   Object.assign(ctx, deps);
@@ -77,7 +83,34 @@ export function createProductPagesRouter(deps) {
         return res.redirect(301, canonicalPath);
       }
 
-      return res.sendFile(path.join(ROOT_DIR, "product.html"));
+      const host = req.get("host");
+      const proto =
+        req.secure || req.get("x-forwarded-proto") === "https"
+          ? "https"
+          : req.protocol || "http";
+      const targetPath = canonicalPath || req.path;
+      const canonicalUrl = host
+        ? `${proto}://${host}${targetPath}`
+        : targetPath;
+      const brand = String(tenant?.seo?.brandName || "PawVigil");
+      const rawTitle = String(
+        product?.seo?.title || product?.title || product?.name || "Product",
+      ).trim();
+      const title = rawTitle.toLowerCase().includes(brand.toLowerCase())
+        ? rawTitle
+        : `${rawTitle} | ${brand}`;
+      const description = String(
+        product?.seo?.description ||
+          product?.shortDescription ||
+          product?.description ||
+          "",
+      ).trim();
+
+      return res
+        .type("html")
+        .send(
+          injectPageSeoHead(PRODUCT_HTML, { title, description, canonicalUrl }),
+        );
     } catch (err) {
       return next(err);
     }

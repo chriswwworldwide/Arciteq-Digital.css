@@ -14,6 +14,7 @@ import { databaseOptions } from "./src/database-config.js";
 import { createRateLimiter } from "./src/submissions.js";
 import { loadTenantsData, safeReadJsonFile } from "./server/data-files.js";
 import {
+  isDedicatedStorefrontHost,
   requireAdmin,
   resolveTenantFromRequest,
   resolveTenantForPublicWrite,
@@ -179,6 +180,9 @@ app.use(createShopRouter({ accountLinkLimiter, stripe }));
 app.get("/", (req, res) => {
   const tenant = resolveTenantFromRequest(req);
   if (tenant.tenant_id === "default") {
+    if (isDedicatedStorefrontHost(req, tenant)) {
+      return res.sendFile(path.join(__dirname, "index.html"));
+    }
     const s9 = path.join(__dirname, "station9", "index.html");
     if (fs.existsSync(s9)) return res.sendFile(s9);
     return res.redirect(302, "/shop.html");

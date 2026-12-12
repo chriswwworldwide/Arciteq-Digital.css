@@ -1113,6 +1113,14 @@ a:hover {
   border: 1px solid #bae6fd;
 }
 
+.lg-badge-amber {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  white-space: normal;
+  line-height: 1.35;
+}
+
 @media (max-width: 860px) {
   .lg-calc-grid,
   .lg-two-col,

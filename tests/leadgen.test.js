@@ -39,6 +39,7 @@ import { canonicalHostRedirect } from "../server/middleware.js";
 import {
   createLeadgenRouter,
   validateLeadgenForward,
+  processLeadgenScheduledGuideEvents,
 } from "../server/leadgen.js";
 import { createSeoRouter } from "../server/seo.js";
 
@@ -1593,5 +1594,123 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
         "https://cleandeskuk.co.uk/guides/washroom-hygiene-consumables-duty-of-care-uk-offices/",
       );
     });
+  });
+
+  it("shows amber empty-queue badge in /desk/ and fires deduped auto-IndexNow + one-time owner alert when scheduled guides unlock", async () => {
+    const pack = loadLeadgenSite(ROOT, "cleandeskuk");
+    const midQueue = new Date("2027-01-26T12:00:00Z");
+    const afterAll = new Date("2027-04-07T12:00:00Z");
+
+    const deskMid = renderLeadgenDeskPage({
+      pack,
+      basePath: "",
+      origin: "https://cleandeskuk.co.uk",
+      now: midQueue,
+    });
+    expect(deskMid).not.toContain("data-desk-queue-empty");
+
+    const deskEmpty = renderLeadgenDeskPage({
+      pack,
+      basePath: "",
+      origin: "https://cleandeskuk.co.uk",
+      now: afterAll,
+    });
+    expect(deskEmpty).toContain("data-desk-queue-empty");
+    expect(deskEmpty).toContain("lg-badge-amber");
+    expect(deskEmpty).toContain(
+      "Guide queue empty — ready to queue next 4–6 guides or check Wave 2 gates",
+    );
+
+    const packWithKey = {
+      ...pack,
+      site: { ...pack.site, indexNowKey: "cd-auto-indexnow-key-2027" },
+    };
+    const tenant = {
+      tenant_id: "cleandeskuk",
+      vertical: "leadgen",
+      canonicalHost: "cleandeskuk.co.uk",
+    };
+    const seen = new Set();
+    const claimEvent = async (t, k) => {
+      const id = `${t}:${k}`;
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    };
+    const fetchCalls = [];
+    const mockFetch = async (url, opts) => {
+      fetchCalls.push({ url, body: JSON.parse(opts.body) });
+      return { ok: true, status: 202 };
+    };
+    const emails = [];
+    const mockSendEmail = async (msg) => {
+      emails.push(msg);
+      return { ok: true };
+    };
+
+    // Mid-queue (Jan 26): auto-pings newly live Jan 5 + Jan 26 guides; queue NOT empty yet
+    const r1 = await processLeadgenScheduledGuideEvents({
+      tenant,
+      pack: packWithKey,
+      now: midQueue,
+      alertEmailTo: "owner@example.com",
+      sendEmail: mockSendEmail,
+      fetchImpl: mockFetch,
+      claimEvent,
+    });
+    expect(r1.indexNowPinged).toHaveLength(2);
+    expect(r1.queueEmptyAlertSent).toBe(false);
+    expect(fetchCalls).toHaveLength(1);
+    expect(fetchCalls[0].body.host).toBe("cleandeskuk.co.uk");
+    expect(fetchCalls[0].body.urlList).toContain(
+      "https://cleandeskuk.co.uk/guides/commercial-office-cleaning-sla-specification-uk/",
+    );
+    expect(emails).toHaveLength(0);
+
+    // Repeat call at same date: fully deduped (0 new IndexNow pings, 0 emails)
+    const r2 = await processLeadgenScheduledGuideEvents({
+      tenant,
+      pack: packWithKey,
+      now: midQueue,
+      alertEmailTo: "owner@example.com",
+      sendEmail: mockSendEmail,
+      fetchImpl: mockFetch,
+      claimEvent,
+    });
+    expect(r2.indexNowPinged).toHaveLength(0);
+    expect(fetchCalls).toHaveLength(1);
+    expect(emails).toHaveLength(0);
+
+    // After last scheduled guide unlocks (Apr 1): auto-pings remaining 3 guides + sends ONE empty-queue alert
+    const r3 = await processLeadgenScheduledGuideEvents({
+      tenant,
+      pack: packWithKey,
+      now: afterAll,
+      alertEmailTo: "owner@example.com",
+      sendEmail: mockSendEmail,
+      fetchImpl: mockFetch,
+      claimEvent,
+    });
+    expect(r3.indexNowPinged).toHaveLength(3);
+    expect(r3.queueEmptyAlertSent).toBe(true);
+    expect(fetchCalls).toHaveLength(2);
+    expect(emails).toHaveLength(1);
+    expect(emails[0].subject).toContain("Guide queue empty");
+    expect(emails[0].body).toContain("https://cleandeskuk.co.uk/desk/");
+
+    // Repeat call after queue empty: deduped (no second owner email, no second IndexNow ping)
+    const r4 = await processLeadgenScheduledGuideEvents({
+      tenant,
+      pack: packWithKey,
+      now: afterAll,
+      alertEmailTo: "owner@example.com",
+      sendEmail: mockSendEmail,
+      fetchImpl: mockFetch,
+      claimEvent,
+    });
+    expect(r4.indexNowPinged).toHaveLength(0);
+    expect(r4.queueEmptyAlertSent).toBe(false);
+    expect(fetchCalls).toHaveLength(2);
+    expect(emails).toHaveLength(1);
   });
 });

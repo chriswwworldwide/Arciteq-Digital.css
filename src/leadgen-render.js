@@ -1643,12 +1643,20 @@ export function renderLeadgenDeskPage({
               <span class="lg-small lg-muted" data-desk-indexnow-status role="status"></span>
             </div>`
     : "";
+  const emptyQueueBannerHtml =
+    scheduledGuides.length === 0
+      ? `
+            <div style="margin-top:0.55rem">
+              <span class="lg-badge lg-badge-amber" data-desk-queue-empty>Guide queue empty — ready to queue next 4–6 guides or check Wave 2 gates</span>
+            </div>`
+      : "";
   const scheduledSummaryHtml = `
           <div class="lg-card" data-desk-scheduled-guides style="margin-bottom:1.25rem">
             <div class="lg-area-card-top">
               <strong>Scheduled Guides</strong>
               <span class="lg-badge">${esc(scheduledGuides.length)} queued · ${esc(liveGuides.length)} live</span>
             </div>
+            ${emptyQueueBannerHtml}
             <p class="lg-small lg-muted" style="margin:0.4rem 0 0">
               ${
                 nextScheduled

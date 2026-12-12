@@ -58,6 +58,26 @@ export function resolveTenantFromRequest(req) {
   return { tenant_id: "default", currency: "eur", language: "en" };
 }
 
+// True when the request arrived on one of the tenant's own public storefront
+// hostnames (e.g. pawvigil.com) rather than localhost or an unregistered
+// shared demo domain that merely fell back to "default".
+export function isDedicatedStorefrontHost(req, tenant) {
+  const hostHeader = String(req?.headers?.host || "");
+  const hostname = hostHeader.split(":")[0].toLowerCase();
+  if (
+    !hostname ||
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "[::1]" ||
+    hostname.endsWith(".localhost")
+  )
+    return false;
+  if (tenant?.vertical === "coaching") return false;
+  return Array.isArray(tenant?.hostnames)
+    ? tenant.hostnames.map((h) => String(h).toLowerCase()).includes(hostname)
+    : false;
+}
+
 // Path-mounted tenants (e.g. yourdomain.com/pacegym/) share a hostname, so
 // the Host header alone resolves them to "default". When the host gives no
 // specific tenant, accept a client-claimed tenant_id ONLY if it is a real

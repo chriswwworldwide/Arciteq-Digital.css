@@ -4,11 +4,32 @@
 // (products + guides) and robots.txt.
 
 import { resolveTenantFromRequest } from "./tenancy.js";
+import fs from "node:fs";
 import path from "path";
 import { loadTenantsData, loadProductsData, ROOT_DIR } from "./data-files.js";
 import { xmlEscape } from "../src/product-utils.js";
+import { injectPageSeoHead, titleCaseSlug } from "../src/seo-head.js";
 import { tenantGuides, listGuides } from "./guides.js";
 import express from "express";
+
+function sendCollectionHtml(req, res, tenant, slug) {
+  const html = fs.readFileSync(path.join(ROOT_DIR, "collection.html"), "utf8");
+  const host = req.get("host");
+  const proto =
+    req.secure || req.get("x-forwarded-proto") === "https"
+      ? "https"
+      : req.protocol || "http";
+  const canonicalPath = `/${slug}`;
+  const canonicalUrl = host
+    ? `${proto}://${host}${canonicalPath}`
+    : canonicalPath;
+  const brand = String(tenant?.seo?.brandName || "Shop");
+  const label = titleCaseSlug(slug) || "Collection";
+  const title = `${label} | ${brand}`;
+  return res
+    .type("html")
+    .send(injectPageSeoHead(html, { title, canonicalUrl }));
+}
 
 // Live values still owned by server.js, linked in when the router mounts.
 const ctx = {};
@@ -30,15 +51,7 @@ export function createSeoRouter(deps) {
         }
       }
 
-      return res.sendFile(path.join(ROOT_DIR, "collection.html"), (err) => {
-        if (!err) return;
-        console.error("/pet-safety-essentials sendFile failed", err);
-        if (res.headersSent) return;
-        return res
-          .status(500)
-          .type("text/plain")
-          .send("Failed to render collection");
-      });
+      return sendCollectionHtml(req, res, tenant, "pet-safety-essentials");
     } catch (err) {
       return next(err);
     }
@@ -58,15 +71,7 @@ export function createSeoRouter(deps) {
         }
       }
 
-      return res.sendFile(path.join(ROOT_DIR, "collection.html"), (err) => {
-        if (!err) return;
-        console.error("/pet-safety-essentials/ sendFile failed", err);
-        if (res.headersSent) return;
-        return res
-          .status(500)
-          .type("text/plain")
-          .send("Failed to render collection");
-      });
+      return sendCollectionHtml(req, res, tenant, "pet-safety-essentials");
     } catch (err) {
       return next(err);
     }
@@ -83,6 +88,7 @@ export function createSeoRouter(deps) {
       const blocked = new Set([
         "admin",
         "api",
+        "guides",
         "themes",
         "images",
         "images2",
@@ -114,15 +120,12 @@ export function createSeoRouter(deps) {
         }
       }
 
-      return res.sendFile(path.join(ROOT_DIR, "collection.html"), (err) => {
-        if (!err) return;
-        console.error("/:nicheCategorySlug sendFile failed", err);
-        if (res.headersSent) return;
-        return res
-          .status(500)
-          .type("text/plain")
-          .send("Failed to render collection");
-      });
+      return sendCollectionHtml(
+        req,
+        res,
+        tenant,
+        nicheCategorySlug.toLowerCase(),
+      );
     } catch (err) {
       return next(err);
     }

@@ -6480,24 +6480,24 @@
       "demo": true
     },
     {
-      "tenant_id": "cleandesksoutheast",
+      "tenant_id": "cleandeskuk",
       "vertical": "leadgen",
-      "canonicalHost": "cleandesksoutheast.co.uk",
+      "canonicalHost": "cleandeskuk.co.uk",
       "hostnames": [
-        "cleandesksoutheast.co.uk",
-        "www.cleandesksoutheast.co.uk",
-        "cleandesksoutheast.localhost"
+        "cleandeskuk.co.uk",
+        "www.cleandeskuk.co.uk",
+        "cleandeskuk.localhost"
       ],
       "currency": "gbp",
       "language": "en-GB",
       "deskLock": true,
       "leadgen": {
-        "slug": "cleandesksoutheast",
+        "slug": "cleandeskuk",
         "alertEmail": "chriswworldwide@outlook.com"
       },
       "seo": {
-        "brandName": "CleanDesk South East",
-        "tagline": "Commercial office cleaning cost benchmarks and B2B quote matching across South East England."
+        "brandName": "CleanDesk UK",
+        "tagline": "UK commercial office cleaning cost benchmarks and B2B quote matching, starting across South East England."
       }
     }
   ]

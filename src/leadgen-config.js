@@ -59,11 +59,31 @@ export function loadLeadgenSite(rootDir, slug) {
       ? guides.guides
       : [];
 
+  const regionList = Array.isArray(site?.regions) ? site.regions : [];
+  const liveRegions = regionList.filter(
+    (r) => r && typeof r.slug === "string" && r.status === "live",
+  );
+  const plannedRegions = regionList.filter(
+    (r) => r && typeof r.slug === "string" && r.status !== "live",
+  );
+  const regionMap = new Map(
+    regionList
+      .filter((r) => r && typeof r.slug === "string")
+      .map((r) => [r.slug.toLowerCase(), r]),
+  );
+
   const locationMap = new Map(
     locationList
       .filter((loc) => loc && typeof loc.slug === "string")
       .map((loc) => [loc.slug.toLowerCase(), loc]),
   );
+  const locationsByRegion = new Map();
+  for (const loc of locationList) {
+    const reg = String(loc?.region || "").toLowerCase() || "default";
+    if (!locationsByRegion.has(reg)) locationsByRegion.set(reg, []);
+    locationsByRegion.get(reg).push(loc);
+  }
+
   const guideMap = new Map(
     guideList
       .filter((g) => g && typeof g.slug === "string")
@@ -73,8 +93,13 @@ export function loadLeadgenSite(rootDir, slug) {
   const data = {
     slug,
     site,
+    regions: regionList,
+    liveRegions,
+    plannedRegions,
+    regionMap,
     locations: locationList,
     locationMap,
+    locationsByRegion,
     guides: guideList,
     guideMap,
   };
@@ -106,6 +131,15 @@ export function buildLeadgenSitemapPaths(pack) {
       lastmod: updated,
     },
   ];
+
+  for (const region of pack.liveRegions || []) {
+    entries.push({
+      path: `/${region.slug}/`,
+      priority: "0.9",
+      changefreq: "weekly",
+      lastmod: String(region.updatedAt || updated).slice(0, 10),
+    });
+  }
 
   for (const loc of pack.locations || []) {
     entries.push({
@@ -144,11 +178,17 @@ export function buildLeadgenSitemapPaths(pack) {
 }
 
 // Anti-doorway check: verifies every location page carries genuinely distinct
-// local data (parks/estates, pricing bands, postcodes, local FAQs, sector mix).
-export function validateLocationUniqueness(locations) {
+// local data (parks/estates, pricing bands, postcodes, local FAQs, sector mix)
+// and belongs to a live region when regions are configured.
+export function validateLocationUniqueness(locations, regions = []) {
   const errors = [];
   const seenSlugs = new Set();
   const seenIntros = new Set();
+  const liveRegionSlugs = new Set(
+    (regions || [])
+      .filter((r) => r && r.status === "live" && r.slug)
+      .map((r) => String(r.slug).toLowerCase()),
+  );
 
   for (const loc of locations || []) {
     if (!loc?.slug || !loc?.name) {
@@ -159,6 +199,15 @@ export function validateLocationUniqueness(locations) {
       errors.push(`Duplicate location slug: ${loc.slug}`);
     }
     seenSlugs.add(loc.slug);
+
+    if (liveRegionSlugs.size > 0) {
+      const reg = String(loc.region || "").toLowerCase();
+      if (!reg || !liveRegionSlugs.has(reg)) {
+        errors.push(
+          `${loc.slug}: missing or non-live region "${loc.region || ""}"`,
+        );
+      }
+    }
 
     const introKey = String(loc.localOverview || "")
       .trim()

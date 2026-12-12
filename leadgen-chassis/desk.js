@@ -128,7 +128,7 @@
     const loc = String(locationSlug || "")
       .trim()
       .toLowerCase();
-    if (!loc || loc === "south-east") return true;
+    if (!loc || loc === "uk" || loc === "south-east") return true;
     return locs.includes(loc);
   }
 

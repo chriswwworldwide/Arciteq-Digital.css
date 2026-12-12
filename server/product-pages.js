@@ -11,6 +11,10 @@ import express from "express";
 
 // Live values still owned by server.js, linked in when the router mounts.
 const ctx = {};
+const PRODUCT_HTML = fs.readFileSync(
+  path.join(ROOT_DIR, "product.html"),
+  "utf8",
+);
 
 export function createProductPagesRouter(deps) {
   Object.assign(ctx, deps);
@@ -79,7 +83,6 @@ export function createProductPagesRouter(deps) {
         return res.redirect(301, canonicalPath);
       }
 
-      const html = fs.readFileSync(path.join(ROOT_DIR, "product.html"), "utf8");
       const host = req.get("host");
       const proto =
         req.secure || req.get("x-forwarded-proto") === "https"
@@ -105,7 +108,9 @@ export function createProductPagesRouter(deps) {
 
       return res
         .type("html")
-        .send(injectPageSeoHead(html, { title, description, canonicalUrl }));
+        .send(
+          injectPageSeoHead(PRODUCT_HTML, { title, description, canonicalUrl }),
+        );
     } catch (err) {
       return next(err);
     }

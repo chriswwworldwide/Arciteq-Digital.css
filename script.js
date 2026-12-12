@@ -711,6 +711,12 @@ function injectSharedHeader() {
   const brandName = String(tenant?.seo?.brandName || "").trim();
   const safeBrand = brandName || pageTitle;
 
+  const homeHref = String(tenant?.homePath || "/index.html");
+  const guidesNav =
+    String(tenant?.tenant_id || "default") === "default"
+      ? '<li><a href="/content/pet-safety-guides.html">Guides</a></li>'
+      : "";
+
   mount.innerHTML = `
     <header>
       <div>
@@ -719,9 +725,9 @@ function injectSharedHeader() {
       </div>
       <nav>
         <ul>
-          <li><a href="/">Home</a></li>
+          <li><a href="${sanitizeHTML(homeHref)}">Home</a></li>
           <li><a href="/shop.html">Shop</a></li>
-          <li><a href="/content/pet-safety-guides.html">Guides</a></li>
+          ${guidesNav}
           <li><a href="/cart.html">Cart</a></li>
         </ul>
       </nav>

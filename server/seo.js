@@ -12,8 +12,12 @@ import { injectPageSeoHead, titleCaseSlug } from "../src/seo-head.js";
 import { tenantGuides, listGuides } from "./guides.js";
 import express from "express";
 
+const COLLECTION_HTML = fs.readFileSync(
+  path.join(ROOT_DIR, "collection.html"),
+  "utf8",
+);
+
 function sendCollectionHtml(req, res, tenant, slug) {
-  const html = fs.readFileSync(path.join(ROOT_DIR, "collection.html"), "utf8");
   const host = req.get("host");
   const proto =
     req.secure || req.get("x-forwarded-proto") === "https"
@@ -28,7 +32,7 @@ function sendCollectionHtml(req, res, tenant, slug) {
   const title = `${label} | ${brand}`;
   return res
     .type("html")
-    .send(injectPageSeoHead(html, { title, canonicalUrl }));
+    .send(injectPageSeoHead(COLLECTION_HTML, { title, canonicalUrl }));
 }
 
 // Live values still owned by server.js, linked in when the router mounts.

@@ -14,6 +14,8 @@
 
   const authBox = root.querySelector("[data-desk-auth]");
   const appBox = root.querySelector("[data-desk-app]");
+  const passwordInput = root.querySelector("#lg-desk-password");
+  const passwordBtn = root.querySelector("[data-desk-password-login]");
   const keyInput = root.querySelector("#lg-desk-key");
   const unlockBtn = root.querySelector("[data-desk-unlock]");
   const authMsg = root.querySelector("[data-desk-auth-msg]");
@@ -23,6 +25,8 @@
   const leadsEl = root.querySelector("[data-desk-leads]");
   const partnersEl = root.querySelector("[data-desk-partners]");
   const partnerForm = root.querySelector("[data-partner-form]");
+  const partnerFormTitle = root.querySelector("[data-partner-form-title]");
+  const partnerCancelBtn = root.querySelector("[data-partner-cancel]");
   const partnerStatus = root.querySelector("[data-partner-status]");
 
   let apiKey = sessionStorage.getItem(`lg_desk_key_${cfg.tenantId}`) || "";
@@ -53,6 +57,36 @@
     return { ok: res.ok, status: res.status, data };
   }
 
+  function resetPartnerForm() {
+    if (!partnerForm) return;
+    partnerForm.reset();
+    const idField = partnerForm.querySelector('input[name="id"]');
+    if (idField) idField.value = "";
+    if (partnerFormTitle) partnerFormTitle.textContent = "Add / Update Partner";
+    if (partnerCancelBtn) partnerCancelBtn.hidden = true;
+  }
+
+  function populatePartnerForm(partner) {
+    if (!partnerForm || !partner) return;
+    const setVal = (name, val) => {
+      const el = partnerForm.querySelector(`[name="${name}"]`);
+      if (el) el.value = val ?? "";
+    };
+    setVal("id", partner.id || "");
+    setVal("company_name", partner.company_name || "");
+    setVal("contact_name", partner.contact_name || "");
+    setVal("email", partner.email || "");
+    setVal("phone", partner.phone || "");
+    setVal("locations", (partner.locations || []).join(", "));
+    setVal("billing_model", partner.billing_model || "per_lead");
+    setVal("price_gbp", partner.price_gbp ?? 75);
+    setVal("notes", partner.notes || "");
+    if (partnerFormTitle) {
+      partnerFormTitle.textContent = `Edit Partner: ${partner.company_name}`;
+    }
+    if (partnerCancelBtn) partnerCancelBtn.hidden = false;
+  }
+
   function renderPartners(partners) {
     cachedPartners = partners || [];
     if (!partnersEl) return;
@@ -64,16 +98,38 @@
     partnersEl.innerHTML = cachedPartners
       .map(
         (p) => `
-      <div class="lg-lead-card">
+      <div class="lg-lead-card" data-partner-id="${esc(p.id)}">
         <div class="lg-lead-head">
           <strong>${esc(p.company_name)}</strong>
-          <span class="lg-badge">£${esc(p.price_gbp)} / ${esc(p.billing_model)}</span>
+          <div>
+            <span class="lg-badge">£${esc(p.price_gbp)} / ${esc(p.billing_model)}</span>
+            <button type="button" class="lg-btn lg-btn-ghost lg-btn-sm" data-edit-partner="${esc(p.id)}">Edit</button>
+          </div>
         </div>
         <div class="lg-small lg-muted">${esc(p.contact_name || "—")} · ${esc(p.email)} · ${esc(p.phone || "—")}</div>
         <div class="lg-small">Areas: ${esc((p.locations || []).join(", ") || "All")}</div>
       </div>`,
       )
       .join("");
+  }
+
+  function partnerCoversLead(partner, locationSlug) {
+    if (partner.active === false) return false;
+    const locs = Array.isArray(partner.locations)
+      ? partner.locations
+          .map((s) =>
+            String(s || "")
+              .trim()
+              .toLowerCase(),
+          )
+          .filter(Boolean)
+      : [];
+    if (!locs.length) return true;
+    const loc = String(locationSlug || "")
+      .trim()
+      .toLowerCase();
+    if (!loc || loc === "south-east") return true;
+    return locs.includes(loc);
   }
 
   function renderLeads(leads) {
@@ -84,16 +140,37 @@
       return;
     }
 
-    const partnerOpts = cachedPartners
-      .map(
-        (p) =>
-          `<option value="${esc(p.id)}">${esc(p.company_name)} (${esc((p.locations || []).join(", ") || "all")})</option>`,
-      )
-      .join("");
-
     leadsEl.innerHTML = leads
       .map((l) => {
         const spec = l.calculator_payload || {};
+        const forwarded = Array.isArray(l.forwarded_partners)
+          ? l.forwarded_partners
+          : l.partner_id
+            ? [
+                {
+                  partner_id: l.partner_id,
+                  company_name: l.partner_company || l.partner_id,
+                },
+              ]
+            : [];
+        const sentIds = new Set(
+          forwarded.map((f) => String(f?.partner_id || "")),
+        );
+        const atLimit = forwarded.length >= 3;
+        const eligiblePartners = cachedPartners.filter(
+          (p) =>
+            partnerCoversLead(p, l.location_slug) && !sentIds.has(String(p.id)),
+        );
+        const partnerOpts = eligiblePartners
+          .map(
+            (p) =>
+              `<option value="${esc(p.id)}">${esc(p.company_name)} (${esc((p.locations || []).join(", ") || "all")})</option>`,
+          )
+          .join("");
+        const forwardedSummary = forwarded.length
+          ? `<div class="lg-small">Forwarded (${forwarded.length}/3): ${esc(forwarded.map((f) => f.company_name || f.email || f.partner_id).join(", "))}</div>`
+          : "";
+
         return `
         <div class="lg-lead-card" data-lead-id="${esc(l.id)}">
           <div class="lg-lead-head">
@@ -110,15 +187,16 @@
             <strong>${esc(l.contact_name)}</strong> · ${esc(l.email)} · ${esc(l.phone)} · Start: ${esc(l.timeframe)}
           </div>
           <div class="lg-small lg-muted">
-            Ballpark: £${esc(l.estimate_low)}–£${esc(l.estimate_high)}/mo · ${esc(spec.sqFt || "?")} sq ft · ${esc(spec.visitsPerWeek || "?")}×/wk · ${esc(spec.washrooms ?? "?")} washrooms
+            Ballpark: £${esc(l.estimate_low)}–£${esc(l.estimate_high)}/mo · ${esc(spec.sqFt || "?")} sq ft · ${esc(spec.visitsPerWeek || "?")}×/wk · ${esc(spec.washrooms ?? "?")} washrooms · ${spec.outOfHours ? "Out-of-hours" : "Business hours"}
           </div>
           ${l.notes ? `<div class="lg-small">Notes: ${esc(l.notes)}</div>` : ""}
+          ${forwardedSummary}
           <div class="lg-lead-actions">
-            <select data-forward-partner>
-              <option value="">Select partner to forward…</option>
+            <select data-forward-partner${atLimit ? " disabled" : ""}>
+              <option value="">${atLimit ? "Consent limit reached (3/3)" : eligiblePartners.length ? "Select eligible partner to forward…" : "No eligible partners for this area"}</option>
               ${partnerOpts}
             </select>
-            <button type="button" class="lg-btn lg-btn-primary lg-btn-sm" data-action="forward">Forward lead</button>
+            <button type="button" class="lg-btn lg-btn-primary lg-btn-sm" data-action="forward"${atLimit || !eligiblePartners.length ? " disabled" : ""}>Forward lead</button>
             <select data-status-select>
               ${["new", "sent_to_partner", "billed", "archived"]
                 .map(
@@ -129,6 +207,7 @@
             </select>
             <button type="button" class="lg-btn lg-btn-ghost lg-btn-sm" data-action="save-status">Update status</button>
           </div>
+          <p class="lg-form-status" data-lead-msg role="status"></p>
         </div>`;
       })
       .join("");
@@ -157,19 +236,56 @@
     return true;
   }
 
+  passwordBtn?.addEventListener("click", async () => {
+    const password = String(passwordInput?.value || "");
+    if (!password) return;
+    if (authMsg) {
+      authMsg.textContent = "Signing in…";
+      authMsg.className = "lg-form-status";
+    }
+    const res = await fetch(`/${encodeURIComponent(cfg.tenantId)}/desk/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      if (authMsg) {
+        authMsg.textContent = data.error || "Password was not accepted.";
+        authMsg.className = "lg-form-status is-error";
+      }
+      return;
+    }
+    if (passwordInput) passwordInput.value = "";
+    const ok = await loadAll();
+    if (!ok && authMsg) {
+      authMsg.textContent = "Signed in, but could not load Desk data.";
+      authMsg.className = "lg-form-status is-error";
+    }
+  });
+
   unlockBtn?.addEventListener("click", async () => {
     apiKey = String(keyInput?.value || "").trim();
     if (apiKey) sessionStorage.setItem(`lg_desk_key_${cfg.tenantId}`, apiKey);
     const ok = await loadAll();
     if (!ok && authMsg) {
       authMsg.textContent = "Key was not accepted.";
-      authMsg.classList.add("is-error");
+      authMsg.className = "lg-form-status is-error";
     }
   });
 
   refreshBtn?.addEventListener("click", loadAll);
   statusFilter?.addEventListener("change", loadAll);
   areaFilter?.addEventListener("change", loadAll);
+  partnerCancelBtn?.addEventListener("click", resetPartnerForm);
+
+  partnersEl?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-edit-partner]");
+    if (!btn) return;
+    const id = btn.getAttribute("data-edit-partner");
+    const partner = cachedPartners.find((p) => String(p.id) === String(id));
+    if (partner) populatePartnerForm(partner);
+  });
 
   leadsEl?.addEventListener("click", async (e) => {
     const btn = e.target.closest("[data-action]");
@@ -177,27 +293,47 @@
     const card = btn.closest("[data-lead-id]");
     const id = card?.getAttribute("data-lead-id");
     if (!id) return;
+    const msgEl = card.querySelector("[data-lead-msg]");
 
     const action = btn.getAttribute("data-action");
     if (action === "forward") {
       const partnerId = card.querySelector("[data-forward-partner]")?.value;
       if (!partnerId) return;
       btn.disabled = true;
-      await apiFetch(
+      const res = await apiFetch(
         `/api/leadgen/desk/leads/${encodeURIComponent(id)}/forward`,
         {
           method: "POST",
           body: JSON.stringify({ partner_id: partnerId }),
         },
       );
+      if (!res.ok) {
+        btn.disabled = false;
+        if (msgEl) {
+          msgEl.textContent = res.data?.error || "Could not forward lead.";
+          msgEl.className = "lg-form-status is-error";
+        }
+        return;
+      }
       await loadAll();
     } else if (action === "save-status") {
       const status = card.querySelector("[data-status-select]")?.value;
       btn.disabled = true;
-      await apiFetch(`/api/leadgen/desk/leads/${encodeURIComponent(id)}`, {
-        method: "PATCH",
-        body: JSON.stringify({ status }),
-      });
+      const res = await apiFetch(
+        `/api/leadgen/desk/leads/${encodeURIComponent(id)}`,
+        {
+          method: "PATCH",
+          body: JSON.stringify({ status }),
+        },
+      );
+      if (!res.ok) {
+        btn.disabled = false;
+        if (msgEl) {
+          msgEl.textContent = res.data?.error || "Could not update status.";
+          msgEl.className = "lg-form-status is-error";
+        }
+        return;
+      }
       await loadAll();
     }
   });
@@ -209,23 +345,30 @@
       .split(",")
       .map((s) => s.trim().toLowerCase())
       .filter(Boolean);
+    const rawPrice = String(fd.get("price_gbp") ?? "").trim();
+    const priceGbp = rawPrice === "" ? 75 : Number(rawPrice);
+    const partnerId = String(fd.get("id") || "").trim();
+
     const res = await apiFetch("/api/leadgen/desk/partners", {
       method: "POST",
       body: JSON.stringify({
+        id: partnerId || undefined,
         company_name: fd.get("company_name"),
         contact_name: fd.get("contact_name"),
         email: fd.get("email"),
         phone: fd.get("phone"),
         locations,
         billing_model: fd.get("billing_model"),
-        price_gbp: Number(fd.get("price_gbp") || 75),
+        price_gbp: Number.isFinite(priceGbp) ? Math.max(0, priceGbp) : 75,
         notes: fd.get("notes"),
       }),
     });
     if (res.ok && res.data?.ok) {
-      partnerForm.reset();
+      resetPartnerForm();
       if (partnerStatus) {
-        partnerStatus.textContent = "Partner saved.";
+        partnerStatus.textContent = partnerId
+          ? "Partner updated."
+          : "Partner saved.";
         partnerStatus.className = "lg-form-status is-ok";
       }
       await loadAll();

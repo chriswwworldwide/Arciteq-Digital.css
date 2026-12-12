@@ -137,6 +137,78 @@ function serveLeadgenRoute(
   return next();
 }
 
+export const MAX_FORWARD_PARTNERS = 3;
+
+export function getForwardedPartners(enquiry) {
+  if (Array.isArray(enquiry?.forwarded_partners)) {
+    return enquiry.forwarded_partners;
+  }
+  if (enquiry?.partner_id) {
+    return [
+      {
+        partner_id: enquiry.partner_id,
+        company_name: enquiry.partner_company || "",
+        email: enquiry.partner_email || "",
+        forwarded_at: enquiry.forwarded_at || null,
+      },
+    ];
+  }
+  return [];
+}
+
+export function validateLeadgenForward({ enquiry, partner }) {
+  if (!enquiry) return { status: 404, error: "Enquiry not found" };
+  if (!partner) return { status: 404, error: "Partner not found" };
+  if (partner.active === false) {
+    return {
+      status: 400,
+      error: "Partner is inactive and cannot receive leads.",
+    };
+  }
+
+  const enquiryLoc = String(enquiry.location_slug || "")
+    .trim()
+    .toLowerCase();
+  const partnerLocs = Array.isArray(partner.locations)
+    ? partner.locations
+        .map((s) =>
+          String(s || "")
+            .trim()
+            .toLowerCase(),
+        )
+        .filter(Boolean)
+    : [];
+  if (
+    partnerLocs.length > 0 &&
+    enquiryLoc &&
+    enquiryLoc !== "south-east" &&
+    !partnerLocs.includes(enquiryLoc)
+  ) {
+    return {
+      status: 400,
+      error: `Partner does not cover ${enquiryLoc} (covers: ${partnerLocs.join(", ")}).`,
+    };
+  }
+
+  const forwarded = getForwardedPartners(enquiry);
+  if (
+    forwarded.some((f) => String(f?.partner_id || "") === String(partner.id))
+  ) {
+    return {
+      status: 409,
+      error: "This enquiry has already been forwarded to that partner.",
+    };
+  }
+  if (forwarded.length >= MAX_FORWARD_PARTNERS) {
+    return {
+      status: 409,
+      error: `Consent limit reached: this enquiry has already been shared with ${MAX_FORWARD_PARTNERS} contractors.`,
+    };
+  }
+
+  return { ok: true, forwarded };
+}
+
 export function createLeadgenRouter({
   requireDeskAccess,
   submissionLimiter,
@@ -156,11 +228,9 @@ export function createLeadgenRouter({
         submissionLimiter &&
         !submissionLimiter.check(`${tenantId}:${req.ip}`).ok
       ) {
-        return res
-          .status(429)
-          .json({
-            error: "Too many requests — please try again in a few minutes.",
-          });
+        return res.status(429).json({
+          error: "Too many requests — please try again in a few minutes.",
+        });
       }
 
       const slug = getLeadgenSlug(tenant);
@@ -278,8 +348,10 @@ export function createLeadgenRouter({
         getLeadgenEnquiry(tenantId, leadId),
         getLeadgenPartner(tenantId, partnerId),
       ]);
-      if (!enquiry) return res.status(404).json({ error: "Enquiry not found" });
-      if (!partner) return res.status(404).json({ error: "Partner not found" });
+      const check = validateLeadgenForward({ enquiry, partner });
+      if (!check.ok) {
+        return res.status(check.status).json({ error: check.error });
+      }
 
       const pack = loadLeadgenSite(ROOT_DIR, getLeadgenSlug(tenant));
       const msg = formatPartnerForwardEmail({
@@ -293,16 +365,39 @@ export function createLeadgenRouter({
         subject: msg.subject,
         body: msg.body,
       });
+      if (!sent?.ok) {
+        return res.status(502).json({
+          error:
+            sent?.error ||
+            "Email delivery failed; enquiry was not marked as forwarded.",
+        });
+      }
+
+      const nowIso = new Date().toISOString();
+      const nextForwarded = [
+        ...check.forwarded,
+        {
+          partner_id: partner.id,
+          company_name: partner.company_name,
+          email: partner.email,
+          forwarded_at: nowIso,
+        },
+      ];
+      const nextStatus =
+        enquiry.status === "billed" || enquiry.status === "archived"
+          ? enquiry.status
+          : "sent_to_partner";
 
       const updated = await updateLeadgenEnquiry(tenantId, leadId, {
-        status: "sent_to_partner",
-        partner_id: partner.id,
-        forwarded_at: new Date().toISOString(),
+        status: nextStatus,
+        partner_id: enquiry.partner_id || partner.id,
+        forwarded_at: enquiry.forwarded_at || nowIso,
+        forwarded_partners: nextForwarded,
       });
 
       return res.json({
         ok: true,
-        emailed: Boolean(sent?.ok),
+        emailed: true,
         enquiry: updated,
       });
     } catch (err) {

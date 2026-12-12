@@ -45,6 +45,7 @@ export async function ensureLeadgenTables() {
       status TEXT NOT NULL DEFAULT 'new',
       partner_id TEXT REFERENCES leadgen_partners(id) ON DELETE SET NULL,
       forwarded_at TIMESTAMPTZ,
+      forwarded_partners JSONB NOT NULL DEFAULT '[]'::jsonb,
       billed_amount_gbp INTEGER,
       consent_text TEXT NOT NULL,
       consent_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -52,6 +53,10 @@ export async function ensureLeadgenTables() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
     )
+  `);
+  await dbQuery(`
+    ALTER TABLE leadgen_enquiries
+    ADD COLUMN IF NOT EXISTS forwarded_partners JSONB NOT NULL DEFAULT '[]'::jsonb
   `);
   ensured = true;
 }
@@ -149,6 +154,10 @@ export async function updateLeadgenEnquiry(tenantId, id, patch) {
     params.push(patch.forwarded_at);
     sets.push(`forwarded_at = $${params.length}`);
   }
+  if (patch.forwarded_partners !== undefined) {
+    params.push(JSON.stringify(patch.forwarded_partners || []));
+    sets.push(`forwarded_partners = $${params.length}::jsonb`);
+  }
   if (patch.billed_amount_gbp !== undefined) {
     const amt = Number.parseInt(String(patch.billed_amount_gbp), 10);
     params.push(Number.isFinite(amt) && amt >= 0 ? amt : null);
@@ -194,10 +203,12 @@ export async function upsertLeadgenPartner(tenantId, partner) {
     : [];
   const billingModel =
     partner.billing_model === "retainer" ? "retainer" : "per_lead";
-  const priceGbp = Math.max(
-    0,
-    Number.parseInt(String(partner.price_gbp ?? 75), 10) || 75,
-  );
+  const rawPrice = partner.price_gbp;
+  const parsedPrice =
+    rawPrice === "" || rawPrice === null || rawPrice === undefined
+      ? 75
+      : Number.parseInt(String(rawPrice), 10);
+  const priceGbp = Number.isFinite(parsedPrice) ? Math.max(0, parsedPrice) : 75;
   const active = partner.active !== false;
 
   const result = await dbQuery(

@@ -774,6 +774,14 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
         postcode: "LS1 4AP",
       }),
     ).toBe(false);
+    // Uncovered postcode entered on a preselected live town page must still be flagged out-of-region
+    expect(
+      isEnquiryInLiveRegion({
+        pack: cdPack,
+        locationSlug: "reading",
+        postcode: "LS1 4AP",
+      }),
+    ).toBe(false);
   });
 
   it("persists paid/organic attribution, situation, and preferredContact in payload & emails", () => {

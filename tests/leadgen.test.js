@@ -710,6 +710,7 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
     });
     expect(html).toContain("Septic Upgrade Cost Calculator");
     expect(html).toContain("Get 3 Installer Quotes");
+    expect(html).toContain("data-lg-project-price");
     expect(html).not.toContain("Office Cleaning Calculator");
     expect(html).not.toContain("%3ECD%3C");
     expect(html).toContain("%3ESS%3C");
@@ -740,6 +741,13 @@ describe("SSR SEO rendering & multi-tenant isolation", () => {
         postcode: "RG1 3EU",
       }),
     ).toBe(true);
+    expect(
+      isEnquiryInLiveRegion({
+        pack: cdPack,
+        locationSlug: "uk",
+        postcode: "MK40 1AA",
+      }),
+    ).toBe(false);
     expect(
       isEnquiryInLiveRegion({
         pack: cdPack,

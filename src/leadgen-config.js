@@ -193,7 +193,7 @@ export function isEnquiryInLiveRegion({ pack, locationSlug, postcode }) {
   const liveRegionSlugs = new Set(
     (pack.liveRegions || []).map((r) => String(r.slug || "").toLowerCase()),
   );
-  const livePostcodes = [];
+  const liveDistricts = new Set();
   for (const loc of pack.locations || []) {
     if (
       liveRegionSlugs.size > 0 &&
@@ -206,25 +206,23 @@ export function isEnquiryInLiveRegion({ pack, locationSlug, postcode }) {
       const m = String(pc || "")
         .trim()
         .toUpperCase()
-        .match(/^[A-Z]{1,2}\d?[A-Z]?/);
-      if (m) livePostcodes.push(m[0]);
+        .match(/^[A-Z]{1,2}\d[A-Z\d]?/);
+      if (m) liveDistricts.add(m[0]);
     }
   }
-  if (!livePostcodes.length) return true;
+  if (!liveDistricts.size) return true;
 
-  const outward = String(postcode || "")
+  const cleaned = String(postcode || "")
     .trim()
     .toUpperCase()
-    .split(/\s+/)[0];
-  if (!outward) return false;
-
-  const outwardArea = outward.match(/^[A-Z]{1,2}/)?.[0] || "";
-  return livePostcodes.some((district) => {
-    const dArea = district.match(/^[A-Z]{1,2}/)?.[0] || "";
-    return (
-      outward.startsWith(district) || (outwardArea && dArea === outwardArea)
-    );
-  });
+    .replace(/[\s-]+/g, "");
+  if (!cleaned) return false;
+  // Strip UK inward code (e.g. "3EU") if present, leaving the exact outward district (e.g. "RG1", "MK40").
+  const outward =
+    cleaned.length > 4 && /\d[A-Z]{2}$/.test(cleaned)
+      ? cleaned.slice(0, -3)
+      : cleaned;
+  return liveDistricts.has(outward);
 }
 
 // Anti-doorway check: verifies every location page carries genuinely distinct

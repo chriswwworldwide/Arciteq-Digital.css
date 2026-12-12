@@ -83,12 +83,19 @@ export async function serveGuideIndex(req, res, next) {
   const cfg = tenantGuides(tenant);
   if (!cfg || req.path.replace(/\/?$/, "/") !== cfg.basePath) return next();
   if (!req.path.endsWith("/")) return res.redirect(301, cfg.basePath);
+  const isDefault = String(tenant.tenant_id || "default") === "default";
   try {
     const guides = await listGuides(String(tenant.tenant_id));
+    if (guides.length === 0 && isDefault) {
+      return res.redirect(302, "/content/pet-safety-guides.html");
+    }
     res.set("Cache-Control", "public, max-age=300");
     return res.type("html").send(renderGuideIndex(guides, cfg));
   } catch (err) {
     console.error("guide index failed", err);
+    if (isDefault) {
+      return res.redirect(302, "/content/pet-safety-guides.html");
+    }
     return next();
   }
 }

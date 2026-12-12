@@ -836,6 +836,7 @@ async function loadTenant() {
   if (!res.ok) {
     tenant = {
       tenant_id: "default",
+      homePath: "/index.html",
       currency: "eur",
       language: "en",
       catalog: null,
@@ -847,6 +848,7 @@ async function loadTenant() {
   const data = await res.json();
   tenant = {
     tenant_id: String(data?.tenant_id || "default"),
+    homePath: String(data?.homePath || "/index.html"),
     currency: String(data?.currency || "eur").toLowerCase(),
     language: String(data?.language || "en").toLowerCase(),
     catalog:
@@ -1421,7 +1423,13 @@ function applyTenantSeo() {
     pageTitle = `${brandName} | Night Walk Safety for Dogs`;
   else if (isHomeMonitoring) pageTitle = `${brandName} | Home Monitoring Kit`;
 
-  document.title = pageTitle;
+  const isDedicatedDetailPage = Boolean(
+    document.getElementById("collection-title") ||
+    document.getElementById("product-title"),
+  );
+  if (!isDedicatedDetailPage) {
+    document.title = pageTitle;
+  }
 
   const meta = seo?.meta && typeof seo.meta === "object" ? seo.meta : null;
   const description =

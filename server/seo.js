@@ -17,6 +17,15 @@ const COLLECTION_HTML = fs.readFileSync(
   "utf8",
 );
 
+const COLLECTION_DESCRIPTIONS = {
+  "pet-safety-essentials":
+    "Shop pet safety essentials: visibility, anti-loss, and practical safety gear curated for everyday peace of mind.",
+  "senior-pet-care":
+    "Shop senior pet care essentials: comfort, mobility-friendly routines, and practical non-ingestible support for older pets.",
+  "smart-monitoring":
+    "Shop smart monitoring tools for pets: practical tracking and monitoring to spot routine changes early and support calm daily care.",
+};
+
 function sendCollectionHtml(req, res, tenant, slug) {
   const host = req.get("host");
   const proto =
@@ -30,9 +39,14 @@ function sendCollectionHtml(req, res, tenant, slug) {
   const brand = String(tenant?.seo?.brandName || "Shop");
   const label = titleCaseSlug(slug) || "Collection";
   const title = `${label} | ${brand}`;
+  const description =
+    COLLECTION_DESCRIPTIONS[String(slug || "").toLowerCase()] ||
+    `Browse ${label.toLowerCase()} from ${brand}.`;
   return res
     .type("html")
-    .send(injectPageSeoHead(COLLECTION_HTML, { title, canonicalUrl }));
+    .send(
+      injectPageSeoHead(COLLECTION_HTML, { title, description, canonicalUrl }),
+    );
 }
 
 // Live values still owned by server.js, linked in when the router mounts.

@@ -486,6 +486,17 @@
   ],
   "alsoOn": [
     {
+      "name": "ZhongAn HYROX Shanghai",
+      "city": "Shanghai",
+      "flag": "",
+      "nickname": "",
+      "dates": "26–28 February 2027",
+      "start": "2027-02-26",
+      "venue": "No. 1099 Guozhan Road, Pudong New Area, Shanghai, China",
+      "note": "Asia-Pacific race listed by HYROX.",
+      "source": "https://hyrox.com/event/hyrox-shanghai/"
+    },
+    {
       "name": "BYD HYROX Melbourne",
       "city": "Melbourne",
       "flag": "",

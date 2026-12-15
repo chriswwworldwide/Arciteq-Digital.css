@@ -38,9 +38,10 @@
         --vellum: #f2eee6;
         --card: #ffffff;
         --ink: #141413;
-        --ink-soft: #3d3b36;
-        --muted: #6e6a62;
+        --ink-soft: #36342f;
+        --muted: #5c5850;
         --rule: #ddd7cc;
+        --rule-mid: #a79f92;
         --rule-strong: #141413;
         --accent: #7a5c3e;
         --plate-dark: #191816;
@@ -139,9 +140,9 @@
         padding: 0 28px 96px;
       }
 
-      /* Hero */
+      /* Hero — always opacity: 1 on load */
       .hero {
-        padding: 68px 0 48px;
+        padding: 64px 0 44px;
         border-bottom: 1px solid var(--rule-strong);
       }
 
@@ -151,7 +152,7 @@
         letter-spacing: 0.2em;
         text-transform: uppercase;
         color: var(--accent);
-        margin-bottom: 20px;
+        margin-bottom: 18px;
       }
 
       .hero h1 {
@@ -161,7 +162,7 @@
         line-height: 1.04;
         letter-spacing: -0.012em;
         max-width: 880px;
-        margin-bottom: 24px;
+        margin-bottom: 22px;
       }
 
       .hero h1 em {
@@ -175,7 +176,7 @@
         line-height: 1.48;
         color: var(--ink-soft);
         max-width: 780px;
-        margin-bottom: 42px;
+        margin-bottom: 38px;
       }
 
       /* Scale Ledger */
@@ -187,12 +188,12 @@
       }
 
       .scale-cell {
-        padding: 22px 22px 22px 0;
+        padding: 22px 20px 22px 0;
         border-right: 1px solid var(--rule);
       }
 
       .scale-cell:not(:first-child) {
-        padding-left: 22px;
+        padding-left: 20px;
       }
 
       .scale-cell:last-child {
@@ -211,7 +212,7 @@
 
       .scale-label {
         font-size: 12.5px;
-        line-height: 1.5;
+        line-height: 1.52;
         color: var(--muted);
       }
 
@@ -220,11 +221,12 @@
         display: flex;
         flex-wrap: wrap;
         gap: 10px 28px;
-        padding-top: 24px;
+        padding-top: 22px;
         font-size: 11.5px;
+        font-weight: 500;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: var(--muted);
+        color: var(--ink-soft);
       }
 
       .dossier-nav a {
@@ -246,7 +248,7 @@
 
       /* Sections */
       section {
-        padding: 72px 0 0;
+        padding: 68px 0 0;
         scroll-margin-top: 24px;
       }
 
@@ -257,12 +259,12 @@
         align-items: end;
         padding-bottom: 24px;
         border-bottom: 1px solid var(--rule);
-        margin-bottom: 32px;
+        margin-bottom: 28px;
       }
 
       .sec-num {
         font-size: 11px;
-        font-weight: 500;
+        font-weight: 600;
         letter-spacing: 0.2em;
         text-transform: uppercase;
         color: var(--accent);
@@ -283,39 +285,39 @@
         color: var(--ink-soft);
       }
 
-      /* Archive Controls */
+      /* Archive Controls — unmistakable full contrast on desktop & mobile */
       .archive-bar {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 16px 24px;
-        margin-bottom: 22px;
+        gap: 14px 20px;
+        margin-bottom: 20px;
       }
 
       .pillar-tabs {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 8px;
       }
 
       .pillar-tab {
         appearance: none;
-        background: transparent;
-        border: 1px solid var(--rule);
-        color: var(--muted);
+        background: var(--card);
+        border: 1px solid var(--rule-mid);
+        color: var(--ink);
         font: 500 11.5px/1 var(--sans);
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        padding: 11px 15px;
-        min-height: 40px;
+        padding: 12px 15px;
+        min-height: 42px;
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
       }
 
       .pillar-tab:hover {
         border-color: var(--ink);
-        color: var(--ink);
+        background: var(--vellum);
       }
 
       .pillar-tab[aria-selected="true"] {
@@ -325,8 +327,8 @@
       }
 
       .pillar-tab .cnt {
-        opacity: 0.65;
-        margin-left: 5px;
+        opacity: 0.78;
+        margin-left: 6px;
         font-weight: 400;
       }
 
@@ -337,45 +339,49 @@
       }
 
       .slider-count {
-        font-size: 11.5px;
+        font-size: 12px;
+        font-weight: 600;
         letter-spacing: 0.14em;
-        color: var(--muted);
-        min-width: 52px;
+        color: var(--ink);
+        min-width: 56px;
         text-align: right;
+        font-variant-numeric: tabular-nums;
       }
 
       .slider-btn {
         appearance: none;
-        width: 40px;
-        height: 40px;
-        border: 1px solid var(--rule);
+        width: 42px;
+        height: 42px;
+        border: 1.5px solid var(--ink);
         background: var(--card);
         color: var(--ink);
-        font-size: 16px;
+        font-size: 17px;
+        font-weight: 500;
         line-height: 1;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+        transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
       }
 
       .slider-btn:hover:not(:disabled) {
-        border-color: var(--ink);
         background: var(--ink);
         color: var(--paper);
       }
 
       .slider-btn:disabled {
-        opacity: 0.35;
+        border-color: var(--rule-mid);
+        color: var(--muted);
+        opacity: 0.48;
         cursor: default;
       }
 
       /* Fashion Cadence Callout */
       .fashion-note {
         background: var(--vellum);
-        border-left: 2px solid var(--accent);
-        padding: 16px 22px;
+        border-left: 2.5px solid var(--accent);
+        padding: 15px 22px;
         margin-bottom: 24px;
         font-size: 13.5px;
         line-height: 1.65;
@@ -415,7 +421,7 @@
         gap: 24px;
       }
 
-      /* Magazine-Plate Archive Card */
+      /* Archive Card with Editorial Photography */
       .archive-card {
         flex: 0 0 calc((100% - 48px) / 3);
         min-width: 300px;
@@ -424,7 +430,7 @@
         border: 1px solid var(--rule);
         display: flex;
         flex-direction: column;
-        transition: border-color 0.25s ease, transform 0.25s ease;
+        transition: border-color 0.22s ease;
       }
 
       .archive-card:hover {
@@ -435,86 +441,105 @@
         display: none;
       }
 
-      /* Typographic Plate */
-      .plate {
+      /* Editorial Media Frame + Graceful Fallback Plate */
+      .card-media {
         position: relative;
         aspect-ratio: 16 / 10;
-        padding: 18px 20px;
         background: var(--vellum);
         border-bottom: 1px solid var(--rule);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
         overflow: hidden;
       }
 
-      .plate::before {
-        content: "";
+      .card-media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+        opacity: 0;
+        transition: opacity 0.45s ease, transform 0.55s ease;
+      }
+
+      .card-media img.loaded {
+        opacity: 1;
+      }
+
+      .archive-card:hover .card-media img.loaded,
+      .partner-card:hover .partner-media img.loaded {
+        transform: scale(1.02);
+      }
+
+      .photo-credit {
         position: absolute;
-        inset: 10px;
-        border: 1px solid rgba(20, 20, 19, 0.11);
+        right: 10px;
+        bottom: 8px;
+        font-size: 9.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(250, 248, 244, 0.94);
+        background: rgba(20, 20, 19, 0.62);
+        padding: 3px 8px;
+        backdrop-filter: blur(2px);
         pointer-events: none;
       }
 
-      .plate.plate--issue {
-        background: var(--plate-dark);
-        color: var(--plate-dark-ink);
-        border-bottom-color: var(--plate-dark);
+      .card-media.is-fallback .photo-credit {
+        display: none;
       }
 
-      .plate.plate--issue::before {
+      .card-media .plate-fallback {
+        display: none;
+        position: absolute;
+        inset: 0;
+        padding: 18px 20px;
+        background: var(--vellum);
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .card-media.is-fallback .plate-fallback {
+        display: flex;
+      }
+
+      .card-media.is-fallback img {
+        display: none;
+      }
+
+      .plate-fallback::before {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border: 1px solid rgba(20, 20, 19, 0.12);
+        pointer-events: none;
+      }
+
+      .plate-fallback--issue {
+        background: var(--plate-dark);
+        color: var(--plate-dark-ink);
+      }
+
+      .plate-fallback--issue::before {
         border-color: rgba(245, 241, 234, 0.18);
       }
 
-      .plate-top {
+      .plate-top,
+      .plate-bottom {
         display: flex;
         justify-content: space-between;
-        align-items: baseline;
         font-size: 9.5px;
-        letter-spacing: 0.18em;
+        letter-spacing: 0.16em;
         text-transform: uppercase;
-        color: var(--muted);
         position: relative;
         z-index: 1;
-      }
-
-      .plate--issue .plate-top {
-        color: #b7afa2;
       }
 
       .plate-motif {
         font-family: var(--serif);
-        font-size: 25px;
-        font-weight: 400;
+        font-size: 24px;
         font-style: italic;
-        line-height: 1.15;
         text-align: center;
-        padding: 4px 10px;
-        color: var(--ink);
         position: relative;
         z-index: 1;
-      }
-
-      .plate--issue .plate-motif {
-        color: var(--plate-dark-ink);
-        font-style: normal;
-        letter-spacing: 0.03em;
-      }
-
-      .plate-bottom {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        font-size: 9.5px;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: var(--accent);
-        position: relative;
-        z-index: 1;
-      }
-
-      .plate--issue .plate-bottom {
-        color: #c8ab82;
       }
 
       .card-body {
@@ -576,7 +601,7 @@
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 24px;
-        padding: 24px 0 32px;
+        padding: 22px 0 30px;
         border-bottom: 1px solid var(--rule);
         margin-bottom: 32px;
       }
@@ -605,14 +630,43 @@
       .partner-card {
         background: var(--card);
         border: 1px solid var(--rule);
-        padding: 26px 26px 24px;
         display: flex;
         flex-direction: column;
-        transition: border-color 0.25s ease;
+        overflow: hidden;
+        transition: border-color 0.22s ease;
       }
 
       .partner-card:hover {
         border-color: var(--ink);
+      }
+
+      .partner-media {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: var(--vellum);
+        border-bottom: 1px solid var(--rule);
+        overflow: hidden;
+      }
+
+      .partner-media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 30%;
+        opacity: 0;
+        transition: opacity 0.45s ease, transform 0.55s ease;
+      }
+
+      .partner-media img.loaded {
+        opacity: 1;
+      }
+
+      .partner-body {
+        padding: 22px 24px 24px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
       }
 
       .partner-top {
@@ -621,8 +675,8 @@
         justify-content: space-between;
         align-items: center;
         gap: 8px;
-        padding-bottom: 14px;
-        margin-bottom: 16px;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
         border-bottom: 1px solid var(--rule);
       }
 
@@ -657,7 +711,7 @@
         font-size: 25px;
         font-weight: 500;
         line-height: 1.22;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
       }
 
       .partner-card p {
@@ -670,7 +724,8 @@
 
       .partners-footnote {
         margin-top: 22px;
-        font-size: 13px;
+        font-size: 13.5px;
+        line-height: 1.65;
         color: var(--muted);
       }
 
@@ -789,7 +844,7 @@
         border-bottom: 1px solid var(--rule);
         padding: 18px 24px;
         font-size: 13.5px;
-        line-height: 1.65;
+        line-height: 1.68;
         color: var(--ink-soft);
       }
 
@@ -889,17 +944,17 @@
 
       .privacy-note {
         font-size: 11.5px;
-        color: #8c877d;
+        color: #7c776e;
       }
 
-      /* Subtle Scroll Reveal */
+      /* Subtle Scroll Reveal (below-the-fold only; failsafe-protected) */
       @media (prefers-reduced-motion: no-preference) {
-        .reveal {
+        .js-reveal .reveal {
           opacity: 0;
-          transform: translateY(14px);
-          transition: opacity 0.65s ease, transform 0.65s ease;
+          transform: translateY(12px);
+          transition: opacity 0.5s ease, transform 0.5s ease;
         }
-        .reveal.in {
+        .js-reveal .reveal.in {
           opacity: 1;
           transform: translateY(0);
         }
@@ -965,10 +1020,10 @@
           display: none;
         }
         .hero {
-          padding: 44px 0 36px;
+          padding: 40px 0 32px;
         }
         section {
-          padding-top: 52px;
+          padding-top: 48px;
         }
         .scale-ledger {
           grid-template-columns: 1fr;
@@ -982,8 +1037,23 @@
         .scale-cell:first-child {
           border-top: none;
         }
+        .archive-bar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .pillar-tab {
+          padding: 10px 12px;
+          font-size: 11px;
+        }
+        .slider-controls {
+          justify-content: space-between;
+          padding-top: 4px;
+        }
+        .slider-count {
+          text-align: left;
+        }
         .archive-card {
-          flex: 0 0 86%;
+          flex: 0 0 88%;
           min-width: 260px;
         }
         .post-edit-principles,
@@ -1017,6 +1087,11 @@
           transform: none !important;
         }
 
+        .card-media img,
+        .partner-media img {
+          opacity: 1 !important;
+        }
+
         .masthead-bar {
           background: #ffffff;
           border-bottom: 1px solid #141413;
@@ -1033,7 +1108,7 @@
         }
 
         .hero {
-          padding: 22px 0 18px;
+          padding: 20px 0 16px;
         }
 
         .hero h1 {
@@ -1042,8 +1117,8 @@
         }
 
         .hero-lede {
-          font-size: 12.5pt;
-          margin-bottom: 18px;
+          font-size: 12pt;
+          margin-bottom: 16px;
         }
 
         .scale-ledger {
@@ -1051,19 +1126,19 @@
         }
 
         .scale-cell {
-          padding: 10px 12px 10px 0;
+          padding: 10px 10px 10px 0;
         }
 
         .scale-cell:not(:first-child) {
-          padding-left: 12px;
+          padding-left: 10px;
         }
 
         .scale-num {
-          font-size: 17pt;
+          font-size: 16.5pt;
         }
 
         .scale-label {
-          font-size: 8.5pt;
+          font-size: 8pt;
         }
 
         .dossier-nav,
@@ -1073,7 +1148,7 @@
         }
 
         section {
-          padding-top: 24px;
+          padding-top: 22px;
         }
 
         .sec-head {
@@ -1089,14 +1164,14 @@
         }
 
         .sec-intro {
-          font-size: 9.5pt;
+          font-size: 9.2pt;
         }
 
         .fashion-note {
           display: block !important;
           padding: 10px 14px;
           margin-bottom: 14px;
-          font-size: 9pt;
+          font-size: 8.8pt;
           break-inside: avoid;
         }
 
@@ -1118,18 +1193,12 @@
           break-inside: avoid;
         }
 
-        .plate {
-          aspect-ratio: auto;
-          padding: 10px 12px;
-          min-height: 76px;
+        .card-media {
+          aspect-ratio: 16 / 9;
         }
 
-        .plate::before {
-          inset: 5px;
-        }
-
-        .plate-motif {
-          font-size: 14pt;
+        .photo-credit {
+          font-size: 7pt;
           padding: 2px 6px;
         }
 
@@ -1148,7 +1217,7 @@
         }
 
         .card-note {
-          font-size: 8.8pt;
+          font-size: 8.6pt;
           line-height: 1.45;
           margin-bottom: 8px;
         }
@@ -1180,7 +1249,7 @@
         }
 
         .principle p {
-          font-size: 8.8pt;
+          font-size: 8.6pt;
         }
 
         .partner-grid {
@@ -1189,17 +1258,24 @@
         }
 
         .partner-card {
-          padding: 14px;
           break-inside: avoid;
         }
 
+        .partner-media {
+          aspect-ratio: 16 / 8;
+        }
+
+        .partner-body {
+          padding: 12px 14px 14px;
+        }
+
         .partner-card h3 {
-          font-size: 13.5pt;
+          font-size: 13pt;
           margin-bottom: 6px;
         }
 
         .partner-card p {
-          font-size: 8.8pt;
+          font-size: 8.6pt;
           margin-bottom: 8px;
         }
 
@@ -1251,12 +1327,12 @@
         }
 
         .launch-item p {
-          font-size: 8.8pt;
+          font-size: 8.6pt;
         }
 
         .craft-strip {
           padding: 10px 14px;
-          font-size: 8.8pt;
+          font-size: 8.6pt;
           break-inside: avoid;
         }
 
@@ -1279,7 +1355,7 @@
         }
 
         .phase li {
-          font-size: 8.8pt;
+          font-size: 8.6pt;
           line-height: 1.48;
         }
 
@@ -1315,7 +1391,7 @@
     </header>
 
     <main class="wrap">
-      <!-- 00: Editorial Hero & Scale -->
+      <!-- 00: Editorial Hero & Scale (no .reveal — always opacity: 1 on load) -->
       <section class="hero" id="overview">
         <p class="kicker">
           Editor-in-Chief Dossier · T: The New York Times Style Magazine Hong
@@ -1332,12 +1408,13 @@
           press.
         </p>
 
-        <div class="scale-ledger reveal">
+        <div class="scale-ledger">
           <div class="scale-cell">
-            <p class="scale-num">64–72+ pp</p>
+            <p class="scale-num">72–96 pp</p>
             <p class="scale-label">
-              Weekly Sunday glossy — ~20,000 words and ~80 images every week at
-              <em>Post Magazine</em>
+              72-page weekly flagship under SCMP’s editorial department (rising
+              to 96 pages for fashion and themed special issues) — ~20,000 words
+              and ~80 images every week.
             </p>
           </div>
           <div class="scale-cell">
@@ -1386,7 +1463,7 @@
           </p>
         </div>
 
-        <div class="archive-bar reveal">
+        <div class="archive-bar">
           <div
             class="pillar-tabs"
             role="tablist"
@@ -1452,26 +1529,28 @@
             <span class="slider-count" id="slider-count" aria-live="polite"
               >01 / 05</span
             >
-            <button
-              class="slider-btn"
-              id="slider-prev"
-              type="button"
-              aria-label="Previous archive card"
-            >
-              &#8592;
-            </button>
-            <button
-              class="slider-btn"
-              id="slider-next"
-              type="button"
-              aria-label="Next archive card"
-            >
-              &#8594;
-            </button>
+            <div style="display: flex; gap: 8px">
+              <button
+                class="slider-btn"
+                id="slider-prev"
+                type="button"
+                aria-label="Previous archive card"
+              >
+                &#8592;
+              </button>
+              <button
+                class="slider-btn"
+                id="slider-next"
+                type="button"
+                aria-label="Next archive card"
+              >
+                &#8594;
+              </button>
+            </div>
           </div>
         </div>
 
-        <aside class="fashion-note reveal" id="fashion-note">
+        <aside class="fashion-note" id="fashion-note">
           <strong>Fashion Cadence</strong>
           Quarterly glossy fashion-week issues — three long-form features, three
           6–8-page shoots, and themed travel, food and interiors packages —
@@ -1490,15 +1569,20 @@
             <p class="print-pillar-heading">Fashion</p>
 
             <article class="archive-card" data-pillar="fashion">
-              <div class="plate plate--issue">
-                <div class="plate-top">
-                  <span>Fashion · Special Issue</span>
-                  <span>Plate I</span>
-                </div>
-                <p class="plate-motif">The 2024 Fashion Issue</p>
-                <div class="plate-bottom">
-                  <span>Post Magazine</span>
-                  <span>Mar 2024</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/fashion-2024-issue.jpg"
+                  alt="Runway photography from The 2024 Fashion Issue, Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback plate-fallback--issue">
+                  <div class="plate-top">
+                    <span>Fashion · Special Issue</span><span>Mar 2024</span>
+                  </div>
+                  <p class="plate-motif">The 2024 Fashion Issue</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1520,15 +1604,20 @@
             </article>
 
             <article class="archive-card" data-pillar="fashion">
-              <div class="plate plate--issue">
-                <div class="plate-top">
-                  <span>Fashion · Special Issue</span>
-                  <span>Plate II</span>
-                </div>
-                <p class="plate-motif">Fall 2022 Fashion Issue</p>
-                <div class="plate-bottom">
-                  <span>Post Magazine</span>
-                  <span>Sep 2022</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/fashion-fall-2022.jpg"
+                  alt="Fashion-week photography from the Fall 2022 Fashion Issue, Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback plate-fallback--issue">
+                  <div class="plate-top">
+                    <span>Fashion · Special Issue</span><span>Sep 2022</span>
+                  </div>
+                  <p class="plate-motif">Fall 2022 Fashion Issue</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1550,15 +1639,20 @@
             </article>
 
             <article class="archive-card" data-pillar="fashion">
-              <div class="plate">
-                <div class="plate-top">
-                  <span>Fashion · Couture Essay</span>
-                  <span>Plate III</span>
-                </div>
-                <p class="plate-motif">Balenciaga &amp; the Swans</p>
-                <div class="plate-bottom">
-                  <span>Post Magazine</span>
-                  <span>Sep 2022</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/fashion-balenciaga.jpg"
+                  alt="Archival eveningwear portrait accompanying the Balenciaga couture and Truman Capote's swans essay"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback">
+                  <div class="plate-top">
+                    <span>Fashion · Couture Essay</span><span>Sep 2022</span>
+                  </div>
+                  <p class="plate-motif">Balenciaga &amp; the Swans</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1582,15 +1676,20 @@
             </article>
 
             <article class="archive-card" data-pillar="fashion">
-              <div class="plate">
-                <div class="plate-top">
-                  <span>Fashion · Designer Profile</span>
-                  <span>Plate IV</span>
-                </div>
-                <p class="plate-motif">Simone Rocha</p>
-                <div class="plate-bottom">
-                  <span>Vincenzo La Torre</span>
-                  <span>Jan 2023</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/fashion-simone-rocha.jpg"
+                  alt="Portrait of fashion designer Simone Rocha, Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback">
+                  <div class="plate-top">
+                    <span>Fashion · Designer Profile</span><span>Jan 2023</span>
+                  </div>
+                  <p class="plate-motif">Simone Rocha</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1614,15 +1713,21 @@
             </article>
 
             <article class="archive-card" data-pillar="fashion">
-              <div class="plate">
-                <div class="plate-top">
-                  <span>Fashion · Beauty &amp; Hospitality</span>
-                  <span>Plate V</span>
-                </div>
-                <p class="plate-motif">Aman Essentials</p>
-                <div class="plate-bottom">
-                  <span>Post Magazine</span>
-                  <span>Feb 2023</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/fashion-aman.jpg"
+                  alt="Aman Essentials CEO Kristina Romanova, Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback">
+                  <div class="plate-top">
+                    <span>Fashion · Beauty &amp; Hospitality</span
+                    ><span>Feb 2023</span>
+                  </div>
+                  <p class="plate-motif">Aman Essentials</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1649,15 +1754,20 @@
             <p class="print-pillar-heading">Design &amp; Interiors</p>
 
             <article class="archive-card" data-pillar="design" hidden>
-              <div class="plate">
-                <div class="plate-top">
-                  <span>Design &amp; Interiors · Residence</span>
-                  <span>Plate VI</span>
-                </div>
-                <p class="plate-motif">Repulse Bay Residence</p>
-                <div class="plate-bottom">
-                  <span>Peta Tomlinson</span>
-                  <span>Mar 2023</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/design-repulse-bay.jpg"
+                  alt="Bean Buro's Repulse Bay beachfront residence interior, Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback">
+                  <div class="plate-top">
+                    <span>Design &amp; Interiors</span><span>Mar 2023</span>
+                  </div>
+                  <p class="plate-motif">Repulse Bay Residence</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1681,15 +1791,20 @@
             </article>
 
             <article class="archive-card" data-pillar="design" hidden>
-              <div class="plate">
-                <div class="plate-top">
-                  <span>Design &amp; Interiors · Influence</span>
-                  <span>Plate VII</span>
-                </div>
-                <p class="plate-motif">Benny Lee on Archigram</p>
-                <div class="plate-bottom">
-                  <span>Post Magazine</span>
-                  <span>Jan 2022</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/design-archigram.jpg"
+                  alt="Portrait of Hong Kong architect Benny Lee, Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback">
+                  <div class="plate-top">
+                    <span>Design &amp; Interiors</span><span>Jan 2022</span>
+                  </div>
+                  <p class="plate-motif">Benny Lee on Archigram</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1717,15 +1832,21 @@
             <p class="print-pillar-heading">Arts &amp; Culture</p>
 
             <article class="archive-card" data-pillar="arts" hidden>
-              <div class="plate plate--issue">
-                <div class="plate-top">
-                  <span>Arts &amp; Culture · Special Issue</span>
-                  <span>Plate VIII</span>
-                </div>
-                <p class="plate-motif">The Art Issue 2022</p>
-                <div class="plate-bottom">
-                  <span>Post Magazine</span>
-                  <span>Nov 2022</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/arts-2022-issue.jpg"
+                  alt="Gallery visitors photographing an Old Master painting from The Art Issue 2022, Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback plate-fallback--issue">
+                  <div class="plate-top">
+                    <span>Arts &amp; Culture · Special Issue</span
+                    ><span>Nov 2022</span>
+                  </div>
+                  <p class="plate-motif">The Art Issue 2022</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1747,15 +1868,20 @@
             </article>
 
             <article class="archive-card" data-pillar="arts" hidden>
-              <div class="plate">
-                <div class="plate-top">
-                  <span>Arts &amp; Culture · Artist Essay</span>
-                  <span>Plate IX</span>
-                </div>
-                <p class="plate-motif">The Poetics of Space</p>
-                <div class="plate-bottom">
-                  <span>Post Magazine</span>
-                  <span>Jun 2023</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/arts-tap-chan.jpg"
+                  alt="Hong Kong contemporary artist Tap Chan in her studio, Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback">
+                  <div class="plate-top">
+                    <span>Arts &amp; Culture</span><span>Jun 2023</span>
+                  </div>
+                  <p class="plate-motif">The Poetics of Space</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1780,15 +1906,20 @@
             </article>
 
             <article class="archive-card" data-pillar="arts" hidden>
-              <div class="plate">
-                <div class="plate-top">
-                  <span>Arts &amp; Culture · Influence</span>
-                  <span>Plate X</span>
-                </div>
-                <p class="plate-motif">Nelson Chow on Eliasson</p>
-                <div class="plate-bottom">
-                  <span>Post Magazine</span>
-                  <span>Jul 2022</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/arts-nelson-chow.jpg"
+                  alt="Hong Kong architect Nelson Chow (NCDA), Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback">
+                  <div class="plate-top">
+                    <span>Arts &amp; Culture</span><span>Jul 2022</span>
+                  </div>
+                  <p class="plate-motif">Nelson Chow on Eliasson</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1815,15 +1946,20 @@
             <p class="print-pillar-heading">Travel</p>
 
             <article class="archive-card" data-pillar="travel" hidden>
-              <div class="plate">
-                <div class="plate-top">
-                  <span>Travel · Luxury Hospitality</span>
-                  <span>Plate XI</span>
-                </div>
-                <p class="plate-motif">Bhutan’s Mountain Lodges</p>
-                <div class="plate-bottom">
-                  <span>Ute Junker</span>
-                  <span>May 2024</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/travel-bhutan.jpg"
+                  alt="Courtyard of a luxury mountain lodge in Bhutan, Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback">
+                  <div class="plate-top">
+                    <span>Travel</span><span>May 2024</span>
+                  </div>
+                  <p class="plate-motif">Bhutan’s Mountain Lodges</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1847,15 +1983,20 @@
             </article>
 
             <article class="archive-card" data-pillar="travel" hidden>
-              <div class="plate">
-                <div class="plate-top">
-                  <span>Travel · Architecture &amp; Stay</span>
-                  <span>Plate XII</span>
-                </div>
-                <p class="plate-motif">Contemporary Ryokans</p>
-                <div class="plate-bottom">
-                  <span>Julian Ryall</span>
-                  <span>Jun 2023</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/travel-ryokans.jpg"
+                  alt="Timber thermal bath pavilion at a contemporary Japanese ryokan, Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback">
+                  <div class="plate-top">
+                    <span>Travel</span><span>Jun 2023</span>
+                  </div>
+                  <p class="plate-motif">Contemporary Ryokans</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1880,15 +2021,20 @@
             <p class="print-pillar-heading">Food &amp; Drink</p>
 
             <article class="archive-card" data-pillar="food" hidden>
-              <div class="plate">
-                <div class="plate-top">
-                  <span>Food &amp; Drink · Spirits</span>
-                  <span>Plate XIII</span>
-                </div>
-                <p class="plate-motif">Bar Leone &amp; Grower Champagne</p>
-                <div class="plate-bottom">
-                  <span>Post Magazine</span>
-                  <span>Jan 2023</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/food-bar-leone.jpg"
+                  alt="Craft cocktail photography for the drinks trends feature with Lorenzo Antinori, Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback">
+                  <div class="plate-top">
+                    <span>Food &amp; Drink</span><span>Jan 2023</span>
+                  </div>
+                  <p class="plate-motif">Bar Leone &amp; Grower Champagne</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1913,15 +2059,20 @@
             </article>
 
             <article class="archive-card" data-pillar="food" hidden>
-              <div class="plate">
-                <div class="plate-top">
-                  <span>Food &amp; Drink · Fine Dining</span>
-                  <span>Plate XIV</span>
-                </div>
-                <p class="plate-motif">Hong Kong’s Dining Room</p>
-                <div class="plate-bottom">
-                  <span>Charmaine Mok</span>
-                  <span>Dec 2022</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/food-hk-dining.jpg"
+                  alt="Hong Kong hospitality scene photography for Charmaine Mok's year-end dining feature, Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback">
+                  <div class="plate-top">
+                    <span>Food &amp; Drink</span><span>Dec 2022</span>
+                  </div>
+                  <p class="plate-motif">Hong Kong’s Dining Room</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1946,15 +2097,20 @@
             </article>
 
             <article class="archive-card" data-pillar="food" hidden>
-              <div class="plate">
-                <div class="plate-top">
-                  <span>Food &amp; Drink · Culinary Heritage</span>
-                  <span>Plate XV</span>
-                </div>
-                <p class="plate-motif">Washoku &amp; Heritage</p>
-                <div class="plate-bottom">
-                  <span>Post Magazine</span>
-                  <span>May 2024</span>
+              <div class="card-media">
+                <img
+                  src="images/portfolio-t-magazine/food-washoku.jpg"
+                  alt="Japanese culinary photography accompanying the washoku heritage essay, Post Magazine"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="photo-credit">Post Magazine, SCMP</span>
+                <div class="plate-fallback">
+                  <div class="plate-top">
+                    <span>Food &amp; Drink</span><span>May 2024</span>
+                  </div>
+                  <p class="plate-motif">Washoku &amp; Heritage</p>
+                  <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
@@ -1990,26 +2146,29 @@
           <p class="sec-intro">
             At <em>Post Magazine</em> I created <em>POST EDIT</em> — a
             quarterly, premium-priced long-form native model alongside
-            single-brand cover and fashion-shoot collaborations. Built to
-            protect editorial authority while delivering genuine cultural
-            resonance for luxury and blue-chip partners.
+            single-brand cover and fashion-shoot collaborations. Every
+            partnership succeeded by putting the editorial hook ahead of the
+            promotion — protecting reader trust while delivering genuine
+            cultural resonance for luxury and blue-chip partners.
           </p>
         </div>
 
         <div class="post-edit-principles reveal">
           <div class="principle">
-            <h3>Real Reporting &amp; Photography</h3>
+            <h3>Editorial Hook First</h3>
             <p>
-              Every commission was written by top magazine journalists and shot
-              to full editorial standards, never handed off to advertorial copy
-              mills.
+              Putting the editorial hook ahead of the promotion — whether on
+              <em>POST EDIT</em> features or luxury resort magazines — ensures
+              commercial work reads as engaging journalism rather than
+              advertorial copy.
             </p>
           </div>
           <div class="principle">
             <h3>Fact-Check-Only Review</h3>
             <p>
-              Partners reviewed solely for factual accuracy — preserving the
-              magazine’s voice, reader trust and journalistic independence.
+              Commissioned to top magazine journalists with real reporting and
+              photography; partners reviewed solely for factual accuracy,
+              preserving voice and independence.
             </p>
           </div>
           <div class="principle">
@@ -2024,96 +2183,140 @@
 
         <div class="partner-grid">
           <article class="partner-card reveal">
-            <div class="partner-top">
-              <span class="partner-brand">Chanel</span>
-              <span class="partner-tag">POST EDIT · Luxury Beauty</span>
+            <div class="partner-media">
+              <img
+                src="images/portfolio-t-magazine/postedit-chanel.jpg"
+                alt="N°1 de Chanel red camellia skincare collection, Post Magazine"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="photo-credit">Post Magazine, SCMP</span>
             </div>
-            <p class="partner-date">Aug 2022 · Post Magazine</p>
-            <h3>
-              POST EDIT: N°1 de Chanel skincare’s magic lies in the red camellia
-              flower
-            </h3>
-            <p>
-              Botanical and formulation reporting exploring Chanel’s red
-              camellia research and sustainable packaging — written with the
-              restraint and curiosity of a mainline beauty feature.
-            </p>
-            <a
-              class="card-link"
-              href="https://www.scmp.com/magazines/post-magazine/fashion/article/3187677/post-edit-ndeg1-de-chanel-skincares-magic-lies-red"
-              target="_blank"
-              rel="noopener"
-              >Read at SCMP &#8594;</a
-            >
+            <div class="partner-body">
+              <div class="partner-top">
+                <span class="partner-brand">Chanel</span>
+                <span class="partner-tag">POST EDIT · Luxury Beauty</span>
+              </div>
+              <p class="partner-date">Aug 2022 · Post Magazine</p>
+              <h3>
+                POST EDIT: N°1 de Chanel skincare’s magic lies in the red
+                camellia flower
+              </h3>
+              <p>
+                Botanical and formulation reporting exploring Chanel’s red
+                camellia research and sustainable packaging — written with the
+                restraint and curiosity of a mainline beauty feature.
+              </p>
+              <a
+                class="card-link"
+                href="https://www.scmp.com/magazines/post-magazine/fashion/article/3187677/post-edit-ndeg1-de-chanel-skincares-magic-lies-red"
+                target="_blank"
+                rel="noopener"
+                >Read at SCMP &#8594;</a
+              >
+            </div>
           </article>
 
           <article class="partner-card reveal">
-            <div class="partner-top">
-              <span class="partner-brand">Hong Kong Palace Museum</span>
-              <span class="partner-tag">Cover Story · Art Issue 2022</span>
+            <div class="partner-media">
+              <img
+                src="images/portfolio-t-magazine/postedit-palace-museum.jpg"
+                alt="Inaugural special exhibition artwork at the Hong Kong Palace Museum, Post Magazine"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="photo-credit">Post Magazine, SCMP</span>
             </div>
-            <p class="partner-date">Nov 2022 · Post Magazine</p>
-            <h3>
-              POST EDIT: Inside the Hong Kong Palace Museum’s astonishing first
-              special exhibition
-            </h3>
-            <p>
-              Lead cover feature for The Art Issue 2022, granting readers close
-              curatorial access to the museum’s landmark inaugural special
-              exhibition in West Kowloon.
-            </p>
-            <a
-              class="card-link"
-              href="https://www.scmp.com/magazines/post-magazine/arts-music/article/3199154/inside-hong-kong-palace-museums-astonishing-first-special-exhibition-one-fit-king"
-              target="_blank"
-              rel="noopener"
-              >Read at SCMP &#8594;</a
-            >
+            <div class="partner-body">
+              <div class="partner-top">
+                <span class="partner-brand">Hong Kong Palace Museum</span>
+                <span class="partner-tag">Cover Story · Art Issue 2022</span>
+              </div>
+              <p class="partner-date">Nov 2022 · Post Magazine</p>
+              <h3>
+                POST EDIT: Inside the Hong Kong Palace Museum’s astonishing
+                first special exhibition
+              </h3>
+              <p>
+                Lead cover feature for The Art Issue 2022, granting readers
+                close curatorial access to the museum’s landmark inaugural
+                special exhibition in West Kowloon.
+              </p>
+              <a
+                class="card-link"
+                href="https://www.scmp.com/magazines/post-magazine/arts-music/article/3199154/inside-hong-kong-palace-museums-astonishing-first-special-exhibition-one-fit-king"
+                target="_blank"
+                rel="noopener"
+                >Read at SCMP &#8594;</a
+              >
+            </div>
           </article>
 
           <article class="partner-card reveal">
-            <div class="partner-top">
-              <span class="partner-brand">Cathay Pacific</span>
-              <span class="partner-tag">POST EDIT · Long Read</span>
+            <div class="partner-media">
+              <img
+                src="images/portfolio-t-magazine/postedit-cathay-cargo.jpg"
+                alt="Cathay Cargo 747 freighter nose loading bay, Post Magazine"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="photo-credit">Post Magazine, SCMP</span>
             </div>
-            <p class="partner-date">Dec 2023 · By Kate Whitehead</p>
-            <h3>POST EDIT: Cathay Cargo</h3>
-            <p>
-              Deep-access narrative feature by seasoned journalist Kate
-              Whitehead on the specialist logistics behind moving fine art,
-              pharmaceuticals and racehorses through Hong Kong.
-            </p>
-            <a
-              class="card-link"
-              href="https://www.scmp.com/magazines/post-magazine/long-reads/article/3244316/post-edit-cathay-cargo-leads-world-fast-and-safe-air-transport-goods"
-              target="_blank"
-              rel="noopener"
-              >Read at SCMP &#8594;</a
-            >
+            <div class="partner-body">
+              <div class="partner-top">
+                <span class="partner-brand">Cathay Pacific</span>
+                <span class="partner-tag">POST EDIT · Long Read</span>
+              </div>
+              <p class="partner-date">Dec 2023 · By Kate Whitehead</p>
+              <h3>POST EDIT: Cathay Cargo</h3>
+              <p>
+                Deep-access narrative feature by seasoned journalist Kate
+                Whitehead on the specialist logistics behind moving fine art,
+                pharmaceuticals and racehorses through Hong Kong.
+              </p>
+              <a
+                class="card-link"
+                href="https://www.scmp.com/magazines/post-magazine/long-reads/article/3244316/post-edit-cathay-cargo-leads-world-fast-and-safe-air-transport-goods"
+                target="_blank"
+                rel="noopener"
+                >Read at SCMP &#8594;</a
+              >
+            </div>
           </article>
 
           <article class="partner-card reveal">
-            <div class="partner-top">
-              <span class="partner-brand">HSBC</span>
-              <span class="partner-tag">Open access — no paywall</span>
+            <div class="partner-media">
+              <img
+                src="images/portfolio-t-magazine/postedit-hsbc.jpg"
+                alt="Field photography from the HSBC sustainability feature in rural mainland China, SCMP"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="photo-credit">Post Magazine, SCMP</span>
             </div>
-            <p class="partner-date">Feb 2022 · SCMP Presented</p>
-            <h3>
-              How one rural village in mainland China is breaking the cycle of
-              ‘left-behind’ children
-            </h3>
-            <p>
-              Human-led field reporting produced for HSBC’s sustainability
-              series — open to read in full without a subscription, showing the
-              depth achievable under editorial stewardship.
-            </p>
-            <a
-              class="card-link"
-              href="https://www.scmp.com/presented/lifestyle/topics/towards-sustainable-world/article/3166989/china-left-behind-children"
-              target="_blank"
-              rel="noopener"
-              >Read open-access piece &#8594;</a
-            >
+            <div class="partner-body">
+              <div class="partner-top">
+                <span class="partner-brand">HSBC</span>
+                <span class="partner-tag">Open access — no paywall</span>
+              </div>
+              <p class="partner-date">Feb 2022 · SCMP Presented</p>
+              <h3>
+                How one rural village in mainland China is breaking the cycle of
+                ‘left-behind’ children
+              </h3>
+              <p>
+                Human-led field reporting produced for HSBC’s sustainability
+                series — open to read in full without a subscription, showing
+                the depth achievable under editorial stewardship.
+              </p>
+              <a
+                class="card-link"
+                href="https://www.scmp.com/presented/lifestyle/topics/towards-sustainable-world/article/3166989/china-left-behind-children"
+                target="_blank"
+                rel="noopener"
+                >Read open-access piece &#8594;</a
+              >
+            </div>
           </article>
         </div>
 
@@ -2132,10 +2335,12 @@
           </div>
           <p class="sec-intro">
             Establishing a title in Hong Kong requires editorial instinct paired
-            with physical print craft. Across six years leading luxury contract
-            publishing at Tatler Asia and independent literary publishing, I
-            have conceived, pitched and launched seven magazines from blank page
-            to press.
+            with physical print craft — and meticulous pre-launch planning,
+            layered stakeholder approvals and revisions on a disciplined
+            timeline to hit exact publication dates. Across six years leading
+            luxury contract publishing at Tatler Asia and independent literary
+            publishing, I have conceived, pitched and launched seven magazines
+            from blank page to press.
           </p>
         </div>
 
@@ -2180,8 +2385,9 @@
             <h4>Marina Bay Sands</h4>
             <p>
               End-to-end launch for Singapore’s flagship integrated resort —
-              aligning international luxury retail, fine dining and arts
-              programming into a cohesive print title.
+              putting the editorial hook ahead of the promotion by leading with
+              celebrity interviews, performances, restaurants, art exhibitions,
+              luxury and shopping written as engaging journalism.
             </p>
           </article>
 
@@ -2189,9 +2395,10 @@
             <p class="place">Macao · Destination Publishing</p>
             <h4>The Venetian Macao</h4>
             <p>
-              Developed from concept and audience profiling through editorial
-              architecture and production, balancing regional reach with luxury
-              hospitality standards.
+              Developed from concept and audience profiling through production —
+              similarly led with celebrity interviews, live performances, fine
+              dining, exhibitions and luxury shopping framed as compelling
+              magazine journalism.
             </p>
           </article>
 
@@ -2200,17 +2407,19 @@
             <h4><em>Asia Literary Review</em></h4>
             <p>
               Independent literary journal taken from initial brief to press —
-              foregrounding long-form essays, fiction and criticism with disciplined
-              typographic restraint.
+              foregrounding long-form essays, fiction and criticism with
+              disciplined typographic restraint.
             </p>
           </article>
         </div>
 
         <div class="craft-strip reveal">
-          <strong>Launch Craft</strong>
-          Every title was built hands-on alongside creative directors: editorial
-          concept, reader profiling, paper stock selection, typography, page
-          furniture and full physical dummies before first press pass.
+          <strong>Launch Craft &amp; Delivery</strong>
+          Every title was built hands-on alongside creative directors —
+          editorial concept, reader profiling, paper stock, typography, page
+          furniture and full physical dummies — backed by meticulous pre-launch
+          planning, layered stakeholder approvals and revisions on a disciplined
+          timeline to hit exact publication dates.
         </div>
       </section>
 
@@ -2316,14 +2525,42 @@
     </main>
 
     <script>
-      /* Subtle scroll reveal */
+      /* Image lazy fade-in + graceful typographic plate fallback */
       (() => {
-        if (!("IntersectionObserver" in window)) {
-          document
-            .querySelectorAll(".reveal")
-            .forEach((el) => el.classList.add("in"));
-          return;
-        }
+        document
+          .querySelectorAll(".card-media img, .partner-media img")
+          .forEach((img) => {
+            const markLoaded = () => img.classList.add("loaded");
+            const markFallback = () => {
+              const box = img.closest(".card-media, .partner-media");
+              if (box) box.classList.add("is-fallback");
+            };
+            if (img.complete) {
+              if (img.naturalWidth > 0) markLoaded();
+              else markFallback();
+            } else {
+              img.addEventListener("load", markLoaded, { once: true });
+              img.addEventListener("error", markFallback, { once: true });
+            }
+          });
+      })();
+
+      /* Subtle below-the-fold scroll reveal with failsafe */
+      (() => {
+        const items = Array.from(document.querySelectorAll(".reveal"));
+        if (!items.length || !("IntersectionObserver" in window)) return;
+
+        document.documentElement.classList.add("js-reveal");
+
+        const revealIfNear = () => {
+          const cutoff = window.innerHeight * 1.08;
+          items.forEach((el) => {
+            if (el.classList.contains("in")) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= cutoff) el.classList.add("in");
+          });
+        };
+
         const io = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
@@ -2333,12 +2570,19 @@
               }
             });
           },
-          { threshold: 0.1 },
+          { threshold: 0.05, rootMargin: "0px 0px -30px 0px" },
         );
-        document.querySelectorAll(".reveal").forEach((el, idx) => {
-          el.style.transitionDelay = (idx % 3) * 70 + "ms";
-          io.observe(el);
-        });
+
+        items.forEach((el) => io.observe(el));
+        revealIfNear();
+
+        window.addEventListener("scroll", revealIfNear, { passive: true });
+        window.addEventListener("resize", revealIfNear, { passive: true });
+
+        /* Failsafe: guarantee no section or card ever remains faded */
+        setTimeout(() => {
+          items.forEach((el) => el.classList.add("in"));
+        }, 1600);
       })();
 
       /* Archive pillar tabs + horizontal slider */

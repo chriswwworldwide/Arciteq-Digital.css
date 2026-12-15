@@ -72,6 +72,7 @@ const PORTFOLIO_PAGES = new Map([
   ["portfolio-mindtheproduct", { path: "/portfolio-mindtheproduct.html", label: "the Mind the Product portfolio" }],
   ["portfolio-stacks", { path: "/portfolio-stacks.html", label: "the Stacks portfolio" }],
   ["portfolio-aifind", { path: "/portfolio-aifind.html", label: "the AI Find portfolio" }],
+  ["portfolio-t-magazine", { path: "/portfolio-t-magazine.html", label: "the T Magazine Hong Kong portfolio" }],
 ]);
 
 const PORTFOLIO_TARGETS = new Map([
@@ -95,6 +96,29 @@ const PORTFOLIO_TARGETS = new Map([
   ["https://gaia.co.uk/systems/electric-underfloor-heating/gaia-decoupling-membrane-system-onto-timber-subfloor/", "Gaia timber-subfloor source page"],
   ["https://gaia.co.uk/systems/electric-underfloor-heating/", "Gaia electric underfloor heating source page"],
   ["https://www.specificationonline.co.uk/articles/2020-03-12/gaia/gaia-underfloor-heating-launches-decoupling-membrane-and-heating-cable-system-to-the-projects-market-", "Gaia launch release source"],
+  ["#archive", "Post Magazine archive section"],
+  ["#commercial", "POST EDIT commercial partnerships section"],
+  ["#launches", "Seven magazine launches section"],
+  ["#ninety-days", "First 90 days section"],
+  ["https://www.scmp.com/magazines/post-magazine/fashion/series/3255239/2024-fashion-issue", "The 2024 Fashion Issue"],
+  ["https://www.scmp.com/magazines/post-magazine/fashion/series/3193535/fall-2022-fashion-issue", "Fall 2022 Fashion Issue"],
+  ["https://www.scmp.com/magazines/post-magazine/fashion/article/3193550/return-elegance-and-glamour-polished-empowering", "Balenciaga couture & Truman Capote's swans"],
+  ["https://www.scmp.com/magazines/post-magazine/fashion/article/3205541/fashion-designer-simone-rocha-her-antique-jewellery-top-hong-kong-finds-skincare-picks-and-favourite", "Simone Rocha profile"],
+  ["https://www.scmp.com/magazines/post-magazine/fashion/article/3209375/take-piece-aman-you-head-aman-essentials-its-new-skincare-line-popularity-hospitality-brand-and", "Aman Essentials skincare launch"],
+  ["https://www.scmp.com/magazines/post-magazine/design-interiors/article/3212020/hong-kong-beachfront-home-curvy-calming-and-ready-future-needs-its-young-family", "Bean Buro Repulse Bay residence"],
+  ["https://www.scmp.com/magazines/post-magazine/design-interiors/article/3162773/how-seeing-1960s-avant-garde-project", "Benny Lee on Archigram"],
+  ["https://www.scmp.com/magazines/post-magazine/series/3199114/art-issue-2022", "The Art Issue 2022"],
+  ["https://www.scmp.com/magazines/post-magazine/arts-music/article/3223899/how-poetics-space-gaston-bachelard-changed-hong-kong-contemporary-artists-life", "Tap Chan on The Poetics of Space"],
+  ["https://www.scmp.com/magazines/post-magazine/arts-music/article/3186603/how-scandinavian-artist-olafur-eliassons-large", "Nelson Chow on Olafur Eliasson"],
+  ["https://www.scmp.com/magazines/post-magazine/travel/article/3261365/best-luxury-accommodation-bhutan-thimphu-paro-punakha-and-gangtey-valley", "Luxury lodges in Bhutan"],
+  ["https://www.scmp.com/magazines/post-magazine/travel/article/3223510/5-best-japanese-inns-or-ryokans-traditional-temple-stay-monks-six-star-ski-resort-24-hour-service", "Japan's contemporary ryokans"],
+  ["https://www.scmp.com/magazines/post-magazine/food-drink/article/3208232/5-top-drinks-trends-2023-extra-dirty-martinis-classic-cocktails-grower-champagne-are-and-lets-forget", "Lorenzo Antinori on drinks & grower champagne"],
+  ["https://www.scmp.com/magazines/post-magazine/food-drink/article/3204384/best-new-restaurants-worst-closures-2022-and-talk-town-hong-kong-year-two-halves-diners-and-owners", "Charmaine Mok on HK fine dining"],
+  ["https://www.scmp.com/magazines/post-magazine/food-drink/article/3264208/what-washoku-japanese-cuisine-unesco-heritage-list-it-depends-who-you-ask", "Japanese washoku culinary heritage"],
+  ["https://www.scmp.com/magazines/post-magazine/fashion/article/3187677/post-edit-ndeg1-de-chanel-skincares-magic-lies-red", "POST EDIT: N°1 de Chanel"],
+  ["https://www.scmp.com/magazines/post-magazine/arts-music/article/3199154/inside-hong-kong-palace-museums-astonishing-first-special-exhibition-one-fit-king", "POST EDIT: Hong Kong Palace Museum"],
+  ["https://www.scmp.com/magazines/post-magazine/long-reads/article/3244316/post-edit-cathay-cargo-leads-world-fast-and-safe-air-transport-goods", "POST EDIT: Cathay Cargo"],
+  ["https://www.scmp.com/presented/lifestyle/topics/towards-sustainable-world/article/3166989/china-left-behind-children", "HSBC open-access feature"],
 ]);
 
 const VALID_SLUGS = new Set([

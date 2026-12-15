@@ -72,7 +72,7 @@ const PORTFOLIO_PAGES = new Map([
   ["portfolio-mindtheproduct", { path: "/portfolio-mindtheproduct.html", label: "the Mind the Product portfolio" }],
   ["portfolio-stacks", { path: "/portfolio-stacks.html", label: "the Stacks portfolio" }],
   ["portfolio-aifind", { path: "/portfolio-aifind.html", label: "the AI Find portfolio" }],
-  ["portfolio-t-magazine", { path: "/portfolio-t-magazine.html", label: "the T Magazine Hong Kong portfolio" }],
+  ["chris-wood-portfolio-t-magazine", { path: "/chris-wood-portfolio-t-magazine.html", label: "the T Magazine Hong Kong portfolio" }],
 ]);
 
 const PORTFOLIO_TARGETS = new Map([

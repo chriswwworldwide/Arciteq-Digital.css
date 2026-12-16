@@ -110,7 +110,7 @@ const PORTFOLIO_TARGETS = new Map([
   ["https://www.scmp.com/magazines/post-magazine/design-interiors/article/3162773/how-seeing-1960s-avant-garde-project", "Benny Lee on Archigram"],
   ["https://www.scmp.com/magazines/post-magazine/design-interiors/article/3155436/why-tokyo-sushi-bar-star-exhibit-m-museum", "Shiro Kuramata's Kiyotomo at M+"],
   ["https://www.scmp.com/magazines/post-magazine/design-interiors/article/3213704/simplest-dumbest-materials-how-art-gallery-conversion-painted-matt-silver-stands-out-blending", "Kiang Malingue silver gallery conversion"],
-  ["https://www.scmp.com/magazines/post-magazine/design-interiors/article/3267509/architect-im-pei-never-wanted-retrospective-how-hong-kong-got-host-one-last", "I.M. Pei retrospective at M+"],
+  ["https://www.scmp.com/magazines/post-magazine/design-interiors/article/3240049/alchemy-alexander-lamont-designer-whos-reimagined-luxury-sophisticated-casual-era-seen-mandarin", "Alexander Lamont at Mandarin Oriental HK"],
   ["https://www.scmp.com/magazines/post-magazine/series/3199114/art-issue-2022", "The Art Issue 2022"],
   ["https://www.scmp.com/magazines/post-magazine/arts-music/article/3223899/how-poetics-space-gaston-bachelard-changed-hong-kong-contemporary-artists-life", "Tap Chan on The Poetics of Space"],
   ["https://www.scmp.com/magazines/post-magazine/arts-music/article/3186603/how-scandinavian-artist-olafur-eliassons-large", "Nelson Chow on Olafur Eliasson"],

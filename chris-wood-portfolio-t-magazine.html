@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
-    <title>Chris Wood — Editor-in-Chief Portfolio | T Magazine Hong Kong</title>
+    <title>Chris Wood | Editor-in-Chief Portfolio | T Magazine Hong Kong</title>
     <meta
       name="description"
-      content="Editorial portfolio of Chris Wood, former Editor of Post Magazine (SCMP) and luxury publishing leader, prepared for Editor-in-Chief — T: The New York Times Style Magazine Hong Kong."
+      content="Editorial portfolio of Chris Wood, former Editor of Post Magazine (SCMP) and luxury publishing leader, prepared for Editor-in-Chief, T: The New York Times Style Magazine Hong Kong."
     />
     <link
       rel="canonical"
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Chris Wood — Editor-in-Chief Portfolio | T Magazine Hong Kong"
+      content="Chris Wood | Editor-in-Chief Portfolio | T Magazine Hong Kong"
     />
     <meta
       property="og:description"
@@ -140,7 +140,7 @@
         padding: 0 28px 96px;
       }
 
-      /* Hero — always opacity: 1 on load */
+      /* Hero (always opacity: 1 on load) */
       .hero {
         padding: 64px 0 44px;
         border-bottom: 1px solid var(--rule-strong);
@@ -176,7 +176,24 @@
         line-height: 1.48;
         color: var(--ink-soft);
         max-width: 780px;
-        margin-bottom: 38px;
+        margin-bottom: 16px;
+      }
+
+      .hero-context {
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--muted);
+        max-width: 820px;
+        margin-bottom: 34px;
+      }
+
+      .hero-context strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .print-online-bar {
+        display: none;
       }
 
       /* Scale Ledger */
@@ -285,7 +302,7 @@
         color: var(--ink-soft);
       }
 
-      /* Archive Controls — unmistakable full contrast on desktop & mobile */
+      /* Archive Controls (unmistakable full contrast on desktop & mobile) */
       .archive-bar {
         display: flex;
         flex-wrap: wrap;
@@ -596,7 +613,7 @@
         display: none;
       }
 
-      /* Commercial Partnerships — POST EDIT */
+      /* Commercial Partnerships (POST EDIT) */
       .post-edit-principles {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -912,7 +929,7 @@
       }
 
       .phase li::before {
-        content: "—";
+        content: "\2022";
         position: absolute;
         left: 0;
         color: var(--accent);
@@ -1070,14 +1087,14 @@
       @media print {
         @page {
           size: A4;
-          margin: 14mm 14mm 15mm 14mm;
+          margin: 11mm 13mm 12mm 13mm;
         }
 
         body {
           background: #ffffff;
           color: #141413;
-          font-size: 10pt;
-          line-height: 1.5;
+          font-size: 9.5pt;
+          line-height: 1.45;
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
         }
@@ -1098,8 +1115,29 @@
         }
 
         .masthead-inner {
-          padding: 0 0 10px;
+          padding: 0 0 6px;
+          font-size: 8.2pt;
+        }
+
+        .print-online-bar {
+          display: block;
+          padding: 5px 0 7px;
+          border-top: 1px solid var(--rule);
           font-size: 8.5pt;
+          color: var(--ink-soft);
+        }
+
+        .print-online-bar strong {
+          color: var(--ink);
+          font-weight: 600;
+          letter-spacing: 0.04em;
+        }
+
+        .print-online-bar a {
+          color: var(--accent);
+          font-weight: 600;
+          text-decoration: underline;
+          text-underline-offset: 2px;
         }
 
         .wrap {
@@ -1108,17 +1146,29 @@
         }
 
         .hero {
-          padding: 20px 0 16px;
+          padding: 12px 0 10px;
+        }
+
+        .kicker {
+          margin-bottom: 7px;
+          font-size: 8pt;
         }
 
         .hero h1 {
-          font-size: 28pt;
-          margin-bottom: 10px;
+          font-size: 23.5pt;
+          margin-bottom: 7px;
         }
 
         .hero-lede {
-          font-size: 12pt;
-          margin-bottom: 16px;
+          font-size: 10.8pt;
+          line-height: 1.38;
+          margin-bottom: 6px;
+        }
+
+        .hero-context {
+          font-size: 8.3pt;
+          line-height: 1.44;
+          margin-bottom: 11px;
         }
 
         .scale-ledger {
@@ -1126,7 +1176,7 @@
         }
 
         .scale-cell {
-          padding: 10px 10px 10px 0;
+          padding: 7px 10px 7px 0;
         }
 
         .scale-cell:not(:first-child) {
@@ -1134,11 +1184,13 @@
         }
 
         .scale-num {
-          font-size: 16.5pt;
+          font-size: 14.5pt;
+          margin-bottom: 3px;
         }
 
         .scale-label {
-          font-size: 8pt;
+          font-size: 7.5pt;
+          line-height: 1.36;
         }
 
         .dossier-nav,
@@ -1148,30 +1200,32 @@
         }
 
         section {
-          padding-top: 22px;
+          padding-top: 13px;
         }
 
         .sec-head {
           grid-template-columns: 1fr 1.4fr;
-          gap: 12px 24px;
-          padding-bottom: 10px;
-          margin-bottom: 14px;
+          gap: 10px 20px;
+          padding-bottom: 7px;
+          margin-bottom: 9px;
           break-after: avoid;
         }
 
         .sec-title {
-          font-size: 20pt;
+          font-size: 17.5pt;
         }
 
         .sec-intro {
-          font-size: 9.2pt;
+          font-size: 8.5pt;
+          line-height: 1.42;
         }
 
         .fashion-note {
           display: block !important;
-          padding: 10px 14px;
-          margin-bottom: 14px;
-          font-size: 8.8pt;
+          padding: 7px 12px;
+          margin-bottom: 9px;
+          font-size: 8.1pt;
+          line-height: 1.4;
           break-inside: avoid;
         }
 
@@ -1183,7 +1237,7 @@
         .slider-track {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 12px;
+          gap: 10px;
         }
 
         .archive-card {
@@ -1198,45 +1252,46 @@
         }
 
         .photo-credit {
-          font-size: 7pt;
+          font-size: 6.8pt;
           padding: 2px 6px;
         }
 
         .card-body {
-          padding: 11px 13px 12px;
+          padding: 9px 11px 10px;
         }
 
         .card-meta {
-          font-size: 7.5pt;
-          margin-bottom: 4px;
+          font-size: 7.2pt;
+          margin-bottom: 3px;
         }
 
         .card-title {
-          font-size: 13pt;
-          margin-bottom: 5px;
+          font-size: 11.8pt;
+          line-height: 1.2;
+          margin-bottom: 4px;
         }
 
         .card-note {
-          font-size: 8.6pt;
-          line-height: 1.45;
-          margin-bottom: 8px;
+          font-size: 8pt;
+          line-height: 1.38;
+          margin-bottom: 6px;
         }
 
         .card-link {
-          font-size: 8pt;
+          font-size: 7.6pt;
         }
 
         .print-pillar-heading {
           display: block;
           grid-column: 1 / -1;
-          font-size: 8.5pt;
+          font-size: 8pt;
           font-weight: 600;
           letter-spacing: 0.16em;
           text-transform: uppercase;
           color: var(--accent);
           border-bottom: 1px solid var(--rule);
-          padding: 10px 0 4px;
-          margin-top: 4px;
+          padding: 5px 0 3px;
+          margin-top: 2px;
           break-after: avoid;
         }
 
@@ -1388,10 +1443,19 @@
           >
         </div>
       </div>
+      <div class="print-online-bar">
+        <strong>Interactive online edition:</strong>
+        <a
+          href="https://www.station9studio.co.uk/chris-wood-portfolio-t-magazine.html"
+          target="_blank"
+          rel="noopener"
+          >station9studio.co.uk/chris-wood-portfolio-t-magazine.html</a
+        >
+      </div>
     </header>
 
     <main class="wrap">
-      <!-- 00: Editorial Hero & Scale (no .reveal — always opacity: 1 on load) -->
+      <!-- 00: Editorial Hero & Scale (no .reveal, always opacity: 1 on load) -->
       <section class="hero" id="overview">
         <p class="kicker">
           Editor-in-Chief Dossier · T: The New York Times Style Magazine Hong
@@ -1402,10 +1466,19 @@
         </h1>
         <p class="hero-lede">
           Former Editor of <em>Post Magazine</em> (2018–June 2024; Deputy
-          Editor, 2016–18), the <em>South China Morning Post</em>’s flagship
-          weekly Sunday glossy. Six years leading luxury contract publishing at
-          Tatler Asia, and seven magazines launched end-to-end from concept to
-          press.
+          Editor, 2016–18), the flagship weekend magazine of the
+          <em>South China Morning Post</em>. Six years leading luxury contract
+          publishing at Tatler Asia, and seven magazines launched from concept
+          to press.
+        </p>
+        <p class="hero-context">
+          Following Alibaba’s 2016 acquisition and move to digital-first
+          publishing, SCMP, the region’s leading English-language newspaper,
+          grew from a small online subscriber base to a peak of
+          <strong>61 million monthly unique visitors</strong>, predominantly
+          international readers. I also acted as public ambassador for
+          <em>Post Magazine</em>, hosting panel discussions and conducting
+          on-stage author interviews for SCMP.
         </p>
 
         <div class="scale-ledger">
@@ -1413,8 +1486,8 @@
             <p class="scale-num">72–96 pp</p>
             <p class="scale-label">
               72-page weekly flagship under SCMP’s editorial department (rising
-              to 96 pages for fashion and themed special issues) — ~20,000 words
-              and ~80 images every week.
+              to 96 pages for fashion and themed special issues): around 20,000
+              words and 80 images every week.
             </p>
           </div>
           <div class="scale-cell">
@@ -1457,7 +1530,7 @@
           </div>
           <p class="sec-intro">
             Twenty-six commissioned features, shoots and special issues across
-            the five core luxury and cultural pillars — fashion, design and
+            the five core luxury and cultural pillars: fashion, design and
             interiors, arts and culture, travel, and food and drink. Each card
             carries a standalone editorial note alongside its verified SCMP
             archive link.
@@ -1553,10 +1626,10 @@
 
         <aside class="fashion-note" id="fashion-note">
           <strong>Fashion Cadence</strong>
-          Quarterly glossy fashion-week issues — three long-form features, three
-          6–8-page shoots, and themed travel, food and interiors packages —
-          alongside weekly 8-page international shoots produced in Paris, Milan,
-          London, Rome, New York, Shanghai and Beijing.
+          Quarterly fashion-week special issues (three long-form features, three
+          6–8-page shoots, and themed travel, food and interiors packages),
+          alongside weekly 8-page international shoots produced in Hong Kong,
+          Paris, Milan, London, Rome, New York, Shanghai and Beijing.
         </aside>
 
         <div
@@ -1594,7 +1667,7 @@
                 </h3>
                 <p class="card-note">
                   On-location couture shoot at Galleria d’Arte Maggiore in
-                  Bologna — styling Saint Laurent, Gucci and Valentino beside
+                  Bologna, styling Saint Laurent, Gucci and Valentino beside
                   works by Picasso, Warhol and Arman.
                 </p>
                 <a
@@ -1734,12 +1807,12 @@
               <div class="card-body">
                 <p class="card-meta">Jan 2023 · By Vincenzo La Torre</p>
                 <h3 class="card-title">
-                  Simone Rocha profile — jewellery, HK finds, skincare
+                  Simone Rocha profile: jewellery, HK finds, skincare
                 </h3>
                 <p class="card-note">
                   Intimate conversation with the London designer on antique
                   jewellery, her favourite Hong Kong addresses and personal
-                  skincare rituals — rooted in local specificity.
+                  skincare rituals, rooted in local specificity.
                 </p>
                 <a
                   class="card-link"
@@ -1946,33 +2019,35 @@
             <article class="archive-card" data-pillar="design" hidden>
               <div class="card-media">
                 <img
-                  src="images/portfolio-t-magazine/design-im-pei-mplus.jpg"
-                  alt="Architect I.M. Pei beside the Louvre Pyramid for M+ retrospective feature, Post Magazine"
+                  src="images/portfolio-t-magazine/design-alexander-lamont.jpg"
+                  alt="Mandarin Oriental Hong Kong lobby renovation featuring Alexander Lamont's sculptural bronze work, Post Magazine"
                   loading="lazy"
                   decoding="async"
                 />
                 <span class="photo-credit">Post Magazine, SCMP</span>
                 <div class="plate-fallback">
                   <div class="plate-top">
-                    <span>Design &amp; Interiors</span><span>Jun 2024</span>
+                    <span>Design &amp; Interiors</span><span>Nov 2023</span>
                   </div>
-                  <p class="plate-motif">I.M. Pei at M+</p>
+                  <p class="plate-motif">Alexander Lamont</p>
                   <div class="plate-bottom"><span>Post Magazine, SCMP</span></div>
                 </div>
               </div>
               <div class="card-body">
-                <p class="card-meta">Jun 2024 · Post Magazine</p>
+                <p class="card-meta">Nov 2023 · Post Magazine</p>
                 <h3 class="card-title">
-                  I.M. Pei’s first major retrospective at M+ Hong Kong
+                  The alchemy of Alexander Lamont, seen in Mandarin Oriental
+                  Hong Kong’s renovation
                 </h3>
                 <p class="card-note">
-                  How M+ assembled the first full-scale retrospective of the
-                  modernist master — tracing his architectural legacy from the
-                  Louvre Pyramid to Hong Kong’s Bank of China Tower.
+                  Materiality and craft profile exploring how designer Alexander
+                  Lamont’s lacquer, bronze and parchment surfaces reshaped
+                  contemporary luxury, including Mandarin Oriental Hong Kong’s
+                  renovation.
                 </p>
                 <a
                   class="card-link"
-                  href="https://www.scmp.com/magazines/post-magazine/design-interiors/article/3267509/architect-im-pei-never-wanted-retrospective-how-hong-kong-got-host-one-last"
+                  href="https://www.scmp.com/magazines/post-magazine/design-interiors/article/3240049/alchemy-alexander-lamont-designer-whos-reimagined-luxury-sophisticated-casual-era-seen-mandarin"
                   target="_blank"
                   rel="noopener"
                   >Read at SCMP &#8594;</a
@@ -2119,7 +2194,7 @@
                 </h3>
                 <p class="card-note">
                   Long-form portrait of one of Chinese contemporary art’s
-                  defining curators — from studying fine arts in Beijing and
+                  defining curators, from studying fine arts in Beijing and
                   taking film to Cannes to shaping M+ and Tai Kwun.
                 </p>
                 <a
@@ -2155,7 +2230,7 @@
                   11 must-see exhibitions during Hong Kong’s Art Basel week
                 </h3>
                 <p class="card-note">
-                  Curated citywide guide to Hong Kong’s marquee art week —
+                  Curated citywide guide to Hong Kong’s marquee art week,
                   spanning Para Site, Rashid Johnson’s Asia debut, independent
                   galleries and HKwalls street art.
                 </p>
@@ -2192,7 +2267,7 @@
               <div class="card-body">
                 <p class="card-meta">May 2024 · By Ute Junker</p>
                 <h3 class="card-title">
-                  Luxury lodges in Bhutan — Aman, Six Senses, Como
+                  Luxury lodges in Bhutan: Aman, Six Senses, Como
                 </h3>
                 <p class="card-note">
                   Discerning field report across Thimphu, Paro, Punakha and
@@ -2269,7 +2344,7 @@
                 </h3>
                 <p class="card-note">
                   Early dispatch from Valentina De Santis’s 24-suite Lake Como
-                  estate — an 18th-century villa restored with quiet Italian
+                  estate, an 18th-century villa restored with quiet Italian
                   grandeur and later named World’s Best Hotel.
                 </p>
                 <a
@@ -2306,7 +2381,7 @@
                   kitchen at Shangri-La Paris
                 </h3>
                 <p class="card-note">
-                  Hong Kong culinary talent abroad — how chef Samuel Lee Sum
+                  Hong Kong culinary talent abroad: how chef Samuel Lee Sum
                   brought refined Cantonese craft to Shang Palace at Shangri-La
                   Paris.
                 </p>
@@ -2345,7 +2420,7 @@
                 </h3>
                 <p class="card-note">
                   Wry, first-person narrative reporting on the highs and low
-                  points of a low-carbon European sleeper-rail journey —
+                  points of a low-carbon European sleeper-rail journey:
                   voice-led travel journalism with candour.
                 </p>
                 <a
@@ -2419,7 +2494,7 @@
               <div class="card-body">
                 <p class="card-meta">Dec 2022 · By Charmaine Mok</p>
                 <h3 class="card-title">
-                  Charmaine Mok on HK fine dining — Mosu at M+, Noi, Vicky Lau’s
+                  Charmaine Mok on HK fine dining: Mosu at M+, Noi, Vicky Lau’s
                   Mora
                 </h3>
                 <p class="card-note">
@@ -2459,7 +2534,7 @@
                 <h3 class="card-title">Japanese washoku culinary heritage</h3>
                 <p class="card-note">
                   Nuanced culinary essay questioning what Unesco’s intangible
-                  heritage listing actually means for washoku — and why chefs
+                  heritage listing actually means for washoku, and why chefs
                   and historians still debate its boundaries.
                 </p>
                 <a
@@ -2560,23 +2635,24 @@
             </h2>
           </div>
           <p class="sec-intro">
-            At <em>Post Magazine</em> I created <em>POST EDIT</em> — a
-            quarterly, premium-priced long-form native model alongside
-            single-brand cover and fashion-shoot collaborations. Every
-            partnership succeeded by putting the editorial hook ahead of the
-            promotion — protecting reader trust while delivering genuine
-            cultural resonance for luxury and blue-chip partners.
+            At <em>Post Magazine</em> I created <em>POST EDIT</em>, a quarterly,
+            premium-priced long-form native model alongside single-brand cover
+            and fashion-shoot collaborations. Even on brand-backed titles, the
+            aim was never overt promotion: it was to publish stories that held
+            the reader on their own editorial merits, letting the brand’s
+            standing follow naturally from that engagement while showcasing what
+            it had to offer.
           </p>
         </div>
 
         <div class="post-edit-principles reveal">
           <div class="principle">
-            <h3>Editorial Hook First</h3>
+            <h3>Journalism First</h3>
             <p>
-              Putting the editorial hook ahead of the promotion — whether on
-              <em>POST EDIT</em> features or luxury resort magazines — ensures
-              commercial work reads as engaging journalism rather than
-              advertorial copy.
+              Even on brand-backed titles, the aim was never overt promotion: it
+              was to publish stories that held the reader on their own editorial
+              merits, letting the brand’s standing follow naturally from that
+              engagement while showcasing what it had to offer.
             </p>
           </div>
           <div class="principle">
@@ -2620,7 +2696,7 @@
               </h3>
               <p>
                 Botanical and formulation reporting exploring Chanel’s red
-                camellia research and sustainable packaging — written with the
+                camellia research and sustainable packaging, written with the
                 restraint and curiosity of a mainline beauty feature.
               </p>
               <a
@@ -2713,7 +2789,7 @@
             <div class="partner-body">
               <div class="partner-top">
                 <span class="partner-brand">HSBC</span>
-                <span class="partner-tag">Open access — no paywall</span>
+                <span class="partner-tag">Open access · no paywall</span>
               </div>
               <p class="partner-date">Feb 2022 · SCMP Presented</p>
               <h3>
@@ -2722,7 +2798,7 @@
               </h3>
               <p>
                 Human-led field reporting produced for HSBC’s sustainability
-                series — open to read in full without a subscription, showing
+                series, open to read in full without a subscription, showing
                 the depth achievable under editorial stewardship.
               </p>
               <a
@@ -2738,6 +2814,7 @@
 
         <p class="partners-footnote reveal">
           Additional quarterly brand partners across the programme included
+          <strong>Gucci</strong>, <strong>Rolex</strong>,
           <strong>Swire</strong> and <strong>Jardines</strong>.
         </p>
       </section>
@@ -2751,12 +2828,15 @@
           </div>
           <p class="sec-intro">
             Establishing a title in Hong Kong requires editorial instinct paired
-            with physical print craft — and meticulous pre-launch planning,
+            with physical print craft, backed by meticulous pre-launch planning,
             layered stakeholder approvals and revisions on a disciplined
             timeline to hit exact publication dates. Across six years leading
-            luxury contract publishing at Tatler Asia and independent literary
-            publishing, I have conceived, pitched and launched seven magazines
-            from blank page to press.
+            luxury contract publishing at Tatler Asia (heading the editorial
+            side of winning multi-million-dollar custom-publishing pitches,
+            managing the editors across six quarterly titles while editing
+            several directly and handling senior brand liaison) and independent
+            literary publishing, I have conceived, pitched and launched seven
+            magazines from blank page to press.
           </p>
         </div>
 
@@ -2767,7 +2847,7 @@
             <p>
               Pitched and launched for erudite Hong Kong luxury shoppers who
               expected more than a shopping catalogue. Designed as a true
-              cultural magazine — pairing thoughtful essays with high-fashion
+              cultural magazine, pairing thoughtful essays with high-fashion
               portfolios so Central’s most discerning clientele would keep it on
               their coffee tables.
             </p>
@@ -2800,21 +2880,22 @@
             <p class="place">Singapore · Luxury Hospitality</p>
             <h4>Marina Bay Sands</h4>
             <p>
-              End-to-end launch for Singapore’s flagship integrated resort —
-              putting the editorial hook ahead of the promotion by leading with
-              celebrity interviews, performances, restaurants, art exhibitions,
-              luxury and shopping written as engaging journalism.
+              Launched from concept to press for Singapore’s flagship integrated
+              resort, publishing stories that held readers on their own
+              editorial merits through celebrity interviews, performances,
+              restaurants, art exhibitions, luxury and shopping while showcasing
+              what the property had to offer.
             </p>
           </article>
 
           <article class="launch-item reveal">
-            <p class="place">Macao · Destination Publishing</p>
-            <h4>The Venetian Macao</h4>
+            <p class="place">Macao &amp; Las Vegas · Destination Publishing</p>
+            <h4>The Venetian Macao &amp; The Venetian Las Vegas</h4>
             <p>
-              Developed from concept and audience profiling through production —
-              similarly led with celebrity interviews, live performances, fine
-              dining, exhibitions and luxury shopping framed as compelling
-              magazine journalism.
+              Developed from concept and audience profiling through production
+              across both properties, leading with celebrity interviews, live
+              performances, fine dining, exhibitions and luxury shopping framed
+              as compelling magazine journalism.
             </p>
           </article>
 
@@ -2822,7 +2903,7 @@
             <p class="place">Hong Kong · Literary Quarterly</p>
             <h4><em>Asia Literary Review</em></h4>
             <p>
-              Independent literary journal taken from initial brief to press —
+              Independent literary journal taken from blank page to press,
               foregrounding long-form essays, fiction and criticism with
               disciplined typographic restraint.
             </p>
@@ -2831,11 +2912,11 @@
 
         <div class="craft-strip reveal">
           <strong>Launch Craft &amp; Delivery</strong>
-          Every title was built hands-on alongside creative directors —
-          editorial concept, reader profiling, paper stock, typography, page
-          furniture and full physical dummies — backed by meticulous pre-launch
-          planning, layered stakeholder approvals and revisions on a disciplined
-          timeline to hit exact publication dates.
+          Every title was built hands-on alongside creative directors (editorial
+          concept, reader profiling, paper stock, typography, page furniture and
+          full physical dummies), backed by meticulous pre-launch planning,
+          layered stakeholder approvals and revisions on a disciplined timeline
+          to hit exact publication dates.
         </div>
       </section>
 
@@ -2848,7 +2929,7 @@
           </div>
           <p class="sec-intro">
             A disciplined first-quarter framework for building and establishing
-            <em>T Magazine</em> in Hong Kong — calibrated to ITP Media Group’s
+            <em>T Magazine</em> in Hong Kong, calibrated to ITP Media Group’s
             commercial roadmap and <em>T</em>’s global editorial standards,
             without presupposing unannounced schedules.
           </p>
@@ -2871,7 +2952,7 @@
               </li>
               <li>
                 Establish commissioning guidelines, production workflows and
-                quality gates before opening the story slate.
+                editorial sign-off standards before opening the story slate.
               </li>
             </ul>
           </article>
@@ -2892,7 +2973,7 @@
               <li>
                 Authoritative, original cultural journalism is increasingly
                 rewarded by both traditional SEO and generative AI search,
-                turning distinctive local reporting into durable discovery.
+                rewarding distinctive local reporting over generic web copy.
               </li>
             </ul>
           </article>
@@ -2903,13 +2984,14 @@
             <ul>
               <li>
                 Partner with ITP’s commercial team to shape high-integrity brand
-                collaborations — from editorial-led long-form native formats to
+                collaborations, from editorial-led long-form native formats to
                 bespoke shoots.
               </li>
               <li>
-                Co-develop intimate cultural salons, previews and brand-hosted
+                Co-develop panel discussions, previews and brand-hosted cultural
                 events that convene Hong Kong’s collectors, architects, chefs
-                and designers.
+                and designers, building on my experience hosting SCMP panels and
+                on-stage author interviews.
               </li>
               <li>
                 Lock early tentpole themes and advertiser-ready editorial
@@ -2933,9 +3015,6 @@
             rel="noopener"
             >scmp.com/author/chris-wood</a
           >
-        </p>
-        <p class="privacy-note">
-          Visits and link clicks are recorded without tracking cookies.
         </p>
       </footer>
     </main>

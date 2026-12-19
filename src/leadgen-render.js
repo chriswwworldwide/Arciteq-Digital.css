@@ -546,8 +546,8 @@ function renderSepticGbrResult({ pricing }) {
   return `
           <div class="lg-calc-result" data-lg-result>
             <div class="lg-gbr-verdict is-action" data-gbr-verdict>
-              <div class="lg-gbr-verdict-title" data-gbr-title>Upgrade required under Environment Agency General Binding Rules (2020)</div>
-              <p class="lg-gbr-verdict-body" data-gbr-body>Septic tanks can no longer discharge directly to a ditch, stream, or watercourse in England. You must upgrade to a BS EN 12566-3 sewage treatment plant or divert to a compliant drainage field.</p>
+              <div class="lg-gbr-verdict-title" data-gbr-title>Upgrade required in England under Environment Agency General Binding Rules (2020)</div>
+              <p class="lg-gbr-verdict-body" data-gbr-body>In England, septic tanks can no longer discharge directly to a ditch, stream, or watercourse — upgrade to a BS EN 12566-3 sewage treatment plant or compliant drainage field. Properties in Wales (NRW) or Scotland (SEPA) follow separate registration/permit rules.</p>
             </div>
             <div class="lg-result-label">Estimated UK installed cost range</div>
             <div class="lg-result-price" data-lg-septic-price>£${low.toLocaleString("en-GB")} – £${high.toLocaleString("en-GB")}<span> guide range (installed)</span></div>

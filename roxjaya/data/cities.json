@@ -114,12 +114,12 @@
       "race": {
         "name": "HYROX Singapore",
         "status": "confirmed",
-        "dates": "26–29 November 2026",
-        "start": "2026-11-26",
+        "dates": "14–16 May 2027",
+        "start": "2027-05-14",
         "venue": "Singapore EXPO",
-        "address": "1 Expo Drive, Singapore 486150",
-        "source": "https://hyrox.com/events/",
-        "sourceLabel": "hyrox.com event list"
+        "address": "Singapore National Stadium, 1 Stadium Dr, Singapore 397629",
+        "source": "https://hyrox.com/event/hyrox-singapore-2/",
+        "sourceLabel": "hyrox.com event page"
       },
       "gettingThere": [
         "Singapore EXPO has its own MRT station (Expo, Downtown + East-West lines) — the venue is literally across the road from the exit.",

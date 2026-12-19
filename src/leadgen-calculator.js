@@ -234,7 +234,7 @@ export function calculateSepticGbrEstimate(input = {}, options = {}) {
         : "Upgrade required in England under Environment Agency General Binding Rules (2020)";
     complianceDetail =
       dischargeType === "soakaway-pit"
-        ? "Deep brick soakaway pits and crate soakaways do not meet BS 6297 or Building Regulations Part H for foul sewage. Replace with a compliant BS 6297 drainage field (in permeable ground) or a BS EN 12566-3 sewage treatment plant."
+        ? "Deep brick soakaway pits and crate soakaways do not meet BS 6297 or Building Regulations Part H for foul sewage. Replace with a compliant BS 6297 drainage field (in permeable ground) or upgrade to a BS EN 12566-3 sewage treatment plant discharging to a compliant watercourse or BS 6297 drainage field — never into an old soakaway pit."
         : "In England, septic tanks can no longer discharge directly to a ditch, stream, or watercourse — upgrade to a BS EN 12566-3 sewage treatment plant or compliant drainage field. Properties in Wales (NRW) or Scotland (SEPA) follow separate registration/permit rules.";
   } else if (
     dischargeType === "unknown" ||

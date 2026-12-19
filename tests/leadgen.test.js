@@ -1822,6 +1822,9 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       projectScope: "full-stp-upgrade",
     });
     expect(soakawayPit.complianceStatus).toBe("action-required");
+    expect(soakawayPit.complianceDetail).toContain(
+      "never into an old soakaway pit",
+    );
 
     const unverifiedField = runLeadgenCalculator("septic-gbr", {
       bedrooms: 4,
@@ -1831,6 +1834,23 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       projectScope: "full-stp-upgrade",
     });
     expect(unverifiedField.complianceStatus).toBe("survey-recommended");
+
+    const newerCesspoolUnknownSoil = runLeadgenCalculator("septic-gbr", {
+      bedrooms: 4,
+      dischargeType: "cesspool",
+      tankAge: "post-2015",
+      groundType: "unknown",
+      projectScope: "full-stp-upgrade",
+    });
+    expect(newerCesspoolUnknownSoil.complianceStatus).toBe("likely-compliant");
+
+    expect(
+      isEnquiryInLiveRegion({
+        pack,
+        locationSlug: "essex",
+        postcode: "CO10 9QZ",
+      }),
+    ).toBe(false);
 
     // Homeowner validation without companyName + email formatting
     const valid = validateLeadgenEnquiry(

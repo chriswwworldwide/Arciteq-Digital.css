@@ -240,8 +240,8 @@ export function calculateSepticGbrEstimate(input = {}, options = {}) {
     dischargeType === "unknown" ||
     tankAge === "pre-2000" ||
     tankAge === "unknown" ||
-    groundType === "clay" ||
-    groundType === "unknown"
+    (dischargeType !== "cesspool" &&
+      (groundType === "clay" || groundType === "unknown"))
   ) {
     complianceStatus = "survey-recommended";
     complianceHeadline =

@@ -380,8 +380,8 @@
           c.dischargeType === "unknown" ||
           c.tankAge === "pre-2000" ||
           c.tankAge === "unknown" ||
-          c.groundType === "clay" ||
-          c.groundType === "unknown"
+          (c.dischargeType !== "cesspool" &&
+            (c.groundType === "clay" || c.groundType === "unknown"))
         ) {
           statusClass = "is-check";
           headline = "Drainage & compliance survey recommended before quoting";

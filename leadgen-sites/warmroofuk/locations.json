@@ -14,7 +14,10 @@
     ],
     "metaDescription": "Compare 2026/27 conservatory warm-roof replacement costs in Kent. Maidstone, Sevenoaks, Canterbury & coastal wind-load advice plus up to 3 vetted local quotes.",
     "heroSummary": "From 1990s polycarbonate Edwardians in Maidstone and Ashford to exposed coastal conservatories across Thanet and Folkestone — check realistic Kent warm-roof pricing and Building Control rules.",
-    "pricing": { "projectLow": 6100, "projectHigh": 9500 },
+    "pricing": {
+      "projectLow": 6100,
+      "projectHigh": 9500
+    },
     "localHighlights": [
       "Maidstone, Ashford & Medway 1990s–2000s estates",
       "Sevenoaks, Tunbridge Wells & Tonbridge commuter semis",
@@ -24,9 +27,21 @@
     "localOverview": "Kent has one of the highest concentrations of 1990s–2010s polycarbonate conservatories in the South East, particularly across Maidstone, Medway, Ashford, and West Kent commuter estates. Coastal homes around Whitstable, Herne Bay, Deal, and Folkestone require marine-grade stainless fixings and wind-uplift rated lightweight tiles, while conservation areas around Royal Tunbridge Wells, Sevenoaks, and Canterbury often favour slate-effect finishes that match existing Kent peg or Welsh slate roofs.",
     "accessNotes": "Side-alley access on Victorian terraces in Canterbury, Tunbridge Wells, and Rochester can restrict long rafter lengths — modular aluminium warm-roof kits can be carried through standard side gates without scaffolding over neighbouring gardens.",
     "exampleProjects": [
-      "4m × 3m Edwardian polycarbonate-to-tiled warm roof in Maidstone (inc. LABC sign-off & 6 LEDs): £6,600 – £8,400",
-      "4.5m × 3.5m Victorian warm roof with 2 Velux roof windows in Sevenoaks: £8,900 – £11,400",
-      "3.5m × 3m coastal Lean-To thermal glass swap in Whitstable: £4,800 – £6,300"
+      {
+        "profile": "4m × 3m Edwardian polycarbonate-to-tiled warm roof",
+        "scope": "Maidstone (inc. LABC sign-off & 6 LEDs)",
+        "priceRange": "£6,600 – £8,400"
+      },
+      {
+        "profile": "4.5m × 3.5m Victorian warm roof with 2 Velux roof windows",
+        "scope": "Sevenoaks",
+        "priceRange": "£8,900 – £11,400"
+      },
+      {
+        "profile": "3.5m × 3m coastal Lean-To thermal glass swap",
+        "scope": "Whitstable",
+        "priceRange": "£4,800 – £6,300"
+      }
     ],
     "nearbySlugs": ["sussex", "surrey", "essex"],
     "faqs": [
@@ -52,7 +67,10 @@
     "postcodes": ["GU1–GU10", "GU15–GU25", "KT1–KT24", "RH1–RH9", "SM7"],
     "metaDescription": "Compare 2026/27 conservatory warm-roof replacement costs in Surrey. Guildford, Woking, Reigate & Epsom commuter-home benchmarks plus up to 3 local quotes.",
     "heroSummary": "Turn an unused Guildford, Woking, Reigate, or Cobham conservatory into a year-round family room or home office — see realistic Surrey 2026/27 warm-roof costs and frame-check advice.",
-    "pricing": { "projectLow": 6600, "projectHigh": 10400 },
+    "pricing": {
+      "projectLow": 6600,
+      "projectHigh": 10400
+    },
     "localHighlights": [
       "Guildford, Farnham & Godalming detached family homes",
       "Woking, Camberley & Weybridge commuter belts",
@@ -62,9 +80,21 @@
     "localOverview": "Surrey homeowners frequently convert larger 16m²–24m² Victorian, Gable, and P-shape conservatories into year-round home offices, dining rooms, or kitchen-diner extensions. Higher local trade rates and bespoke glazing choices (such as hybrid solid roofs with full-length glass panels or heritage clay-effect tiles around Farnham, Guildford, and Dorking) push Surrey installed prices slightly above the national average, making upfront ballpark comparison essential.",
     "accessNotes": "Many Surrey detached homes have generous side access, though tree preservation orders (TPOs) and Surrey Hills AONB character guidelines around Dorking and Reigate can influence external tile colour and roof-window placement.",
     "exampleProjects": [
-      "4m × 3m Edwardian lightweight tiled warm roof in Woking (plastered + LEDs): £6,900 – £8,900",
-      "5m × 4m hybrid solid roof with glazing panels in Guildford: £10,800 – £14,200",
-      "4m × 3.5m Gable-End warm roof + frame reinforcement in Reigate: £9,400 – £12,300"
+      {
+        "profile": "4m × 3m Edwardian lightweight tiled warm roof",
+        "scope": "Woking (plastered + LEDs)",
+        "priceRange": "£6,900 – £8,900"
+      },
+      {
+        "profile": "5m × 4m hybrid solid roof with glazing panels",
+        "scope": "Guildford",
+        "priceRange": "£10,800 – £14,200"
+      },
+      {
+        "profile": "4m × 3.5m Gable-End warm roof + frame reinforcement",
+        "scope": "Reigate",
+        "priceRange": "£9,400 – £12,300"
+      }
     ],
     "nearbySlugs": ["hampshire", "sussex", "berkshire", "kent"],
     "faqs": [
@@ -98,7 +128,10 @@
     ],
     "metaDescription": "Compare 2026/27 conservatory warm-roof replacement costs in East & West Sussex. Brighton, Chichester, Horsham & Eastbourne coastal & South Downs advice.",
     "heroSummary": "From salty coastal breezes in Brighton, Worthing, and Eastbourne to South Downs rural homes around Lewes and Chichester — check Sussex warm-roof costs and Building Control rules.",
-    "pricing": { "projectLow": 6200, "projectHigh": 9700 },
+    "pricing": {
+      "projectLow": 6200,
+      "projectHigh": 9700
+    },
     "localHighlights": [
       "Brighton, Hove, Worthing & Shoreham coastal homes",
       "Chichester, Bognor Regis & Arundel West Sussex stock",
@@ -108,9 +141,21 @@
     "localOverview": "Sussex splits sharply between high-exposure coastal conservatories (Brighton, Worthing, Littlehampton, Eastbourne, Bexhill) where winter gale noise on polycarbonate sheets is a major complaint, and inland commuter/village homes across Horsham, Haywards Heath, Lewes, and Chichester. Replacing polycarbonate with an insulated lightweight tiled roof cuts rain and wind noise dramatically while lowering U-values from ~2.4 down to 0.15–0.18 W/m²K.",
     "accessNotes": "Hillside plots in Brighton, Hove, and Hastings often need stepped garden access or compact aluminium-frame roof systems that avoid heavy crane lifts.",
     "exampleProjects": [
-      "4m × 3m Lean-To warm roof with coastal-grade fixings in Worthing: £6,300 – £8,200",
-      "4m × 4m Victorian warm roof with 2 Velux windows in Horsham: £8,800 – £11,500",
-      "3.5m × 3m hybrid solid roof in Chichester: £7,400 – £9,600"
+      {
+        "profile": "4m × 3m Lean-To warm roof with coastal-grade fixings",
+        "scope": "Worthing",
+        "priceRange": "£6,300 – £8,200"
+      },
+      {
+        "profile": "4m × 4m Victorian warm roof with 2 Velux windows",
+        "scope": "Horsham",
+        "priceRange": "£8,800 – £11,500"
+      },
+      {
+        "profile": "3.5m × 3m hybrid solid roof",
+        "scope": "Chichester",
+        "priceRange": "£7,400 – £9,600"
+      }
     ],
     "nearbySlugs": ["kent", "surrey", "hampshire"],
     "faqs": [
@@ -143,7 +188,10 @@
     ],
     "metaDescription": "Compare 2026/27 conservatory warm-roof replacement costs in Hampshire. Winchester, Southampton, Basingstoke & New Forest pricing plus up to 3 vetted quotes.",
     "heroSummary": "Replace an overheating or freezing conservatory roof in Winchester, Basingstoke, Fareham, or the New Forest — compare realistic 2026/27 Hampshire installed ranges.",
-    "pricing": { "projectLow": 6100, "projectHigh": 9500 },
+    "pricing": {
+      "projectLow": 6100,
+      "projectHigh": 9500
+    },
     "localHighlights": [
       "Winchester, Chandler's Ford & Eastleigh family estates",
       "Basingstoke, Fleet & Farnborough M3 corridor homes",
@@ -153,9 +201,21 @@
     "localOverview": "Hampshire's 1980s–2000s suburban estates across Chandler's Ford, Hedge End, Basingstoke, Fareham, and Fleet feature thousands of south-facing Lean-To and Victorian conservatories that become unusable above 24°C in summer. Upgrading to a lightweight tiled or hybrid warm roof with solar-control roof windows turns these into comfortable year-round living spaces without the £35k+ cost of a brick extension.",
     "accessNotes": "New Forest National Park and Winchester conservation areas require careful tile matching (natural slate-effect or muted terracotta) and checking permitted development boundaries before ordering.",
     "exampleProjects": [
-      "4m × 3m Edwardian tiled warm roof in Chandler's Ford (inc. LABC sign-off): £6,400 – £8,300",
-      "4.5m × 3.5m Victorian warm roof + Velux in Basingstoke: £8,500 – £10,900",
-      "3.5m × 3m solar-control thermal glass roof in Fareham: £4,700 – £6,200"
+      {
+        "profile": "4m × 3m Edwardian tiled warm roof",
+        "scope": "Chandler's Ford (inc. LABC sign-off)",
+        "priceRange": "£6,400 – £8,300"
+      },
+      {
+        "profile": "4.5m × 3.5m Victorian warm roof + Velux",
+        "scope": "Basingstoke",
+        "priceRange": "£8,500 – £10,900"
+      },
+      {
+        "profile": "3.5m × 3m solar-control thermal glass roof",
+        "scope": "Fareham",
+        "priceRange": "£4,700 – £6,200"
+      }
     ],
     "nearbySlugs": ["surrey", "sussex", "berkshire", "dorset"],
     "faqs": [
@@ -190,7 +250,10 @@
     ],
     "metaDescription": "Compare 2026/27 conservatory warm-roof replacement costs in Berkshire. Reading, Wokingham, Maidenhead, Windsor & Newbury benchmarks plus up to 3 local quotes.",
     "heroSummary": "Upgrade a cold or noisy conservatory in Reading, Wokingham, Bracknell, Maidenhead, or Newbury — check 2026/27 Berkshire warm-roof costs and Building Control requirements.",
-    "pricing": { "projectLow": 6400, "projectHigh": 10000 },
+    "pricing": {
+      "projectLow": 6400,
+      "projectHigh": 10000
+    },
     "localHighlights": [
       "Wokingham, Earley, Woodley & Reading family homes",
       "Maidenhead, Windsor & Ascot Thames Valley suburbs",
@@ -200,9 +263,21 @@
     "localOverview": "Across Wokingham, Bracknell, Reading, and Maidenhead, modern family homes with 1990s–2000s conservatories are increasingly converted into quiet, thermally stable hybrid-working offices and dining spaces. Berkshire's strong property values mean homeowners consistently prioritise full LABC or Assent Building Regulations completion certificates so future conveyancing surveys pass without hiccups.",
     "accessNotes": "Conservation areas around Windsor, Bray, and central Henley/Maidenhead approaches may require heritage slate-grey profiles; standard suburban estates across Wokingham and Bracknell rarely face planning hurdles.",
     "exampleProjects": [
-      "4m × 3m Edwardian tiled warm roof in Wokingham: £6,600 – £8,600",
-      "4.5m × 4m hybrid solid roof with glazing panels in Maidenhead: £9,600 – £12,500",
-      "3.5m × 3m Lean-To warm roof in Newbury: £5,800 – £7,600"
+      {
+        "profile": "4m × 3m Edwardian tiled warm roof",
+        "scope": "Wokingham",
+        "priceRange": "£6,600 – £8,600"
+      },
+      {
+        "profile": "4.5m × 4m hybrid solid roof with glazing panels",
+        "scope": "Maidenhead",
+        "priceRange": "£9,600 – £12,500"
+      },
+      {
+        "profile": "3.5m × 3m Lean-To warm roof",
+        "scope": "Newbury",
+        "priceRange": "£5,800 – £7,600"
+      }
     ],
     "nearbySlugs": ["oxfordshire", "buckinghamshire", "surrey", "hampshire"],
     "faqs": [
@@ -228,7 +303,10 @@
     "postcodes": ["OX1–OX29", "OX33", "OX39", "OX44", "OX49", "RG9"],
     "metaDescription": "Compare 2026/27 conservatory warm-roof replacement costs in Oxfordshire. Oxford, Abingdon, Bicester, Witney & Henley-on-Thames pricing plus 3 local quotes.",
     "heroSummary": "Price a conservatory warm-roof upgrade in Oxford, Abingdon, Witney, Bicester, or Banbury — including Cotswold-edge & conservation-area tile guidance.",
-    "pricing": { "projectLow": 6300, "projectHigh": 9900 },
+    "pricing": {
+      "projectLow": 6300,
+      "projectHigh": 9900
+    },
     "localHighlights": [
       "Oxford, Kidlington & Botley suburban properties",
       "Abingdon, Didcot, Wantage & Wallingford estates",
@@ -238,9 +316,21 @@
     "localOverview": "Oxfordshire blends large 1990s–2010s family estates around Didcot, Abingdon, Bicester, and Witney with older Cotswold-stone and Thames-side village properties where roof aesthetics matter closely. Slate-effect and weathered-grey lightweight tiles blend cleanly with limestone and red-brick elevations while slashing winter heat loss across open, frost-prone Oxfordshire plots.",
     "accessNotes": "Listed buildings and conservation areas in central Oxford, Henley-on-Thames, Burford, and Wallingford require Listed Building Consent or planning confirmation before changing a glazed roof to a solid tiled finish.",
     "exampleProjects": [
-      "4m × 3m Edwardian tiled warm roof in Abingdon: £6,500 – £8,500",
-      "4.5m × 3.5m Victorian warm roof with 2 Velux windows in Witney: £8,800 – £11,300",
-      "4m × 3m Lean-To warm roof in Bicester: £6,100 – £7,900"
+      {
+        "profile": "4m × 3m Edwardian tiled warm roof",
+        "scope": "Abingdon",
+        "priceRange": "£6,500 – £8,500"
+      },
+      {
+        "profile": "4.5m × 3.5m Victorian warm roof with 2 Velux windows",
+        "scope": "Witney",
+        "priceRange": "£8,800 – £11,300"
+      },
+      {
+        "profile": "4m × 3m Lean-To warm roof",
+        "scope": "Bicester",
+        "priceRange": "£6,100 – £7,900"
+      }
     ],
     "nearbySlugs": ["berkshire", "buckinghamshire"],
     "faqs": [
@@ -266,7 +356,10 @@
     "postcodes": ["HP4–HP23", "HP27", "MK1–MK19", "SL0", "SL2", "SL7–SL9"],
     "metaDescription": "Compare 2026/27 conservatory warm-roof replacement costs in Buckinghamshire. Milton Keynes, High Wycombe, Aylesbury & Beaconsfield benchmarks + local quotes.",
     "heroSummary": "From Milton Keynes 1990s estates to Chilterns homes in Beaconsfield, Amersham, and Marlow — check 2026/27 Buckinghamshire warm-roof pricing and Building Regs rules.",
-    "pricing": { "projectLow": 6300, "projectHigh": 9900 },
+    "pricing": {
+      "projectLow": 6300,
+      "projectHigh": 9900
+    },
     "localHighlights": [
       "Milton Keynes, Newport Pagnell & Bletchley estates",
       "High Wycombe, Marlow & Bourne End homes",
@@ -276,9 +369,21 @@
     "localOverview": "Buckinghamshire features a huge wave of 1990s–2000s polycarbonate conservatories across Milton Keynes and Aylesbury alongside higher-spec commuter homes in Beaconsfield, Amersham, Gerrards Cross, and Marlow where hybrid solid-and-glass roofs and flush Velux installations are especially popular.",
     "accessNotes": "Chilterns AONB villages and conservation areas around Marlow and Amersham Old Town often prefer muted slate or weathered-terracotta tile finishes to harmonise with existing rooflines.",
     "exampleProjects": [
-      "4m × 3m Edwardian lightweight tiled warm roof in Milton Keynes: £6,300 – £8,200",
-      "5m × 4m hybrid solid roof with glazing panels in Beaconsfield: £10,600 – £13,800",
-      "4m × 3.5m Victorian warm roof in Aylesbury: £7,900 – £10,200"
+      {
+        "profile": "4m × 3m Edwardian lightweight tiled warm roof",
+        "scope": "Milton Keynes",
+        "priceRange": "£6,300 – £8,200"
+      },
+      {
+        "profile": "5m × 4m hybrid solid roof with glazing panels",
+        "scope": "Beaconsfield",
+        "priceRange": "£10,600 – £13,800"
+      },
+      {
+        "profile": "4m × 3.5m Victorian warm roof",
+        "scope": "Aylesbury",
+        "priceRange": "£7,900 – £10,200"
+      }
     ],
     "nearbySlugs": ["hertfordshire", "oxfordshire", "berkshire"],
     "faqs": [
@@ -312,7 +417,10 @@
     ],
     "metaDescription": "Compare 2026/27 conservatory warm-roof replacement costs in Essex. Chelmsford, Colchester, Brentwood, Southend & Basildon benchmarks plus 3 local quotes.",
     "heroSummary": "Replace a noisy polycarbonate or failing glass conservatory roof in Chelmsford, Colchester, Brentwood, or Southend — see realistic 2026/27 Essex costs upfront.",
-    "pricing": { "projectLow": 6100, "projectHigh": 9500 },
+    "pricing": {
+      "projectLow": 6100,
+      "projectHigh": 9500
+    },
     "localHighlights": [
       "Chelmsford, Brentwood & Billericay commuter suburbs",
       "Colchester, Braintree & Witham North Essex estates",
@@ -322,9 +430,21 @@
     "localOverview": "Essex has extensive 1980s–2000s suburban housing across Chelmsford, Basildon, Billericay, Colchester, and Southend-on-Sea where Lean-To and Victorian polycarbonate conservatories sit unused for half the year. Note also that clay shrinkage movement in parts of Essex makes a proper frame, dwarf-wall, and cill level check on survey especially worthwhile before installing a solid warm roof.",
     "accessNotes": "Coastal properties around Southend, Leigh-on-Sea, Clacton, and Frinton benefit from salt-resistant aluminium trims and stainless fixings; narrow terraced access in Leigh and Colchester works well with modular lightweight systems.",
     "exampleProjects": [
-      "4m × 3m Edwardian tiled warm roof in Chelmsford: £6,300 – £8,300",
-      "3.5m × 3m Lean-To warm roof in Southend-on-Sea: £5,600 – £7,400",
-      "4.5m × 4m Victorian warm roof + 2 Velux windows in Brentwood: £9,200 – £11,900"
+      {
+        "profile": "4m × 3m Edwardian tiled warm roof",
+        "scope": "Chelmsford",
+        "priceRange": "£6,300 – £8,300"
+      },
+      {
+        "profile": "3.5m × 3m Lean-To warm roof",
+        "scope": "Southend-on-Sea",
+        "priceRange": "£5,600 – £7,400"
+      },
+      {
+        "profile": "4.5m × 4m Victorian warm roof + 2 Velux windows",
+        "scope": "Brentwood",
+        "priceRange": "£9,200 – £11,900"
+      }
     ],
     "nearbySlugs": ["hertfordshire", "kent"],
     "faqs": [
@@ -358,7 +478,10 @@
     ],
     "metaDescription": "Compare 2026/27 conservatory warm-roof replacement costs in Hertfordshire. St Albans, Watford, Hitchin, Hertford & Welwyn Garden City pricing + 3 quotes.",
     "heroSummary": "Upgrade a conservatory in St Albans, Hertford, Hitchin, Watford, or Harpenden into a year-round room — check 2026/27 Hertfordshire pricing and Garden City rules.",
-    "pricing": { "projectLow": 6500, "projectHigh": 10100 },
+    "pricing": {
+      "projectLow": 6500,
+      "projectHigh": 10100
+    },
     "localHighlights": [
       "St Albans, Harpenden & Radlett commuter homes",
       "Welwyn Garden City, Hatfield & Hertford properties",
@@ -368,9 +491,21 @@
     "localOverview": "Hertfordshire homeowners across St Albans, Harpenden, Berkhamsted, and Bishop's Stortford frequently upgrade older conservatories to create bright year-round dining rooms or study spaces. Garden City Estate Management Schemes in Welwyn Garden City and Letchworth — plus St Albans conservation zones — make choosing a knowledgeable local installer who understands local approvals particularly important.",
     "accessNotes": "Welwyn Garden City and Letchworth Estate Management areas require checking estate consent before altering external roof appearance, even when statutory planning permission is not required.",
     "exampleProjects": [
-      "4m × 3m Edwardian tiled warm roof in St Albans: £6,800 – £8,800",
-      "4m × 3.5m hybrid solid roof with glazing panels in Harpenden: £8,900 – £11,600",
-      "3.5m × 3m Lean-To warm roof in Hitchin: £5,900 – £7,700"
+      {
+        "profile": "4m × 3m Edwardian tiled warm roof",
+        "scope": "St Albans",
+        "priceRange": "£6,800 – £8,800"
+      },
+      {
+        "profile": "4m × 3.5m hybrid solid roof with glazing panels",
+        "scope": "Harpenden",
+        "priceRange": "£8,900 – £11,600"
+      },
+      {
+        "profile": "3.5m × 3m Lean-To warm roof",
+        "scope": "Hitchin",
+        "priceRange": "£5,900 – £7,700"
+      }
     ],
     "nearbySlugs": ["buckinghamshire", "essex"],
     "faqs": [
@@ -396,7 +531,10 @@
     "postcodes": ["BH1–BH23", "DT1–DT11", "SP7–SP8"],
     "metaDescription": "Compare 2026/27 conservatory warm-roof replacement costs in Dorset. Bournemouth, Poole, Christchurch, Dorchester & Wimborne pricing plus up to 3 local quotes.",
     "heroSummary": "Replace a sweltering or leaky conservatory roof in Poole, Bournemouth, Christchurch, Wimborne, or Dorchester — see 2026/27 Dorset coastal & bungalow warm-roof costs.",
-    "pricing": { "projectLow": 6000, "projectHigh": 9400 },
+    "pricing": {
+      "projectLow": 6000,
+      "projectHigh": 9400
+    },
     "localHighlights": [
       "Poole, Bournemouth & Christchurch coastal suburbs",
       "Wimborne, Ferndown & Verwood bungalow estates",
@@ -406,9 +544,21 @@
     "localOverview": "Dorset has a particularly high share of detached bungalows and coastal homes across Ferndown, Wimborne, Christchurch, Poole, and Weymouth where south-facing conservatories suffer extreme summer heat gain and winter storm noise. Low-pitch Lean-To warm-roof kits engineered down to 10–15° are especially popular on Dorset bungalows where eaves height beneath the main roof fascia is tight.",
     "accessNotes": "Bungalow eaves height can restrict standard roof pitches — installers routinely use low-profile aluminium ring beams and 10°-rated lightweight tile profiles (or hybrid glazing) to clear existing guttering cleanly.",
     "exampleProjects": [
-      "4m × 3m low-pitch bungalow Lean-To warm roof in Ferndown: £6,100 – £8,000",
-      "4.5m × 3.5m coastal Victorian warm roof in Poole (marine fixings): £8,400 – £10,800",
-      "3.5m × 3m thermal glass replacement in Dorchester: £4,600 – £6,000"
+      {
+        "profile": "4m × 3m low-pitch bungalow Lean-To warm roof",
+        "scope": "Ferndown",
+        "priceRange": "£6,100 – £8,000"
+      },
+      {
+        "profile": "4.5m × 3.5m coastal Victorian warm roof",
+        "scope": "Poole (marine fixings)",
+        "priceRange": "£8,400 – £10,800"
+      },
+      {
+        "profile": "3.5m × 3m thermal glass replacement",
+        "scope": "Dorchester",
+        "priceRange": "£4,600 – £6,000"
+      }
     ],
     "nearbySlugs": ["hampshire"],
     "faqs": [

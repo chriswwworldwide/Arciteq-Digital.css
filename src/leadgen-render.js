@@ -1509,14 +1509,25 @@ export function renderLeadgenLocationPage({
     location.exampleProjects ||
     []
   )
-    .map(
-      (row) => `
+    .map((row) => {
+      if (typeof row === "string") {
+        const idx = row.lastIndexOf(":");
+        const label = idx > -1 ? row.slice(0, idx).trim() : row;
+        const range = idx > -1 ? row.slice(idx + 1).trim() : "";
+        return `
       <tr>
-        <td>${esc(row.profile)}</td>
+        <td>${esc(label)}</td>
+        <td>${esc(location.name)}</td>
+        <td><strong>${esc(range)}</strong></td>
+      </tr>`;
+      }
+      return `
+      <tr>
+        <td>${esc(row.profile || "")}</td>
         <td>${esc(row.frequency || row.scope || "")}</td>
         <td><strong>${esc(row.monthlyRange || row.priceRange || "")}</strong></td>
-      </tr>`,
-    )
+      </tr>`;
+    })
     .join("");
 
   const bodyHtml = `

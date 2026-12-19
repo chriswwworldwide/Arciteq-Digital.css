@@ -776,33 +776,32 @@ export function createLeadgenRouter({
       let billedAmount = req.body?.billed_amount_gbp;
 
       // If marked "billed" from Desk without an explicit override amount, compute
-      // billed_amount_gbp from the forwarded partner(s)' price_gbp so weekly totals stay accurate.
+      // billed_amount_gbp from forwarded per-lead partner(s)' price_gbp (excluding
+      // monthly retainers) so weekly totals stay accurate even after additional forwards.
       if (req.body?.status === "billed" && billedAmount === undefined) {
         const existing = await getLeadgenEnquiry(tenantId, leadId);
         if (!existing)
           return res.status(404).json({ error: "Enquiry not found" });
-        if (existing.billed_amount_gbp == null) {
-          const forwarded = Array.isArray(existing.forwarded_partners)
-            ? existing.forwarded_partners
-            : [];
-          const partnerIds = [
-            ...new Set(
-              [
-                ...forwarded.map((f) => String(f?.partner_id || "").trim()),
-                String(existing.partner_id || "").trim(),
-              ].filter(Boolean),
-            ),
-          ];
-          if (partnerIds.length > 0) {
-            const partnerRows = await Promise.all(
-              partnerIds.map((pid) => getLeadgenPartner(tenantId, pid)),
-            );
-            const sum = partnerRows.reduce(
-              (acc, p) => acc + (Number(p?.price_gbp) || 0),
-              0,
-            );
-            if (sum > 0) billedAmount = sum;
-          }
+        const forwarded = Array.isArray(existing.forwarded_partners)
+          ? existing.forwarded_partners
+          : [];
+        const partnerIds = [
+          ...new Set(
+            [
+              ...forwarded.map((f) => String(f?.partner_id || "").trim()),
+              String(existing.partner_id || "").trim(),
+            ].filter(Boolean),
+          ),
+        ];
+        if (partnerIds.length > 0) {
+          const partnerRows = await Promise.all(
+            partnerIds.map((pid) => getLeadgenPartner(tenantId, pid)),
+          );
+          const sum = partnerRows.reduce((acc, p) => {
+            if (!p || p.billing_model === "retainer") return acc;
+            return acc + (Number(p.price_gbp) || 0);
+          }, 0);
+          if (sum > 0) billedAmount = sum;
         }
       }
 

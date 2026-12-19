@@ -359,7 +359,8 @@ function formatScopeLines(
   if (calculatorType === "septic-gbr") {
     const dischargeLabels = {
       watercourse: "Watercourse / ditch / stream (GBR upgrade required)",
-      "drainage-field": "Drainage field / soakaway",
+      "drainage-field": "Verified BS 6297 drainage field",
+      "soakaway-pit": "Older soakaway pit / brick chamber (non-compliant)",
       cesspool: "Sealed cesspool",
       unknown: "Not sure / needs survey",
     };

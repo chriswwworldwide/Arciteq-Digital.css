@@ -482,7 +482,8 @@ function renderSepticGbrInputs({
               <label for="lg-discharge">Where does your current tank discharge?</label>
               <select id="lg-discharge" name="dischargeType">
                 <option value="watercourse" selected>Ditch, stream, river or watercourse</option>
-                <option value="drainage-field">Drainage field / underground soakaway</option>
+                <option value="drainage-field">Verified BS 6297 drainage field (perforated pipe trenches)</option>
+                <option value="soakaway-pit">Older soakaway pit / brick chamber (non-compliant)</option>
                 <option value="cesspool">Sealed cesspool (no outlet, emptied regularly)</option>
                 <option value="unknown">Not sure — need a survey to check</option>
               </select>

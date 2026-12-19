@@ -363,22 +363,31 @@
         let detail =
           "Septic tanks discharging to a compliant BS 6297 drainage field (or sealed cesspools) remain permitted provided they are maintained, structurally sound, and outside Source Protection Zone 1.";
 
-        if (c.dischargeType === "watercourse") {
+        if (
+          c.dischargeType === "watercourse" ||
+          c.dischargeType === "soakaway-pit"
+        ) {
           statusClass = "is-action";
           headline =
-            "Upgrade required under Environment Agency General Binding Rules (2020)";
+            c.dischargeType === "soakaway-pit"
+              ? "Soakaway pit non-compliant — upgrade or BS 6297 drainage field required"
+              : "Upgrade required under Environment Agency General Binding Rules (2020)";
           detail =
-            "Septic tanks can no longer discharge directly to a ditch, stream, or watercourse in England. You must upgrade to a BS EN 12566-3 sewage treatment plant or divert to a compliant drainage field.";
+            c.dischargeType === "soakaway-pit"
+              ? "Deep brick soakaway pits and crate soakaways do not meet BS 6297 or Building Regulations Part H for foul sewage. Replace with a compliant BS 6297 drainage field (in permeable ground) or a BS EN 12566-3 sewage treatment plant."
+              : "Septic tanks can no longer discharge directly to a ditch, stream, or watercourse in England. You must upgrade to a BS EN 12566-3 sewage treatment plant or divert to a compliant drainage field.";
         } else if (
           c.dischargeType === "unknown" ||
           c.tankAge === "pre-2000" ||
-          c.groundType === "clay"
+          c.tankAge === "unknown" ||
+          c.groundType === "clay" ||
+          c.groundType === "unknown"
         ) {
           statusClass = "is-check";
           headline =
             "Drainage & GBR compliance survey recommended before quoting";
           detail =
-            "Pre-2000 tanks, heavy clay soils, or unverified outlets often fail percolation or homebuyer surveys. A site inspection confirms whether a new drainage field or full sewage treatment plant is needed.";
+            "Pre-2000 tanks, heavy clay soils, or unverified outlets, tank ages, or ground percolation often fail homebuyer surveys. A site inspection confirms whether a compliant BS 6297 drainage field or full sewage treatment plant is needed.";
         }
 
         const verdictBox = shell.querySelector("[data-gbr-verdict]");

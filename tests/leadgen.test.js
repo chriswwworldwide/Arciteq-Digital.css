@@ -19,6 +19,8 @@ import {
   formatPartnerForwardEmail,
   formatBuyerConfirmationEmail,
   sanitizeAttribution,
+  getIsoWeekKey,
+  formatWeeklyLeadgenDigest,
 } from "../src/leadgen-scoring.js";
 import {
   renderLeadgenHome,
@@ -40,6 +42,7 @@ import {
   createLeadgenRouter,
   validateLeadgenForward,
   processLeadgenScheduledGuideEvents,
+  runWeeklyLeadgenDigest,
 } from "../server/leadgen.js";
 import { createSeoRouter } from "../server/seo.js";
 
@@ -49,32 +52,37 @@ async function withServer(app, fn) {
   const server = app.listen(0);
   await new Promise((r) => server.once("listening", r));
   const { port } = server.address();
-  const request = (reqPath, { host, method = "GET" } = {}) =>
+  const request = (
+    reqPath,
+    { host, method = "GET", headers = {}, body = null } = {},
+  ) =>
     new Promise((resolve, reject) => {
+      const reqHeaders = { ...(host ? { Host: host } : {}), ...headers };
       const req = http.request(
         {
           hostname: "127.0.0.1",
           port,
           path: reqPath,
           method,
-          headers: host ? { Host: host } : {},
+          headers: reqHeaders,
         },
         (res) => {
-          let body = "";
+          let respBody = "";
           res.setEncoding("utf8");
           res.on("data", (chunk) => {
-            body += chunk;
+            respBody += chunk;
           });
           res.on("end", () =>
             resolve({
               status: res.statusCode,
               headers: res.headers,
-              body,
+              body: respBody,
             }),
           );
         },
       );
       req.on("error", reject);
+      if (body != null) req.write(body);
       req.end();
     });
   try {
@@ -2234,5 +2242,315 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
         "velux-roof-windows-solid-conservatory-roof-guide",
       );
     });
+  });
+
+  it("renders WarmRoof custom UI & region strings, removes Lead Matching from public JSON-LD, and applies per-hub themes & inline SVGs across all 3 hubs", () => {
+    const cleanPack = loadLeadgenSite(ROOT, "cleandeskuk");
+    const septicPack = loadLeadgenSite(ROOT, "septiccheckuk");
+    const warmPack = loadLeadgenSite(ROOT, "warmroofuk");
+
+    const cleanHome = renderLeadgenHome({
+      pack: cleanPack,
+      basePath: "",
+      origin: "https://cleandeskuk.co.uk",
+      now: new Date("2026-12-19T12:00:00Z"),
+    });
+    const septicHome = renderLeadgenHome({
+      pack: septicPack,
+      basePath: "",
+      origin: "https://septiccheckuk.co.uk",
+      now: new Date("2026-12-19T12:00:00Z"),
+    });
+    const warmHome = renderLeadgenHome({
+      pack: warmPack,
+      basePath: "",
+      origin: "https://warmroofuk.co.uk",
+      now: new Date("2026-12-19T12:00:00Z"),
+    });
+    const warmRegion = renderLeadgenRegionPage({
+      pack: warmPack,
+      region: warmPack.site.regions.find((r) => r.slug === "south-east"),
+      basePath: "",
+      origin: "https://warmroofuk.co.uk",
+    });
+    const warmGuides = renderLeadgenGuidesIndex({
+      pack: warmPack,
+      basePath: "",
+      origin: "https://warmroofuk.co.uk",
+      now: new Date("2026-12-19T12:00:00Z"),
+    });
+    const warmGuide = renderLeadgenGuidePage({
+      pack: warmPack,
+      guide: warmPack.guides[0],
+      basePath: "",
+      origin: "https://warmroofuk.co.uk",
+    });
+    const warmDesk = renderLeadgenDeskPage({
+      pack: warmPack,
+      basePath: "",
+      origin: "https://warmroofuk.co.uk",
+      now: new Date("2026-12-19T12:00:00Z"),
+    });
+
+    // 1. WarmRoof custom UI & region keys render instead of fallbacks
+    expect(warmHome).toContain("UK Conservatory Warm-Roof Calculator");
+    expect(warmHome).toContain(
+      "See straight away whether Building Control sign-off and a structural load check of your existing window frames are required.",
+    );
+    expect(warmGuide).toContain("Local Conservatory Roof Replacement Guides");
+    expect(warmRegion).toContain(
+      "Conservatory Warm-Roof Replacement South East England — 2026/27 Costs | WarmRoof UK",
+    );
+    expect(warmRegion).toContain(
+      "Realistic installed pricing, Building Regulations sign-off guidance, and vetted local conservatory roof installers across 10 South East commuter and coastal counties.",
+    );
+    expect(warmRegion).toContain("£6,200–£9,600");
+    expect(warmGuides).toContain("UK Conservatory Warm-Roof Guides");
+    expect(warmGuides).toContain(
+      "Practical homeowner guides on 2026/27 warm-roof replacement costs",
+    );
+    expect(warmGuide).toContain(
+      "See realistic 2026/27 UK installed cost ranges for Lean-To, Edwardian, Victorian, and Gable roofs",
+    );
+    expect(warmDesk).toContain("Protected owner Lead Desk for WarmRoof UK");
+    expect(warmDesk).toContain("data-desk-test-digest");
+
+    // 2. Zero "Lead Matching" in public JSON-LD across all 3 hubs
+    for (const html of [cleanHome, septicHome, warmHome, warmRegion]) {
+      const ldMatches = [
+        ...html.matchAll(
+          /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
+        ),
+      ].map((m) => m[1]);
+      expect(ldMatches.length).toBeGreaterThan(0);
+      for (const jsonStr of ldMatches) {
+        expect(jsonStr).not.toContain("Lead Matching");
+      }
+    }
+    expect(septicHome).toContain(
+      "Off-Mains Drainage & Sewage Treatment Quote Comparison",
+    );
+    expect(warmHome).toContain(
+      "Conservatory Warm-Roof Replacement Quote Comparison",
+    );
+
+    // 3. Per-hub theme CSS variables, SepticCheck inline SVG compliance diagram, WarmRoof style SVG picker & optional heroImage
+    expect(cleanHome).toContain("--lg-navy:#0f2136");
+    expect(cleanHome).toContain("--lg-accent:#1d4ed8");
+    expect(septicHome).toContain("--lg-navy:#102a24");
+    expect(septicHome).toContain("--lg-accent:#0d7a5f");
+    expect(warmHome).toContain("--lg-navy:#1f2428");
+    expect(warmHome).toContain("--lg-accent:#b45309");
+
+    expect(septicHome).toContain("NON-COMPLIANT (GBR 2020)");
+    expect(septicHome).toContain("BS EN 12566-3");
+    expect(septicHome).toContain("BS 6297");
+
+    expect(warmHome).toContain('data-roof-style-btn="lean-to"');
+    expect(warmHome).toContain('data-roof-style-btn="edwardian"');
+    expect(warmHome).toContain('data-roof-style-btn="victorian"');
+    expect(warmHome).toContain('data-roof-style-btn="gable"');
+    expect(warmHome).toContain('data-roof-style-btn="p-shape"');
+
+    const warmWithHero = renderLeadgenHome({
+      pack: {
+        ...warmPack,
+        site: {
+          ...warmPack.site,
+          heroImage: {
+            src: "/leadgen-assets/warmroof-hero.webp",
+            alt: "Tiled conservatory warm roof exterior",
+            width: 800,
+            height: 520,
+          },
+        },
+      },
+      basePath: "",
+      origin: "https://warmroofuk.co.uk",
+      now: new Date("2026-12-19T12:00:00Z"),
+    });
+    expect(warmWithHero).toContain('src="/leadgen-assets/warmroof-hero.webp"');
+    expect(warmWithHero).toContain('width="800" height="520"');
+  });
+
+  it("formats weekly portfolio owner digest, enforces ISO-week dedupe, retries on mail failure, and authenticates the cron endpoint", async () => {
+    const monday = new Date("2026-12-21T08:05:00Z");
+    const weekKey = getIsoWeekKey(monday);
+    expect(weekKey).toBe("2026-W52");
+
+    const formatted = formatWeeklyLeadgenDigest({
+      weekKey,
+      generatedAt: "2026-12-21",
+      hubs: [
+        {
+          tenantId: "cleandeskuk",
+          brandName: "CleanDesk UK",
+          domain: "cleandeskuk.co.uk",
+          enquiriesThisWeek: 5,
+          enquiriesTotal: 14,
+          organicThisWeek: 3,
+          paidThisWeek: 2,
+          billedThisWeekGbp: 225,
+          unforwardedOver24h: 1,
+          areasMissingPartners: ["guildford"],
+          liveGuidesCount: 5,
+          scheduledGuidesCount: 5,
+          nextPublishAt: "2027-01-05",
+          deskUrl: "https://cleandeskuk.co.uk/desk/",
+        },
+        {
+          tenantId: "warmroofuk",
+          brandName: "WarmRoof UK",
+          domain: "warmroofuk.co.uk",
+          enquiriesThisWeek: 2,
+          enquiriesTotal: 2,
+          organicThisWeek: 2,
+          paidThisWeek: 0,
+          billedThisWeekGbp: 0,
+          unforwardedOver24h: 0,
+          areasMissingPartners: [],
+          liveGuidesCount: 10,
+          scheduledGuidesCount: 0,
+          nextPublishAt: null,
+          deskUrl: "https://warmroofuk.co.uk/desk/",
+        },
+      ],
+    });
+
+    expect(formatted.subject).toContain("2026-W52");
+    expect(formatted.subject).toContain("7 enquiries");
+    expect(formatted.needsActionCount).toBe(3);
+    expect(formatted.body).toContain("CleanDesk UK (cleandeskuk.co.uk)");
+    expect(formatted.body).toContain("3 organic · 2 paid/Bing");
+    expect(formatted.body).toContain("£225");
+    expect(formatted.body).toContain("unforwarded >24h");
+    expect(formatted.body).toContain(
+      "Areas with enquiries but 0 active partners: guildford",
+    );
+    expect(formatted.body).toContain("Guide queue empty (0 scheduled)");
+    expect(formatted.body).toContain("next: 2027-01-05");
+
+    // ISO-week dedupe + failure claim release
+    const claims = new Set();
+    const claimEvent = async (tenantId, key) => {
+      const k = `${tenantId}:${key}`;
+      if (claims.has(k)) return false;
+      claims.add(k);
+      return true;
+    };
+    const releaseEvent = async (tenantId, key) => {
+      claims.delete(`${tenantId}:${key}`);
+    };
+    const sentMails = [];
+    let shouldFail = true;
+    const sendEmail = async (mail) => {
+      if (shouldFail) return { sent: false, error: "SMTP temporary error" };
+      sentMails.push(mail);
+      return { sent: true };
+    };
+    const stubStats = async () => ({
+      enquiriesThisWeek: 1,
+      enquiriesTotal: 3,
+      organicThisWeek: 1,
+      paidThisWeek: 0,
+      billedThisWeekGbp: 75,
+      unforwardedOver24h: 0,
+      areasMissingPartners: [],
+    });
+
+    // First attempt fails -> releases claim
+    const first = await runWeeklyLeadgenDigest({
+      now: monday,
+      alertEmailTo: "owner@example.co.uk",
+      sendEmail,
+      claimEvent,
+      releaseEvent,
+      loadHubStats: stubStats,
+    });
+    expect(first.ok).toBe(false);
+    expect(first.sent).toBe(false);
+    expect(claims.size).toBe(0);
+
+    // Retry succeeds -> claims 2026-W52 and covers all 3 live leadgen hubs
+    shouldFail = false;
+    const second = await runWeeklyLeadgenDigest({
+      now: monday,
+      alertEmailTo: "owner@example.co.uk",
+      sendEmail,
+      claimEvent,
+      releaseEvent,
+      loadHubStats: stubStats,
+    });
+    expect(second.ok).toBe(true);
+    expect(second.sent).toBe(true);
+    expect(second.hubCount).toBe(3);
+    expect(sentMails).toHaveLength(1);
+    expect(sentMails[0].body).toContain("CleanDesk UK");
+    expect(sentMails[0].body).toContain("SepticCheck UK");
+    expect(sentMails[0].body).toContain("WarmRoof UK");
+
+    // Duplicate call in the same ISO week is skipped
+    const third = await runWeeklyLeadgenDigest({
+      now: monday,
+      alertEmailTo: "owner@example.co.uk",
+      sendEmail,
+      claimEvent,
+      releaseEvent,
+      loadHubStats: stubStats,
+    });
+    expect(third.ok).toBe(true);
+    expect(third.sent).toBe(false);
+    expect(third.skipped).toBe(true);
+    expect(sentMails).toHaveLength(1);
+
+    // Cron HTTP endpoint enforces secret auth
+    const prevCronSecret = process.env.CRON_SECRET;
+    process.env.CRON_SECRET = "test-cron-secret-1234";
+    const app = express();
+    app.use(express.json());
+    app.use(
+      createLeadgenRouter({
+        requireDeskAccess: async (_req, res) => {
+          res.status(401).json({ error: "Unauthorized" });
+          return null;
+        },
+        submissionLimiter: (_req, _res, next) => next(),
+        alertEmailTo: "owner@example.co.uk",
+        sendEmail,
+        claimEvent,
+        releaseEvent,
+        loadHubStats: stubStats,
+        getNow: () => monday,
+        enableWeeklyDigestScheduler: false,
+      }),
+    );
+
+    try {
+      await withServer(app, async (request) => {
+        const unauth = await request("/api/leadgen/cron/weekly-digest", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({}),
+        });
+        expect(unauth.status).toBe(401);
+
+        const authed = await request("/api/leadgen/cron/weekly-digest", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-cron-secret": "test-cron-secret-1234",
+          },
+          body: JSON.stringify({ force: true }),
+        });
+        expect(authed.status).toBe(200);
+        const json = JSON.parse(authed.body);
+        expect(json.ok).toBe(true);
+        expect(json.sent).toBe(true);
+        expect(json.hubCount).toBe(3);
+      });
+    } finally {
+      if (prevCronSecret === undefined) delete process.env.CRON_SECRET;
+      else process.env.CRON_SECRET = prevCronSecret;
+    }
   });
 });

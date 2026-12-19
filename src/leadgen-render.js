@@ -129,7 +129,7 @@ function getSiteUi(site = {}) {
     regionHeadingPrefix: ui.regionHeadingPrefix || `${serviceLabel} in`,
     serviceLabel,
     serviceName,
-    serviceType: ui.serviceType || `${serviceLabel} Lead Matching`,
+    serviceType: ui.serviceType || `${serviceLabel} Quote Comparison`,
     guideCategoryDefault:
       ui.guideCategoryDefault || (b2b ? "B2B Guide" : "UK Guide"),
     homeFaqTitle: ui.homeFaqTitle || `${serviceLabel} FAQs`,
@@ -558,18 +558,65 @@ function renderSepticGbrResult({ pricing }) {
           </div>`;
 }
 
+function renderRoofStylePicker() {
+  const styles = [
+    {
+      value: "lean-to",
+      label: "Lean-To",
+      svg: `<svg viewBox="0 0 64 40" width="44" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34V10l44 10v14H10Z"/><path d="M10 20h44M24 13v21M39 17v17"/></svg>`,
+    },
+    {
+      value: "edwardian",
+      label: "Edwardian",
+      svg: `<svg viewBox="0 0 64 40" width="44" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20 20 9h24l12 11v14H8V20Z"/><path d="M8 20h48M20 9l-2 11M44 9l2 11M32 20v14"/></svg>`,
+    },
+    {
+      value: "victorian",
+      label: "Victorian",
+      svg: `<svg viewBox="0 0 64 40" width="44" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20 32 8l22 12v14H10V20Z"/><path d="M10 20l11 4h22l11-4M32 8v16M21 24v10M43 24v10"/></svg>`,
+    },
+    {
+      value: "gable",
+      label: "Gable-End",
+      svg: `<svg viewBox="0 0 64 40" width="44" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20 32 7l22 13v14H10V20Z"/><path d="M10 20h44M32 7v27M21 20v14M43 20v14"/></svg>`,
+    },
+    {
+      value: "p-shape",
+      label: "P-Shape",
+      svg: `<svg viewBox="0 0 64 40" width="44" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21 16 12h20l8 7 14 2v13H6V21Z"/><path d="M6 21h38M36 12l2 22M44 19v15M20 21v13"/></svg>`,
+    },
+  ];
+  return `
+            <div class="lg-roof-style-grid" role="group" aria-label="Choose conservatory roof style">
+              ${styles
+                .map(
+                  (s) => `
+              <button type="button" class="lg-roof-style-btn${s.value === "edwardian" ? " is-active" : ""}" data-roof-style-btn="${s.value}" aria-pressed="${s.value === "edwardian" ? "true" : "false"}">
+                ${s.svg}
+                <span>${esc(s.label)}</span>
+              </button>`,
+                )
+                .join("")}
+            </div>`;
+}
+
 function renderConservatoryRoofInputs({
   location,
   region,
   areaOptions,
   site,
+  ui,
+  activeAreaName,
   fallbackPricing,
 }) {
   const activeSlug = location?.slug || "";
   const fbLow = fallbackPricing?.projectLow ?? fallbackPricing?.low ?? 6200;
   const fbHigh = fallbackPricing?.projectHigh ?? fallbackPricing?.high ?? 9600;
   return `
+          <div class="lg-eyebrow">${esc(ui.calculatorEyebrow)}</div>
+          <h2 class="lg-calc-title">${esc(activeAreaName)} ${esc(ui.calculatorTitleSuffix)}</h2>
           <div class="lg-calc-inputs">
+            ${renderRoofStylePicker()}
             <div class="lg-field-row">
               <div class="lg-field">
                 <label for="lg-roof-style">Conservatory style</label>
@@ -981,6 +1028,101 @@ function renderCalculatorWidget({
     </div>`;
 }
 
+function buildThemeStyleTag(site = {}) {
+  const theme = site?.ui?.theme;
+  if (!theme || typeof theme !== "object") return "";
+  const safeColor = (val) => {
+    const s = String(val || "").trim();
+    return /^#[0-9a-fA-F]{3,8}$/.test(s) ? s : "";
+  };
+  const decls = [];
+  const navy = safeColor(theme.navy);
+  const accent = safeColor(theme.accent);
+  const accentHover = safeColor(theme.accentHover);
+  const accentSoft = safeColor(theme.accentSoft);
+  if (navy) decls.push(`--lg-navy:${navy}`);
+  if (accent) decls.push(`--lg-accent:${accent}`);
+  if (accentHover) decls.push(`--lg-accent-hover:${accentHover}`);
+  if (accentSoft) decls.push(`--lg-accent-soft:${accentSoft}`);
+  if (!decls.length) return "";
+  return `<style data-lg-theme>:root{${decls.join(";")};}</style>`;
+}
+
+function renderSepticComplianceDiagram() {
+  return `
+    <section class="lg-section lg-section-tight" aria-labelledby="gbr-diagram-heading">
+      <div class="lg-container">
+        <div class="lg-card lg-diagram-card">
+          <div class="lg-eyebrow">England General Binding Rules (2020) — Visual Reference</div>
+          <h2 id="gbr-diagram-heading" style="margin:0.25rem 0 0.4rem">Non-Compliant vs Compliant Off-Mains Discharges</h2>
+          <p class="lg-small lg-muted" style="margin:0 0 1rem">Since 1 January 2020, septic tanks in England can no longer discharge directly to a ditch, stream, or river. Upgrades must use a BS EN 12566-3 sewage treatment plant or a compliant BS 6297 drainage field.</p>
+          <div class="lg-diagram-wrap">
+            <svg viewBox="0 0 760 210" width="760" height="210" role="img" aria-label="Diagram comparing non-compliant septic tank watercourse discharge against compliant BS EN 12566-3 sewage treatment plant and BS 6297 drainage field options" xmlns="http://www.w3.org/2000/svg">
+              <!-- Row 1: Non-Compliant -->
+              <rect x="8" y="10" width="744" height="58" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+              <rect x="22" y="21" width="166" height="36" rx="7" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
+              <text x="105" y="43" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">Old Septic Tank</text>
+              <path d="M196 39h68" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M257 33l8 6-8 6" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="272" y="21" width="218" height="36" rx="7" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
+              <text x="381" y="43" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#7f1d1d">Ditch / Stream / Watercourse</text>
+              <rect x="514" y="23" width="222" height="32" rx="16" fill="#b91c1c"/>
+              <text x="625" y="43" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">✕ NON-COMPLIANT (GBR 2020)</text>
+
+              <!-- Row 2: Compliant Option A (STP) -->
+              <rect x="8" y="78" width="744" height="58" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+              <rect x="22" y="89" width="166" height="36" rx="7" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+              <text x="105" y="105" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#065f46">BS EN 12566-3</text>
+              <text x="105" y="120" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#047857">Sewage Treatment Plant</text>
+              <path d="M196 107h68" stroke="#047857" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M257 101l8 6-8 6" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="272" y="89" width="218" height="36" rx="7" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+              <text x="381" y="111" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#065f46">Watercourse or Drainage Field</text>
+              <rect x="514" y="91" width="222" height="32" rx="16" fill="#047857"/>
+              <text x="625" y="111" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">✓ COMPLIANT UPGRADE</text>
+
+              <!-- Row 3: Compliant Option B (Drainage Field) -->
+              <rect x="8" y="146" width="744" height="58" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+              <rect x="22" y="157" width="166" height="36" rx="7" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+              <text x="105" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#065f46">Maintained Septic Tank</text>
+              <path d="M196 175h68" stroke="#047857" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M257 169l8 6-8 6" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="272" y="157" width="218" height="36" rx="7" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+              <text x="381" y="173" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#065f46">BS 6297 Drainage Field</text>
+              <text x="381" y="188" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#047857">(Permeable soil, outside SPZ1)</text>
+              <rect x="514" y="159" width="222" height="32" rx="16" fill="#047857"/>
+              <text x="625" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">✓ COMPLIANT TO GROUND</text>
+            </svg>
+          </div>
+          <p class="lg-small lg-muted" style="margin:0.75rem 0 0">Applies to England under Environment Agency General Binding Rules. Wales (NRW) and Scotland (SEPA) operate separate registration and permit regimes.</p>
+        </div>
+      </div>
+    </section>`;
+}
+
+function renderHeroImageFigure(heroImage) {
+  if (!heroImage || typeof heroImage !== "object") return "";
+  const src = String(heroImage.src || "").trim();
+  if (!src || (!src.startsWith("/") && !src.startsWith("https://"))) {
+    return "";
+  }
+  const width = Math.max(
+    100,
+    Number.parseInt(String(heroImage.width || 640), 10) || 640,
+  );
+  const height = Math.max(
+    100,
+    Number.parseInt(String(heroImage.height || 420), 10) || 420,
+  );
+  const alt = String(heroImage.alt || "").trim();
+  const caption = String(heroImage.caption || "").trim();
+  return `
+          <figure class="lg-hero-media">
+            <img src="${esc(src)}" alt="${esc(alt)}" width="${width}" height="${height}" decoding="async" fetchpriority="high" />
+            ${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}
+          </figure>`;
+}
+
 function renderLayout({
   site,
   basePath,
@@ -999,6 +1141,7 @@ function renderLayout({
   const ui = getSiteUi(site);
   const faviconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='${ui.faviconBg}'/><text x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='#ffffff'>${esc(brandMark).slice(0, 3)}</text></svg>`;
   const faviconHref = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
+  const themeStyleTag = buildThemeStyleTag(site);
   const jsonLdTags = jsonLd
     .filter(Boolean)
     .map(
@@ -1032,6 +1175,7 @@ function renderLayout({
     <meta name="twitter:description" content="${esc(description)}" />
     <link rel="icon" type="image/svg+xml" href="${faviconHref}" />
     <link rel="stylesheet" href="/leadgen-chassis/styles.css" />
+    ${themeStyleTag}
     ${jsonLdTags}
   </head>
   <body>
@@ -1135,17 +1279,24 @@ export function renderLeadgenHome({
     )
     .join("");
 
+  const heroImageHtml = renderHeroImageFigure(site.heroImage);
+  const complianceDiagramHtml =
+    site.calculatorType === "septic-gbr" ? renderSepticComplianceDiagram() : "";
+
   const bodyHtml = `
-    <section class="lg-hero">
-      <div class="lg-container">
-        <div class="lg-eyebrow">${esc(site.heroEyebrow || "United Kingdom")}</div>
-        <h1>${esc(site.heroTitle)}</h1>
-        <p class="lg-hero-dek">${esc(site.heroSubtitle)}</p>
-        <div class="lg-trust-pills">
-          ${(site.trustPoints || [])
-            .map((pt) => `<span>${esc(pt)}</span>`)
-            .join("")}
+    <section class="lg-hero${heroImageHtml ? " lg-hero-with-media" : ""}">
+      <div class="lg-container${heroImageHtml ? " lg-hero-grid" : ""}">
+        <div>
+          <div class="lg-eyebrow">${esc(site.heroEyebrow || "United Kingdom")}</div>
+          <h1>${esc(site.heroTitle)}</h1>
+          <p class="lg-hero-dek">${esc(site.heroSubtitle)}</p>
+          <div class="lg-trust-pills">
+            ${(site.trustPoints || [])
+              .map((pt) => `<span>${esc(pt)}</span>`)
+              .join("")}
+          </div>
         </div>
+        ${heroImageHtml}
       </div>
     </section>
 
@@ -1154,6 +1305,8 @@ export function renderLeadgenHome({
         ${renderCalculatorWidget({ site, location: null, basePath, locations, regions: pack.regions })}
       </div>
     </section>
+
+    ${complianceDiagramHtml}
 
     <section class="lg-section lg-section-alt">
       <div class="lg-container">
@@ -1969,13 +2122,12 @@ export function renderLeadgenDeskPage({
     nextGuidePublishAt: nextScheduled ? String(nextScheduled.publishAt) : null,
     hasIndexNow,
   };
-  const indexNowControlsHtml = hasIndexNow
-    ? `
+  const indexNowControlsHtml = `
             <div style="margin-top:0.65rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">
-              <button type="button" class="lg-btn lg-btn-ghost lg-btn-sm" data-desk-indexnow>Ping Bing IndexNow</button>
-              <span class="lg-small lg-muted" data-desk-indexnow-status role="status"></span>
-            </div>`
-    : "";
+              ${hasIndexNow ? '<button type="button" class="lg-btn lg-btn-ghost lg-btn-sm" data-desk-indexnow>Ping Bing IndexNow</button><span class="lg-small lg-muted" data-desk-indexnow-status role="status"></span>' : ""}
+              <button type="button" class="lg-btn lg-btn-ghost lg-btn-sm" data-desk-test-digest>Send test digest</button>
+              <span class="lg-small lg-muted" data-desk-digest-status role="status"></span>
+            </div>`;
   const emptyQueueBannerHtml =
     scheduledGuides.length === 0
       ? `

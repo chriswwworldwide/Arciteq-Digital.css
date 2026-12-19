@@ -425,3 +425,103 @@ export async function upsertLeadgenPartner(tenantId, partner) {
   );
   return result?.rows?.[0] || null;
 }
+
+export async function getLeadgenHubDigestStats(tenantId, now = new Date()) {
+  const empty = {
+    enquiriesThisWeek: 0,
+    enquiriesTotal: 0,
+    organicThisWeek: 0,
+    paidThisWeek: 0,
+    billedThisWeekGbp: 0,
+    unforwardedOver24h: 0,
+    areasMissingPartners: [],
+  };
+  try {
+    await ensureLeadgenTables();
+    const nowIso = (now instanceof Date ? now : new Date()).toISOString();
+    const [enqRes, areaRes, partnerRes] = await Promise.all([
+      dbQuery(
+        `SELECT
+           COUNT(*)::int AS total_count,
+           COUNT(*) FILTER (WHERE created_at >= ($2::timestamptz - interval '7 days'))::int AS week_count,
+           COUNT(*) FILTER (
+             WHERE created_at >= ($2::timestamptz - interval '7 days')
+               AND (
+                 COALESCE(calculator_payload->'attribution'->>'msclkid', '') <> ''
+                 OR COALESCE(calculator_payload->'attribution'->>'gclid', '') <> ''
+                 OR LOWER(COALESCE(calculator_payload->'attribution'->>'utm_medium', '')) IN ('cpc', 'ppc', 'paid', 'paid_search', 'bing')
+                 OR LOWER(COALESCE(calculator_payload->'attribution'->>'utm_source', '')) IN ('bing', 'microsoft', 'google_ads', 'ads')
+               )
+           )::int AS paid_week_count,
+           COALESCE(SUM(billed_amount_gbp) FILTER (WHERE updated_at >= ($2::timestamptz - interval '7 days') AND status = 'billed'), 0)::int AS billed_week_gbp,
+           COUNT(*) FILTER (
+             WHERE status = 'new'
+               AND forwarded_at IS NULL
+               AND created_at <= ($2::timestamptz - interval '24 hours')
+           )::int AS unforwarded_over_24h
+         FROM leadgen_enquiries
+         WHERE tenant_id = $1`,
+        [tenantId, nowIso],
+      ),
+      dbQuery(
+        `SELECT DISTINCT LOWER(location_slug) AS location_slug
+         FROM leadgen_enquiries
+         WHERE tenant_id = $1
+           AND status <> 'archived'
+           AND location_slug IS NOT NULL
+           AND location_slug <> ''`,
+        [tenantId],
+      ),
+      dbQuery(
+        `SELECT locations
+         FROM leadgen_partners
+         WHERE tenant_id = $1 AND active = true`,
+        [tenantId],
+      ),
+    ]);
+
+    const row = enqRes?.rows?.[0] || {};
+    const weekCount = Number(row.week_count) || 0;
+    const paidWeek = Number(row.paid_week_count) || 0;
+    const organicWeek = Math.max(0, weekCount - paidWeek);
+
+    const activePartners = partnerRes?.rows || [];
+    const hasCatchAllPartner = activePartners.some(
+      (p) => !Array.isArray(p.locations) || p.locations.length === 0,
+    );
+    const coveredSet = new Set();
+    for (const p of activePartners) {
+      if (Array.isArray(p.locations)) {
+        for (const loc of p.locations) {
+          const clean = String(loc || "")
+            .trim()
+            .toLowerCase();
+          if (clean) coveredSet.add(clean);
+        }
+      }
+    }
+
+    const enquiryAreas = (areaRes?.rows || [])
+      .map((r) =>
+        String(r.location_slug || "")
+          .trim()
+          .toLowerCase(),
+      )
+      .filter((s) => s && s !== "uk");
+    const areasMissingPartners = hasCatchAllPartner
+      ? []
+      : enquiryAreas.filter((area) => !coveredSet.has(area)).sort();
+
+    return {
+      enquiriesThisWeek: weekCount,
+      enquiriesTotal: Number(row.total_count) || 0,
+      organicThisWeek: organicWeek,
+      paidThisWeek: paidWeek,
+      billedThisWeekGbp: Number(row.billed_week_gbp) || 0,
+      unforwardedOver24h: Number(row.unforwarded_over_24h) || 0,
+      areasMissingPartners,
+    };
+  } catch {
+    return empty;
+  }
+}

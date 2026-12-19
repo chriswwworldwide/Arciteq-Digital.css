@@ -587,3 +587,114 @@ export function formatBuyerConfirmationEmail({
 
   return { subject, body: lines.join("\n") };
 }
+
+export function getIsoWeekKey(inputDate = new Date()) {
+  const d =
+    inputDate instanceof Date && !Number.isNaN(inputDate.getTime())
+      ? new Date(
+          Date.UTC(
+            inputDate.getUTCFullYear(),
+            inputDate.getUTCMonth(),
+            inputDate.getUTCDate(),
+          ),
+        )
+      : new Date();
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
+  return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
+}
+
+export function formatWeeklyLeadgenDigest({
+  hubs = [],
+  weekKey = getIsoWeekKey(new Date()),
+  generatedAt = new Date().toISOString().slice(0, 10),
+} = {}) {
+  const safeHubs = Array.isArray(hubs) ? hubs : [];
+  const totalThisWeek = safeHubs.reduce(
+    (sum, h) => sum + (Number(h.enquiriesThisWeek) || 0),
+    0,
+  );
+  const totalBilledWeek = safeHubs.reduce(
+    (sum, h) => sum + (Number(h.billedThisWeekGbp) || 0),
+    0,
+  );
+
+  const needsAction = [];
+  for (const h of safeHubs) {
+    const brand = h.brandName || h.tenantId || "Leadgen Hub";
+    const unforwarded = Number(h.unforwardedOver24h) || 0;
+    if (unforwarded > 0) {
+      needsAction.push(
+        `- [${brand}] ${unforwarded} enquiry${unforwarded === 1 ? "" : "ies"} unforwarded >24h — review in ${h.deskUrl || "/desk/"}`,
+      );
+    }
+    const missingAreas = Array.isArray(h.areasMissingPartners)
+      ? h.areasMissingPartners.filter(Boolean)
+      : [];
+    if (missingAreas.length > 0) {
+      needsAction.push(
+        `- [${brand}] Areas with enquiries but 0 active partners: ${missingAreas.join(", ")}`,
+      );
+    }
+    if ((Number(h.scheduledGuidesCount) || 0) === 0) {
+      needsAction.push(
+        `- [${brand}] Guide queue empty (0 scheduled) — ready to queue next 4–6 guides or check Wave 2 gates`,
+      );
+    }
+  }
+
+  const subject = `[UK Leadgen Portfolio] Weekly Summary (${weekKey}) — ${totalThisWeek} enquir${totalThisWeek === 1 ? "y" : "ies"}${needsAction.length ? ` · ${needsAction.length} needs action` : ""}`;
+
+  const lines = [
+    `UK Leadgen Portfolio — Weekly Owner Digest (${weekKey})`,
+    `Generated: ${generatedAt}`,
+    `Portfolio totals this week: ${totalThisWeek} enquiries · £${totalBilledWeek.toLocaleString("en-GB")} billed`,
+    "",
+    "=== NEEDS ACTION ===",
+    ...(needsAction.length
+      ? needsAction
+      : [
+          "None — all hubs healthy, no overdue enquiries, and guide queues active.",
+        ]),
+    "",
+    "=== HUB BREAKDOWN ===",
+  ];
+
+  for (const h of safeHubs) {
+    const brand = h.brandName || h.tenantId || "Leadgen Hub";
+    const weekCount = Number(h.enquiriesThisWeek) || 0;
+    const totalCount = Number(h.enquiriesTotal) || 0;
+    const organicWeek = Number(h.organicThisWeek) || 0;
+    const paidWeek = Number(h.paidThisWeek) || 0;
+    const billedWeek = Number(h.billedThisWeekGbp) || 0;
+    const liveGuides = Number(h.liveGuidesCount) || 0;
+    const queuedGuides = Number(h.scheduledGuidesCount) || 0;
+    const nextPub = h.nextPublishAt
+      ? `next: ${h.nextPublishAt}`
+      : "queue empty";
+
+    lines.push(`${brand}${h.domain ? ` (${h.domain})` : ""}`);
+    lines.push(
+      `  Enquiries: ${weekCount} this week (${organicWeek} organic · ${paidWeek} paid/Bing) | ${totalCount} total`,
+    );
+    lines.push(`  Weekly billed: £${billedWeek.toLocaleString("en-GB")}`);
+    lines.push(
+      `  Guides: ${liveGuides} live · ${queuedGuides} queued (${nextPub})`,
+    );
+    if (h.deskUrl) {
+      lines.push(`  Lead Desk: ${h.deskUrl}`);
+    }
+    lines.push("");
+  }
+
+  return {
+    subject,
+    body: lines.join("\n").trimEnd(),
+    needsActionCount: needsAction.length,
+    totalThisWeek,
+    totalBilledWeek,
+    weekKey,
+  };
+}

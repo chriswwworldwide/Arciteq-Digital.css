@@ -15,7 +15,13 @@
   "specialistLabel": "vetted local commercial office cleaning specialists",
   "outOfRegionNotice": "Thank you — your commercial brief is logged. Your postcode is outside our currently live South East England hubs, so we have recorded your specification for upcoming Wave 2 regional coverage rather than promising immediate local quotes.",
   "ui": {
-    "faviconBg": "#0f2744",
+    "faviconBg": "#0f2136",
+    "theme": {
+      "navy": "#0f2136",
+      "accent": "#1d4ed8",
+      "accentHover": "#1e40af",
+      "accentSoft": "#eff6ff"
+    },
     "navCtaLabel": "Get 3 B2B Quotes",
     "areasNavLabel": "UK Areas",
     "footerCalcLabel": "Office Cleaning Cost Calculator",

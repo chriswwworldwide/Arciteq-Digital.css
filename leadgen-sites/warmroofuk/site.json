@@ -28,9 +28,16 @@
     "projectHigh": 9600
   },
   "ui": {
-    "faviconBg": "#7c2d12",
+    "faviconBg": "#b45309",
+    "theme": {
+      "navy": "#1f2428",
+      "accent": "#b45309",
+      "accentHover": "#92400e",
+      "accentSoft": "#fef3c7"
+    },
+    "serviceType": "Conservatory Warm-Roof Replacement Quote Comparison",
     "navCtaLabel": "Cost Calculator",
-    "calculatorBadge": "UK Conservatory Warm-Roof Calculator",
+    "calculatorEyebrow": "UK Conservatory Warm-Roof Calculator",
     "calculatorTitle": "2026/27 Conservatory Roof Replacement Cost Calculator",
     "calculatorSubtitle": "Choose your conservatory style, floor size, and replacement roof type to see an instant installed UK price range and Building Regulations guidance.",
     "areasNavLabel": "Areas",
@@ -40,14 +47,14 @@
     "homeAreasDek": "Realistic 2026/27 installed pricing, local housing & conservation-area notes, and Building Control guidance across 10 South East counties.",
     "homeGuidesHeading": "Conservatory Warm-Roof Cost & Building Regulations Guides",
     "homeGuidesDek": "Independent, plain-English UK guides covering lightweight tiled vs hybrid roofs, LABC Building Control sign-off, frame load checks, and avoiding condensation.",
-    "guideIndexHeading": "UK Conservatory Warm-Roof Guides",
-    "guideIndexDek": "Practical homeowner guides on 2026/27 warm-roof replacement costs, Building Regulations approval, U-values, and comparing local quotes without pressure.",
+    "guidesIndexHeading": "UK Conservatory Warm-Roof Guides",
+    "guidesIndexDek": "Practical homeowner guides on 2026/27 warm-roof replacement costs, Building Regulations approval, U-values, and comparing local quotes without pressure.",
     "guideCtaHeading": "Price your conservatory roof replacement in 30 seconds",
-    "guideCtaBody": "See realistic 2026/27 UK installed cost ranges for Lean-To, Edwardian, Victorian, and Gable roofs, then optionally request up to 3 local quotes.",
+    "guideCtaDek": "See realistic 2026/27 UK installed cost ranges for Lean-To, Edwardian, Victorian, and Gable roofs, then optionally request up to 3 local quotes.",
     "guideCtaButton": "Open Warm-Roof Cost Calculator →",
-    "localHubHeading": "Local Conservatory Roof Replacement Guides",
-    "deskIntro": "Protected owner Lead Desk for WarmRoof UK — review homeowner enquiries, paid/organic attribution, and match up to 3 vetted local installers.",
-    "howItWorks": [
+    "localHubsHeading": "Local Conservatory Roof Replacement Guides",
+    "deskDek": "Protected owner Lead Desk for WarmRoof UK — review homeowner enquiries, paid/organic attribution, and match up to 3 vetted local installers.",
+    "homeHowItWorks": [
       {
         "title": "1. Price your style & roof type",
         "body": "Select Lean-To, Edwardian, Victorian, Gable, or P-Shape plus floor size and roof system to see an honest installed UK range upfront."
@@ -96,46 +103,58 @@
       "slug": "south-east",
       "name": "South East England",
       "status": "live",
-      "pricing": { "projectLow": 6200, "projectHigh": 9600 },
-      "metaTitle": "Conservatory Warm-Roof Replacement South East England — 2026/27 Costs | WarmRoof UK",
-      "metaDescription": "Compare 2026/27 conservatory warm-roof replacement costs across 10 South East England counties including Kent, Surrey, Sussex, Hampshire, Berkshire, and Oxfordshire.",
-      "heroSummary": "Realistic installed pricing, Building Regulations sign-off guidance, and vetted local conservatory roof installers across 10 South East commuter and coastal counties."
+      "counties": [
+        "Kent",
+        "Surrey",
+        "East & West Sussex",
+        "Hampshire",
+        "Berkshire",
+        "Oxfordshire",
+        "Buckinghamshire",
+        "Essex",
+        "Hertfordshire",
+        "Dorset"
+      ],
+      "defaultPricing": { "projectLow": 6200, "projectHigh": 9600 },
+      "seoTitle": "Conservatory Warm-Roof Replacement South East England — 2026/27 Costs | WarmRoof UK",
+      "seoDescription": "Compare 2026/27 conservatory warm-roof replacement costs across 10 South East England counties including Kent, Surrey, Sussex, Hampshire, Berkshire, and Oxfordshire.",
+      "summary": "Realistic installed pricing, Building Regulations sign-off guidance, and vetted local conservatory roof installers across 10 South East commuter and coastal counties."
     },
     {
       "slug": "south-west",
       "name": "South West England",
       "status": "planned",
-      "pricing": { "projectLow": 5900, "projectHigh": 9200 },
-      "metaTitle": "Conservatory Warm-Roof Replacement South West England | WarmRoof UK",
-      "metaDescription": "Planned Wave 2 regional coverage for Somerset, Gloucestershire, Devon, and Wiltshire.",
-      "heroSummary": "Wave 2 regional expansion covering Somerset, Gloucestershire, Devon, and Wiltshire."
+      "defaultPricing": { "projectLow": 5900, "projectHigh": 9200 },
+      "seoTitle": "Conservatory Warm-Roof Replacement South West England | WarmRoof UK",
+      "seoDescription": "Planned Wave 2 regional coverage for Somerset, Gloucestershire, Devon, and Wiltshire.",
+      "summary": "Wave 2 regional expansion covering Somerset, Gloucestershire, Devon, and Wiltshire."
     },
     {
       "slug": "east-of-england",
       "name": "East of England",
       "status": "planned",
-      "pricing": { "projectLow": 6000, "projectHigh": 9300 },
-      "metaTitle": "Conservatory Warm-Roof Replacement East of England | WarmRoof UK",
-      "metaDescription": "Planned Wave 2 regional coverage for Cambridgeshire, Norfolk, Suffolk, and Bedfordshire.",
-      "heroSummary": "Wave 2 regional expansion covering Cambridgeshire, Norfolk, Suffolk, and Bedfordshire."
+      "defaultPricing": { "projectLow": 6000, "projectHigh": 9300 },
+      "seoTitle": "Conservatory Warm-Roof Replacement East of England | WarmRoof UK",
+      "seoDescription": "Planned Wave 2 regional coverage for Cambridgeshire, Norfolk, Suffolk, and Bedfordshire.",
+      "summary": "Wave 2 regional expansion covering Cambridgeshire, Norfolk, Suffolk, and Bedfordshire."
     },
     {
       "slug": "midlands",
       "name": "Midlands",
       "status": "planned",
-      "pricing": { "projectLow": 5700, "projectHigh": 8900 },
-      "metaTitle": "Conservatory Warm-Roof Replacement Midlands | WarmRoof UK",
-      "metaDescription": "Planned Wave 2 regional coverage for Warwickshire, Worcestershire, Staffordshire, and Leicestershire.",
-      "heroSummary": "Wave 2 regional expansion covering Warwickshire, Worcestershire, Staffordshire, and Leicestershire."
+      "defaultPricing": { "projectLow": 5700, "projectHigh": 8900 },
+      "seoTitle": "Conservatory Warm-Roof Replacement Midlands | WarmRoof UK",
+      "seoDescription": "Planned Wave 2 regional coverage for Warwickshire, Worcestershire, Staffordshire, and Leicestershire.",
+      "summary": "Wave 2 regional expansion covering Warwickshire, Worcestershire, Staffordshire, and Leicestershire."
     },
     {
       "slug": "north-west-yorkshire",
       "name": "North West & Yorkshire",
       "status": "planned",
-      "pricing": { "projectLow": 5600, "projectHigh": 8800 },
-      "metaTitle": "Conservatory Warm-Roof Replacement North West & Yorkshire | WarmRoof UK",
-      "metaDescription": "Planned Wave 2 regional coverage for Cheshire, Yorkshire, and Lancashire.",
-      "heroSummary": "Wave 2 regional expansion covering Cheshire, Yorkshire, and Lancashire."
+      "defaultPricing": { "projectLow": 5600, "projectHigh": 8800 },
+      "seoTitle": "Conservatory Warm-Roof Replacement North West & Yorkshire | WarmRoof UK",
+      "seoDescription": "Planned Wave 2 regional coverage for Cheshire, Yorkshire, and Lancashire.",
+      "summary": "Wave 2 regional expansion covering Cheshire, Yorkshire, and Lancashire."
     }
   ],
   "homeFaqs": [

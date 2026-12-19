@@ -24,6 +24,8 @@
   const refreshBtn = root.querySelector("[data-desk-refresh]");
   const indexNowBtn = root.querySelector("[data-desk-indexnow]");
   const indexNowStatus = root.querySelector("[data-desk-indexnow-status]");
+  const testDigestBtn = root.querySelector("[data-desk-test-digest]");
+  const digestStatus = root.querySelector("[data-desk-digest-status]");
   const leadsEl = root.querySelector("[data-desk-leads]");
   const partnersEl = root.querySelector("[data-desk-partners]");
   const partnerForm = root.querySelector("[data-partner-form]");
@@ -450,6 +452,25 @@
         : `Pinged IndexNow (${res.data.submittedCount} live URLs, HTTP ${res.data.status}).`;
     } else {
       indexNowStatus.textContent = res.data?.error || "IndexNow ping failed.";
+    }
+  });
+
+  testDigestBtn?.addEventListener("click", async () => {
+    testDigestBtn.disabled = true;
+    if (digestStatus) {
+      digestStatus.textContent = "Sending weekly test digest…";
+    }
+    const res = await apiFetch("/api/leadgen/desk/test-digest", {
+      method: "POST",
+    });
+    testDigestBtn.disabled = false;
+    if (!digestStatus) return;
+    if (res.ok && res.data?.ok) {
+      digestStatus.textContent = res.data.sent
+        ? `Sent test digest (${res.data.weekKey}, ${res.data.hubCount} hubs).`
+        : res.data.reason || "Digest generated (email not configured).";
+    } else {
+      digestStatus.textContent = res.data?.error || "Test digest failed.";
     }
   });
 

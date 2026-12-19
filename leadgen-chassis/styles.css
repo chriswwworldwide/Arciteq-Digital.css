@@ -1225,15 +1225,15 @@ a:hover {
   height: auto;
 }
 
-.lg-diagram-mobile {
+.lg-diagram-wrap .lg-diagram-mobile {
   display: none;
 }
 
 @media (max-width: 640px) {
-  .lg-diagram-desktop {
+  .lg-diagram-wrap .lg-diagram-desktop {
     display: none;
   }
-  .lg-diagram-mobile {
+  .lg-diagram-wrap .lg-diagram-mobile {
     display: block;
   }
 }

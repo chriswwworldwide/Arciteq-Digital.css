@@ -511,6 +511,12 @@
           btn.classList.toggle("is-active", active);
           btn.setAttribute("aria-pressed", String(active));
         });
+        shell.querySelectorAll("[data-roof-style-btn]").forEach((btn) => {
+          const active =
+            btn.getAttribute("data-roof-style-btn") === c.conservatoryStyle;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
 
         const styleFactorMap = {
           "lean-to": 0.94,
@@ -659,6 +665,18 @@
         const bedroomsInput = shell.querySelector("#lg-bedrooms");
         if (bedroomsInput && Number.isFinite(preset)) {
           bedroomsInput.value = String(preset);
+          recalc();
+        }
+      });
+    });
+
+    // 1-tap conservatory roof-style SVG picker buttons
+    shell.querySelectorAll("[data-roof-style-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const styleVal = btn.getAttribute("data-roof-style-btn");
+        const styleSelect = shell.querySelector("#lg-roof-style");
+        if (styleSelect && styleVal) {
+          styleSelect.value = styleVal;
           recalc();
         }
       });

@@ -18,7 +18,13 @@
     "projectHigh": 17500
   },
   "ui": {
-    "faviconBg": "#14453d",
+    "faviconBg": "#102a24",
+    "theme": {
+      "navy": "#102a24",
+      "accent": "#0d7a5f",
+      "accentHover": "#095c47",
+      "accentSoft": "#e6f6f1"
+    },
     "navCtaLabel": "Check GBR & Costs",
     "areasNavLabel": "UK Counties",
     "areaSelectLabel": "Rural county / area",
@@ -30,7 +36,7 @@
     "areasHeading": "UK Septic Tank & Sewage Treatment Coverage",
     "areasDek": "Select your rural county for local soil and geology notes, 2026/27 installed sewage treatment plant benchmarks, and up to 3 vetted specialist quotes.",
     "regionHeadingPrefix": "Septic Tank & Sewage Treatment Upgrades in",
-    "serviceType": "Off-Mains Drainage & Sewage Treatment Lead Matching",
+    "serviceType": "Off-Mains Drainage & Sewage Treatment Quote Comparison",
     "guideCategoryDefault": "UK Homeowner Guide",
     "homeFaqTitle": "UK septic tank & General Binding Rules FAQs",
     "homeAreasHeading": "Live UK rural counties — Southern & South East England",

@@ -5,6 +5,7 @@
 // or coaching tenants. Also handles public B2B enquiry submission and
 // Desk-protected lead/partner APIs.
 
+import crypto from "node:crypto";
 import express from "express";
 import { ROOT_DIR, loadTenantsData } from "./data-files.js";
 import {
@@ -18,6 +19,7 @@ import {
   loadLeadgenSite,
   isEnquiryInLiveRegion,
   isGuideLive,
+  getLiveGuides,
   getScheduledGuides,
   buildLeadgenSitemapPaths,
 } from "../src/leadgen-config.js";
@@ -26,6 +28,8 @@ import {
   formatOwnerAlertEmail,
   formatPartnerForwardEmail,
   formatBuyerConfirmationEmail,
+  getIsoWeekKey,
+  formatWeeklyLeadgenDigest,
 } from "../src/leadgen-scoring.js";
 import {
   renderLeadgenHome,
@@ -51,6 +55,7 @@ import {
   upsertLeadgenPartner,
   claimLeadgenEvent,
   releaseLeadgenEvent,
+  getLeadgenHubDigestStats,
 } from "./leadgen-db.js";
 import { isValidEmail, normalizeEmail } from "../src/data-stitch.js";
 
@@ -397,6 +402,181 @@ export async function processLeadgenScheduledGuideEvents({
   return { indexNowPinged, queueEmptyAlertSent };
 }
 
+function timingSafeSecretMatch(provided, expected) {
+  const a = Buffer.from(String(provided || ""), "utf8");
+  const b = Buffer.from(String(expected || ""), "utf8");
+  if (!a.length || !b.length || a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+function isValidCronOrAdminRequest(req) {
+  const authHeader = String(req.get("authorization") || "").trim();
+  const bearer = authHeader.toLowerCase().startsWith("bearer ")
+    ? authHeader.slice(7).trim()
+    : "";
+  const candidates = [
+    String(req.get("x-cron-secret") || "").trim(),
+    String(req.get("x-admin-key") || "").trim(),
+    bearer,
+  ].filter(Boolean);
+  if (!candidates.length) return false;
+  const secrets = [
+    String(process.env.CRON_SECRET || "").trim(),
+    String(process.env.ADMIN_API_KEY || "").trim(),
+  ].filter(Boolean);
+  if (!secrets.length) return false;
+  return candidates.some((c) =>
+    secrets.some((s) => timingSafeSecretMatch(c, s)),
+  );
+}
+
+export async function runWeeklyLeadgenDigest({
+  now = new Date(),
+  force = false,
+  alertEmailTo = "",
+  sendEmail = sendAlertEmail,
+  claimEvent = claimLeadgenEvent,
+  releaseEvent = releaseLeadgenEvent,
+  loadPack = (slug) => loadLeadgenSite(ROOT_DIR, slug),
+  loadHubStats = getLeadgenHubDigestStats,
+  tenants = null,
+} = {}) {
+  const weekKey = getIsoWeekKey(now);
+  const eventKey = `weekly-digest:${weekKey}`;
+  const allTenants = Array.isArray(tenants)
+    ? tenants
+    : loadTenantsData().list || [];
+  const leadgenTenants = allTenants.filter(
+    (t) => t && t.vertical === "leadgen",
+  );
+
+  const hubs = [];
+  let fallbackRecipient = "";
+  for (const tenant of leadgenTenants) {
+    const tenantId = String(tenant.tenant_id || "").trim();
+    const slug = getLeadgenSlug(tenant);
+    const pack = loadPack(slug);
+    if (!pack) continue;
+    if (!fallbackRecipient) {
+      fallbackRecipient = String(
+        tenant?.leadgen?.alertEmail || pack.site?.alertEmail || "",
+      ).trim();
+    }
+    const stats = (await loadHubStats(tenantId, now, { pack })) || {};
+    const liveGuides = getLiveGuides(pack.guides || [], now);
+    const scheduledGuides = getScheduledGuides(pack.guides || [], now);
+    const nextPublishAt =
+      scheduledGuides
+        .map((g) => String(g.publishAt || "").trim())
+        .filter(Boolean)
+        .sort()[0] || null;
+    const origin = canonicalOriginForTenant(tenant);
+    hubs.push({
+      tenantId,
+      brandName: pack.site?.brandName || tenant?.seo?.brandName || tenantId,
+      domain: tenant.canonicalHost || pack.site?.domain || "",
+      enquiriesThisWeek: Number(stats.enquiriesThisWeek) || 0,
+      enquiriesTotal: Number(stats.enquiriesTotal) || 0,
+      organicThisWeek: Number(stats.organicThisWeek) || 0,
+      paidThisWeek: Number(stats.paidThisWeek) || 0,
+      billedThisWeekGbp: Number(stats.billedThisWeekGbp) || 0,
+      unforwardedOver24h: Number(stats.unforwardedOver24h) || 0,
+      areasMissingPartners: Array.isArray(stats.areasMissingPartners)
+        ? stats.areasMissingPartners
+        : [],
+      liveGuidesCount: liveGuides.length,
+      scheduledGuidesCount: scheduledGuides.length,
+      nextPublishAt,
+      deskUrl: `${origin}/desk/`,
+    });
+  }
+
+  const recipient = String(
+    alertEmailTo ||
+      fallbackRecipient ||
+      process.env.LEADGEN_ALERT_EMAIL ||
+      process.env.RESEND_TO ||
+      "",
+  ).trim();
+  const digest = formatWeeklyLeadgenDigest({
+    hubs,
+    weekKey,
+    generatedAt: (now instanceof Date ? now : new Date())
+      .toISOString()
+      .slice(0, 10),
+  });
+
+  if (!recipient || typeof sendEmail !== "function") {
+    return {
+      ok: true,
+      sent: false,
+      skipped: true,
+      reason: "alertEmail not configured",
+      weekKey,
+      hubCount: hubs.length,
+      needsActionCount: digest.needsActionCount,
+      subject: digest.subject,
+    };
+  }
+
+  if (!force) {
+    const claimed = await claimEvent("portfolio", eventKey);
+    if (!claimed) {
+      return {
+        ok: true,
+        sent: false,
+        skipped: true,
+        reason: `Already sent for ${weekKey}`,
+        weekKey,
+        hubCount: hubs.length,
+        needsActionCount: digest.needsActionCount,
+        subject: digest.subject,
+      };
+    }
+  }
+
+  let mailOk = false;
+  let mailError = "";
+  try {
+    const mailRes = await sendEmail({
+      to: recipient,
+      subject: digest.subject,
+      body: digest.body,
+    });
+    mailOk = mailRes?.sent !== false && mailRes?.ok !== false;
+    if (!mailOk && mailRes?.error) mailError = String(mailRes.error);
+  } catch (err) {
+    mailError = err instanceof Error ? err.message : "Email send failed";
+    console.error("Leadgen weekly digest email failed", err);
+  }
+
+  if (!mailOk) {
+    if (!force) {
+      await releaseEvent("portfolio", eventKey);
+    }
+    return {
+      ok: false,
+      sent: false,
+      skipped: false,
+      error: mailError || "Weekly digest email failed",
+      weekKey,
+      hubCount: hubs.length,
+      needsActionCount: digest.needsActionCount,
+      subject: digest.subject,
+    };
+  }
+
+  return {
+    ok: true,
+    sent: true,
+    skipped: false,
+    weekKey,
+    hubCount: hubs.length,
+    needsActionCount: digest.needsActionCount,
+    subject: digest.subject,
+  };
+}
+
 export function createLeadgenRouter({
   requireDeskAccess,
   submissionLimiter,
@@ -409,6 +589,8 @@ export function createLeadgenRouter({
   loadPack = (slug) => loadLeadgenSite(ROOT_DIR, slug),
   claimEvent = claimLeadgenEvent,
   releaseEvent = releaseLeadgenEvent,
+  loadHubStats = getLeadgenHubDigestStats,
+  enableWeeklyDigestScheduler = process.env.NODE_ENV !== "test",
 } = {}) {
   const router = express.Router();
 
@@ -590,15 +772,44 @@ export function createLeadgenRouter({
       const access = await requireDeskAccess(req, res);
       if (!access) return undefined;
       const tenantId = String(access.tenant?.tenant_id || "");
-      const updated = await updateLeadgenEnquiry(
-        tenantId,
-        String(req.params.id || ""),
-        {
-          status: req.body?.status,
-          partner_id: req.body?.partner_id,
-          billed_amount_gbp: req.body?.billed_amount_gbp,
-        },
-      );
+      const leadId = String(req.params.id || "");
+      let billedAmount = req.body?.billed_amount_gbp;
+
+      // If marked "billed" from Desk without an explicit override amount, compute
+      // billed_amount_gbp from forwarded per-lead partner(s)' price_gbp (excluding
+      // monthly retainers) so weekly totals stay accurate even after additional forwards.
+      if (req.body?.status === "billed" && billedAmount === undefined) {
+        const existing = await getLeadgenEnquiry(tenantId, leadId);
+        if (!existing)
+          return res.status(404).json({ error: "Enquiry not found" });
+        const forwarded = Array.isArray(existing.forwarded_partners)
+          ? existing.forwarded_partners
+          : [];
+        const partnerIds = [
+          ...new Set(
+            [
+              ...forwarded.map((f) => String(f?.partner_id || "").trim()),
+              String(existing.partner_id || "").trim(),
+            ].filter(Boolean),
+          ),
+        ];
+        if (partnerIds.length > 0) {
+          const partnerRows = await Promise.all(
+            partnerIds.map((pid) => getLeadgenPartner(tenantId, pid)),
+          );
+          const sum = partnerRows.reduce((acc, p) => {
+            if (!p || p.billing_model === "retainer") return acc;
+            return acc + (Number(p.price_gbp) || 0);
+          }, 0);
+          if (sum > 0) billedAmount = sum;
+        }
+      }
+
+      const updated = await updateLeadgenEnquiry(tenantId, leadId, {
+        status: req.body?.status,
+        partner_id: req.body?.partner_id,
+        billed_amount_gbp: billedAmount,
+      });
       if (!updated) return res.status(404).json({ error: "Enquiry not found" });
       return res.json({ ok: true, enquiry: updated });
     } catch (err) {
@@ -782,6 +993,81 @@ export function createLeadgenRouter({
       return res.status(502).json({ error: "IndexNow ping failed" });
     }
   });
+
+  // ---- Weekly Portfolio Digest (Cron + Desk Test Trigger) ----
+  router.post("/api/leadgen/cron/weekly-digest", async (req, res) => {
+    try {
+      if (!isValidCronOrAdminRequest(req)) {
+        return res
+          .status(401)
+          .json({ error: "Unauthorized: valid cron or admin secret required" });
+      }
+      const now = typeof getNow === "function" ? getNow() : new Date();
+      const force = Boolean(req.body?.force);
+      const result = await runWeeklyLeadgenDigest({
+        now,
+        force,
+        alertEmailTo,
+        sendEmail,
+        claimEvent,
+        releaseEvent,
+        loadPack,
+        loadHubStats,
+      });
+      return res.status(result.ok ? 200 : 502).json(result);
+    } catch (err) {
+      console.error("Leadgen weekly digest cron failed", err);
+      return res.status(500).json({ error: "Weekly digest failed" });
+    }
+  });
+
+  router.post("/api/leadgen/desk/test-digest", async (req, res) => {
+    try {
+      const access = await requireDeskAccess(req, res);
+      if (!access) return undefined;
+      const now = typeof getNow === "function" ? getNow() : new Date();
+      const scopedTenants =
+        access.role === "admin" ? null : [access.tenant].filter(Boolean);
+      const result = await runWeeklyLeadgenDigest({
+        now,
+        force: true,
+        alertEmailTo,
+        sendEmail,
+        claimEvent,
+        releaseEvent,
+        loadPack,
+        loadHubStats,
+        tenants: scopedTenants,
+      });
+      return res.status(result.ok ? 200 : 502).json(result);
+    } catch (err) {
+      console.error("Leadgen test digest failed", err);
+      return res.status(500).json({ error: "Test digest failed" });
+    }
+  });
+
+  if (enableWeeklyDigestScheduler) {
+    const checkWeeklyDigest = () => {
+      const now = typeof getNow === "function" ? getNow() : new Date();
+      // Monday 08:00+ UTC; Postgres leadgen_events weekly-digest:YYYY-Www guarantees at-most-once delivery per week
+      if (now.getUTCDay() === 1 && now.getUTCHours() >= 8) {
+        void runWeeklyLeadgenDigest({
+          now,
+          force: false,
+          alertEmailTo,
+          sendEmail,
+          claimEvent,
+          releaseEvent,
+          loadPack,
+          loadHubStats,
+        }).catch((err) => {
+          console.error("Scheduled leadgen weekly digest failed", err);
+        });
+      }
+    };
+    const timer = setInterval(checkWeeklyDigest, 30 * 60 * 1000);
+    if (typeof timer.unref === "function") timer.unref();
+  }
 
   // ---- SSR Page Routes (Dedicated Host + Path-Mounted Local Preview) ----
   router.use((req, res, next) => {

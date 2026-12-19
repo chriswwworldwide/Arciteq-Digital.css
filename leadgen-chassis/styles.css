@@ -1121,6 +1121,44 @@ a:hover {
   line-height: 1.35;
 }
 
+.lg-gbr-verdict {
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--lg-border);
+  background: #f8fafc;
+}
+
+.lg-gbr-verdict.is-action {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #7f1d1d;
+}
+
+.lg-gbr-verdict.is-check {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #78350f;
+}
+
+.lg-gbr-verdict.is-ok {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.lg-gbr-verdict-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+  margin-bottom: 0.25rem;
+}
+
+.lg-gbr-verdict-body {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
 @media (max-width: 860px) {
   .lg-calc-grid,
   .lg-two-col,

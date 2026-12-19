@@ -307,6 +307,123 @@
         }
       },
     },
+
+    "septic-gbr": {
+      readInputs(shell, cfg) {
+        const areaEl = shell.querySelector("#lg-area");
+        const selectedOpt = areaEl?.selectedOptions?.[0];
+        const baseLow =
+          Number(selectedOpt?.dataset?.low) || Number(cfg.projectLow) || 9500;
+        const baseHigh =
+          Number(selectedOpt?.dataset?.high) ||
+          Number(cfg.projectHigh) ||
+          17500;
+        const bedrooms = Math.max(
+          1,
+          Math.min(12, Number(shell.querySelector("#lg-bedrooms")?.value) || 4),
+        );
+        const dischargeType =
+          shell.querySelector("#lg-discharge")?.value || "watercourse";
+        const tankAge =
+          shell.querySelector("#lg-tank-age")?.value || "pre-2000";
+        const groundType =
+          shell.querySelector("#lg-ground-type")?.value || "unknown";
+        const projectScope =
+          shell.querySelector("#lg-septic-scope")?.value || "full-stp-upgrade";
+
+        return {
+          premisesType: "residential",
+          locationSlug: areaEl?.value || cfg.defaultLocationSlug || "uk",
+          baseLow,
+          baseHigh,
+          calculator: {
+            bedrooms,
+            dischargeType,
+            tankAge,
+            groundType,
+            projectScope,
+          },
+        };
+      },
+
+      recalc(shell, _cfg, v) {
+        const c = v.calculator;
+        const recommendedPe = c.bedrooms <= 4 ? 6 : c.bedrooms <= 6 ? 8 : 12;
+
+        shell.querySelectorAll("[data-bedroom-preset]").forEach((btn) => {
+          const active =
+            Number(btn.getAttribute("data-bedroom-preset")) === c.bedrooms;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+
+        let statusClass = "is-ok";
+        let headline =
+          "Likely compliant with 2020 General Binding Rules (subject to maintenance)";
+        let detail =
+          "Septic tanks discharging to a compliant BS 6297 drainage field (or sealed cesspools) remain permitted provided they are maintained, structurally sound, and outside Source Protection Zone 1.";
+
+        if (c.dischargeType === "watercourse") {
+          statusClass = "is-action";
+          headline =
+            "Upgrade required under Environment Agency General Binding Rules (2020)";
+          detail =
+            "Septic tanks can no longer discharge directly to a ditch, stream, or watercourse in England. You must upgrade to a BS EN 12566-3 sewage treatment plant or divert to a compliant drainage field.";
+        } else if (
+          c.dischargeType === "unknown" ||
+          c.tankAge === "pre-2000" ||
+          c.groundType === "clay"
+        ) {
+          statusClass = "is-check";
+          headline =
+            "Drainage & GBR compliance survey recommended before quoting";
+          detail =
+            "Pre-2000 tanks, heavy clay soils, or unverified outlets often fail percolation or homebuyer surveys. A site inspection confirms whether a new drainage field or full sewage treatment plant is needed.";
+        }
+
+        const verdictBox = shell.querySelector("[data-gbr-verdict]");
+        const verdictTitle = shell.querySelector("[data-gbr-title]");
+        const verdictBody = shell.querySelector("[data-gbr-body]");
+        if (verdictBox) {
+          verdictBox.className = `lg-gbr-verdict ${statusClass}`;
+        }
+        if (verdictTitle) verdictTitle.textContent = headline;
+        if (verdictBody) verdictBody.textContent = detail;
+
+        let low;
+        let high;
+        if (c.projectScope === "survey-inspection") {
+          low = 350;
+          high = c.bedrooms >= 6 ? 750 : 650;
+        } else if (c.projectScope === "drainage-field") {
+          const peFactor =
+            recommendedPe >= 12 ? 1.3 : recommendedPe >= 8 ? 1.15 : 1.0;
+          const clayFactor = c.groundType === "clay" ? 1.2 : 1.0;
+          low = Math.round((4500 * peFactor * clayFactor) / 50) * 50;
+          high = Math.round((8500 * peFactor * clayFactor) / 50) * 50;
+        } else {
+          const peFactor =
+            recommendedPe >= 12 ? 1.35 : recommendedPe >= 8 ? 1.16 : 1.0;
+          const clayFactor = c.groundType === "clay" ? 1.12 : 1.0;
+          const ageFactor = c.tankAge === "pre-2000" ? 1.06 : 1.0;
+          const factor = peFactor * clayFactor * ageFactor;
+          low = Math.max(5500, Math.round((v.baseLow * factor) / 100) * 100);
+          high = Math.max(
+            low + 2000,
+            Math.round((v.baseHigh * factor) / 100) * 100,
+          );
+        }
+
+        const priceEl = shell.querySelector("[data-lg-septic-price]");
+        const peEl = shell.querySelector("[data-lg-septic-pe]");
+        if (priceEl) {
+          priceEl.innerHTML = `${fmt(low)} – ${fmt(high)}<span> guide range (installed)</span>`;
+        }
+        if (peEl) {
+          peEl.textContent = `${recommendedPe}-person (PE) BS EN 12566-3 sizing`;
+        }
+      },
+    },
   };
 
   document.querySelectorAll("[data-lg-calc]").forEach((shell) => {
@@ -351,6 +468,18 @@
         if (modeInput) modeInput.value = "desks";
         if (desksInput && Number.isFinite(preset)) {
           desksInput.value = String(preset);
+          recalc();
+        }
+      });
+    });
+
+    // 1-tap quick bedroom presets (septic-gbr calculator)
+    shell.querySelectorAll("[data-bedroom-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const preset = Number(btn.getAttribute("data-bedroom-preset"));
+        const bedroomsInput = shell.querySelector("#lg-bedrooms");
+        if (bedroomsInput && Number.isFinite(preset)) {
+          bedroomsInput.value = String(preset);
           recalc();
         }
       });

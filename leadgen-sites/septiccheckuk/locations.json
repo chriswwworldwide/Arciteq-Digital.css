@@ -1,0 +1,534 @@
+[
+  {
+    "slug": "oxfordshire",
+    "region": "south-east-rural",
+    "name": "Oxfordshire",
+    "county": "Oxfordshire",
+    "postcodes": ["OX1–OX29", "OX33", "OX39", "OX44", "OX49", "RG9"],
+    "metaDescription": "Compare 2026/27 septic tank & sewage treatment plant upgrade costs in Oxfordshire. Local Cotswold limestone & Thames valley clay soil notes plus vetted installers.",
+    "heroSummary": "Off-mains cottages and farmhouses across the Cotswold fringe, Chilterns, and Thames Valley face mixed limestone and heavy clay ground — get realistic Oxfordshire upgrade benchmarks and up to 3 local quotes.",
+    "pricing": { "projectLow": 9800, "projectHigh": 18200 },
+    "localHighlights": [
+      "Cotswold fringe (Burford, Chipping Norton, Witney)",
+      "South Oxfordshire Chilterns (Henley-on-Thames, Watlington)",
+      "Vale of White Horse rural villages (Wantage, Faringdon)",
+      "Cherwell & Banbury off-mains hamlets",
+      "Thames & Windrush river valley catchments"
+    ],
+    "localOverview": "Oxfordshire splits sharply between free-draining oolitic limestone and chalk in the Cotswolds and Chilterns and heavy Oxford Clay across the Vale of White Horse and Thames floodplain. Properties along the Windrush, Evenlode, and Thame catchments frequently have older pre-2000 brick septic tanks discharging into roadside ditches that fail Environment Agency General Binding Rules during house sales.",
+    "accessNotes": "Conservation-area cottages around Burford, Henley, and Dorchester-on-Thames often have narrow stone gateways requiring 1.8-tonne tracked excavators and muck-away grabs rather than standard 8-wheel tippers. Properties in groundwater Source Protection Zones near chalk boreholes may require an Environment Agency permit check.",
+    "exampleProjects": [
+      {
+        "profile": "3-bed stone cottage (6 PE plant)",
+        "scope": "Watercourse septic tank replacement",
+        "priceRange": "£10,200 – £14,800"
+      },
+      {
+        "profile": "5-bed Vale farmhouse (8 PE plant)",
+        "scope": "Clay-soil concrete surround + pumped outlet",
+        "priceRange": "£14,500 – £19,800"
+      },
+      {
+        "profile": "Pre-purchase homebuyer survey",
+        "scope": "CCTV drain trace + GBR compliance report",
+        "priceRange": "£375 – £625"
+      }
+    ],
+    "nearbySlugs": ["berkshire", "buckinghamshire", "wiltshire"],
+    "faqs": [
+      {
+        "q": "Why do Oxfordshire clay-valley homes usually need a sewage treatment plant instead of a soakaway?",
+        "a": "Heavy Oxford and Kimmeridge Clay across the Vale of White Horse and Cherwell valley rarely passes BS 6297 percolation testing (Vp values exceed 100 s/mm), leaving a BS EN 12566-3 sewage treatment plant discharging to a ditch or watercourse as the only compliant option."
+      },
+      {
+        "q": "Do Oxfordshire septic upgrades need Building Control sign-off?",
+        "a": "Yes. Replacing a septic tank with a sewage treatment plant or constructing a new drainage field requires Building Regulations (Part H) approval through South Oxfordshire, Vale of White Horse, West Oxfordshire, or Cherwell Building Control."
+      },
+      {
+        "q": "How long does a turnkey septic upgrade take in rural Oxfordshire?",
+        "a": "Most 6–8 PE installations in Oxfordshire take 3 to 5 working days on site once Building Control notice is lodged, with minimal disruption to water supply except during the brief final pipe switchover."
+      }
+    ]
+  },
+  {
+    "slug": "hampshire",
+    "region": "south-east-rural",
+    "name": "Hampshire",
+    "county": "Hampshire",
+    "postcodes": [
+      "SO20–SO24",
+      "SO32",
+      "SO41–SO43",
+      "SO51",
+      "GU31–GU35",
+      "SP10–SP11"
+    ],
+    "metaDescription": "Check 2026/27 septic tank & sewage treatment plant installation costs in Hampshire. Chalk stream nutrient neutrality & New Forest drainage guidance plus 3 local quotes.",
+    "heroSummary": "From Test and Itchen chalk streams to the New Forest and Meon Valley, Hampshire off-mains upgrades demand strict nutrient and water-table compliance — benchmark realistic local costs first.",
+    "pricing": { "projectLow": 9800, "projectHigh": 18500 },
+    "localHighlights": [
+      "Test Valley & Romsey chalk-stream villages",
+      "New Forest (Lyndhurst, Brockenhurst, Lymington)",
+      "Meon Valley & South Downs (Alresford, Petersfield)",
+      "Winchester rural parishes & Itchen Valley",
+      "Andover & North Hampshire Downs"
+    ],
+    "localOverview": "Hampshire sits at the heart of England's protected chalk-stream and Solent catchments. Many rural homes around the New Forest, Test Valley, and Meon Valley sit on high seasonal water tables or sensitive nitrate/phosphate catchments where low-effluent BS EN 12566-3 sewage treatment plants (and in some planning cases, Package Treatment Plants with enhanced nutrient reduction) are specified.",
+    "accessNotes": "New Forest gravel tracks and low-lying coastal/heathland plots often require well-point dewatering and full concrete anchoring to stop tanks floating in winter groundwater. Chalk downland around Alresford and Stockbridge drains well but still requires percolation testing away from borehole zones.",
+    "exampleProjects": [
+      {
+        "profile": "4-bed Test Valley cottage (6 PE)",
+        "scope": "GBR upgrade + new outfall headwall",
+        "priceRange": "£10,500 – £15,600"
+      },
+      {
+        "profile": "5-bed New Forest home (8 PE)",
+        "scope": "High water-table dewatering + concrete ballast",
+        "priceRange": "£15,200 – £21,500"
+      },
+      {
+        "profile": "Chalk downland drainage field",
+        "scope": "New BS 6297 herringbone soakaway",
+        "priceRange": "£5,200 – £8,800"
+      }
+    ],
+    "nearbySlugs": ["dorset", "wiltshire", "surrey", "sussex"],
+    "faqs": [
+      {
+        "q": "Does Solent nutrient neutrality affect replacing an existing septic tank in Hampshire?",
+        "a": "Replacing a failed or non-compliant septic tank for an existing dwelling under General Binding Rules does not normally require planning permission or nutrient mitigation credits, though new dwellings and extensions adding bedrooms in Solent catchments do."
+      },
+      {
+        "q": "Can a septic tank discharge into a Hampshire chalk stream?",
+        "a": "No. Direct septic tank discharge to any ditch, stream, or river is prohibited under the 2020 General Binding Rules, and chalk streams carry extra ecological sensitivity requiring clean BS EN 12566-3 treated effluent."
+      },
+      {
+        "q": "How do New Forest installers handle high winter water tables?",
+        "a": "Hampshire crews use temporary well-point dewatering pumps, trench shoring, and a poured concrete base slab plus concrete surround so the new sewage treatment plant cannot float during winter groundwater peaks."
+      }
+    ]
+  },
+  {
+    "slug": "kent",
+    "region": "south-east-rural",
+    "name": "Kent",
+    "county": "Kent",
+    "postcodes": ["TN1–TN4", "TN12–TN18", "TN23–TN30", "ME13–ME18", "CT1–CT4"],
+    "metaDescription": "Compare 2026/27 septic tank & sewage treatment plant upgrade costs in Kent. Weald clay & North Downs chalk drainage advice plus up to 3 vetted local quotes.",
+    "heroSummary": "Wealden oast houses, Romney Marsh properties, and North Downs cottages across Kent face contrasting clay and chalk soils — check GBR compliance and realistic 2026/27 Kent installed costs.",
+    "pricing": { "projectLow": 9600, "projectHigh": 17800 },
+    "localHighlights": [
+      "High Weald & Cranbrook / Tenterden rural homes",
+      "Maidstone & Medway rural villages (Headcorn, Staplehurst)",
+      "Tunbridge Wells & Sevenoaks rural lanes",
+      "Canterbury, Faversham & North Downs chalk villages",
+      "Ashford, Wye & Romney Marsh off-mains properties"
+    ],
+    "localOverview": "Rural Kent has one of the highest concentrations of off-mains oast houses, listed farmhouses, and converted barns in England. Across the Low and High Weald (Headcorn, Staplehurst, Tenterden, Cranbrook), dense Weald Clay makes traditional soakaways unviable and favours aerated or RBC sewage treatment plants, whereas North Downs chalk around Wye and Faversham can often support a compliant BS 6297 drainage field.",
+    "accessNotes": "Narrow sunken Wealden lanes and mature orchard/paddock boundaries can restrict 20-tonne tipper access, so local Kent installers routinely price dumper shuttles and protective ground mats for finished driveways.",
+    "exampleProjects": [
+      {
+        "profile": "4-bed Weald oast house (6 PE)",
+        "scope": "Full STP upgrade + ditch outfall",
+        "priceRange": "£10,200 – £15,200"
+      },
+      {
+        "profile": "6-bed Sevenoaks farmhouse (8–10 PE)",
+        "scope": "Heavy clay install + pumped rising main",
+        "priceRange": "£15,000 – £21,000"
+      },
+      {
+        "profile": "North Downs chalk cottage",
+        "scope": "BS 6297 drainage field replacement",
+        "priceRange": "£4,800 – £8,200"
+      }
+    ],
+    "nearbySlugs": ["sussex", "surrey", "essex"],
+    "faqs": [
+      {
+        "q": "Why do so many Kent Weald soakaways fail after 15–20 years?",
+        "a": "Weald Clay holds winter rainwater near the surface, causing older brick or crate soakaways to silt up and waterlog. Upgrading to a BS EN 12566-3 sewage treatment plant discharging to a ditch or watercourse solves recurring backing-up permanently."
+      },
+      {
+        "q": "Can I convert a Kent cesspool to a sewage treatment plant?",
+        "a": "Yes — many rural Kent homeowners paying £1,800–£3,000/year in tanker emptying fees convert sealed cesspools to a sewage treatment plant where a compliant watercourse or drainage field outlet is available."
+      },
+      {
+        "q": "Do listed oast houses in Kent need extra consent for a sewage treatment plant?",
+        "a": "Underground replacement plants generally sit under Building Regulations Part H, though if the new plant or outfall pipework affects the curtilage of a Grade II listed oast house or conservation area trees, check with your local Kent planning office first."
+      }
+    ]
+  },
+  {
+    "slug": "sussex",
+    "region": "south-east-rural",
+    "name": "East & West Sussex",
+    "county": "East & West Sussex",
+    "postcodes": [
+      "RH10–RH20",
+      "BN5–BN8",
+      "BN27",
+      "TN5–TN7",
+      "TN19–TN22",
+      "TN31–TN33",
+      "PO18–PO20"
+    ],
+    "metaDescription": "Compare 2026/27 septic tank & sewage treatment plant installation costs in East & West Sussex. High Weald clay & South Downs chalk benchmarks plus 3 vetted quotes.",
+    "heroSummary": "From High Weald clay lanes around Uckfield, Lewes, and Horsham to South Downs chalk villages near Chichester and Petworth, compare realistic Sussex sewage treatment upgrade costs.",
+    "pricing": { "projectLow": 9700, "projectHigh": 18000 },
+    "localHighlights": [
+      "East Sussex High Weald (Uckfield, Heathfield, Battle, Rye)",
+      "Lewes, Haywards Heath & Mid Sussex rural parishes",
+      "West Sussex Weald (Horsham, Billingshurst, Pulborough)",
+      "South Downs & Petworth / Midhurst country homes",
+      "Chichester Harbour & coastal plain villages"
+    ],
+    "localOverview": "East and West Sussex combine heavy Wadhurst and Weald Clay across the inland Weald with permeable South Downs chalk and low-lying coastal plains around Chichester and Rye. Older 1960s–1980s fibreglass onion tanks and brick chambers discharging to farm ditches are a leading cause of conveyancing delays across Lewes, Wealden, and Horsham districts.",
+    "accessNotes": "Steep High Weald plots and South Downs National Park access lanes often require careful spoil-removal planning and quiet low-odour blower housings positioned away from garden patios and neighbouring boundaries.",
+    "exampleProjects": [
+      {
+        "profile": "3-bed High Weald cottage (6 PE)",
+        "scope": "Old onion tank removal + BS EN 12566-3 STP",
+        "priceRange": "£10,000 – £14,900"
+      },
+      {
+        "profile": "5-bed Petworth country house (8 PE)",
+        "scope": "Full STP + 40m electrical & outfall run",
+        "priceRange": "£14,800 – £20,200"
+      },
+      {
+        "profile": "Conveyancing GBR survey",
+        "scope": "Full tank inspection, dye test & report",
+        "priceRange": "£375 – £650"
+      }
+    ],
+    "nearbySlugs": ["kent", "surrey", "hampshire"],
+    "faqs": [
+      {
+        "q": "Do I need South Downs National Park planning permission to replace a septic tank?",
+        "a": "Like-for-like or GBR-compliant underground sewage treatment plant replacements for an existing home are generally handled under Building Regulations (Part H) rather than full planning, though listed buildings or new outfalls across third-party land should be checked first."
+      },
+      {
+        "q": "How long does a typical Sussex sewage treatment plant installation take?",
+        "a": "Most 6–8 PE turnkey installations take 3 to 5 working days from excavation and old-tank decommissioning through electrical connection, commissioning, and garden reinstatement."
+      },
+      {
+        "q": "Will a sewage treatment plant air blower be noisy in a quiet Sussex garden?",
+        "a": "Modern 6 PE rotary-vane or diaphragm air blowers run at roughly 38–42 dB inside an acoustic housing — quieter than a kitchen fridge — and can be positioned near a shed or garage away from patios."
+      }
+    ]
+  },
+  {
+    "slug": "surrey",
+    "region": "south-east-rural",
+    "name": "Surrey",
+    "county": "Surrey",
+    "postcodes": ["GU1–GU10", "GU21–GU24", "RH1–RH9", "KT11", "KT23–KT24"],
+    "metaDescription": "Compare 2026/27 septic tank & sewage treatment plant upgrade costs in Surrey. Surrey Hills greensand & Weald clay benchmarks plus up to 3 vetted local quotes.",
+    "heroSummary": "Rural properties across the Surrey Hills, Cranleigh, Dorking, and Farnham carry high property values and strict conveyancing checks — benchmark realistic 2026/27 Surrey installation costs.",
+    "pricing": { "projectLow": 10200, "projectHigh": 19000 },
+    "localHighlights": [
+      "Surrey Hills AONB (Dorking, Gomshall, Shere, Peaslake)",
+      "Waverley & Cranleigh / Godalming / Farnham villages",
+      "Mole Valley & Reigate rural green-belt homes",
+      "Tandridge & Lingfield / Oxted off-mains lanes",
+      "Chobham, Cobham & West Surrey equestrian plots"
+    ],
+    "localOverview": "Surrey's off-mains housing stock sits across the sandy greensand ridges of the Surrey Hills and the heavy Weald Clay belt south of Dorking, Cranleigh, and Lingfield. Because Surrey rural sale prices regularly exceed £850k–£2m, mortgage lenders and buyers' solicitors routinely insist on full BS EN 12566-3 compliance certificates and Building Control sign-off before exchange.",
+    "accessNotes": "Landscaped driveways, mature tree-protection zones (TPOs), and narrow Surrey Hills lanes mean clean excavation, protective trackway mats, and low-noise air-blower enclosures are standard expectations on Surrey installs.",
+    "exampleProjects": [
+      {
+        "profile": "4-bed Cranleigh home (6 PE)",
+        "scope": "Weald clay STP upgrade + ditch outfall",
+        "priceRange": "£11,000 – £16,200"
+      },
+      {
+        "profile": "6-bed Surrey Hills property (8–10 PE)",
+        "scope": "Turnkey STP + landscaped reinstatement",
+        "priceRange": "£15,800 – £22,500"
+      },
+      {
+        "profile": "Equestrian annexe + main house (12 PE)",
+        "scope": "Shared 12 PE plant + twin pump chamber",
+        "priceRange": "£18,500 – £25,500"
+      }
+    ],
+    "nearbySlugs": ["hampshire", "sussex", "kent", "berkshire"],
+    "faqs": [
+      {
+        "q": "Why are Surrey sewage treatment plant installations slightly higher than the UK average?",
+        "a": "South East labour and muck-away disposal rates, higher-spec landscaped reinstatement, and heavy Weald Clay concrete surrounds south of the North Downs typically add 5–10% compared to national averages."
+      },
+      {
+        "q": "Can a single sewage treatment plant serve a main house and a garden annexe in Surrey?",
+        "a": "Yes — provided the plant is sized under British Water Flows & Loads for the combined bedroom count of both dwellings and Building Control signs off the shared pipework."
+      },
+      {
+        "q": "What paperwork do Surrey buyers' solicitors ask for at exchange?",
+        "a": "Conveyancers typically request the Building Control completion certificate (Part H), the installer's BS EN 12566-3 commissioning record, Part P electrical certification, and a site plan showing the tank and outfall."
+      }
+    ]
+  },
+  {
+    "slug": "berkshire",
+    "region": "south-east-rural",
+    "name": "Berkshire",
+    "county": "Berkshire",
+    "postcodes": [
+      "RG4",
+      "RG7–RG8",
+      "RG14",
+      "RG17–RG20",
+      "RG40–RG42",
+      "SL4–SL6"
+    ],
+    "metaDescription": "Compare 2026/27 septic tank & sewage treatment plant upgrade costs in Berkshire. West Berkshire Downs chalk & Kennet Valley gravel notes plus 3 local quotes.",
+    "heroSummary": "Off-mains homes across West Berkshire, the Kennet Valley, Lambourn Downs, and Windsor Forest face strict river-catchment and groundwater rules — compare realistic Berkshire upgrade costs.",
+    "pricing": { "projectLow": 9800, "projectHigh": 18200 },
+    "localHighlights": [
+      "West Berkshire Downs (Newbury, Hungerford, Lambourn)",
+      "Pang Valley & Goring Gap (Pangbourne, Bradfield)",
+      "Kennet Valley & Mortimer / Burghfield rural lanes",
+      "Wokingham & Finchampstead off-mains plots",
+      "Windsor, Ascot & Bray rural fringes"
+    ],
+    "localOverview": "Berkshire spans chalk downland around Lambourn and Hungerford, high-water-table Kennet and Loddon valley gravels, and clay pockets around Wokingham and Windsor Forest. Chalk-river catchments (the Kennet, Lambourn, and Pang) are closely scrutinised by the Environment Agency, making clean BS EN 12566-3 sewage treatment upgrades essential whenever an older septic tank discharges near a ditch or stream.",
+    "accessNotes": "Kennet Valley gravel sites often encounter shallow groundwater at 1.2–1.5 metres, requiring trench boxes, dewatering pumps, and concrete encasement so the new plant remains stable year-round.",
+    "exampleProjects": [
+      {
+        "profile": "4-bed Hungerford cottage (6 PE)",
+        "scope": "GBR septic replacement + new outfall",
+        "priceRange": "£10,400 – £15,400"
+      },
+      {
+        "profile": "5-bed Kennet Valley home (8 PE)",
+        "scope": "High water-table install + concrete surround",
+        "priceRange": "£14,800 – £20,400"
+      },
+      {
+        "profile": "Downland drainage field upgrade",
+        "scope": "Percolation test + BS 6297 soakaway",
+        "priceRange": "£5,000 – £8,600"
+      }
+    ],
+    "nearbySlugs": ["oxfordshire", "hampshire", "wiltshire", "surrey"],
+    "faqs": [
+      {
+        "q": "Can I discharge a sewage treatment plant into the River Kennet or Lambourn catchment?",
+        "a": "Small domestic discharges of up to 5 cubic metres per day from a BS EN 12566-3 sewage treatment plant can qualify under General Binding Rules provided there is year-round flow in the watercourse and the site is not in a restricted designated zone."
+      },
+      {
+        "q": "What happens to my old brick septic tank during a Berkshire upgrade?",
+        "a": "Installers either break out and remove the old tank or empty, clean, perforate the base, and backfill it with compacted inert aggregate so it can never collapse or collect stagnant water."
+      },
+      {
+        "q": "How far must a new sewage treatment plant sit from a Berkshire house?",
+        "a": "Building Regulations Part H specify at least 7 metres from any habitable part of a building for a sewage treatment plant (and 15 metres for a drainage field), with clear tanker emptying access within 30 metres."
+      }
+    ]
+  },
+  {
+    "slug": "buckinghamshire",
+    "region": "south-east-rural",
+    "name": "Buckinghamshire",
+    "county": "Buckinghamshire",
+    "postcodes": ["HP4–HP23", "HP27", "MK17–MK19", "SL0", "SL2", "SL7–SL9"],
+    "metaDescription": "Compare 2026/27 septic tank & sewage treatment plant installation costs in Buckinghamshire. Chilterns chalk & Vale of Aylesbury clay notes plus 3 vetted quotes.",
+    "heroSummary": "From Chilterns chalk cottages around Amersham, Great Missenden, and Marlow to clay-soil farmhouses in the Vale of Aylesbury, benchmark realistic Buckinghamshire upgrade costs.",
+    "pricing": { "projectLow": 9700, "projectHigh": 18000 },
+    "localHighlights": [
+      "Chilterns AONB (Great Missenden, Amersham, Chesham, Marlow)",
+      "Vale of Aylesbury rural villages (Waddesdon, Winslow, Haddenham)",
+      "Buckingham & North Bucks off-mains hamlets",
+      "Beaconsfield, Gerrards Cross & South Bucks green belt",
+      "Princes Risborough & Wendover escarpment homes"
+    ],
+    "localOverview": "Buckinghamshire divides cleanly along the Chilterns escarpment: chalk and clay-with-flints across South Bucks and the Chilterns, and stiff Kimmeridge and Oxford Clay across the Vale of Aylesbury and North Bucks. Many older cottages along the Misbourne, Chess, and Wye valleys sit over chalk aquifers where groundwater protection rules and proper BS 6297 drainage fields or sealed treatment plants are critical.",
+    "accessNotes": "Chilterns chalk-and-flint digs can require hydraulic breakers on older concrete surrounds, while Vale of Aylesbury winter clay sites benefit from tracked dumpers to protect rural paddocks and verges.",
+    "exampleProjects": [
+      {
+        "profile": "4-bed Vale of Aylesbury home (6 PE)",
+        "scope": "Clay-soil STP upgrade + ditch discharge",
+        "priceRange": "£10,200 – £15,200"
+      },
+      {
+        "profile": "5-bed Chilterns cottage (8 PE)",
+        "scope": "Full STP + flint-ground excavation",
+        "priceRange": "£14,600 – £19,800"
+      },
+      {
+        "profile": "Pre-sale Buckinghamshire survey",
+        "scope": "Drainage trace + GBR compliance letter",
+        "priceRange": "£375 – £625"
+      }
+    ],
+    "nearbySlugs": ["oxfordshire", "berkshire"],
+    "faqs": [
+      {
+        "q": "Are Chilterns chalk properties inside Source Protection Zone 1?",
+        "a": "Parts of the Chilterns sit within Environment Agency groundwater Source Protection Zone 1 (SPZ1) around public water boreholes. Discharging to ground in SPZ1 requires an Environment Agency environmental permit rather than standard General Binding Rules."
+      },
+      {
+        "q": "How often does a 6 PE sewage treatment plant need servicing in Buckinghamshire?",
+        "a": "Most manufacturers specify one annual mechanical service (typically £140–£240/yr) plus desludging every 12 to 24 months depending on household occupancy."
+      },
+      {
+        "q": "Can I connect roof rainwater into a Buckinghamshire sewage treatment plant?",
+        "a": "No. Surface rainwater from roofs or driveways must never enter a sewage treatment plant or septic tank — heavy storm surges wash out the live treatment bacteria and breach General Binding Rules."
+      }
+    ]
+  },
+  {
+    "slug": "wiltshire",
+    "region": "south-east-rural",
+    "name": "Wiltshire",
+    "county": "Wiltshire",
+    "postcodes": ["SP1–SP5", "SN4", "SN8–SN16", "BA12–BA15"],
+    "metaDescription": "Compare 2026/27 septic tank & sewage treatment plant upgrade costs in Wiltshire. Salisbury Plain chalk & Avon Valley compliance benchmarks plus 3 local quotes.",
+    "heroSummary": "Rural cottages and farmhouses across the Vale of Pewsey, Marlborough Downs, Salisbury Plain, and North Wiltshire clay vales — check GBR compliance and 2026/27 installed costs.",
+    "pricing": { "projectLow": 9200, "projectHigh": 17000 },
+    "localHighlights": [
+      "Marlborough Downs & Vale of Pewsey villages",
+      "Salisbury, Wylye, Nadder & Avon valley hamlets",
+      "Devizes, Calne & Chippenham rural parishes",
+      "Malmesbury & North Wiltshire clay villages",
+      "Cranborne Chase & Tisbury off-mains homes"
+    ],
+    "localOverview": "Wiltshire has extensive off-mains rural housing across both the Salisbury Plain / Marlborough chalk downs and the heavy clay vales around Malmesbury, Chippenham, and Trowbridge. Properties along the Hampshire Avon Special Area of Conservation (SAC) and its tributaries (Wylye, Nadder, Bourne) face tight scrutiny on outdated septic tanks discharging to watercourses.",
+    "accessNotes": "Large rural plots in Wiltshire often allow straightforward machine access, though thatched and Grade II listed cottages along the Avon and Wylye valleys frequently have long pipe runs and shallow invert levels requiring pumped outlet chambers.",
+    "exampleProjects": [
+      {
+        "profile": "3-bed Pewsey Vale cottage (6 PE)",
+        "scope": "Watercourse septic tank to STP upgrade",
+        "priceRange": "£9,500 – £14,200"
+      },
+      {
+        "profile": "5-bed Malmesbury farmhouse (8 PE)",
+        "scope": "Heavy clay STP + pumped outfall",
+        "priceRange": "£13,800 – £18,900"
+      },
+      {
+        "profile": "Chalk village soakaway renewal",
+        "scope": "Percolation test + BS 6297 drainage field",
+        "priceRange": "£4,600 – £7,900"
+      }
+    ],
+    "nearbySlugs": ["oxfordshire", "berkshire", "hampshire", "dorset"],
+    "faqs": [
+      {
+        "q": "What if my Wiltshire cottage shares a septic tank with a neighbour?",
+        "a": "Shared septic tanks discharging to a watercourse still fall under the 2020 General Binding Rules. Both owners can split the cost of a single appropriately sized 8–12 PE sewage treatment plant (often cheaper per household than two separate installs) with a shared maintenance agreement."
+      },
+      {
+        "q": "Do I need a percolation test before installing a drainage field in Wiltshire?",
+        "a": "Yes. Building Control requires a formal BS 6297 trial hole and percolation test to prove groundwater stays at least 1m below the trench base and the soil drains within the permitted 15–100 s/mm band."
+      },
+      {
+        "q": "How deep can inlet pipes be for a Wiltshire sewage treatment plant?",
+        "a": "Standard gravity plants accept inlet invert depths from 500mm to 1,500mm using neck risers; deeper historic drains on thatched or hillside Wiltshire plots can be served by an upstream lifting pump chamber."
+      }
+    ]
+  },
+  {
+    "slug": "dorset",
+    "region": "south-east-rural",
+    "name": "Dorset",
+    "county": "Dorset",
+    "postcodes": ["DT1–DT11", "BH20–BH21", "SP7–SP8"],
+    "metaDescription": "Compare 2026/27 septic tank & sewage treatment plant upgrade costs in Dorset. Purbeck limestone, Blackmore Vale clay & Poole Harbour catchment benchmarks.",
+    "heroSummary": "Off-mains homes across the Blackmore Vale, Purbeck, Bridport, and Wimborne rural parishes face heavy clay valleys and sensitive Poole Harbour catchments — benchmark realistic Dorset costs.",
+    "pricing": { "projectLow": 9200, "projectHigh": 17200 },
+    "localHighlights": [
+      "Blackmore Vale (Sherborne, Shaftesbury, Sturminster Newton)",
+      "Dorchester, Cerne Abbas & Dorset Downs villages",
+      "Bridport, Beaminster & West Dorset lanes",
+      "Wareham, Purbeck & Poole Harbour rural catchment",
+      "Wimborne, Blandford Forum & Cranborne villages"
+    ],
+    "localOverview": "Dorset's geology shifts rapidly from free-draining chalk downs around Dorchester and Blandford to wet heavy clay across the Blackmore Vale and sensitive heathland/estuary catchments draining into Poole Harbour. Many older rural cottages around Sherborne, Bridport, and Wareham still run pre-1990 septic tanks that require BS EN 12566-3 upgrades when properties change hands.",
+    "accessNotes": "Steep West Dorset sunken lanes around Beaminster and Bridport often require compact tracked excavators and scheduled grab-lorry spoil collections rather than articulated deliveries.",
+    "exampleProjects": [
+      {
+        "profile": "4-bed Blackmore Vale cottage (6 PE)",
+        "scope": "Clay-soil STP upgrade + ditch outfall",
+        "priceRange": "£9,600 – £14,400"
+      },
+      {
+        "profile": "5-bed Purbeck stone house (8 PE)",
+        "scope": "Limestone excavation + BS EN 12566-3 plant",
+        "priceRange": "£14,000 – £19,500"
+      },
+      {
+        "profile": "Homebuyer GBR drainage survey",
+        "scope": "CCTV trace, outlet check & written report",
+        "priceRange": "£350 – £600"
+      }
+    ],
+    "nearbySlugs": ["hampshire", "wiltshire"],
+    "faqs": [
+      {
+        "q": "Does the Poole Harbour catchment have extra rules for sewage treatment plants?",
+        "a": "Replacing an existing non-compliant septic tank with a certified BS EN 12566-3 sewage treatment plant improves effluent quality significantly; for new-build developments in the Poole Harbour catchment, Dorset Council also applies nitrate mitigation requirements."
+      },
+      {
+        "q": "How much electricity does a domestic sewage treatment plant use?",
+        "a": "A modern 6 PE air-blower sewage treatment plant uses roughly 40–60 watts continuously, costing around £90–£150 per year in electricity at typical 2026 UK domestic tariffs."
+      },
+      {
+        "q": "What if my Dorset lane is too narrow for a standard 8-wheel tipper?",
+        "a": "Local Dorset off-mains crews routinely use 3-tonne mini-excavators, tracked site dumpers, and smaller 4-wheel grab lorries to shuttle spoil out and concrete in without damaging rural verges."
+      }
+    ]
+  },
+  {
+    "slug": "essex",
+    "region": "south-east-rural",
+    "name": "Essex",
+    "county": "Essex",
+    "postcodes": ["CM1–CM9", "CM11", "CM22–CM24", "CO1–CO11", "CB10–CB11"],
+    "metaDescription": "Compare 2026/27 septic tank & sewage treatment plant installation costs in Essex. Heavy London & boulder clay soil advice plus up to 3 vetted local quotes.",
+    "heroSummary": "Rural cottages and barn conversions across Uttlesford, Braintree, Maldon, and the Dedham Vale sit on some of England's heaviest clay — check GBR rules and realistic Essex upgrade costs.",
+    "pricing": { "projectLow": 9500, "projectHigh": 17600 },
+    "localHighlights": [
+      "Uttlesford & Saffron Walden / Great Dunmow villages",
+      "Braintree, Halstead & Coggeshall rural hamlets",
+      "Chelmsford & Ingatestone / Danbury off-mains lanes",
+      "Maldon, Dengie Peninsula & Blackwater rural homes",
+      "Colchester, Dedham Vale & Tendring villages"
+    ],
+    "localOverview": "Rural Essex is dominated by stiff London Clay and Chalky Boulder Clay, meaning traditional septic tank soakaways frequently fail in winter across Uttlesford, Braintree, Maldon, and the Dengie Peninsula. Upgrading directly to a BS EN 12566-3 sewage treatment plant with a compliant ditch or watercourse discharge (or pumped mound/drainage field where no ditch exists) is the standard long-term fix.",
+    "accessNotes": "Because Essex clay shrinks and swells seasonally and holds winter water, local installers typically specify full concrete backfill around GRP tanks and check roadside ditch ownership/riparian consent before trenching outfalls.",
+    "exampleProjects": [
+      {
+        "profile": "4-bed Uttlesford cottage (6 PE)",
+        "scope": "Full STP upgrade + concrete surround",
+        "priceRange": "£9,900 – £14,900"
+      },
+      {
+        "profile": "5-bed Essex barn conversion (8 PE)",
+        "scope": "Turnkey STP + pumped outfall to ditch",
+        "priceRange": "£14,200 – £19,600"
+      },
+      {
+        "profile": "Cesspool to STP conversion",
+        "scope": "Decommission cesspool + new 6 PE plant",
+        "priceRange": "£10,800 – £15,800"
+      }
+    ],
+    "nearbySlugs": ["kent", "surrey"],
+    "faqs": [
+      {
+        "q": "Can I discharge a sewage treatment plant into a dry summer ditch in Essex?",
+        "a": "Under Environment Agency General Binding Rules, a new discharge must go to a watercourse that normally has flow throughout the year (not a ditch that dries up every summer), unless an environmental permit or compliant drainage field is used."
+      },
+      {
+        "q": "Is concrete backfill mandatory in Essex clay soil?",
+        "a": "In heavy London or boulder clay with seasonal high water tables, most tank manufacturers require a full concrete surround (or engineered pea-shingle plus concrete ballast) to validate the structural warranty and prevent tank flotation."
+      },
+      {
+        "q": "How much garden space is needed for a 6 PE sewage treatment plant in Essex?",
+        "a": "A compact 6 PE GRP sewage treatment plant has a footprint of roughly 2m × 2m underground with only a flush green pedestrian manhole cover visible once the lawn is reinstated."
+      }
+    ]
+  }
+]

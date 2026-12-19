@@ -462,7 +462,7 @@ export async function runWeeklyLeadgenDigest({
         tenant?.leadgen?.alertEmail || pack.site?.alertEmail || "",
       ).trim();
     }
-    const stats = (await loadHubStats(tenantId, now)) || {};
+    const stats = (await loadHubStats(tenantId, now, { pack })) || {};
     const liveGuides = getLiveGuides(pack.guides || [], now);
     const scheduledGuides = getScheduledGuides(pack.guides || [], now);
     const nextPublishAt =

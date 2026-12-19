@@ -1814,6 +1814,24 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
     expect(compliant.estimate.low).toBe(350);
     expect(compliant.estimate.high).toBe(750);
 
+    const soakawayPit = runLeadgenCalculator("septic-gbr", {
+      bedrooms: 4,
+      dischargeType: "soakaway-pit",
+      tankAge: "post-2015",
+      groundType: "permeable",
+      projectScope: "full-stp-upgrade",
+    });
+    expect(soakawayPit.complianceStatus).toBe("action-required");
+
+    const unverifiedField = runLeadgenCalculator("septic-gbr", {
+      bedrooms: 4,
+      dischargeType: "drainage-field",
+      tankAge: "unknown",
+      groundType: "unknown",
+      projectScope: "full-stp-upgrade",
+    });
+    expect(unverifiedField.complianceStatus).toBe("survey-recommended");
+
     // Homeowner validation without companyName + email formatting
     const valid = validateLeadgenEnquiry(
       {
@@ -1876,6 +1894,10 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
     await withServer(app, async (request) => {
       const home = await request("/", { host });
       expect(home.status).toBe(200);
+      expect(home.body).toContain(
+        "<title>Septic Tank &amp; Sewage Treatment Plant Upgrades UK",
+      );
+      expect(home.body).toContain('value="oxfordshire"');
       expect(home.body).toContain("SepticCheck UK");
       expect(home.body).toContain("General Binding Rules");
       expect(home.body.toLowerCase()).not.toContain("office cleaning");
@@ -1893,12 +1915,22 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       const county = await request("/areas/oxfordshire/", { host });
       expect(county.status).toBe(200);
       expect(county.body).toContain("Oxford Clay");
+      expect(county.body).toContain('value="oxfordshire" selected');
       expect(county.body.toLowerCase()).not.toContain("office cleaning");
 
       const guidesIdx = await request("/guides/", { host });
       expect(guidesIdx.status).toBe(200);
       expect(guidesIdx.body).toContain("General Binding Rules");
       expect(guidesIdx.body.toLowerCase()).not.toContain("office cleaning");
+
+      const liveGuide = await request(
+        "/guides/general-binding-rules-septic-tanks-2026-uk/",
+        { host },
+      );
+      expect(liveGuide.status).toBe(200);
+      expect(liveGuide.body).toContain(
+        "Since 1 January 2020, the Environment Agency General Binding Rules in England",
+      );
 
       const privacy = await request("/privacy/", { host });
       expect(privacy.status).toBe(200);

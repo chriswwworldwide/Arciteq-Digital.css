@@ -1094,7 +1094,7 @@ export function renderLeadgenHome({
     basePath,
     origin,
     canonicalPath: "/",
-    title: site.homeTitle,
+    title: site.homeTitle || site.metaTitle || site.brandName,
     description: site.metaDescription,
     bodyHtml,
     jsonLd: [serviceSchema, faq.schema],

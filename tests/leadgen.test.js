@@ -1763,6 +1763,22 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
     const uniqueness = validateLocationUniqueness(pack.locations);
     expect(uniqueness.ok).toBe(true);
 
+    // Explicit outward postcode ranges like "OX1–OX29" match live postcodes
+    expect(
+      isEnquiryInLiveRegion({
+        pack,
+        locationSlug: "oxfordshire",
+        postcode: "OX7 5AA",
+      }),
+    ).toBe(true);
+    expect(
+      isEnquiryInLiveRegion({
+        pack,
+        locationSlug: "uk",
+        postcode: "EX1 1AA",
+      }),
+    ).toBe(false);
+
     const day1 = new Date("2026-12-15T12:00:00Z");
     expect(getLiveGuides(pack.guides, day1)).toHaveLength(5);
     expect(getScheduledGuides(pack.guides, day1)).toHaveLength(5);

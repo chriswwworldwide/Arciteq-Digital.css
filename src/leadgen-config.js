@@ -282,10 +282,18 @@ export function isEnquiryInLiveRegion({ pack, locationSlug, postcode }) {
     }
     const perArea = new Map();
     for (const pc of loc.postcodes || []) {
-      const m = String(pc || "")
+      const cleaned = String(pc || "")
         .trim()
-        .toUpperCase()
-        .match(/^([A-Z]{1,2})(\d+)([A-Z]?)$/);
+        .toUpperCase();
+      const rangeMatch = cleaned.match(/^([A-Z]{1,2})(\d+)[–-]\1(\d+)$/);
+      if (rangeMatch) {
+        const [, area, startStr, endStr] = rangeMatch;
+        const min = Math.min(Number(startStr), Number(endStr));
+        const max = Math.max(Number(startStr), Number(endStr));
+        liveRanges.push({ area, min, max });
+        continue;
+      }
+      const m = cleaned.match(/^([A-Z]{1,2})(\d+)([A-Z]?)$/);
       if (!m) continue;
       liveDistricts.add(m[0]);
       if (!m[3]) {

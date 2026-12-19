@@ -1993,6 +1993,13 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
     expect(
       isEnquiryInLiveRegion({
         pack,
+        locationSlug: "kent",
+        postcode: "TN9 1AA",
+      }),
+    ).toBe(true);
+    expect(
+      isEnquiryInLiveRegion({
+        pack,
         locationSlug: "essex",
         postcode: "CO10 9QZ",
       }),
@@ -2058,7 +2065,43 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       { projectLow: 6200, projectHigh: 9600 },
     );
     expect(thermalGlass.buildingRegsStatus).toBe("likely-exempt");
+    expect(thermalGlass.inputs.frameFinish).toBe("glass-swap");
     expect(thermalGlass.estimate.low).toBeLessThan(tiledEdwardian.estimate.low);
+
+    const largeGlassOver30 = runLeadgenCalculator(
+      "conservatory-roof",
+      {
+        conservatoryStyle: "p-shape",
+        footprintSqm: 32,
+        currentRoof: "polycarbonate",
+        roofType: "thermal-glass",
+        frameFinish: "plastered-standard",
+      },
+      { projectLow: 6200, projectHigh: 9600 },
+    );
+    expect(largeGlassOver30.buildingRegsStatus).toBe("regs-required");
+    expect(largeGlassOver30.buildingRegsHeadline).toContain("over 30 m²");
+
+    const glassOwnerMail = formatOwnerAlertEmail({
+      site: pack.site,
+      enquiry: {
+        id: "wr-glass",
+        contact_name: "Helen Reed",
+        email: "helen@example.co.uk",
+        phone: "07700 900789",
+        postcode: "TN9 1AA",
+        location_slug: "kent",
+        timeframe: "within-30-days",
+        estimate_low: thermalGlass.estimate.low,
+        estimate_high: thermalGlass.estimate.high,
+        calculator_payload: thermalGlass.inputs,
+      },
+      deskUrl: "https://warmroofuk.co.uk/desk/",
+    });
+    expect(glassOwnerMail.body).toContain("thermal glass swap");
+    expect(glassOwnerMail.body.toLowerCase()).not.toContain(
+      "plastered ceiling",
+    );
 
     // Homeowner validation without companyName + email formatting
     const valid = validateLeadgenEnquiry(
@@ -2146,6 +2189,7 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       const county = await request("/areas/kent/", { host });
       expect(county.status).toBe(200);
       expect(county.body).toContain("Maidstone");
+      expect(county.body).toContain("£6,600 – £8,400");
       expect(county.body).toContain('value="kent" selected');
       expect(county.body.toLowerCase()).not.toContain("office cleaning");
       expect(county.body.toLowerCase()).not.toContain("septic");

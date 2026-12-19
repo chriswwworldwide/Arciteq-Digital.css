@@ -395,15 +395,24 @@ function formatScopeLines(
       "hybrid-solid": "Hybrid solid roof with glazing panels",
       "thermal-glass": "Solar-control thermal glass roof",
     };
-    const finishLabels = {
-      "plastered-standard": "Keep existing frames + plastered ceiling & LEDs",
-      "frame-upgrade": "Reinforce / upgrade frames + plastered ceiling",
-      "shell-only": "Roof replacement only (no internal plastering)",
-    };
+    const finishLabels =
+      spec.roofType === "thermal-glass"
+        ? {
+            "plastered-standard": "Keep existing frames (thermal glass swap)",
+            "glass-swap": "Keep existing frames (thermal glass swap)",
+            "frame-upgrade": "Reinforce / upgrade frames + thermal glass roof",
+            "shell-only": "Keep existing frames (thermal glass swap)",
+          }
+        : {
+            "plastered-standard":
+              "Keep existing frames + plastered ceiling & LEDs",
+            "frame-upgrade": "Reinforce / upgrade frames + plastered ceiling",
+            "shell-only": "Roof replacement only (no internal plastering)",
+          };
     return [
       `Conservatory: ${styleLabels[spec.conservatoryStyle] || spec.conservatoryStyle || "Edwardian"}, approx. ${spec.footprintSqm || 12} m² (current roof: ${spec.currentRoof || "polycarbonate"})`,
       `Replacement roof: ${roofLabels[spec.roofType] || spec.roofType || "Lightweight tiled warm roof"}`,
-      `Finish: ${finishLabels[spec.frameFinish] || spec.frameFinish || "Plastered ceiling"} | Building Regs: ${spec.buildingRegsStatus || "regs-required"}`,
+      `Finish: ${finishLabels[spec.frameFinish] || spec.frameFinish || (spec.roofType === "thermal-glass" ? "Thermal glass swap" : "Plastered ceiling")} | Building Regs: ${spec.buildingRegsStatus || "regs-required"}`,
     ];
   }
 

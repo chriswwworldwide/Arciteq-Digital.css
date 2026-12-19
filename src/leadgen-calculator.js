@@ -337,9 +337,20 @@ export function calculateConservatoryRoofEstimate(input = {}, options = {}) {
     "shell-only": 0.86,
   };
 
+  const isSolidOrHybrid = roofType !== "thermal-glass";
+  const effectiveFinish = isSolidOrHybrid
+    ? frameFinish
+    : frameFinish === "frame-upgrade"
+      ? "frame-upgrade"
+      : "glass-swap";
+
   const styleFactor = styleFactorMap[conservatoryStyle] || 1.0;
   const roofFactor = roofTypeFactorMap[roofType] || 1.0;
-  const finishFactor = finishFactorMap[frameFinish] || 1.0;
+  const finishFactor = isSolidOrHybrid
+    ? finishFactorMap[frameFinish] || 1.0
+    : effectiveFinish === "frame-upgrade"
+      ? 1.22
+      : 1.0;
   const sizeFactor = Math.pow(footprintSqm / 12, 0.72);
 
   const baseLow = Number(options.projectLow ?? options.low) || 6200;
@@ -352,7 +363,6 @@ export function calculateConservatoryRoofEstimate(input = {}, options = {}) {
     Math.round((baseHigh * combined) / 100) * 100,
   );
 
-  const isSolidOrHybrid = roofType !== "thermal-glass";
   const isOver30Sqm = footprintSqm > 30;
   const needsRegs = isSolidOrHybrid || isOver30Sqm;
   const needsFrameCheck =
@@ -394,7 +404,7 @@ export function calculateConservatoryRoofEstimate(input = {}, options = {}) {
       footprintSqm,
       currentRoof,
       roofType,
-      frameFinish,
+      frameFinish: effectiveFinish,
       buildingRegsStatus,
     },
     buildingRegsStatus,

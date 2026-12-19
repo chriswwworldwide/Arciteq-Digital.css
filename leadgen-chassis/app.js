@@ -453,9 +453,42 @@
           shell.querySelector("#lg-current-roof")?.value || "polycarbonate";
         const roofType =
           shell.querySelector("#lg-roof-type")?.value || "tiled-warm";
-        const frameFinish =
-          shell.querySelector("#lg-frame-finish")?.value ||
-          "plastered-standard";
+        const finishSelect = shell.querySelector("#lg-frame-finish");
+        const isGlass = roofType === "thermal-glass";
+        if (finishSelect) {
+          const stdOpt = finishSelect.querySelector(
+            'option[value="plastered-standard"]',
+          );
+          const upgOpt = finishSelect.querySelector(
+            'option[value="frame-upgrade"]',
+          );
+          const shellOpt = finishSelect.querySelector(
+            'option[value="shell-only"]',
+          );
+          if (stdOpt) {
+            stdOpt.textContent = isGlass
+              ? "Keep existing frames (thermal glass swap)"
+              : "Keep existing frames + plastered ceiling & LEDs";
+          }
+          if (upgOpt) {
+            upgOpt.textContent = isGlass
+              ? "Reinforce / upgrade frames + thermal glass roof"
+              : "Reinforce / upgrade frames + plastered ceiling";
+          }
+          if (shellOpt) {
+            shellOpt.hidden = isGlass;
+            shellOpt.disabled = isGlass;
+            if (isGlass && finishSelect.value === "shell-only") {
+              finishSelect.value = "plastered-standard";
+            }
+          }
+        }
+        const rawFinish = finishSelect?.value || "plastered-standard";
+        const frameFinish = isGlass
+          ? rawFinish === "frame-upgrade"
+            ? "frame-upgrade"
+            : "glass-swap"
+          : rawFinish;
         return {
           locationSlug: areaSelect?.value || cfg.defaultLocationSlug || "",
           baseLow,

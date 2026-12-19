@@ -153,6 +153,21 @@ Generic blog posts rarely earn links; **free, no-login UK calculators** do, beca
 2. **Wait 6–8 weeks & re-check Gate 1:** Confirm Wave 2 pages index cleanly before adding **Wave 3** (Midlands), then **Wave 4** (North West & Yorkshire).
 3. **If a site stalls at Gate 1 (pages stuck unindexed after 90 days):** Do **not** add more towns — instead, deepen the existing 10 pages with stronger local specifics, add 2–3 helpful guides, and build 3–5 more UK citations/mentions first.
 
+### D. Optimal Sector-by-Sector UK Regional Rollout Order (Weakest Competition + Highest Demand First)
+Having a UK-wide `.co.uk` domain does **not** mean chasing brutal national or Central London head terms on Day 1. We keep targeting **weak mid-sized town/county + cost/calculator searches** across England while compounding all authority onto one domain — in the exact regional order that hits the softest competition and strongest demand first for each sector:
+
+| Wave | 1. Commercial Office Cleaning | 2. Septic & Sewage Treatment | 3. Conservatory Warm Roofs |
+| :--- | :--- | :--- | :--- |
+| **Wave 1** *(Launch first)* | **South East** *(10 business-park hubs — live)* | **South East / Southern** *(10 rural counties)* | **South East** *(10 affluent commuter counties)* |
+| **Wave 2** *(Best early weak spot)* | **East of England** *(Cambridge, Chelmsford, St Albans, Norwich, Ipswich, Watford — high contract values, softer SEO than London/Midlands)* | **South West** *(Devon, Cornwall, Somerset, Cotswolds/Glos — highest off-mains rural stock in England, weak local groundworks SEO)* | **South West** *(Somerset, Devon, Glos, Wiltshire, Bath — affluent homeowner/retiree conservatory stock, softer SEO than North West)* |
+| **Wave 3** | **South West** *(Bristol outskirts, Bath, Exeter, Swindon, Cheltenham, Bournemouth)* | **East Anglia / East** *(Norfolk, Suffolk, Cambs, Lincs, Herts — huge rural cottage stock, very weak SEO)* | **East of England** *(Cambs, Suffolk, Norfolk, Beds, Northants)* |
+| **Wave 4** | **Midlands** *(Warwick, Solihull, Coventry, Nottingham, Leicester, Northampton — slightly heavier agency SEO)* | **Rural Midlands & North Yorkshire** *(Herefordshire, Shropshire, Cheshire, Derbyshire, North Yorks — stays under England's EA rules)* | **Midlands** *(Warwickshire, Worcs, Leics, Notts, Staffs)* |
+| **Wave 5** *(Seasoned domain)* | **North West & Yorkshire** *(Chester, York, Harrogate, Leeds/Manchester outskirts)* | **Scotland & Wales** *(only later — separate SEPA/NRW compliance rules)* | **North West & Yorkshire** *(Cheshire, York, Harrogate — saved last because several aggressive UK warm-roof brands are based in the North West)* |
+
+**Cross-portfolio timing rules:**
+1. **Get all three Wave 1 sites live first (Dec 2026 – Jan 2027):** Especially **Conservatory Warm Roofs**, so it finishes indexing *before* the **March–August** homeowner search peak.
+2. **Let Search Console pick who gets Wave 2 first:** Whichever site clears Gates 1–3 first gets its Wave 2 region immediately rather than expanding blindly on a calendar.
+
 ---
 
 ## 6. Paid Acquisition Strategy — Optional Microsoft/Bing Ads Seed Sprint

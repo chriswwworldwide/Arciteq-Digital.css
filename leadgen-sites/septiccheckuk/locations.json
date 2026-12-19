@@ -485,7 +485,14 @@
     "region": "south-east-rural",
     "name": "Essex",
     "county": "Essex",
-    "postcodes": ["CM1–CM9", "CM11", "CM22–CM24", "CO1–CO11", "CB10–CB11"],
+    "postcodes": [
+      "CM1–CM9",
+      "CM11",
+      "CM22–CM24",
+      "CO1–CO9",
+      "CO11",
+      "CB10–CB11"
+    ],
     "metaDescription": "Compare 2026/27 septic tank & sewage treatment plant installation costs in Essex. Heavy London & boulder clay soil advice plus up to 3 vetted local quotes.",
     "heroSummary": "Rural cottages and barn conversions across Uttlesford, Braintree, Maldon, and the Dedham Vale sit on some of England's heaviest clay — check GBR rules and realistic Essex upgrade costs.",
     "pricing": { "projectLow": 9500, "projectHigh": 17600 },

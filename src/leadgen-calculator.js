@@ -353,16 +353,22 @@ export function calculateConservatoryRoofEstimate(input = {}, options = {}) {
   );
 
   const isSolidOrHybrid = roofType !== "thermal-glass";
+  const isOver30Sqm = footprintSqm > 30;
+  const needsRegs = isSolidOrHybrid || isOver30Sqm;
   const needsFrameCheck =
     frameFinish === "frame-upgrade" || currentRoof === "leaking-damaged";
 
-  let buildingRegsStatus = isSolidOrHybrid ? "regs-required" : "likely-exempt";
+  let buildingRegsStatus = needsRegs ? "regs-required" : "likely-exempt";
   let buildingRegsHeadline = isSolidOrHybrid
     ? "Building Regulations sign-off required in England & Wales (usually handled by installer)"
-    : "Like-for-like thermal glass swap — normally Building Regulations exempt in England & Wales";
+    : isOver30Sqm
+      ? "Building Regulations approval required (over 30 m² floor area in England & Wales)"
+      : "Like-for-like thermal glass swap — normally Building Regulations exempt in England & Wales";
   let buildingRegsDetail = isSolidOrHybrid
     ? "Switching from polycarbonate or glass to a solid or hybrid warm roof changes structural load and thermal performance, so Building Control sign-off (LABC, Assent, or local council) is required in England & Wales. Reputable installers include this and inspect existing window frames for load capacity on survey. Properties in Scotland require a separate Building Warrant."
-    : "Replacing polycarbonate or older glazing with modern solar-control thermal glass typically retains conservatory Building Regulations exemption in England & Wales where external-grade doors separate the house and heating is independently controlled. Properties in Scotland follow separate Building Warrant rules.";
+    : isOver30Sqm
+      ? "Conservatory Building Regulations exemption in England & Wales only applies to ground-level conservatories up to 30 m² floor area. Over 30 m², even a thermal glass roof replacement requires Building Control sign-off (or a Building Warrant in Scotland)."
+      : "Replacing polycarbonate or older glazing with modern solar-control thermal glass typically retains conservatory Building Regulations exemption in England & Wales for conservatories up to 30 m² where external-grade doors separate the house and heating is independently controlled. Properties in Scotland follow separate Building Warrant rules.";
 
   if (needsFrameCheck) {
     buildingRegsDetail +=

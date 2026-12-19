@@ -1750,4 +1750,221 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
     expect(retryOk.indexNowPinged).toHaveLength(5);
     expect(retryOk.queueEmptyAlertSent).toBe(true);
   });
+
+  it("loads Hub #2 (SepticCheck UK), validates 10 distinct rural counties, GBR calculator, SSR isolation, and homeowner enquiries", async () => {
+    const pack = loadLeadgenSite(ROOT, "septiccheckuk");
+    expect(pack.site.brandName).toBe("SepticCheck UK");
+    expect(pack.site.b2bOnly).toBe(false);
+    expect(pack.site.calculatorType).toBe("septic-gbr");
+    expect(pack.locations).toHaveLength(10);
+    expect(pack.liveRegions.map((r) => r.slug)).toEqual(["south-east-rural"]);
+    expect(pack.plannedRegions).toHaveLength(4);
+
+    const uniqueness = validateLocationUniqueness(pack.locations);
+    expect(uniqueness.ok).toBe(true);
+
+    // Explicit outward postcode ranges like "OX1–OX29" match live postcodes
+    expect(
+      isEnquiryInLiveRegion({
+        pack,
+        locationSlug: "oxfordshire",
+        postcode: "OX7 5AA",
+      }),
+    ).toBe(true);
+    expect(
+      isEnquiryInLiveRegion({
+        pack,
+        locationSlug: "uk",
+        postcode: "EX1 1AA",
+      }),
+    ).toBe(false);
+
+    const day1 = new Date("2026-12-15T12:00:00Z");
+    expect(getLiveGuides(pack.guides, day1)).toHaveLength(5);
+    expect(getScheduledGuides(pack.guides, day1)).toHaveLength(5);
+
+    // GBR calculator behaviour
+    const watercourse = runLeadgenCalculator(
+      "septic-gbr",
+      {
+        bedrooms: 4,
+        dischargeType: "watercourse",
+        tankAge: "pre-2000",
+        groundType: "clay",
+        projectScope: "full-stp-upgrade",
+      },
+      { projectLow: 9800, projectHigh: 18200 },
+    );
+    expect(watercourse.ok).toBe(true);
+    expect(watercourse.complianceStatus).toBe("action-required");
+    expect(watercourse.recommendedPe).toBe(6);
+    expect(watercourse.estimate.unit).toBe("project");
+    expect(watercourse.estimate.low).toBeGreaterThan(10000);
+
+    const compliant = runLeadgenCalculator("septic-gbr", {
+      bedrooms: 6,
+      dischargeType: "drainage-field",
+      tankAge: "post-2015",
+      groundType: "permeable",
+      projectScope: "survey-inspection",
+    });
+    expect(compliant.ok).toBe(true);
+    expect(compliant.complianceStatus).toBe("likely-compliant");
+    expect(compliant.recommendedPe).toBe(8);
+    expect(compliant.estimate.low).toBe(350);
+    expect(compliant.estimate.high).toBe(750);
+
+    const soakawayPit = runLeadgenCalculator("septic-gbr", {
+      bedrooms: 4,
+      dischargeType: "soakaway-pit",
+      tankAge: "post-2015",
+      groundType: "permeable",
+      projectScope: "full-stp-upgrade",
+    });
+    expect(soakawayPit.complianceStatus).toBe("action-required");
+    expect(soakawayPit.complianceDetail).toContain(
+      "never into an old soakaway pit",
+    );
+
+    const unverifiedField = runLeadgenCalculator("septic-gbr", {
+      bedrooms: 4,
+      dischargeType: "drainage-field",
+      tankAge: "unknown",
+      groundType: "unknown",
+      projectScope: "full-stp-upgrade",
+    });
+    expect(unverifiedField.complianceStatus).toBe("survey-recommended");
+
+    const newerCesspoolUnknownSoil = runLeadgenCalculator("septic-gbr", {
+      bedrooms: 4,
+      dischargeType: "cesspool",
+      tankAge: "post-2015",
+      groundType: "unknown",
+      projectScope: "full-stp-upgrade",
+    });
+    expect(newerCesspoolUnknownSoil.complianceStatus).toBe("likely-compliant");
+
+    expect(
+      isEnquiryInLiveRegion({
+        pack,
+        locationSlug: "essex",
+        postcode: "CO10 9QZ",
+      }),
+    ).toBe(false);
+
+    // Homeowner validation without companyName + email formatting
+    const valid = validateLeadgenEnquiry(
+      {
+        contactName: "Claire Bennett",
+        email: "claire.bennett@gmail.com",
+        phone: "07700 900123",
+        postcode: "OX7 5AA",
+        locationSlug: "oxfordshire",
+        timeframe: "within-30-days",
+        situation: "buying-or-selling",
+        preferredContact: "email-first",
+        gdprConsent: true,
+        calculator: {
+          bedrooms: 4,
+          dischargeType: "watercourse",
+          tankAge: "pre-2000",
+          groundType: "clay",
+          projectScope: "full-stp-upgrade",
+        },
+      },
+      {
+        site: pack.site,
+        location: pack.locationMap.get("oxfordshire"),
+      },
+    );
+    expect(valid.ok).toBe(true);
+    expect(valid.enquiry.company_name).toBe("");
+
+    const ownerMail = formatOwnerAlertEmail({
+      site: pack.site,
+      enquiry: { ...valid.enquiry, id: "sept-1" },
+      deskUrl: "https://septiccheckuk.co.uk/desk/",
+    });
+    expect(ownerMail.body).toContain("4 bedrooms (recommended 6 PE system)");
+    expect(ownerMail.body).toContain("Watercourse / ditch / stream");
+
+    const buyerMail = formatBuyerConfirmationEmail({
+      site: pack.site,
+      enquiry: { ...valid.enquiry, id: "sept-1" },
+      outOfRegionNotice: null,
+    });
+    expect(buyerMail.body).toContain("SepticCheck UK");
+    expect(buyerMail.body.toLowerCase()).not.toContain("sell your details");
+    expect(buyerMail.body.toLowerCase()).not.toContain("data broker");
+    expect(buyerMail.body.toLowerCase()).not.toContain(
+      "billing reconciliation",
+    );
+
+    // SSR routing, planned region 404, no CleanDesk/office-cleaning leakage
+    const app = express();
+    app.use(createLeadgenRouter({ getNow: () => day1 }));
+    app.use(
+      createSeoRouter({
+        publicBaseUrl: "https://septiccheckuk.co.uk",
+        getNow: () => day1,
+      }),
+    );
+
+    const host = "septiccheckuk.co.uk";
+    await withServer(app, async (request) => {
+      const home = await request("/", { host });
+      expect(home.status).toBe(200);
+      expect(home.body).toContain(
+        "<title>Septic Tank &amp; Sewage Treatment Plant Upgrades UK",
+      );
+      expect(home.body).toContain('value="oxfordshire"');
+      expect(home.body).toContain("SepticCheck UK");
+      expect(home.body).toContain("General Binding Rules");
+      expect(home.body.toLowerCase()).not.toContain("office cleaning");
+      expect(home.body.toLowerCase()).not.toContain("tupe");
+      expect(home.body.toLowerCase()).not.toContain("sell your details");
+      expect(home.body.toLowerCase()).not.toContain("billing reconciliation");
+
+      const liveRegion = await request("/south-east-rural/", { host });
+      expect(liveRegion.status).toBe(200);
+      expect(liveRegion.body).toContain("Oxfordshire");
+
+      const plannedRegion = await request("/south-west/", { host });
+      expect(plannedRegion.status).toBe(404);
+
+      const county = await request("/areas/oxfordshire/", { host });
+      expect(county.status).toBe(200);
+      expect(county.body).toContain("Oxford Clay");
+      expect(county.body).toContain('value="oxfordshire" selected');
+      expect(county.body.toLowerCase()).not.toContain("office cleaning");
+
+      const guidesIdx = await request("/guides/", { host });
+      expect(guidesIdx.status).toBe(200);
+      expect(guidesIdx.body).toContain("General Binding Rules");
+      expect(guidesIdx.body.toLowerCase()).not.toContain("office cleaning");
+
+      const liveGuide = await request(
+        "/guides/general-binding-rules-septic-tanks-2026-uk/",
+        { host },
+      );
+      expect(liveGuide.status).toBe(200);
+      expect(liveGuide.body).toContain(
+        "Since 1 January 2020, the Environment Agency General Binding Rules in England",
+      );
+
+      const privacy = await request("/privacy/", { host });
+      expect(privacy.status).toBe(200);
+      expect(privacy.body).toContain("SepticCheck UK");
+      expect(privacy.body.toLowerCase()).not.toContain("tupe");
+      expect(privacy.body.toLowerCase()).not.toContain("sell your details");
+
+      const sitemap = await request("/sitemap.xml", { host });
+      expect(sitemap.status).toBe(200);
+      expect(sitemap.body).toContain("septiccheckuk.co.uk/south-east-rural/");
+      expect(sitemap.body).not.toContain("/south-west/");
+      expect(sitemap.body).not.toContain(
+        "sewage-treatment-plant-running-costs-servicing-uk",
+      );
+    });
+  });
 });

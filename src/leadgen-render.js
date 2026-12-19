@@ -103,6 +103,12 @@ function getSiteUi(site = {}) {
   const b2b = site.b2bOnly !== false;
   const serviceLabel =
     site.serviceLabel || (b2b ? "Commercial office cleaning" : "Project");
+  const serviceName = site.serviceName || `${serviceLabel} Quote Comparison`;
+  const specialistLabel =
+    site.specialistLabel ||
+    (b2b
+      ? "vetted local commercial contractors"
+      : "vetted local UK specialists");
   return {
     faviconBg: ui.faviconBg || "#0f2744",
     navCtaLabel:
@@ -121,6 +127,95 @@ function getSiteUi(site = {}) {
       ui.areasDek ||
       "Select your UK region and town for local benchmarks, area notes, and vetted specialist quotes.",
     regionHeadingPrefix: ui.regionHeadingPrefix || `${serviceLabel} in`,
+    serviceLabel,
+    serviceName,
+    serviceType: ui.serviceType || `${serviceLabel} Lead Matching`,
+    guideCategoryDefault:
+      ui.guideCategoryDefault || (b2b ? "B2B Guide" : "UK Guide"),
+    homeFaqTitle: ui.homeFaqTitle || `${serviceLabel} FAQs`,
+    homeHowItWorks:
+      Array.isArray(ui.homeHowItWorks) && ui.homeHowItWorks.length === 3
+        ? ui.homeHowItWorks
+        : b2b
+          ? [
+              {
+                title: "Benchmark your monthly cost first",
+                body: "Use our UK commercial calculator to see realistic monthly and annual contract ranges before you speak to anyone.",
+              },
+              {
+                title: "Share your office spec once",
+                body: "Confirm your postcode, cleaning frequency, washroom count, and any TUPE or out-of-hours access requirements in under two minutes.",
+              },
+              {
+                title: "Compare up to 3 vetted local contractors",
+                body: "With your explicit GDPR consent, we match your brief to up to 3 commercial cleaning specialists covering your business park — zero domestic agencies, zero obligation.",
+              },
+            ]
+          : [
+              {
+                title: "Check rules & realistic UK costs first",
+                body: `Use our free ${serviceLabel.toLowerCase()} calculator to see realistic installed cost ranges before you speak to anyone.`,
+              },
+              {
+                title: "Share your property details once",
+                body: "Confirm your postcode, property setup, and preferred timeframe in under two minutes — no repeated phone calls.",
+              },
+              {
+                title: `Compare up to 3 ${specialistLabel}`,
+                body: `With your explicit GDPR consent, we match your brief to up to 3 ${specialistLabel} covering your county — free, no obligation.`,
+              },
+            ],
+    homeAreasHeading:
+      ui.homeAreasHeading ||
+      (b2b
+        ? "Live UK business hubs — South East England"
+        : "Live UK coverage areas — Wave 1"),
+    homeAreasDek:
+      ui.homeAreasDek ||
+      (b2b
+        ? "Wave 1 covers 10 distinct South East commercial centres with local hourly benchmarks, named business parks, and vetted B2B contractors. More UK regions join next on the same platform."
+        : "Wave 1 covers 10 distinct rural and regional counties with local cost benchmarks, soil/area notes, and vetted specialists. More UK regions join next on the same platform."),
+    homeAreasCta: ui.homeAreasCta || "Explore live region hub →",
+    homeGuidesHeading:
+      ui.homeGuidesHeading ||
+      (b2b
+        ? "Office manager pricing & compliance guides"
+        : `${serviceLabel} pricing & compliance guides`),
+    homeGuidesDek:
+      ui.homeGuidesDek ||
+      (b2b
+        ? "Practical UK guidance on 2026/27 contract rates, TUPE transfers, COSHH compliance, and hybrid cleaning schedules."
+        : `Practical UK homeowner guidance on 2026/27 ${serviceLabel.toLowerCase()} costs, compliance rules, and installer checklists.`),
+    guidesIndexHeading:
+      ui.guidesIndexHeading || `${serviceLabel} Guides & UK Benchmarks`,
+    guidesIndexDek:
+      ui.guidesIndexDek ||
+      (b2b
+        ? "Straightforward B2B guidance for office and facilities managers in South East England — pricing breakdowns, TUPE transfers, COSHH compliance, and tender specs."
+        : `Straightforward UK guidance for ${serviceLabel.toLowerCase()} — realistic 2026/27 pricing breakdowns, compliance rules, and survey checklists.`),
+    guidesIndexTitle:
+      ui.guidesIndexTitle ||
+      `${serviceLabel} Guides & Cost Benchmarks | ${site.brandName || "UK Hub"}`,
+    guidesIndexMetaDescription:
+      ui.guidesIndexMetaDescription ||
+      `Practical UK guides to ${serviceLabel.toLowerCase()} costs, compliance rules, and installer quotes.`,
+    guideCtaHeading:
+      ui.guideCtaHeading ||
+      (b2b
+        ? "Benchmark your own office cleaning contract"
+        : `Check your ${serviceLabel.toLowerCase()} cost range`),
+    guideCtaDek:
+      ui.guideCtaDek ||
+      `Get an instant UK guide estimate and compare up to 3 ${specialistLabel}.`,
+    guideCtaButton: ui.guideCtaButton || "Open Cost Calculator →",
+    moreGuidesHeading:
+      ui.moreGuidesHeading || `More ${serviceLabel.toLowerCase()} guides`,
+    localHubsHeading: ui.localHubsHeading || "Local UK pricing hubs",
+    deskDek:
+      ui.deskDek ||
+      (b2b
+        ? "Review scored B2B enquiries, manage local commercial partners per town, forward leads in one click, and track billing."
+        : "Review scored homeowner enquiries, manage local specialist partners per county, forward leads in one click, and track billing."),
   };
 }
 
@@ -367,6 +462,102 @@ function renderProjectEstimateResult({ pricing }) {
           </div>`;
 }
 
+function renderSepticGbrInputs({
+  location,
+  region,
+  areaOptions,
+  site,
+  fallbackPricing,
+}) {
+  const activeSlug = location?.slug || "";
+  const fbLow = Number(
+    fallbackPricing?.projectLow ?? fallbackPricing?.low ?? 9500,
+  );
+  const fbHigh = Number(
+    fallbackPricing?.projectHigh ?? fallbackPricing?.high ?? 17500,
+  );
+  return `
+          <div class="lg-calc-inputs">
+            <div class="lg-field">
+              <label for="lg-discharge">Where does your current tank discharge?</label>
+              <select id="lg-discharge" name="dischargeType">
+                <option value="watercourse" selected>Ditch, stream, river or watercourse</option>
+                <option value="drainage-field">Verified BS 6297 drainage field (perforated pipe trenches)</option>
+                <option value="soakaway-pit">Older soakaway pit / brick chamber (non-compliant)</option>
+                <option value="cesspool">Sealed cesspool (no outlet, emptied regularly)</option>
+                <option value="unknown">Not sure — need a survey to check</option>
+              </select>
+            </div>
+
+            <div class="lg-field">
+              <label for="lg-bedrooms">Property bedrooms (sets BS EN 12566-3 PE size)</label>
+              <div class="lg-presets" role="group" aria-label="Quick bedroom presets">
+                <button type="button" class="lg-preset-pill" data-bedroom-preset="2" aria-pressed="false">2 beds</button>
+                <button type="button" class="lg-preset-pill" data-bedroom-preset="3" aria-pressed="false">3 beds</button>
+                <button type="button" class="lg-preset-pill is-active" data-bedroom-preset="4" aria-pressed="true">4 beds</button>
+                <button type="button" class="lg-preset-pill" data-bedroom-preset="6" aria-pressed="false">6 beds</button>
+              </div>
+              <input id="lg-bedrooms" name="bedrooms" type="number" min="1" max="12" step="1" value="4" />
+            </div>
+
+            <div class="lg-field-row">
+              <div class="lg-field">
+                <label for="lg-tank-age">Approximate tank age</label>
+                <select id="lg-tank-age" name="tankAge">
+                  <option value="pre-2000" selected>Pre-2000 (brick / older GRP)</option>
+                  <option value="2000-2015">2000 – 2015</option>
+                  <option value="post-2015">After 2015</option>
+                  <option value="unknown">Not sure / buying property</option>
+                </select>
+              </div>
+              <div class="lg-field">
+                <label for="lg-ground-type">Local soil &amp; ground type</label>
+                <select id="lg-ground-type" name="groundType">
+                  <option value="unknown" selected>Not sure</option>
+                  <option value="permeable">Chalk, sand or gravel (free-draining)</option>
+                  <option value="clay">Heavy clay / high water table</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lg-field-row">
+              <div class="lg-field">
+                <label for="lg-septic-scope">Work you are pricing</label>
+                <select id="lg-septic-scope" name="projectScope">
+                  <option value="full-stp-upgrade" selected>Full sewage treatment plant upgrade</option>
+                  <option value="drainage-field">New BS 6297 drainage field / soakaway</option>
+                  <option value="survey-inspection">Homebuyer / GBR compliance survey</option>
+                </select>
+              </div>
+              <div class="lg-field">
+                <label for="lg-area">${esc(site.ui?.areaSelectLabel || "County / area")}</label>
+                <select id="lg-area" name="locationSlug">
+                  <option value="${esc(region?.slug || "uk")}"${!activeSlug ? " selected" : ""} data-low="${esc(fbLow)}" data-high="${esc(fbHigh)}">${region ? `Other ${esc(region.name)} location` : "Other UK location"}</option>
+                  ${areaOptions}
+                </select>
+              </div>
+            </div>
+          </div>`;
+}
+
+function renderSepticGbrResult({ pricing }) {
+  const low = Number(pricing.projectLow ?? pricing.low) || 9500;
+  const high = Number(pricing.projectHigh ?? pricing.high) || 17500;
+  return `
+          <div class="lg-calc-result" data-lg-result>
+            <div class="lg-gbr-verdict is-action" data-gbr-verdict>
+              <div class="lg-gbr-verdict-title" data-gbr-title>Upgrade required in England under Environment Agency General Binding Rules (2020)</div>
+              <p class="lg-gbr-verdict-body" data-gbr-body>In England, septic tanks can no longer discharge directly to a ditch, stream, or watercourse — upgrade to a BS EN 12566-3 sewage treatment plant or compliant drainage field. Properties in Wales (NRW) or Scotland (SEPA) follow separate registration/permit rules.</p>
+            </div>
+            <div class="lg-result-label">Estimated UK installed cost range</div>
+            <div class="lg-result-price" data-lg-septic-price>£${low.toLocaleString("en-GB")} – £${high.toLocaleString("en-GB")}<span> guide range (installed)</span></div>
+            <div class="lg-result-meta">
+              <div><strong>Recommended sizing</strong><span data-lg-septic-pe>6-person (PE) BS EN 12566-3 sizing</span></div>
+              <div><strong>Includes typical</strong><span>Tank, excavation, electrical &amp; commissioning</span></div>
+            </div>
+          </div>`;
+}
+
 const CALCULATOR_RENDERERS = new Map([
   [
     "office-cleaning",
@@ -393,6 +584,21 @@ const CALCULATOR_RENDERERS = new Map([
       notesLabel: "Property details, access or survey notes (optional)",
       notesPlaceholder:
         "e.g. Rural detached property, side access width, existing system or roof dimensions",
+      step3Label: "3. Details",
+      emailLabel: "Email address",
+      emailPlaceholder: "name@example.co.uk",
+    },
+  ],
+  [
+    "septic-gbr",
+    {
+      renderInputs: renderSepticGbrInputs,
+      renderResult: renderSepticGbrResult,
+      postcodeLabel: "Property postcode",
+      timeframeLabel: "When do you need the upgrade or survey?",
+      notesLabel: "Access, house-sale deadline or drainage notes (optional)",
+      notesPlaceholder:
+        "e.g. Selling in 8 weeks, narrow lane access for mini-digger, shared tank with neighbour",
       step3Label: "3. Details",
       emailLabel: "Email address",
       emailPlaceholder: "name@example.co.uk",
@@ -783,12 +989,13 @@ export function renderLeadgenHome({
     )
     .join("");
 
+  const ui = getSiteUi(site);
   const guideCards = liveGuides
     .slice(0, 6)
     .map(
       (g) => `
       <a class="lg-card lg-guide-card" href="${esc(joinPrefix(basePath, `/guides/${g.slug}/`))}">
-        <div class="lg-eyebrow">${esc(g.category || "B2B Guide")}</div>
+        <div class="lg-eyebrow">${esc(g.category || ui.guideCategoryDefault)}</div>
         <h3>${esc(g.title)}</h3>
         <p class="lg-muted">${esc(g.summary)}</p>
         <span class="lg-link-arrow">Read guide (${esc(g.readMinutes || 5)} min) →</span>
@@ -796,15 +1003,23 @@ export function renderLeadgenHome({
     )
     .join("");
 
-  const faq = renderFaqSection(
-    site.homeFaqs || [],
-    "Commercial office cleaning FAQs",
-  );
+  const faq = renderFaqSection(site.homeFaqs || [], ui.homeFaqTitle);
+
+  const howStepsHtml = ui.homeHowItWorks
+    .map(
+      (step, idx) => `
+          <div class="lg-card">
+            <span class="lg-step-num">${idx + 1}</span>
+            <h3>${esc(step.title)}</h3>
+            <p>${esc(step.body)}</p>
+          </div>`,
+    )
+    .join("");
 
   const bodyHtml = `
     <section class="lg-hero">
       <div class="lg-container">
-        <div class="lg-eyebrow">${esc(site.heroEyebrow || "South East England · Commercial B2B Only")}</div>
+        <div class="lg-eyebrow">${esc(site.heroEyebrow || "United Kingdom")}</div>
         <h1>${esc(site.heroTitle)}</h1>
         <p class="lg-hero-dek">${esc(site.heroSubtitle)}</p>
         <div class="lg-trust-pills">
@@ -824,22 +1039,7 @@ export function renderLeadgenHome({
     <section class="lg-section lg-section-alt">
       <div class="lg-container">
         <h2>How ${esc(site.brandName)} works</h2>
-        <div class="lg-steps-grid">
-          <div class="lg-card">
-            <span class="lg-step-num">1</span>
-            <h3>Benchmark your monthly cost first</h3>
-            <p>Use our UK commercial calculator to see realistic monthly and annual contract ranges before you speak to anyone.</p>
-          </div>
-          <div class="lg-card">
-            <span class="lg-step-num">2</span>
-            <h3>Share your office spec once</h3>
-            <p>Confirm your postcode, cleaning frequency, washroom count, and any TUPE or out-of-hours access requirements in under two minutes.</p>
-          </div>
-          <div class="lg-card">
-            <span class="lg-step-num">3</span>
-            <h3>Compare up to 3 vetted local contractors</h3>
-            <p>With your explicit GDPR consent, we match your brief to up to 3 commercial cleaning specialists covering your business park — zero domestic agencies, zero obligation.</p>
-          </div>
+        <div class="lg-steps-grid">${howStepsHtml}
         </div>
       </div>
     </section>
@@ -848,10 +1048,10 @@ export function renderLeadgenHome({
       <div class="lg-container">
         <div class="lg-section-head">
           <div>
-            <h2>Live UK business hubs — South East England</h2>
-            <p class="lg-muted">Wave 1 covers 10 distinct South East commercial centres with local hourly benchmarks, named business parks, and vetted B2B contractors. More UK regions join next on the same platform.</p>
+            <h2>${esc(ui.homeAreasHeading)}</h2>
+            <p class="lg-muted">${esc(ui.homeAreasDek)}</p>
           </div>
-          <a class="lg-btn lg-btn-ghost" href="${esc(joinPrefix(basePath, pack.liveRegions?.[0] ? `/${pack.liveRegions[0].slug}/` : "/areas/"))}">Explore South East hub →</a>
+          <a class="lg-btn lg-btn-ghost" href="${esc(joinPrefix(basePath, pack.liveRegions?.[0] ? `/${pack.liveRegions[0].slug}/` : "/areas/"))}">${esc(ui.homeAreasCta)}</a>
         </div>
         <div class="lg-grid-3">${areaCards}</div>
       </div>
@@ -861,8 +1061,8 @@ export function renderLeadgenHome({
       <div class="lg-container">
         <div class="lg-section-head">
           <div>
-            <h2>Office manager pricing &amp; compliance guides</h2>
-            <p class="lg-muted">Practical UK guidance on 2026/27 contract rates, TUPE transfers, COSHH compliance, and hybrid cleaning schedules.</p>
+            <h2>${esc(ui.homeGuidesHeading)}</h2>
+            <p class="lg-muted">${esc(ui.homeGuidesDek)}</p>
           </div>
           <a class="lg-btn lg-btn-ghost" href="${esc(joinPrefix(basePath, "/guides/"))}">All guides →</a>
         </div>
@@ -875,8 +1075,8 @@ export function renderLeadgenHome({
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: site.serviceName || "Commercial Office Cleaning Quote Comparison",
-    serviceType: "Commercial Office Cleaning Lead Matching",
+    name: ui.serviceName,
+    serviceType: ui.serviceType,
     description: site.metaDescription,
     areaServed: locations.map((l) => ({
       "@type": "AdministrativeArea",
@@ -894,7 +1094,7 @@ export function renderLeadgenHome({
     basePath,
     origin,
     canonicalPath: "/",
-    title: site.homeTitle,
+    title: site.homeTitle || site.metaTitle || site.brandName,
     description: site.metaDescription,
     bodyHtml,
     jsonLd: [serviceSchema, faq.schema],
@@ -1118,8 +1318,8 @@ export function renderLeadgenRegionPage({ pack, region, basePath, origin }) {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: `Commercial Office Cleaning Quote Comparison — ${region.name}`,
-    serviceType: "Commercial Office Cleaning Lead Matching",
+    name: `${ui.serviceName} — ${region.name}`,
+    serviceType: ui.serviceType,
     description: region.seoDescription || region.summary,
     areaServed: {
       "@type": "AdministrativeArea",
@@ -1139,10 +1339,10 @@ export function renderLeadgenRegionPage({ pack, region, basePath, origin }) {
     canonicalPath: `/${region.slug}/`,
     title:
       region.seoTitle ||
-      `Commercial Office Cleaning ${region.name} | ${site.brandName}`,
+      `${ui.serviceLabel} ${region.name} | ${site.brandName}`,
     description:
       region.seoDescription ||
-      `Compare commercial office cleaning rates across ${region.name} business hubs.`,
+      `Compare ${ui.serviceLabel.toLowerCase()} costs and vetted specialists across ${region.name}.`,
     bodyHtml,
     jsonLd: [crumbs.schema, serviceSchema],
   });
@@ -1284,11 +1484,11 @@ export function renderLeadgenLocationPage({
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: `Commercial Office Cleaning Quotes in ${location.name}`,
-    serviceType: "Commercial Office Cleaning",
+    name: `${serviceLabel} Quotes in ${location.name}`,
+    serviceType: serviceLabel,
     description: location.metaDescription,
     areaServed: {
-      "@type": "City",
+      "@type": "AdministrativeArea",
       name: location.name,
       containedInPlace: {
         "@type": "AdministrativeArea",
@@ -1307,7 +1507,9 @@ export function renderLeadgenLocationPage({
     basePath,
     origin,
     canonicalPath: `/areas/${location.slug}/`,
-    title: `Commercial Office Cleaning ${location.name} — 2026/27 Costs & Quotes | ${site.brandName}`,
+    title:
+      location.metaTitle ||
+      `${serviceLabel} ${location.name} — 2026/27 Costs & Quotes | ${site.brandName}`,
     description: location.metaDescription,
     bodyHtml,
     jsonLd: [crumbs.schema, serviceSchema, faq.schema],
@@ -1321,6 +1523,7 @@ export function renderLeadgenGuidesIndex({
   now = new Date(),
 }) {
   const { site, guides } = pack;
+  const ui = getSiteUi(site);
   const liveGuides = sortLiveGuidesNewestFirst(getLiveGuides(guides, now));
   const crumbs = renderBreadcrumbs(
     [
@@ -1334,7 +1537,7 @@ export function renderLeadgenGuidesIndex({
     .map(
       (g) => `
       <a class="lg-card lg-guide-card" href="${esc(joinPrefix(basePath, `/guides/${g.slug}/`))}">
-        <div class="lg-eyebrow">${esc(g.category || "B2B Guide")} · ${esc(g.readMinutes || 5)} min read</div>
+        <div class="lg-eyebrow">${esc(g.category || ui.guideCategoryDefault)} · ${esc(g.readMinutes || 5)} min read</div>
         <h2>${esc(g.title)}</h2>
         <p class="lg-muted">${esc(g.summary)}</p>
         <span class="lg-link-arrow">Read guide →</span>
@@ -1346,8 +1549,8 @@ export function renderLeadgenGuidesIndex({
     <section class="lg-subhero">
       <div class="lg-container">
         ${crumbs.html}
-        <h1>Commercial Office Cleaning Guides &amp; UK Benchmarks</h1>
-        <p class="lg-hero-dek">Straightforward B2B guidance for office and facilities managers in South East England — pricing breakdowns, TUPE transfers, COSHH compliance, and tender specs.</p>
+        <h1>${esc(ui.guidesIndexHeading)}</h1>
+        <p class="lg-hero-dek">${esc(ui.guidesIndexDek)}</p>
       </div>
     </section>
     <section class="lg-section">
@@ -1361,9 +1564,8 @@ export function renderLeadgenGuidesIndex({
     basePath,
     origin,
     canonicalPath: "/guides/",
-    title: `Commercial Office Cleaning Guides & Cost Benchmarks | ${site.brandName}`,
-    description:
-      "Practical B2B guides to office cleaning costs, TUPE contractor switches, COSHH compliance, and hybrid schedules across South East England.",
+    title: ui.guidesIndexTitle,
+    description: ui.guidesIndexMetaDescription,
     bodyHtml,
     jsonLd: [crumbs.schema],
   });
@@ -1396,7 +1598,7 @@ export function renderLeadgenGuidePage({
       (s) => `
       <section class="lg-guide-section">
         <h2>${esc(s.heading)}</h2>
-        ${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("")}
+        ${(Array.isArray(s.paragraphs) ? s.paragraphs : s.body ? [s.body] : []).map((p) => `<p>${esc(p)}</p>`).join("")}
         ${
           Array.isArray(s.bullets) && s.bullets.length
             ? `<ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
@@ -1434,12 +1636,13 @@ export function renderLeadgenGuidePage({
           .filter(Boolean)
       : locations.slice(0, 6);
 
+  const ui = getSiteUi(site);
   const bodyHtml = `
     <article>
       <section class="lg-subhero">
         <div class="lg-container">
           ${crumbs.html}
-          <div class="lg-eyebrow">${esc(guide.category || "B2B Guide")} · Updated ${esc(displayDate)} · ${esc(guide.readMinutes || 5)} min read</div>
+          <div class="lg-eyebrow">${esc(guide.category || ui.guideCategoryDefault)} · Updated ${esc(displayDate)} · ${esc(guide.readMinutes || 5)} min read</div>
           <h1>${esc(guide.title)}</h1>
           <p class="lg-hero-dek">${esc(guide.summary)}</p>
         </div>
@@ -1450,10 +1653,10 @@ export function renderLeadgenGuidePage({
           ${sectionsHtml}
           <div class="lg-cta-band">
             <div>
-              <h2>Benchmark your own office cleaning contract</h2>
-              <p class="lg-muted">Get an instant South East monthly estimate and compare up to 3 vetted local commercial contractors.</p>
+              <h2>${esc(ui.guideCtaHeading)}</h2>
+              <p class="lg-muted">${esc(ui.guideCtaDek)}</p>
             </div>
-            <a class="lg-btn lg-btn-primary" href="${esc(joinPrefix(basePath, "/calculator/"))}">Open Cost Calculator →</a>
+            <a class="lg-btn lg-btn-primary" href="${esc(joinPrefix(basePath, "/calculator/"))}">${esc(ui.guideCtaButton)}</a>
           </div>
         </div>
       </section>
@@ -1463,7 +1666,7 @@ export function renderLeadgenGuidePage({
       <section class="lg-section lg-section-alt">
         <div class="lg-container lg-two-col">
           <div>
-            <h2>More office cleaning guides</h2>
+            <h2>${esc(ui.moreGuidesHeading)}</h2>
             <ul class="lg-plain-links">
               ${relatedGuides
                 .map(
@@ -1474,7 +1677,7 @@ export function renderLeadgenGuidePage({
             </ul>
           </div>
           <div>
-            <h2>Local South East pricing hubs</h2>
+            <h2>${esc(ui.localHubsHeading)}</h2>
             <div class="lg-link-chips">
               ${featuredLocations
                 .map(
@@ -1687,7 +1890,7 @@ export function renderLeadgenDeskPage({
       <div class="lg-container">
         <div class="lg-eyebrow">Protected Owner Workspace</div>
         <h1>${esc(site.brandName)} — Lead Desk</h1>
-        <p class="lg-hero-dek">Review scored B2B enquiries, manage local commercial partners per town, forward leads in one click, and track billing.</p>
+        <p class="lg-hero-dek">${esc(getSiteUi(site).deskDek)}</p>
       </div>
     </section>
 

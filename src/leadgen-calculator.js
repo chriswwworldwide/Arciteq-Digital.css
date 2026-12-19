@@ -202,9 +202,104 @@ export function calculateProjectEstimate(input = {}, options = {}) {
   };
 }
 
+export function calculateSepticGbrEstimate(input = {}, options = {}) {
+  const bedrooms = Math.max(1, Math.min(12, Number(input.bedrooms) || 4));
+  const dischargeType = String(input.dischargeType || "watercourse")
+    .trim()
+    .toLowerCase();
+  const tankAge = String(input.tankAge || "pre-2000")
+    .trim()
+    .toLowerCase();
+  const groundType = String(input.groundType || "unknown")
+    .trim()
+    .toLowerCase();
+  const projectScope = String(input.projectScope || "full-stp-upgrade")
+    .trim()
+    .toLowerCase();
+
+  // British Water Flows & Loads (4th Ed): 1-3 bed -> 6 PE, 4 bed -> 6 PE, 5-6 bed -> 8 PE, 7+ bed -> 12 PE
+  const recommendedPe = bedrooms <= 4 ? 6 : bedrooms <= 6 ? 8 : 12;
+
+  let complianceStatus = "likely-compliant";
+  let complianceHeadline =
+    "Likely compliant under England's 2020 General Binding Rules (subject to maintenance)";
+  let complianceDetail =
+    "In England, septic tanks discharging to a compliant BS 6297 drainage field (or sealed cesspools) remain permitted if maintained, structurally sound, and outside Source Protection Zone 1. Properties in Wales (NRW) or Scotland (SEPA) require separate registration or permits.";
+
+  if (dischargeType === "watercourse" || dischargeType === "soakaway-pit") {
+    complianceStatus = "action-required";
+    complianceHeadline =
+      dischargeType === "soakaway-pit"
+        ? "Soakaway pit non-compliant — upgrade or BS 6297 drainage field required"
+        : "Upgrade required in England under Environment Agency General Binding Rules (2020)";
+    complianceDetail =
+      dischargeType === "soakaway-pit"
+        ? "Deep brick soakaway pits and crate soakaways do not meet BS 6297 or Building Regulations Part H for foul sewage. Replace with a compliant BS 6297 drainage field (in permeable ground) or upgrade to a BS EN 12566-3 sewage treatment plant discharging to a compliant watercourse or BS 6297 drainage field — never into an old soakaway pit."
+        : "In England, septic tanks can no longer discharge directly to a ditch, stream, or watercourse — upgrade to a BS EN 12566-3 sewage treatment plant or compliant drainage field. Properties in Wales (NRW) or Scotland (SEPA) follow separate registration/permit rules.";
+  } else if (
+    dischargeType === "unknown" ||
+    tankAge === "pre-2000" ||
+    tankAge === "unknown" ||
+    (dischargeType !== "cesspool" &&
+      (groundType === "clay" || groundType === "unknown"))
+  ) {
+    complianceStatus = "survey-recommended";
+    complianceHeadline =
+      "Drainage & compliance survey recommended before quoting";
+    complianceDetail =
+      "Pre-2000 tanks, heavy clay soils, or unverified outlets, tank ages, or ground percolation often fail homebuyer surveys. A site inspection confirms requirements under England's General Binding Rules (or NRW in Wales / SEPA in Scotland).";
+  }
+
+  const baseLow = Number(options.projectLow ?? options.low) || 9500;
+  const baseHigh = Number(options.projectHigh ?? options.high) || 17500;
+
+  let low;
+  let high;
+  if (projectScope === "survey-inspection") {
+    low = 350;
+    high = bedrooms >= 6 ? 750 : 650;
+  } else if (projectScope === "drainage-field") {
+    const peFactor =
+      recommendedPe >= 12 ? 1.3 : recommendedPe >= 8 ? 1.15 : 1.0;
+    const clayFactor = groundType === "clay" ? 1.2 : 1.0;
+    low = Math.round((4500 * peFactor * clayFactor) / 50) * 50;
+    high = Math.round((8500 * peFactor * clayFactor) / 50) * 50;
+  } else {
+    const peFactor =
+      recommendedPe >= 12 ? 1.35 : recommendedPe >= 8 ? 1.16 : 1.0;
+    const clayFactor = groundType === "clay" ? 1.12 : 1.0;
+    const ageFactor = tankAge === "pre-2000" ? 1.06 : 1.0;
+    const factor = peFactor * clayFactor * ageFactor;
+    low = Math.max(5500, Math.round((baseLow * factor) / 100) * 100);
+    high = Math.max(low + 2000, Math.round((baseHigh * factor) / 100) * 100);
+  }
+
+  return {
+    ok: true,
+    calculatorType: "septic-gbr",
+    currency: "GBP",
+    inputs: {
+      bedrooms,
+      recommendedPe,
+      dischargeType,
+      tankAge,
+      groundType,
+      projectScope,
+      complianceStatus,
+    },
+    recommendedPe,
+    complianceStatus,
+    complianceHeadline,
+    complianceDetail,
+    estimate: { low, high, unit: "project" },
+    monthlyEstimate: { low, high },
+  };
+}
+
 const CALCULATOR_REGISTRY = new Map([
   ["office-cleaning", calculateOfficeCleaningEstimate],
   ["project-estimate", calculateProjectEstimate],
+  ["septic-gbr", calculateSepticGbrEstimate],
 ]);
 
 export function registerLeadgenCalculator(calculatorType, fn) {

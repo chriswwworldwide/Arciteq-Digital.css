@@ -1,0 +1,179 @@
+{
+  "slug": "septiccheckuk",
+  "brandName": "SepticCheck UK",
+  "brandMark": "SC",
+  "serviceLabel": "Septic Tank & Sewage Treatment Upgrades",
+  "serviceName": "UK Septic Tank & Sewage Treatment Upgrade Quotes",
+  "specialistLabel": "vetted local off-mains drainage specialists",
+  "countryName": "United Kingdom",
+  "regionName": "United Kingdom",
+  "liveRegionSummary": "Southern & South East rural counties live first",
+  "calculatorType": "septic-gbr",
+  "estimateUnit": "project",
+  "b2bOnly": false,
+  "updatedAt": "2026-12-12",
+  "contactEmail": "enquiries@septiccheckuk.co.uk",
+  "defaultPricing": {
+    "projectLow": 9500,
+    "projectHigh": 17500
+  },
+  "ui": {
+    "faviconBg": "#14453d",
+    "navCtaLabel": "Check GBR & Costs",
+    "areasNavLabel": "UK Counties",
+    "areaSelectLabel": "Rural county / area",
+    "footerCalcLabel": "GBR & Upgrade Cost Checker",
+    "footerAreasLabel": "UK Rural Counties",
+    "footerGuidesLabel": "GBR & Cost Guides",
+    "calculatorEyebrow": "UK General Binding Rules & Cost Checker",
+    "calculatorTitleSuffix": "Compliance & Cost Checker",
+    "areasHeading": "UK Septic Tank & Sewage Treatment Coverage",
+    "areasDek": "Select your rural county for local soil and geology notes, 2026/27 installed sewage treatment plant benchmarks, and up to 3 vetted specialist quotes.",
+    "regionHeadingPrefix": "Septic Tank & Sewage Treatment Upgrades in",
+    "serviceType": "Off-Mains Drainage & Sewage Treatment Lead Matching",
+    "guideCategoryDefault": "UK Homeowner Guide",
+    "homeFaqTitle": "UK septic tank & General Binding Rules FAQs",
+    "homeAreasHeading": "Live UK rural counties — Southern & South East England",
+    "homeAreasDek": "Wave 1 covers 10 rural Southern and South East counties with local chalk/clay soil notes, installed project cost benchmarks, and vetted off-mains installers. More UK rural regions join next.",
+    "homeAreasCta": "Explore Southern & South East hub →",
+    "homeGuidesHeading": "General Binding Rules & installation cost guides",
+    "homeGuidesDek": "Plain-English UK homeowner guidance on Environment Agency General Binding Rules (2020), BS EN 12566-3 sewage treatment plants, drainage fields, and house-sale surveys.",
+    "guidesIndexHeading": "Septic Tank & Sewage Treatment Guides (UK)",
+    "guidesIndexDek": "Practical UK homeowner guidance on General Binding Rules compliance, 2026/27 installed sewage treatment plant costs, percolation tests, and rural conveyancing.",
+    "guidesIndexTitle": "Septic Tank & Sewage Treatment Guides & Costs | SepticCheck UK",
+    "guidesIndexMetaDescription": "Practical UK homeowner guides to Environment Agency General Binding Rules, sewage treatment plant installation costs, BS 6297 drainage fields, and homebuyer surveys.",
+    "guideCtaHeading": "Check your septic tank GBR compliance & upgrade cost",
+    "guideCtaDek": "Run our free 60-second UK compliance check and compare up to 3 vetted local off-mains drainage specialists.",
+    "guideCtaButton": "Open GBR Cost Checker →",
+    "moreGuidesHeading": "More septic & drainage guides",
+    "localHubsHeading": "Live rural county pricing hubs",
+    "deskDek": "Review scored rural homeowner enquiries, manage local off-mains drainage partners per county, forward leads in one click, and track billing."
+  },
+  "situationOptions": [
+    {
+      "value": "watercourse-upgrade",
+      "label": "Upgrading a septic tank that discharges to a ditch or stream"
+    },
+    {
+      "value": "buying-or-selling",
+      "label": "Buying or selling a rural property (conveyancing / survey)"
+    },
+    {
+      "value": "failing-soakaway",
+      "label": "Existing soakaway / drainage field is failing or backing up"
+    },
+    {
+      "value": "budgeting-upgrade",
+      "label": "Budgeting for a future sewage treatment plant replacement"
+    }
+  ],
+  "vettingPoints": [
+    {
+      "title": "BS EN 12566-3 & BS 6297 specialists",
+      "body": "Installers experienced with Environment Agency General Binding Rules, British Water sizing, and Building Control sign-off."
+    },
+    {
+      "title": "Insured rural groundworks crews",
+      "body": "Checked for public liability insurance, environmental waste carrier registration, and safe decommissioning of old tanks."
+    },
+    {
+      "title": "County-level soil & lane experience",
+      "body": "Local teams who know your county's chalk streams, heavy Weald or London clay, high water tables, and narrow rural access."
+    }
+  ],
+  "regions": [
+    {
+      "slug": "south-east-rural",
+      "name": "Southern & South East England",
+      "status": "live",
+      "counties": [
+        "Oxfordshire",
+        "Hampshire",
+        "Kent",
+        "East & West Sussex",
+        "Surrey",
+        "Berkshire",
+        "Buckinghamshire",
+        "Wiltshire",
+        "Dorset",
+        "Essex"
+      ],
+      "defaultPricing": {
+        "projectLow": 9500,
+        "projectHigh": 17500
+      },
+      "seoTitle": "Septic Tank & Sewage Treatment Upgrades — Southern & South East England | SepticCheck UK",
+      "seoDescription": "Check Environment Agency General Binding Rules compliance and compare 2026/27 sewage treatment plant installation costs across 10 rural Southern & South East counties.",
+      "summary": "Our first live UK off-mains coverage region, spanning 10 rural counties from Oxfordshire, Wiltshire, and Dorset across Hampshire, Surrey, Sussex, Kent, Berkshire, Buckinghamshire, and Essex."
+    },
+    {
+      "slug": "south-west",
+      "name": "South West England",
+      "status": "planned",
+      "counties": ["Devon", "Somerset", "Cornwall", "Gloucestershire"],
+      "summary": "Wave 2 expansion covering Devon, Somerset, Cornwall, and the Cotswolds once local accredited installer capacity is onboarded."
+    },
+    {
+      "slug": "east-anglia",
+      "name": "East Anglia",
+      "status": "planned",
+      "counties": ["Norfolk", "Suffolk", "Cambridgeshire"],
+      "summary": "Wave 2 expansion covering rural off-mains properties across Norfolk, Suffolk, and Cambridgeshire."
+    },
+    {
+      "slug": "midlands-marches",
+      "name": "Midlands & Welsh Marches",
+      "status": "planned",
+      "counties": [
+        "Herefordshire",
+        "Shropshire",
+        "Worcestershire",
+        "Warwickshire"
+      ],
+      "summary": "Wave 2 expansion covering rural cottages, farmhouses, and barn conversions across Herefordshire, Shropshire, and Worcestershire."
+    },
+    {
+      "slug": "yorkshire-north",
+      "name": "Yorkshire & Northern England",
+      "status": "planned",
+      "counties": [
+        "North Yorkshire",
+        "Cumbria",
+        "Lancashire",
+        "Northumberland"
+      ],
+      "summary": "Wave 2 expansion covering North Yorkshire, Cumbria, and northern rural off-mains catchments."
+    }
+  ],
+  "homeTitle": "Septic Tank & Sewage Treatment Plant Upgrades UK — 2026/27 GBR Checker & Costs | SepticCheck UK",
+  "metaTitle": "Septic Tank & Sewage Treatment Plant Upgrades UK — 2026/27 GBR Checker & Costs | SepticCheck UK",
+  "metaDescription": "Check UK Environment Agency General Binding Rules compliance, estimate 2026/27 sewage treatment plant installation costs, and compare up to 3 vetted local specialists.",
+  "heroEyebrow": "United Kingdom · General Binding Rules (2020) Compliance & Costs",
+  "heroTitle": "Check Your Septic Tank Compliance & 2026/27 Upgrade Costs",
+  "heroSubtitle": "Instant Environment Agency General Binding Rules check and realistic installed sewage treatment plant cost ranges — with vetted rural installers live across 10 Southern & South East counties first.",
+  "trustPoints": [
+    "Fact-checked UK General Binding Rules (2020) checker",
+    "Realistic 2026/27 installed UK cost ranges",
+    "Explicit UK GDPR consent — shared only with up to 3 matched local firms"
+  ],
+  "gdprConsentText": "I consent to SepticCheck UK sharing my property enquiry with up to 3 vetted local off-mains drainage specialists so they can provide compliance survey or installation quotes.",
+  "footerAbout": "Independent UK General Binding Rules compliance benchmarks and off-mains sewage treatment quote comparison for rural homeowners, starting across 10 Southern & South East counties and expanding nationwide.",
+  "homeFaqs": [
+    {
+      "q": "Are septic tanks discharging to a ditch or stream illegal in England?",
+      "a": "Yes. Under the Environment Agency General Binding Rules (which took full effect on 1 January 2020), septic tanks in England can no longer discharge directly to a surface watercourse such as a ditch, stream, or river. Owners must upgrade to a BS EN 12566-3 sewage treatment plant or divert the discharge to a compliant BS 6297 drainage field."
+    },
+    {
+      "q": "How much does a sewage treatment plant installation cost in the UK in 2026/27?",
+      "a": "For a typical 3 to 4 bedroom rural home (6 PE unit), a full turnkey sewage treatment plant upgrade typically costs between £9,500 and £17,500 installed. Heavy clay soil requiring concrete surround and dewatering, long electrical runs, difficult lane access, or larger 8–12 PE plants can move costs towards £18,000–£25,000."
+    },
+    {
+      "q": "Do I need to upgrade my septic tank before selling my house?",
+      "a": "If your septic tank discharges to a watercourse or fails a homebuyer drainage survey, buyers' solicitors and mortgage lenders almost always require a compliant upgrade before completion or a negotiated price retention based on formal installer quotes."
+    },
+    {
+      "q": "Can I keep my existing septic tank if it drains to a soakaway?",
+      "a": "If your septic tank discharges to a properly constructed BS 6297 drainage field in permeable soil, is maintained and emptied regularly, is not causing pollution, and sits outside a Source Protection Zone 1, it is generally compliant with the General Binding Rules."
+    }
+  ]
+}

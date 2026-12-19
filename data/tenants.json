@@ -6499,6 +6499,27 @@
         "brandName": "CleanDesk UK",
         "tagline": "UK commercial office cleaning cost benchmarks and B2B quote matching, starting across South East England."
       }
+    },
+    {
+      "tenant_id": "septiccheckuk",
+      "vertical": "leadgen",
+      "canonicalHost": "septiccheckuk.co.uk",
+      "hostnames": [
+        "septiccheckuk.co.uk",
+        "www.septiccheckuk.co.uk",
+        "septiccheckuk.localhost"
+      ],
+      "currency": "gbp",
+      "language": "en-GB",
+      "deskLock": true,
+      "leadgen": {
+        "slug": "septiccheckuk",
+        "alertEmail": "chriswworldwide@outlook.com"
+      },
+      "seo": {
+        "brandName": "SepticCheck UK",
+        "tagline": "UK Environment Agency General Binding Rules compliance checker, sewage treatment plant cost benchmarks, and vetted rural installer quotes."
+      }
     }
   ]
 }

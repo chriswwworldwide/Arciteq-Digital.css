@@ -356,6 +356,31 @@ function formatScopeLines(
     return lines;
   }
 
+  if (calculatorType === "septic-gbr") {
+    const dischargeLabels = {
+      watercourse: "Watercourse / ditch / stream (GBR upgrade required)",
+      "drainage-field": "Verified BS 6297 drainage field",
+      "soakaway-pit": "Older soakaway pit / brick chamber (non-compliant)",
+      cesspool: "Sealed cesspool",
+      unknown: "Not sure / needs survey",
+    };
+    const scopeLabels = {
+      "full-stp-upgrade": "Full sewage treatment plant upgrade",
+      "drainage-field": "New BS 6297 drainage field / soakaway",
+      "survey-inspection": "Homebuyer / GBR compliance survey",
+    };
+    const groundLabels = {
+      permeable: "Chalk / sand / permeable soil",
+      clay: "Heavy clay / high water table",
+      unknown: "Not sure",
+    };
+    return [
+      `Property: ${spec.bedrooms || "?"} bedrooms (recommended ${spec.recommendedPe || 6} PE system) | Ground: ${groundLabels[spec.groundType] || spec.groundType || "Unknown"}`,
+      `Discharge: ${dischargeLabels[spec.dischargeType] || spec.dischargeType || "Unknown"} | Tank age: ${spec.tankAge || "Unknown"}`,
+      `Requested work: ${scopeLabels[spec.projectScope] || spec.projectScope || "Sewage treatment upgrade"} | GBR status: ${spec.complianceStatus || "check"}`,
+    ];
+  }
+
   const META_SPEC_KEYS = new Set([
     "situation",
     "preferredContact",

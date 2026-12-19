@@ -1217,15 +1217,25 @@ a:hover {
 
 .lg-diagram-wrap {
   width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .lg-diagram-wrap svg {
   display: block;
   width: 100%;
-  min-width: 560px;
   height: auto;
+}
+
+.lg-diagram-mobile {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .lg-diagram-desktop {
+    display: none;
+  }
+  .lg-diagram-mobile {
+    display: block;
+  }
 }
 
 /* WarmRoof Inline SVG Roof-Style Picker */

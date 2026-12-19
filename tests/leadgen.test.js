@@ -44,6 +44,7 @@ import {
   processLeadgenScheduledGuideEvents,
   runWeeklyLeadgenDigest,
 } from "../server/leadgen.js";
+import { computeAreasMissingPartners } from "../server/leadgen-db.js";
 import { createSeoRouter } from "../server/seo.js";
 
 const ROOT = process.cwd();
@@ -2295,6 +2296,9 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
     // 1. WarmRoof custom UI & region keys render instead of fallbacks
     expect(warmHome).toContain("UK Conservatory Warm-Roof Calculator");
     expect(warmHome).toContain(
+      "United Kingdom Conservatory Warm-Roof Cost Calculator",
+    );
+    expect(warmHome).toContain(
       "See straight away whether Building Control sign-off and a structural load check of your existing window frames are required.",
     );
     expect(warmGuide).toContain("Local Conservatory Roof Replacement Guides");
@@ -2502,6 +2506,66 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
     expect(third.sent).toBe(false);
     expect(third.skipped).toBe(true);
     expect(sentMails).toHaveLength(1);
+
+    // Regional enquiry covered by a county partner is NOT flagged as missing partners
+    const warmPackForPartners = loadLeadgenSite(ROOT, "warmroofuk");
+    expect(
+      computeAreasMissingPartners({
+        enquiryAreas: ["south-east", "kent", "surrey"],
+        activePartners: [{ locations: ["kent"] }],
+        pack: warmPackForPartners,
+      }),
+    ).toEqual(["surrey"]);
+
+    // DB read failure propagates before claiming the weekly event
+    await expect(
+      runWeeklyLeadgenDigest({
+        now: monday,
+        alertEmailTo: "owner@example.co.uk",
+        sendEmail,
+        claimEvent,
+        releaseEvent,
+        loadHubStats: async () => {
+          throw new Error("DB connection lost");
+        },
+      }),
+    ).rejects.toThrow("DB connection lost");
+
+    // Non-admin Desk test-digest scopes strictly to the active tenant (no cross-tenant leakage)
+    const siteOnlyApp = express();
+    siteOnlyApp.use(express.json());
+    siteOnlyApp.use(
+      createLeadgenRouter({
+        requireDeskAccess: async () => ({
+          tenant: {
+            tenant_id: "warmroofuk",
+            vertical: "leadgen",
+            canonicalHost: "warmroofuk.co.uk",
+            leadgen: { slug: "warmroofuk" },
+          },
+          role: "coach",
+        }),
+        submissionLimiter: (_req, _res, next) => next(),
+        alertEmailTo: "owner@example.co.uk",
+        sendEmail,
+        claimEvent,
+        releaseEvent,
+        loadHubStats: stubStats,
+        getNow: () => monday,
+        enableWeeklyDigestScheduler: false,
+      }),
+    );
+    await withServer(siteOnlyApp, async (request) => {
+      const siteRes = await request("/api/leadgen/desk/test-digest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      expect(siteRes.status).toBe(200);
+      const siteJson = JSON.parse(siteRes.body);
+      expect(siteJson.ok).toBe(true);
+      expect(siteJson.hubCount).toBe(1);
+    });
 
     // Cron HTTP endpoint enforces secret auth
     const prevCronSecret = process.env.CRON_SECRET;

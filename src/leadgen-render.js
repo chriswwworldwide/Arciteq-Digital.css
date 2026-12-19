@@ -1057,7 +1057,7 @@ function renderSepticComplianceDiagram() {
           <h2 id="gbr-diagram-heading" style="margin:0.25rem 0 0.4rem">Non-Compliant vs Compliant Off-Mains Discharges</h2>
           <p class="lg-small lg-muted" style="margin:0 0 1rem">Since 1 January 2020, septic tanks in England can no longer discharge directly to a ditch, stream, or river. Upgrades must use a BS EN 12566-3 sewage treatment plant or a compliant BS 6297 drainage field.</p>
           <div class="lg-diagram-wrap">
-            <svg viewBox="0 0 760 210" width="760" height="210" role="img" aria-label="Diagram comparing non-compliant septic tank watercourse discharge against compliant BS EN 12566-3 sewage treatment plant and BS 6297 drainage field options" xmlns="http://www.w3.org/2000/svg">
+            <svg class="lg-diagram-desktop" viewBox="0 0 760 210" width="760" height="210" role="img" aria-label="Diagram comparing non-compliant septic tank watercourse discharge against compliant BS EN 12566-3 sewage treatment plant and BS 6297 drainage field options" xmlns="http://www.w3.org/2000/svg">
               <!-- Row 1: Non-Compliant -->
               <rect x="8" y="10" width="744" height="58" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
               <rect x="22" y="21" width="166" height="36" rx="7" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
@@ -1092,6 +1092,28 @@ function renderSepticComplianceDiagram() {
               <text x="381" y="188" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#047857">(Permeable soil, outside SPZ1)</text>
               <rect x="514" y="159" width="222" height="32" rx="16" fill="#047857"/>
               <text x="625" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">✓ COMPLIANT TO GROUND</text>
+            </svg>
+            <svg class="lg-diagram-mobile" viewBox="0 0 340 318" width="340" height="318" role="img" aria-label="Mobile diagram comparing non-compliant septic tank watercourse discharge against compliant BS EN 12566-3 sewage treatment plant and BS 6297 drainage field options" xmlns="http://www.w3.org/2000/svg">
+              <!-- Card 1: Non-Compliant -->
+              <rect x="4" y="6" width="332" height="94" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+              <rect x="14" y="16" width="312" height="32" rx="6" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2"/>
+              <text x="170" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#7f1d1d">Old Septic Tank → Ditch / Watercourse</text>
+              <rect x="46" y="58" width="248" height="30" rx="15" fill="#b91c1c"/>
+              <text x="170" y="77" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#ffffff">✕ NON-COMPLIANT (GBR 2020)</text>
+
+              <!-- Card 2: Compliant STP -->
+              <rect x="4" y="112" width="332" height="94" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+              <rect x="14" y="122" width="312" height="32" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+              <text x="170" y="142" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#065f46">BS EN 12566-3 STP → Watercourse / Field</text>
+              <rect x="46" y="164" width="248" height="30" rx="15" fill="#047857"/>
+              <text x="170" y="183" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#ffffff">✓ COMPLIANT UPGRADE</text>
+
+              <!-- Card 3: Compliant Drainage Field -->
+              <rect x="4" y="218" width="332" height="94" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+              <rect x="14" y="228" width="312" height="32" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+              <text x="170" y="248" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#065f46">Septic Tank → BS 6297 Drainage Field</text>
+              <rect x="46" y="270" width="248" height="30" rx="15" fill="#047857"/>
+              <text x="170" y="289" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#ffffff">✓ COMPLIANT TO GROUND</text>
             </svg>
           </div>
           <p class="lg-small lg-muted" style="margin:0.75rem 0 0">Applies to England under Environment Agency General Binding Rules. Wales (NRW) and Scotland (SEPA) operate separate registration and permit regimes.</p>

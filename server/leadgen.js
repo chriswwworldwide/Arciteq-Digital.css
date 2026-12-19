@@ -997,6 +997,8 @@ export function createLeadgenRouter({
       const access = await requireDeskAccess(req, res);
       if (!access) return undefined;
       const now = typeof getNow === "function" ? getNow() : new Date();
+      const scopedTenants =
+        access.role === "admin" ? null : [access.tenant].filter(Boolean);
       const result = await runWeeklyLeadgenDigest({
         now,
         force: true,
@@ -1006,6 +1008,7 @@ export function createLeadgenRouter({
         releaseEvent,
         loadPack,
         loadHubStats,
+        tenants: scopedTenants,
       });
       return res.status(result.ok ? 200 : 502).json(result);
     } catch (err) {

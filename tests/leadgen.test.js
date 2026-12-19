@@ -2128,6 +2128,7 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       expect(home.body).toContain('value="kent"');
       expect(home.body).toContain("WarmRoof UK");
       expect(home.body).toContain("Building Regulations");
+      expect(home.body).not.toContain("[object Object]");
       expect(home.body.toLowerCase()).not.toContain("office cleaning");
       expect(home.body.toLowerCase()).not.toContain("tupe");
       expect(home.body.toLowerCase()).not.toContain("septic");

@@ -844,7 +844,17 @@ function renderCalculatorWidget({
       <div class="lg-vetting-strip" aria-label="How we vet local partners">
         <div class="lg-vetting-title">How we vet local partners</div>
         <ul class="lg-vetting-list">
-          ${vettingPoints.map((pt) => `<li><span class="lg-vetting-tick" aria-hidden="true">✓</span> ${esc(pt)}</li>`).join("")}
+          ${vettingPoints
+            .map((pt) => {
+              const label =
+                pt && typeof pt === "object"
+                  ? pt.title && pt.body
+                    ? `${pt.title}: ${pt.body}`
+                    : pt.title || pt.body || ""
+                  : pt;
+              return `<li><span class="lg-vetting-tick" aria-hidden="true">✓</span> ${esc(label)}</li>`;
+            })
+            .join("")}
         </ul>
       </div>`;
 

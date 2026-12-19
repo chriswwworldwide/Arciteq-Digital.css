@@ -68,18 +68,9 @@
     "Explicit UK GDPR consent — shared only with up to 3 matched local firms"
   ],
   "vettingPoints": [
-    {
-      "title": "Building Control included",
-      "body": "Installers handle LABC, Assent, or local authority Building Regulations sign-off for solid roofs."
-    },
-    {
-      "title": "Frame load checks first",
-      "body": "Existing uPVC or aluminium frames and dwarf walls are surveyed before any solid roof is ordered."
-    },
-    {
-      "title": "Vetted local South East teams",
-      "body": "Insurance-backed guarantees and local installation teams — capped at 3 quotes per enquiry."
-    }
+    "LABC, Assent, or local authority Building Control sign-off included",
+    "Structural frame & dwarf-wall load check before ordering",
+    "Insurance-backed guarantees & local South East teams (max 3 quotes)"
   ],
   "situationOptions": [
     {

@@ -772,15 +772,45 @@ export function createLeadgenRouter({
       const access = await requireDeskAccess(req, res);
       if (!access) return undefined;
       const tenantId = String(access.tenant?.tenant_id || "");
-      const updated = await updateLeadgenEnquiry(
-        tenantId,
-        String(req.params.id || ""),
-        {
-          status: req.body?.status,
-          partner_id: req.body?.partner_id,
-          billed_amount_gbp: req.body?.billed_amount_gbp,
-        },
-      );
+      const leadId = String(req.params.id || "");
+      let billedAmount = req.body?.billed_amount_gbp;
+
+      // If marked "billed" from Desk without an explicit override amount, compute
+      // billed_amount_gbp from the forwarded partner(s)' price_gbp so weekly totals stay accurate.
+      if (req.body?.status === "billed" && billedAmount === undefined) {
+        const existing = await getLeadgenEnquiry(tenantId, leadId);
+        if (!existing)
+          return res.status(404).json({ error: "Enquiry not found" });
+        if (existing.billed_amount_gbp == null) {
+          const forwarded = Array.isArray(existing.forwarded_partners)
+            ? existing.forwarded_partners
+            : [];
+          const partnerIds = [
+            ...new Set(
+              [
+                ...forwarded.map((f) => String(f?.partner_id || "").trim()),
+                String(existing.partner_id || "").trim(),
+              ].filter(Boolean),
+            ),
+          ];
+          if (partnerIds.length > 0) {
+            const partnerRows = await Promise.all(
+              partnerIds.map((pid) => getLeadgenPartner(tenantId, pid)),
+            );
+            const sum = partnerRows.reduce(
+              (acc, p) => acc + (Number(p?.price_gbp) || 0),
+              0,
+            );
+            if (sum > 0) billedAmount = sum;
+          }
+        }
+      }
+
+      const updated = await updateLeadgenEnquiry(tenantId, leadId, {
+        status: req.body?.status,
+        partner_id: req.body?.partner_id,
+        billed_amount_gbp: billedAmount,
+      });
       if (!updated) return res.status(404).json({ error: "Enquiry not found" });
       return res.json({ ok: true, enquiry: updated });
     } catch (err) {

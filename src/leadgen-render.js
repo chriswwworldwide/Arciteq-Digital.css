@@ -464,18 +464,18 @@ function renderProjectEstimateResult({ pricing }) {
 
 function renderSepticGbrInputs({
   location,
-  locations,
-  regions,
+  region,
+  areaOptions,
   site,
-  pricing,
+  fallbackPricing,
 }) {
   const activeSlug = location?.slug || "";
-  const areaOptions = buildAreaOptions({
-    locations,
-    regions,
-    activeSlug,
-    pricing,
-  });
+  const fbLow = Number(
+    fallbackPricing?.projectLow ?? fallbackPricing?.low ?? 9500,
+  );
+  const fbHigh = Number(
+    fallbackPricing?.projectHigh ?? fallbackPricing?.high ?? 17500,
+  );
   return `
           <div class="lg-calc-inputs">
             <div class="lg-field">
@@ -530,7 +530,10 @@ function renderSepticGbrInputs({
               </div>
               <div class="lg-field">
                 <label for="lg-area">${esc(site.ui?.areaSelectLabel || "County / area")}</label>
-                <select id="lg-area" name="locationSlug">${areaOptions}</select>
+                <select id="lg-area" name="locationSlug">
+                  <option value="${esc(region?.slug || "uk")}"${!activeSlug ? " selected" : ""} data-low="${esc(fbLow)}" data-high="${esc(fbHigh)}">${region ? `Other ${esc(region.name)} location` : "Other UK location"}</option>
+                  ${areaOptions}
+                </select>
               </div>
             </div>
           </div>`;

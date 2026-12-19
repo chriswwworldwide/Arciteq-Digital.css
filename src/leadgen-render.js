@@ -1597,7 +1597,7 @@ export function renderLeadgenGuidePage({
       (s) => `
       <section class="lg-guide-section">
         <h2>${esc(s.heading)}</h2>
-        ${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("")}
+        ${(Array.isArray(s.paragraphs) ? s.paragraphs : s.body ? [s.body] : []).map((p) => `<p>${esc(p)}</p>`).join("")}
         ${
           Array.isArray(s.bullets) && s.bullets.length
             ? `<ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`

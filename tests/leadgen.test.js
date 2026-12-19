@@ -1967,4 +1967,227 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       );
     });
   });
+
+  it("loads Hub #3 (WarmRoof UK) with conservatory-roof calculator, 10 distinct counties, 5+5 guides, Building Regs guidance, and zero leakage", async () => {
+    const pack = loadLeadgenSite(ROOT, "warmroofuk");
+    expect(pack).toBeTruthy();
+    expect(pack.site.brandName).toBe("WarmRoof UK");
+    expect(pack.site.calculatorType).toBe("conservatory-roof");
+    expect(pack.site.b2bOnly).toBe(false);
+    expect(pack.site.estimateUnit).toBe("project");
+    expect(pack.locations).toHaveLength(10);
+    expect(pack.liveRegions.map((r) => r.slug)).toEqual(["south-east"]);
+    expect(pack.plannedRegions).toHaveLength(4);
+
+    const uniqueness = validateLocationUniqueness(pack.locations);
+    expect(uniqueness.ok).toBe(true);
+
+    // Postcode range coverage: Kent ME14 is live; Suffolk CO10 & Yorkshire LS1 are Wave 2
+    expect(
+      isEnquiryInLiveRegion({
+        pack,
+        locationSlug: "kent",
+        postcode: "ME14 1AA",
+      }),
+    ).toBe(true);
+    expect(
+      isEnquiryInLiveRegion({
+        pack,
+        locationSlug: "essex",
+        postcode: "CO10 9QZ",
+      }),
+    ).toBe(false);
+    expect(
+      isEnquiryInLiveRegion({
+        pack,
+        locationSlug: "kent",
+        postcode: "LS1 4AP",
+      }),
+    ).toBe(false);
+
+    // Day-1 vs scheduled guides
+    const day1 = new Date("2026-12-20T12:00:00Z");
+    const liveGuides = getLiveGuides(pack.guides, day1);
+    const scheduledGuides = getScheduledGuides(pack.guides, day1);
+    expect(liveGuides).toHaveLength(5);
+    expect(scheduledGuides).toHaveLength(5);
+
+    // Conservatory roof calculator: solid tiled vs larger P-shape vs thermal glass
+    const tiledEdwardian = runLeadgenCalculator(
+      "conservatory-roof",
+      {
+        conservatoryStyle: "edwardian",
+        footprintSqm: 12,
+        currentRoof: "polycarbonate",
+        roofType: "tiled-warm",
+        frameFinish: "plastered-standard",
+      },
+      { projectLow: 6200, projectHigh: 9600 },
+    );
+    expect(tiledEdwardian.ok).toBe(true);
+    expect(tiledEdwardian.buildingRegsStatus).toBe("regs-required");
+    expect(tiledEdwardian.estimate.unit).toBe("project");
+    expect(tiledEdwardian.estimate.low).toBe(6200);
+    expect(tiledEdwardian.estimate.high).toBe(9600);
+
+    const largePShape = runLeadgenCalculator(
+      "conservatory-roof",
+      {
+        conservatoryStyle: "p-shape",
+        footprintSqm: 20,
+        currentRoof: "leaking-damaged",
+        roofType: "tiled-velux",
+        frameFinish: "frame-upgrade",
+      },
+      { projectLow: 6200, projectHigh: 9600 },
+    );
+    expect(largePShape.estimate.low).toBeGreaterThan(
+      tiledEdwardian.estimate.high,
+    );
+    expect(largePShape.buildingRegsDetail).toContain("structural load check");
+
+    const thermalGlass = runLeadgenCalculator(
+      "conservatory-roof",
+      {
+        conservatoryStyle: "lean-to",
+        footprintSqm: 9,
+        currentRoof: "polycarbonate",
+        roofType: "thermal-glass",
+        frameFinish: "plastered-standard",
+      },
+      { projectLow: 6200, projectHigh: 9600 },
+    );
+    expect(thermalGlass.buildingRegsStatus).toBe("likely-exempt");
+    expect(thermalGlass.estimate.low).toBeLessThan(tiledEdwardian.estimate.low);
+
+    // Homeowner validation without companyName + email formatting
+    const valid = validateLeadgenEnquiry(
+      {
+        contactName: "David Parker",
+        email: "david.parker@gmail.com",
+        phone: "07700 900456",
+        postcode: "ME14 1AA",
+        locationSlug: "kent",
+        timeframe: "within-30-days",
+        situation: "too-hot-cold",
+        preferredContact: "email-first",
+        gdprConsent: true,
+        calculator: {
+          conservatoryStyle: "victorian",
+          footprintSqm: 16,
+          currentRoof: "polycarbonate",
+          roofType: "tiled-velux",
+          frameFinish: "plastered-standard",
+        },
+      },
+      {
+        site: pack.site,
+        location: pack.locationMap.get("kent"),
+      },
+    );
+    expect(valid.ok).toBe(true);
+    expect(valid.enquiry.company_name).toBe("");
+
+    const ownerMail = formatOwnerAlertEmail({
+      site: pack.site,
+      enquiry: { ...valid.enquiry, id: "wr-1" },
+      deskUrl: "https://warmroofuk.co.uk/desk/",
+    });
+    expect(ownerMail.body).toContain("Victorian, approx. 16 m²");
+    expect(ownerMail.body).toContain("Velux windows");
+
+    const buyerMail = formatBuyerConfirmationEmail({
+      site: pack.site,
+      enquiry: { ...valid.enquiry, id: "wr-1" },
+      outOfRegionNotice: null,
+    });
+    expect(buyerMail.body).toContain("WarmRoof UK");
+    expect(buyerMail.body.toLowerCase()).not.toContain("sell your details");
+    expect(buyerMail.body.toLowerCase()).not.toContain("data broker");
+    expect(buyerMail.body.toLowerCase()).not.toContain(
+      "billing reconciliation",
+    );
+
+    // SSR routing, planned region 404, zero leakage from Hubs #1 & #2
+    const app = express();
+    app.use(createLeadgenRouter({ getNow: () => day1 }));
+    app.use(
+      createSeoRouter({
+        publicBaseUrl: "https://warmroofuk.co.uk",
+        getNow: () => day1,
+      }),
+    );
+
+    const host = "warmroofuk.co.uk";
+    await withServer(app, async (request) => {
+      const home = await request("/", { host });
+      expect(home.status).toBe(200);
+      expect(home.body).toContain(
+        "<title>Conservatory Warm-Roof Replacement UK",
+      );
+      expect(home.body).toContain('value="kent"');
+      expect(home.body).toContain("WarmRoof UK");
+      expect(home.body).toContain("Building Regulations");
+      expect(home.body.toLowerCase()).not.toContain("office cleaning");
+      expect(home.body.toLowerCase()).not.toContain("tupe");
+      expect(home.body.toLowerCase()).not.toContain("septic");
+      expect(home.body.toLowerCase()).not.toContain("sell your details");
+      expect(home.body.toLowerCase()).not.toContain("billing reconciliation");
+
+      const liveRegion = await request("/south-east/", { host });
+      expect(liveRegion.status).toBe(200);
+      expect(liveRegion.body).toContain("Kent");
+      expect(liveRegion.body).toContain("Hertfordshire");
+
+      const plannedRegion = await request("/south-west/", { host });
+      expect(plannedRegion.status).toBe(404);
+
+      const county = await request("/areas/kent/", { host });
+      expect(county.status).toBe(200);
+      expect(county.body).toContain("Maidstone");
+      expect(county.body).toContain('value="kent" selected');
+      expect(county.body.toLowerCase()).not.toContain("office cleaning");
+      expect(county.body.toLowerCase()).not.toContain("septic");
+
+      const guidesIdx = await request("/guides/", { host });
+      expect(guidesIdx.status).toBe(200);
+      expect(guidesIdx.body).toContain(
+        "Conservatory Warm-Roof Replacement Costs",
+      );
+
+      const liveGuide = await request(
+        "/guides/conservatory-warm-roof-cost-uk-2026/",
+        { host },
+      );
+      expect(liveGuide.status).toBe(200);
+      expect(liveGuide.body).toContain(
+        "Across the UK in 2026/27, replacing a standard 4m × 3m",
+      );
+
+      const futureGuide = await request(
+        "/guides/velux-roof-windows-solid-conservatory-roof-guide/",
+        { host },
+      );
+      expect(futureGuide.status).toBe(404);
+
+      const privacy = await request("/privacy/", { host });
+      expect(privacy.status).toBe(200);
+      expect(privacy.body).toContain("WarmRoof UK");
+      expect(privacy.body.toLowerCase()).not.toContain("tupe");
+      expect(privacy.body.toLowerCase()).not.toContain("septic");
+      expect(privacy.body.toLowerCase()).not.toContain("sell your details");
+
+      const terms = await request("/terms/", { host });
+      expect(terms.status).toBe(200);
+      expect(terms.body).toContain("WarmRoof UK");
+
+      const sitemap = await request("/sitemap.xml", { host });
+      expect(sitemap.status).toBe(200);
+      expect(sitemap.body).toContain("warmroofuk.co.uk/south-east/");
+      expect(sitemap.body).not.toContain("/south-west/");
+      expect(sitemap.body).not.toContain(
+        "velux-roof-windows-solid-conservatory-roof-guide",
+      );
+    });
+  });
 });

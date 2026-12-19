@@ -381,6 +381,32 @@ function formatScopeLines(
     ];
   }
 
+  if (calculatorType === "conservatory-roof") {
+    const styleLabels = {
+      "lean-to": "Lean-To / Mediterranean",
+      edwardian: "Edwardian / Georgian",
+      victorian: "Victorian",
+      gable: "Gable-End",
+      "p-shape": "P-Shape / T-Shape",
+    };
+    const roofLabels = {
+      "tiled-warm": "Lightweight tiled warm roof (solid)",
+      "tiled-velux": "Lightweight tiled warm roof + Velux windows",
+      "hybrid-solid": "Hybrid solid roof with glazing panels",
+      "thermal-glass": "Solar-control thermal glass roof",
+    };
+    const finishLabels = {
+      "plastered-standard": "Keep existing frames + plastered ceiling & LEDs",
+      "frame-upgrade": "Reinforce / upgrade frames + plastered ceiling",
+      "shell-only": "Roof replacement only (no internal plastering)",
+    };
+    return [
+      `Conservatory: ${styleLabels[spec.conservatoryStyle] || spec.conservatoryStyle || "Edwardian"}, approx. ${spec.footprintSqm || 12} m² (current roof: ${spec.currentRoof || "polycarbonate"})`,
+      `Replacement roof: ${roofLabels[spec.roofType] || spec.roofType || "Lightweight tiled warm roof"}`,
+      `Finish: ${finishLabels[spec.frameFinish] || spec.frameFinish || "Plastered ceiling"} | Building Regs: ${spec.buildingRegsStatus || "regs-required"}`,
+    ];
+  }
+
   const META_SPEC_KEYS = new Set([
     "situation",
     "preferredContact",

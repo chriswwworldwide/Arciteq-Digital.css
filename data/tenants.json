@@ -6520,6 +6520,27 @@
         "brandName": "SepticCheck UK",
         "tagline": "UK Environment Agency General Binding Rules compliance checker, sewage treatment plant cost benchmarks, and vetted rural installer quotes."
       }
+    },
+    {
+      "tenant_id": "warmroofuk",
+      "vertical": "leadgen",
+      "canonicalHost": "warmroofuk.co.uk",
+      "hostnames": [
+        "warmroofuk.co.uk",
+        "www.warmroofuk.co.uk",
+        "warmroofuk.localhost"
+      ],
+      "currency": "gbp",
+      "language": "en-GB",
+      "deskLock": true,
+      "leadgen": {
+        "slug": "warmroofuk",
+        "alertEmail": "chriswworldwide@outlook.com"
+      },
+      "seo": {
+        "brandName": "WarmRoof UK",
+        "tagline": "UK conservatory warm-roof replacement cost calculator, Building Regulations guidance, and up to 3 vetted local installer quotes."
+      }
     }
   ]
 }

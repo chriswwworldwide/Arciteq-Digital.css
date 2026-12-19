@@ -558,6 +558,99 @@ function renderSepticGbrResult({ pricing }) {
           </div>`;
 }
 
+function renderConservatoryRoofInputs({
+  location,
+  region,
+  areaOptions,
+  site,
+  fallbackPricing,
+}) {
+  const activeSlug = location?.slug || "";
+  const fbLow = fallbackPricing?.projectLow ?? fallbackPricing?.low ?? 6200;
+  const fbHigh = fallbackPricing?.projectHigh ?? fallbackPricing?.high ?? 9600;
+  return `
+          <div class="lg-calc-inputs">
+            <div class="lg-field-row">
+              <div class="lg-field">
+                <label for="lg-roof-style">Conservatory style</label>
+                <select id="lg-roof-style" name="conservatoryStyle">
+                  <option value="edwardian" selected>Edwardian / Georgian (rectangular)</option>
+                  <option value="lean-to">Lean-To / Mediterranean (single slope)</option>
+                  <option value="victorian">Victorian (faceted bay front)</option>
+                  <option value="gable">Gable-End (vaulted apex)</option>
+                  <option value="p-shape">P-Shape or T-Shape (large combination)</option>
+                </select>
+              </div>
+              <div class="lg-field">
+                <label for="lg-current-roof">Current roof material</label>
+                <select id="lg-current-roof" name="currentRoof">
+                  <option value="polycarbonate" selected>Polycarbonate sheets (1990s–2010s)</option>
+                  <option value="older-glass">Older double-glazed glass roof</option>
+                  <option value="leaking-damaged">Leaking, slipped, or failing roof</option>
+                  <option value="unknown">Not sure</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lg-field">
+              <label for="lg-roof-size">Approximate floor footprint (m²)</label>
+              <div class="lg-presets" role="group" aria-label="Quick conservatory size presets">
+                <button type="button" class="lg-preset-pill" data-roof-size-preset="9" aria-pressed="false">3m × 3m (9m²)</button>
+                <button type="button" class="lg-preset-pill is-active" data-roof-size-preset="12" aria-pressed="true">4m × 3m (12m²)</button>
+                <button type="button" class="lg-preset-pill" data-roof-size-preset="16" aria-pressed="false">4m × 4m (16m²)</button>
+                <button type="button" class="lg-preset-pill" data-roof-size-preset="20" aria-pressed="false">5m × 4m (20m²)</button>
+              </div>
+              <input id="lg-roof-size" name="footprintSqm" type="number" min="6" max="45" step="1" value="12" />
+            </div>
+
+            <div class="lg-field-row">
+              <div class="lg-field">
+                <label for="lg-roof-type">Replacement roof type</label>
+                <select id="lg-roof-type" name="roofType">
+                  <option value="tiled-warm" selected>Lightweight tiled warm roof (solid)</option>
+                  <option value="tiled-velux">Lightweight tiled roof + Velux windows</option>
+                  <option value="hybrid-solid">Hybrid solid roof with glazing panels</option>
+                  <option value="thermal-glass">Solar-control thermal glass roof</option>
+                </select>
+              </div>
+              <div class="lg-field">
+                <label for="lg-frame-finish">Existing frames &amp; internal finish</label>
+                <select id="lg-frame-finish" name="frameFinish">
+                  <option value="plastered-standard" selected>Keep existing frames + plastered ceiling &amp; LEDs</option>
+                  <option value="frame-upgrade">Reinforce / upgrade frames + plastered ceiling</option>
+                  <option value="shell-only">Roof replacement only (no internal plastering)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lg-field">
+              <label for="lg-area">${esc(site.ui?.areaSelectLabel || "County / area")}</label>
+              <select id="lg-area" name="locationSlug">
+                <option value="${esc(region?.slug || "uk")}"${!activeSlug ? " selected" : ""} data-low="${esc(fbLow)}" data-high="${esc(fbHigh)}">${region ? `Other ${esc(region.name)} location` : "Other UK location"}</option>
+                ${areaOptions}
+              </select>
+            </div>
+          </div>`;
+}
+
+function renderConservatoryRoofResult({ pricing }) {
+  const low = Number(pricing.projectLow ?? pricing.low) || 6200;
+  const high = Number(pricing.projectHigh ?? pricing.high) || 9600;
+  return `
+          <div class="lg-calc-result" data-lg-result>
+            <div class="lg-gbr-verdict is-check" data-roof-verdict>
+              <div class="lg-gbr-verdict-title" data-roof-title>Building Regulations sign-off required in England &amp; Wales (usually handled by installer)</div>
+              <p class="lg-gbr-verdict-body" data-roof-body>Switching from polycarbonate or glass to a solid or hybrid warm roof changes structural load and thermal performance, so Building Control sign-off (LABC, Assent, or local council) is required in England &amp; Wales. Reputable installers include this and inspect existing window frames for load capacity on survey. Properties in Scotland require a separate Building Warrant.</p>
+            </div>
+            <div class="lg-result-label">Estimated UK installed cost range</div>
+            <div class="lg-result-price" data-lg-roof-price>£${low.toLocaleString("en-GB")} – £${high.toLocaleString("en-GB")}<span> guide range (installed)</span></div>
+            <div class="lg-result-meta">
+              <div><strong>Target U-value</strong><span data-lg-roof-uvalue>0.15–0.18 W/m²K (warm solid roof)</span></div>
+              <div><strong>Typical install</strong><span data-lg-roof-days>3–5 days (inc. Building Control sign-off)</span></div>
+            </div>
+          </div>`;
+}
+
 const CALCULATOR_RENDERERS = new Map([
   [
     "office-cleaning",
@@ -599,6 +692,22 @@ const CALCULATOR_RENDERERS = new Map([
       notesLabel: "Access, house-sale deadline or drainage notes (optional)",
       notesPlaceholder:
         "e.g. Selling in 8 weeks, narrow lane access for mini-digger, shared tank with neighbour",
+      step3Label: "3. Details",
+      emailLabel: "Email address",
+      emailPlaceholder: "name@example.co.uk",
+    },
+  ],
+  [
+    "conservatory-roof",
+    {
+      renderInputs: renderConservatoryRoofInputs,
+      renderResult: renderConservatoryRoofResult,
+      postcodeLabel: "Property postcode",
+      timeframeLabel: "When are you planning the roof replacement?",
+      notesLabel:
+        "Conservatory dimensions, roof colour or access notes (optional)",
+      notesPlaceholder:
+        "e.g. Approx 4m x 3m Victorian conservatory, anthracite grey tiles, want 2 Velux roof windows",
       step3Label: "3. Details",
       emailLabel: "Email address",
       emailPlaceholder: "name@example.co.uk",

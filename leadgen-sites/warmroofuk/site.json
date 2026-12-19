@@ -1,0 +1,168 @@
+{
+  "slug": "warmroofuk",
+  "tenantId": "warmroofuk",
+  "brandName": "WarmRoof UK",
+  "brandMark": "WR",
+  "domain": "warmroofuk.co.uk",
+  "countryName": "United Kingdom",
+  "regionName": "South East England",
+  "activeRegionSlug": "south-east",
+  "serviceLabel": "Conservatory Warm-Roof Replacement",
+  "serviceName": "UK Conservatory Warm-Roof Replacement Quotes",
+  "serviceType": "Conservatory Warm-Roof Replacement",
+  "specialistLabel": "vetted local conservatory warm-roof installers",
+  "calculatorType": "conservatory-roof",
+  "estimateUnit": "project",
+  "b2bOnly": false,
+  "contactEmail": "enquiries@warmroofuk.co.uk",
+  "alertEmail": "chriswworldwide@outlook.com",
+  "updatedAt": "2026-12-19",
+  "homeTitle": "Conservatory Warm-Roof Replacement UK — 2026/27 Cost Calculator & Quotes | WarmRoof UK",
+  "metaTitle": "Conservatory Warm-Roof Replacement UK — 2026/27 Cost Calculator & Quotes | WarmRoof UK",
+  "metaDescription": "Calculate 2026/27 UK conservatory warm-roof replacement costs by style, size, and roof type. Check Building Regulations sign-off rules and compare up to 3 vetted local installers.",
+  "heroEyebrow": "United Kingdom · 2026/27 Warm-Roof Cost & Building Regs Guide",
+  "heroTitle": "Check Your Conservatory Warm-Roof Cost & Building Regs Rules",
+  "heroSubtitle": "Price a lightweight tiled, hybrid, or thermal glass roof replacement in 30 seconds — see realistic £5k–£11k+ installed UK guide ranges and Building Regulations sign-off requirements before requesting up to 3 vetted local installer quotes.",
+  "defaultPricing": {
+    "projectLow": 6200,
+    "projectHigh": 9600
+  },
+  "ui": {
+    "faviconBg": "#7c2d12",
+    "navCtaLabel": "Cost Calculator",
+    "calculatorBadge": "UK Conservatory Warm-Roof Calculator",
+    "calculatorTitle": "2026/27 Conservatory Roof Replacement Cost Calculator",
+    "calculatorSubtitle": "Choose your conservatory style, floor size, and replacement roof type to see an instant installed UK price range and Building Regulations guidance.",
+    "areasNavLabel": "Areas",
+    "guidesNavLabel": "Guides",
+    "areaSelectLabel": "County / area",
+    "homeAreasHeading": "Live Wave 1 Coverage — South East England Counties",
+    "homeAreasDek": "Realistic 2026/27 installed pricing, local housing & conservation-area notes, and Building Control guidance across 10 South East counties.",
+    "homeGuidesHeading": "Conservatory Warm-Roof Cost & Building Regulations Guides",
+    "homeGuidesDek": "Independent, plain-English UK guides covering lightweight tiled vs hybrid roofs, LABC Building Control sign-off, frame load checks, and avoiding condensation.",
+    "guideIndexHeading": "UK Conservatory Warm-Roof Guides",
+    "guideIndexDek": "Practical homeowner guides on 2026/27 warm-roof replacement costs, Building Regulations approval, U-values, and comparing local quotes without pressure.",
+    "guideCtaHeading": "Price your conservatory roof replacement in 30 seconds",
+    "guideCtaBody": "See realistic 2026/27 UK installed cost ranges for Lean-To, Edwardian, Victorian, and Gable roofs, then optionally request up to 3 local quotes.",
+    "guideCtaButton": "Open Warm-Roof Cost Calculator →",
+    "localHubHeading": "Local Conservatory Roof Replacement Guides",
+    "deskIntro": "Protected owner Lead Desk for WarmRoof UK — review homeowner enquiries, paid/organic attribution, and match up to 3 vetted local installers.",
+    "howItWorks": [
+      {
+        "title": "1. Price your style & roof type",
+        "body": "Select Lean-To, Edwardian, Victorian, Gable, or P-Shape plus floor size and roof system to see an honest installed UK range upfront."
+      },
+      {
+        "title": "2. Check Building Regs & frames",
+        "body": "See straight away whether Building Control sign-off and a structural load check of your existing window frames are required."
+      },
+      {
+        "title": "3. Compare up to 3 local installers",
+        "body": "Request quotes from up to 3 vetted local specialists — never more than 3, and only with your explicit UK GDPR consent."
+      }
+    ]
+  },
+  "trustPoints": [
+    "Honest £5k–£11k+ UK installed guide ranges upfront before any form",
+    "Clear England, Wales & Scotland Building Regulations guidance",
+    "Explicit UK GDPR consent — shared only with up to 3 matched local firms"
+  ],
+  "vettingPoints": [
+    {
+      "title": "Building Control included",
+      "body": "Installers handle LABC, Assent, or local authority Building Regulations sign-off for solid roofs."
+    },
+    {
+      "title": "Frame load checks first",
+      "body": "Existing uPVC or aluminium frames and dwarf walls are surveyed before any solid roof is ordered."
+    },
+    {
+      "title": "Vetted local South East teams",
+      "body": "Insurance-backed guarantees and local installation teams — capped at 3 quotes per enquiry."
+    }
+  ],
+  "situationOptions": [
+    {
+      "value": "too-hot-cold",
+      "label": "Too hot in summer / freezing in winter"
+    },
+    {
+      "value": "noisy-polycarbonate",
+      "label": "Replacing noisy or discoloured polycarbonate"
+    },
+    {
+      "value": "leaking-roof",
+      "label": "Fixing a leaking or failing conservatory roof"
+    },
+    {
+      "value": "year-round-room",
+      "label": "Creating a year-round home office or dining room"
+    }
+  ],
+  "gdprConsentText": "I explicitly consent to WarmRoof UK sharing this enquiry with up to 3 vetted conservatory roof installers covering my postcode so they can provide quotes. My details will never be passed to unrelated third-party marketing lists.",
+  "regions": [
+    {
+      "slug": "south-east",
+      "name": "South East England",
+      "status": "live",
+      "pricing": { "projectLow": 6200, "projectHigh": 9600 },
+      "metaTitle": "Conservatory Warm-Roof Replacement South East England — 2026/27 Costs | WarmRoof UK",
+      "metaDescription": "Compare 2026/27 conservatory warm-roof replacement costs across 10 South East England counties including Kent, Surrey, Sussex, Hampshire, Berkshire, and Oxfordshire.",
+      "heroSummary": "Realistic installed pricing, Building Regulations sign-off guidance, and vetted local conservatory roof installers across 10 South East commuter and coastal counties."
+    },
+    {
+      "slug": "south-west",
+      "name": "South West England",
+      "status": "planned",
+      "pricing": { "projectLow": 5900, "projectHigh": 9200 },
+      "metaTitle": "Conservatory Warm-Roof Replacement South West England | WarmRoof UK",
+      "metaDescription": "Planned Wave 2 regional coverage for Somerset, Gloucestershire, Devon, and Wiltshire.",
+      "heroSummary": "Wave 2 regional expansion covering Somerset, Gloucestershire, Devon, and Wiltshire."
+    },
+    {
+      "slug": "east-of-england",
+      "name": "East of England",
+      "status": "planned",
+      "pricing": { "projectLow": 6000, "projectHigh": 9300 },
+      "metaTitle": "Conservatory Warm-Roof Replacement East of England | WarmRoof UK",
+      "metaDescription": "Planned Wave 2 regional coverage for Cambridgeshire, Norfolk, Suffolk, and Bedfordshire.",
+      "heroSummary": "Wave 2 regional expansion covering Cambridgeshire, Norfolk, Suffolk, and Bedfordshire."
+    },
+    {
+      "slug": "midlands",
+      "name": "Midlands",
+      "status": "planned",
+      "pricing": { "projectLow": 5700, "projectHigh": 8900 },
+      "metaTitle": "Conservatory Warm-Roof Replacement Midlands | WarmRoof UK",
+      "metaDescription": "Planned Wave 2 regional coverage for Warwickshire, Worcestershire, Staffordshire, and Leicestershire.",
+      "heroSummary": "Wave 2 regional expansion covering Warwickshire, Worcestershire, Staffordshire, and Leicestershire."
+    },
+    {
+      "slug": "north-west-yorkshire",
+      "name": "North West & Yorkshire",
+      "status": "planned",
+      "pricing": { "projectLow": 5600, "projectHigh": 8800 },
+      "metaTitle": "Conservatory Warm-Roof Replacement North West & Yorkshire | WarmRoof UK",
+      "metaDescription": "Planned Wave 2 regional coverage for Cheshire, Yorkshire, and Lancashire.",
+      "heroSummary": "Wave 2 regional expansion covering Cheshire, Yorkshire, and Lancashire."
+    }
+  ],
+  "homeFaqs": [
+    {
+      "q": "How much does a conservatory warm-roof replacement cost in the UK in 2026/27?",
+      "a": "For a standard 4m × 3m (12m²) Edwardian or Lean-To conservatory, a fully installed lightweight tiled warm roof with plastered internal ceiling, LED spotlights, and Building Control sign-off typically costs £6,200–£9,600 in South East England. Larger Victorian, Gable, or P-Shape roofs with Velux windows or hybrid glazing panels generally range from £8,500 to £15,000+."
+    },
+    {
+      "q": "Do I need Building Regulations approval for a solid conservatory roof?",
+      "a": "Yes, in England and Wales replacing a polycarbonate or glass conservatory roof with a solid or hybrid insulated roof requires Building Regulations approval (handled via LABC, Assent, or your local council) to verify structural loading and thermal performance. Reputable installers include this in the quote and issue a completion certificate when finished."
+    },
+    {
+      "q": "Can my existing uPVC conservatory frames support a lightweight tiled roof?",
+      "a": "Many well-built post-2000 steel-reinforced uPVC frames and dwarf walls can support modern lightweight aluminium-framed warm roofs (often weighing similar to double-glazed glass), but older unreinforced frames or bowed eaves beams may need reinforcement or replacement. A physical structural survey is always required before manufacture."
+    },
+    {
+      "q": "Why should I avoid cheap internal conservatory roof cladding?",
+      "a": "Internal-only foil or uPVC cladding strapped underneath an old polycarbonate roof rarely achieves Building Regulations compliance, traps moist warm air against the cold outer sheets causing hidden condensation and mould, and can complicate future house sales when buyers' surveyors ask for a Building Control certificate."
+    }
+  ]
+}

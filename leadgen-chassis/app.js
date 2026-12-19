@@ -440,15 +440,15 @@
         const baseHigh = Number(opt?.dataset?.high) || cfg.projectHigh || 9600;
         const conservatoryStyle =
           shell.querySelector("#lg-roof-style")?.value || "edwardian";
+        const sizeInput = shell.querySelector("#lg-roof-size");
+        const rawSqm = Number(sizeInput?.value || 12);
         const footprintSqm = Math.max(
           6,
-          Math.min(
-            45,
-            Math.round(
-              Number(shell.querySelector("#lg-roof-size")?.value || 12),
-            ),
-          ),
+          Math.min(45, Math.round(Number.isFinite(rawSqm) ? rawSqm : 12)),
         );
+        if (sizeInput && Number.isFinite(rawSqm) && rawSqm > 45) {
+          sizeInput.value = String(footprintSqm);
+        }
         const currentRoof =
           shell.querySelector("#lg-current-roof")?.value || "polycarbonate";
         const roofType =
@@ -642,6 +642,20 @@
         }
       });
     });
+
+    // Sync clamped conservatory footprint on change/blur so visible value always matches submitted quote
+    const roofSizeInput = shell.querySelector("#lg-roof-size");
+    if (roofSizeInput) {
+      roofSizeInput.addEventListener("change", () => {
+        const raw = Number(roofSizeInput.value || 12);
+        const clamped = Math.max(
+          6,
+          Math.min(45, Math.round(Number.isFinite(raw) ? raw : 12)),
+        );
+        roofSizeInput.value = String(clamped);
+        recalc();
+      });
+    }
 
     shell.addEventListener("input", recalc);
     shell.addEventListener("change", recalc);

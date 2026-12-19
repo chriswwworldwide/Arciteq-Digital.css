@@ -296,10 +296,132 @@ export function calculateSepticGbrEstimate(input = {}, options = {}) {
   };
 }
 
+/**
+ * Conservatory Warm-Roof Replacement cost & Building Regulations calculator.
+ * Used by Hub #3 (WarmRoof UK) and any future conservatory/glazed-extension hubs.
+ */
+export function calculateConservatoryRoofEstimate(input = {}, options = {}) {
+  const conservatoryStyle = String(input.conservatoryStyle || "edwardian")
+    .trim()
+    .toLowerCase();
+  const footprintSqm = Math.max(
+    6,
+    Math.min(45, Math.round(Number(input.footprintSqm || 12))),
+  );
+  const currentRoof = String(input.currentRoof || "polycarbonate")
+    .trim()
+    .toLowerCase();
+  const roofType = String(input.roofType || "tiled-warm")
+    .trim()
+    .toLowerCase();
+  const frameFinish = String(input.frameFinish || "plastered-standard")
+    .trim()
+    .toLowerCase();
+
+  const styleFactorMap = {
+    "lean-to": 0.94,
+    edwardian: 1.0,
+    victorian: 1.12,
+    gable: 1.15,
+    "p-shape": 1.32,
+  };
+  const roofTypeFactorMap = {
+    "tiled-warm": 1.0,
+    "tiled-velux": 1.16,
+    "hybrid-solid": 1.18,
+    "thermal-glass": 0.88,
+  };
+  const finishFactorMap = {
+    "plastered-standard": 1.0,
+    "frame-upgrade": 1.22,
+    "shell-only": 0.86,
+  };
+
+  const isSolidOrHybrid = roofType !== "thermal-glass";
+  const effectiveFinish = isSolidOrHybrid
+    ? frameFinish
+    : frameFinish === "frame-upgrade"
+      ? "frame-upgrade"
+      : "glass-swap";
+
+  const styleFactor = styleFactorMap[conservatoryStyle] || 1.0;
+  const roofFactor = roofTypeFactorMap[roofType] || 1.0;
+  const finishFactor = isSolidOrHybrid
+    ? finishFactorMap[frameFinish] || 1.0
+    : effectiveFinish === "frame-upgrade"
+      ? 1.22
+      : 1.0;
+  const sizeFactor = Math.pow(footprintSqm / 12, 0.72);
+
+  const baseLow = Number(options.projectLow ?? options.low) || 6200;
+  const baseHigh = Number(options.projectHigh ?? options.high) || 9600;
+
+  const combined = styleFactor * roofFactor * finishFactor * sizeFactor;
+  const low = Math.max(3800, Math.round((baseLow * combined) / 100) * 100);
+  const high = Math.max(
+    low + 1500,
+    Math.round((baseHigh * combined) / 100) * 100,
+  );
+
+  const isOver30Sqm = footprintSqm > 30;
+  const needsRegs = isSolidOrHybrid || isOver30Sqm;
+  const needsFrameCheck =
+    frameFinish === "frame-upgrade" || currentRoof === "leaking-damaged";
+
+  let buildingRegsStatus = needsRegs ? "regs-required" : "likely-exempt";
+  let buildingRegsHeadline = isSolidOrHybrid
+    ? "Building Regulations sign-off required in England & Wales (usually handled by installer)"
+    : isOver30Sqm
+      ? "Building Regulations approval required (over 30 m² floor area in England & Wales)"
+      : "Like-for-like thermal glass swap — normally Building Regulations exempt in England & Wales";
+  let buildingRegsDetail = isSolidOrHybrid
+    ? "Switching from polycarbonate or glass to a solid or hybrid warm roof changes structural load and thermal performance, so Building Control sign-off (LABC, Assent, or local council) is required in England & Wales. Reputable installers include this and inspect existing window frames for load capacity on survey. Properties in Scotland require a separate Building Warrant."
+    : isOver30Sqm
+      ? "Conservatory Building Regulations exemption in England & Wales only applies to ground-level conservatories up to 30 m² floor area. Over 30 m², even a thermal glass roof replacement requires Building Control sign-off (or a Building Warrant in Scotland)."
+      : "Replacing polycarbonate or older glazing with modern solar-control thermal glass typically retains conservatory Building Regulations exemption in England & Wales for conservatories up to 30 m² where external-grade doors separate the house and heating is independently controlled. Properties in Scotland follow separate Building Warrant rules.";
+
+  if (needsFrameCheck) {
+    buildingRegsDetail +=
+      " A structural load check of your existing frames and dwarf walls is recommended before ordering.";
+  }
+
+  const uValueTarget = isSolidOrHybrid
+    ? "0.15–0.18 W/m²K (warm solid roof)"
+    : "1.0–1.2 W/m²K (solar-control thermal glass)";
+  const typicalInstallDays =
+    roofType === "thermal-glass"
+      ? "1–2 days"
+      : conservatoryStyle === "p-shape" || frameFinish === "frame-upgrade"
+        ? "5–7 days"
+        : "3–5 days";
+
+  return {
+    ok: true,
+    calculatorType: "conservatory-roof",
+    currency: "GBP",
+    inputs: {
+      conservatoryStyle,
+      footprintSqm,
+      currentRoof,
+      roofType,
+      frameFinish: effectiveFinish,
+      buildingRegsStatus,
+    },
+    buildingRegsStatus,
+    buildingRegsHeadline,
+    buildingRegsDetail,
+    uValueTarget,
+    typicalInstallDays,
+    estimate: { low, high, unit: "project" },
+    monthlyEstimate: { low, high },
+  };
+}
+
 const CALCULATOR_REGISTRY = new Map([
   ["office-cleaning", calculateOfficeCleaningEstimate],
   ["project-estimate", calculateProjectEstimate],
   ["septic-gbr", calculateSepticGbrEstimate],
+  ["conservatory-roof", calculateConservatoryRoofEstimate],
 ]);
 
 export function registerLeadgenCalculator(calculatorType, fn) {

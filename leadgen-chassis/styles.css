@@ -1159,6 +1159,29 @@ a:hover {
   line-height: 1.45;
 }
 
+.lg-result-meta {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.lg-result-meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.lg-result-meta strong {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
 @media (max-width: 860px) {
   .lg-calc-grid,
   .lg-two-col,

@@ -432,6 +432,177 @@
         }
       },
     },
+    "conservatory-roof": {
+      readInputs(shell, cfg) {
+        const areaSelect = shell.querySelector("#lg-area");
+        const opt = areaSelect?.selectedOptions?.[0];
+        const baseLow = Number(opt?.dataset?.low) || cfg.projectLow || 6200;
+        const baseHigh = Number(opt?.dataset?.high) || cfg.projectHigh || 9600;
+        const conservatoryStyle =
+          shell.querySelector("#lg-roof-style")?.value || "edwardian";
+        const sizeInput = shell.querySelector("#lg-roof-size");
+        const rawSqm = Number(sizeInput?.value || 12);
+        const footprintSqm = Math.max(
+          6,
+          Math.min(45, Math.round(Number.isFinite(rawSqm) ? rawSqm : 12)),
+        );
+        if (sizeInput && Number.isFinite(rawSqm) && rawSqm > 45) {
+          sizeInput.value = String(footprintSqm);
+        }
+        const currentRoof =
+          shell.querySelector("#lg-current-roof")?.value || "polycarbonate";
+        const roofType =
+          shell.querySelector("#lg-roof-type")?.value || "tiled-warm";
+        const finishSelect = shell.querySelector("#lg-frame-finish");
+        const isGlass = roofType === "thermal-glass";
+        if (finishSelect) {
+          const stdOpt = finishSelect.querySelector(
+            'option[value="plastered-standard"]',
+          );
+          const upgOpt = finishSelect.querySelector(
+            'option[value="frame-upgrade"]',
+          );
+          const shellOpt = finishSelect.querySelector(
+            'option[value="shell-only"]',
+          );
+          if (stdOpt) {
+            stdOpt.textContent = isGlass
+              ? "Keep existing frames (thermal glass swap)"
+              : "Keep existing frames + plastered ceiling & LEDs";
+          }
+          if (upgOpt) {
+            upgOpt.textContent = isGlass
+              ? "Reinforce / upgrade frames + thermal glass roof"
+              : "Reinforce / upgrade frames + plastered ceiling";
+          }
+          if (shellOpt) {
+            shellOpt.hidden = isGlass;
+            shellOpt.disabled = isGlass;
+            if (isGlass && finishSelect.value === "shell-only") {
+              finishSelect.value = "plastered-standard";
+            }
+          }
+        }
+        const rawFinish = finishSelect?.value || "plastered-standard";
+        const frameFinish = isGlass
+          ? rawFinish === "frame-upgrade"
+            ? "frame-upgrade"
+            : "glass-swap"
+          : rawFinish;
+        return {
+          locationSlug: areaSelect?.value || cfg.defaultLocationSlug || "",
+          baseLow,
+          baseHigh,
+          calculator: {
+            conservatoryStyle,
+            footprintSqm,
+            currentRoof,
+            roofType,
+            frameFinish,
+          },
+        };
+      },
+      recalc(shell, _cfg, v) {
+        const c = v.calculator;
+        shell.querySelectorAll("[data-roof-size-preset]").forEach((btn) => {
+          const active =
+            Number(btn.getAttribute("data-roof-size-preset")) ===
+            c.footprintSqm;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+
+        const styleFactorMap = {
+          "lean-to": 0.94,
+          edwardian: 1.0,
+          victorian: 1.12,
+          gable: 1.15,
+          "p-shape": 1.32,
+        };
+        const roofTypeFactorMap = {
+          "tiled-warm": 1.0,
+          "tiled-velux": 1.16,
+          "hybrid-solid": 1.18,
+          "thermal-glass": 0.88,
+        };
+        const finishFactorMap = {
+          "plastered-standard": 1.0,
+          "frame-upgrade": 1.22,
+          "shell-only": 0.86,
+        };
+
+        const styleFactor = styleFactorMap[c.conservatoryStyle] || 1.0;
+        const roofFactor = roofTypeFactorMap[c.roofType] || 1.0;
+        const finishFactor = finishFactorMap[c.frameFinish] || 1.0;
+        const sizeFactor = Math.pow(c.footprintSqm / 12, 0.72);
+        const combined = styleFactor * roofFactor * finishFactor * sizeFactor;
+
+        const low = Math.max(
+          3800,
+          Math.round((v.baseLow * combined) / 100) * 100,
+        );
+        const high = Math.max(
+          low + 1500,
+          Math.round((v.baseHigh * combined) / 100) * 100,
+        );
+
+        const isSolidOrHybrid = c.roofType !== "thermal-glass";
+        const isOver30Sqm = c.footprintSqm > 30;
+        const needsRegs = isSolidOrHybrid || isOver30Sqm;
+        const needsFrameCheck =
+          c.frameFinish === "frame-upgrade" ||
+          c.currentRoof === "leaking-damaged";
+
+        const statusClass = needsRegs ? "is-check" : "is-ok";
+        const headline = isSolidOrHybrid
+          ? "Building Regulations sign-off required in England & Wales (usually handled by installer)"
+          : isOver30Sqm
+            ? "Building Regulations approval required (over 30 m² floor area in England & Wales)"
+            : "Like-for-like thermal glass swap — normally Building Regulations exempt in England & Wales";
+        let detail = isSolidOrHybrid
+          ? "Switching from polycarbonate or glass to a solid or hybrid warm roof changes structural load and thermal performance, so Building Control sign-off (LABC, Assent, or local council) is required in England & Wales. Reputable installers include this and inspect existing window frames for load capacity on survey. Properties in Scotland require a separate Building Warrant."
+          : isOver30Sqm
+            ? "Conservatory Building Regulations exemption in England & Wales only applies to ground-level conservatories up to 30 m² floor area. Over 30 m², even a thermal glass roof replacement requires Building Control sign-off (or a Building Warrant in Scotland)."
+            : "Replacing polycarbonate or older glazing with modern solar-control thermal glass typically retains conservatory Building Regulations exemption in England & Wales for conservatories up to 30 m² where external-grade doors separate the house and heating is independently controlled. Properties in Scotland follow separate Building Warrant rules.";
+        if (needsFrameCheck) {
+          detail +=
+            " A structural load check of your existing frames and dwarf walls is recommended before ordering.";
+        }
+
+        const verdictBox = shell.querySelector("[data-roof-verdict]");
+        const verdictTitle = shell.querySelector("[data-roof-title]");
+        const verdictBody = shell.querySelector("[data-roof-body]");
+        if (verdictBox) {
+          verdictBox.className = `lg-gbr-verdict ${statusClass}`;
+        }
+        if (verdictTitle) verdictTitle.textContent = headline;
+        if (verdictBody) verdictBody.textContent = detail;
+
+        const priceEl = shell.querySelector("[data-lg-roof-price]");
+        const uValueEl = shell.querySelector("[data-lg-roof-uvalue]");
+        const daysEl = shell.querySelector("[data-lg-roof-days]");
+        if (priceEl) {
+          priceEl.innerHTML = `${fmt(low)} – ${fmt(high)}<span> guide range (installed)</span>`;
+        }
+        if (uValueEl) {
+          uValueEl.textContent = isSolidOrHybrid
+            ? "0.15–0.18 W/m²K (warm solid roof)"
+            : "1.0–1.2 W/m²K (solar-control thermal glass)";
+        }
+        if (daysEl) {
+          const days =
+            c.roofType === "thermal-glass"
+              ? "1–2 days"
+              : c.conservatoryStyle === "p-shape" ||
+                  c.frameFinish === "frame-upgrade"
+                ? "5–7 days"
+                : "3–5 days";
+          daysEl.textContent = isSolidOrHybrid
+            ? `${days} (inc. Building Control sign-off)`
+            : `${days} (like-for-like glazing swap)`;
+        }
+      },
+    },
   };
 
   document.querySelectorAll("[data-lg-calc]").forEach((shell) => {
@@ -492,6 +663,32 @@
         }
       });
     });
+
+    // 1-tap quick footprint presets (conservatory-roof calculator)
+    shell.querySelectorAll("[data-roof-size-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const preset = Number(btn.getAttribute("data-roof-size-preset"));
+        const sizeInput = shell.querySelector("#lg-roof-size");
+        if (sizeInput && Number.isFinite(preset)) {
+          sizeInput.value = String(preset);
+          recalc();
+        }
+      });
+    });
+
+    // Sync clamped conservatory footprint on change/blur so visible value always matches submitted quote
+    const roofSizeInput = shell.querySelector("#lg-roof-size");
+    if (roofSizeInput) {
+      roofSizeInput.addEventListener("change", () => {
+        const raw = Number(roofSizeInput.value || 12);
+        const clamped = Math.max(
+          6,
+          Math.min(45, Math.round(Number.isFinite(raw) ? raw : 12)),
+        );
+        roofSizeInput.value = String(clamped);
+        recalc();
+      });
+    }
 
     shell.addEventListener("input", recalc);
     shell.addEventListener("change", recalc);

@@ -2661,7 +2661,7 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       text: "New lead",
       fetchImpl: async (url, opts) => {
         calls.push({ url, opts });
-        return { ok: true, status: 200 };
+        return { ok: true, status: 200, text: async () => "Message queued." };
       },
     });
     expect(okRes).toEqual({ sent: true, status: 200 });
@@ -2674,13 +2674,33 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
     expect(parsed.searchParams.get("apikey")).toBe("secret123");
     expect(parsed.searchParams.get("text")).toBe("New lead");
 
+    const invalidKeyRes = await sendCallMeBotWhatsApp({
+      phone: "+447700900123",
+      apikey: "bad-key",
+      text: "New lead",
+      fetchImpl: async () => ({
+        ok: true,
+        status: 201,
+        text: async () => "APIKey is invalid.",
+      }),
+    });
+    expect(invalidKeyRes).toEqual({
+      sent: false,
+      status: 201,
+      reason: "callmebot_rejected",
+    });
+
     const failRes = await sendCallMeBotWhatsApp({
       phone: "447700900123",
       apikey: "secret123",
       text: "New lead",
-      fetchImpl: async () => ({ ok: false, status: 503 }),
+      fetchImpl: async () => ({
+        ok: false,
+        status: 503,
+        text: async () => "Service Unavailable",
+      }),
     });
-    expect(failRes).toEqual({ sent: false, status: 503 });
+    expect(failRes).toEqual({ sent: false, status: 503, reason: "http_error" });
 
     const prevPhone = process.env.WHATSAPP_ALERT_PHONE;
     const prevKey = process.env.WHATSAPP_ALERT_APIKEY;

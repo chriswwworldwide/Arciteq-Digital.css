@@ -606,8 +606,18 @@ export async function sendCallMeBotWhatsApp({
     method: "GET",
     signal: AbortSignal.timeout(timeoutMs),
   });
+  const body =
+    typeof res.text === "function" ? await res.text().catch(() => "") : "";
   if (!res.ok) {
-    return { sent: false, status: res.status };
+    return { sent: false, status: res.status, reason: "http_error" };
+  }
+  if (
+    body &&
+    /(invalid|not registered|error|cannot be sent|paused|rate limit|forbidden|denied)/i.test(
+      body,
+    )
+  ) {
+    return { sent: false, status: res.status, reason: "callmebot_rejected" };
   }
   return { sent: true, status: res.status };
 }
@@ -776,12 +786,22 @@ export function createLeadgenRouter({
             text,
             fetchImpl,
           }),
-        ).catch((err) => {
-          console.error(
-            "Leadgen owner WhatsApp alert failed",
-            err instanceof Error ? err.message : "unknown error",
-          );
-        });
+        )
+          .then((waRes) => {
+            if (waRes && waRes.sent === false && !waRes.skipped) {
+              console.error(
+                "Leadgen owner WhatsApp alert rejected",
+                waRes.status || "",
+                waRes.reason || "",
+              );
+            }
+          })
+          .catch((err) => {
+            console.error(
+              "Leadgen owner WhatsApp alert failed",
+              err instanceof Error ? err.message : "unknown error",
+            );
+          });
       }
 
       // Instant buyer confirmation email (non-blocking — mail errors never fail submission).

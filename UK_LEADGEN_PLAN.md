@@ -233,5 +233,55 @@ Rather than running an unattended live AI writer (which risks thin content or in
 5. **Week 12 (Auto):** *2027 UK National Living Wage Impact on Office Cleaning Contract Rates*.
 6. **Week 16 (Auto):** *Key-Holding, Alarm Protocols & DBS Vetting for Out-of-Hours Office Cleaners*.
 
+---
+
+## 8. Live Launch Record & Post-Launch Operating Plan (20 December 2026)
+
+### A. Live Infrastructure & Search Engine Verification (Completed 20 Dec 2026)
+All three Wave 1 UK hubs are live over HTTPS on existing **Railway Hobby** infrastructure (£0 extra monthly hosting; unused Render `Pawsense` Postgres service deleted, saving $10.50/month):
+
+| Site | Live URL | Railway Service (`main`) | Sitemap | Search Consoles |
+| :--- | :--- | :--- | :--- | :--- |
+| **CleanDesk UK** | `https://cleandeskuk.co.uk/` | `station9-demos` | 22 URLs | Google & Bing verified + submitted |
+| **SepticCheck UK** | `https://septiccheckuk.co.uk/` | `roxjaya-web` | 22 URLs | Google & Bing verified + submitted |
+| **WarmRoof UK** | `https://warmroofuk.co.uk/` | `Arciteq-Digital.css` | 22 URLs | Google & Bing verified + submitted |
+
+- **DNS & Railway Hobby slot discipline:** Apex domains point via Namecheap `ALIAS` + `_railway-verify` `TXT` to Railway; `www.` redirects use Namecheap 301 `URL Redirect Record`s (including `roxjaya.com` and `pawvigil.com`), keeping all 6 live sites within Railway Hobby's 2-domain-per-service cap with zero regressions.
+- **Database & email wiring:** All three Railway services connect to Railway Postgres (`DATABASE_TRANSPORT=railway-private`) and Resend (`RESEND_API_KEY`, `ALERT_EMAIL_FROM`, `ADMIN_API_KEY`).
+- **Enquiry delivery:** Every quote submission saves to Postgres, triggers an **instant alert email to `chriswworldwide@outlook.com`** (configured in `data/tenants.json`), sends an automatic reference confirmation to the customer, and is manageable/forwardable at `/desk/` on each domain.
+- **Monitoring cadence:** Check Google Search Console and Bing Webmaster Tools using the **Weekly** view once a week (Daily is noisy at low volume). Note: Safari, Chrome, and Firefox default to Google; Edge, Yahoo, DuckDuckGo, Ecosia, and ChatGPT Search pull from Bing — covering ~99% of UK search.
+
+### B. Partner-Closing & Pricing Playbook (Avoid Early Retainer Burn)
+- **Pitch live jobs, never empty promises:** Do not cold-pitch monthly retainers before enquiries exist. Wait until real enquiries arrive, then approach 2–3 local firms with a live job in hand (*"I have a real local enquiry asking for quotes this week — want the first one free as a taster?"*).
+- **Use pay-per-enquiry only during early testing:** Never sell a fixed monthly retainer until organic volume or self-funding paid volume is steady. With pay-per-enquiry (*"no retainer, no contract — pay £X only for genuine local enquiries"*), pausing ads while SEO matures creates zero angry suppliers.
+- **Speed & exclusivity:** Forward enquiries within a few hours before they go cold; cap sharing at max 3 firms (or 1 exclusive firm at a higher fee); charge only for genuine, reachable, in-scope enquiries. Keep all public site wording focused on free quote comparison (never "selling leads").
+
+### C. Early January 2027 Microsoft/Bing Ads Test Plan (Seasonality & Promo)
+- **Pre-flight gate (Monday 4 January 2027):** Do **not** run ads over Christmas week while UK offices and installers are shut. In early January: (1) confirm sitemaps are indexed in Google & Bing, and (2) submit one live test enquiry to verify instant delivery to `chriswworldwide@outlook.com`.
+- **Microsoft Advertising promo:** Bing Webmaster Tools offers **$500 free ad credit when spending $250** (~£200 out of pocket → ~£590–£600 total clicks; verify exact UK £ threshold and 30-day window before signing up, and only claim the week campaigns are ready to launch). Spend across multiple sites inside one Microsoft Advertising account counts together toward the threshold.
+- **January seasonal split (recommended: 60% CleanDesk UK / 40% SepticCheck UK; skip WarmRoof for test #1):**
+  - **CleanDesk UK (60%):** Peak early-January UK demand (offices reopen with fresh Q1 budgets and re-tender ahead of April National Living Wage rises) + strongest Windows/Edge desktop audience on Bing (~£2.50–£5/click).
+  - **SepticCheck UK (40%):** Strong winter demand (heavy winter rain flooding soakaways + post-Boxing Day housing market triggering conveyancing compliance checks) + cheap, low-competition clicks (~£1.50–£3.50/click).
+  - **WarmRoof UK (hold for organic first):** High January homeowner interest, but national conservatory firms bid up January sale CPCs heavily.
+- **Execution rule:** Target just **1–2 tight postcodes/towns per hub** at £10–£15/day, then pour the $500 free credit behind whichever hub produces cheaper, higher-quality enquiries. If paid ads clear a profit on pay-per-enquiry (e.g. £25–£35 ad cost vs £80–£150 partner revenue), keep profitable campaigns running while organic SEO matures; otherwise pause after the credit and let organic SEO season at £0 cost.
+
+### D. Product & UX Guardrails (Chatbots)
+- **Skip free-typing AI chatbots for now:** The interactive calculators already replace reading walls of text, and an open AI chat bubble risks mobile slowdown, lower form conversion, and hallucinated Environment Agency / Building Regulations advice.
+- **Revisit only at 100+ visitors/month:** If added later, prefer a zero-AI-cost **3–4 click guided button helper** (especially on SepticCheck UK) that routes straight into the pre-filled quote form.
+
+### E. Authority Building, Free Citations & Blue-Sky Growth Plays (Months 2–12+)
+- **Domain-age reality:** On-page quality, speed, and calculators already beat typical Page 2 UK local contractor sites, but 0-day-old domains start behind 5–10 year old domains on backlinks. Expected organic timeline: Weeks 1–4 indexing, Months 3–6 first organic enquiries (SepticCheck fastest, CleanDesk second, WarmRoof slowest).
+- **Free UK directory citations (~30 mins/site):** Add LinkedIn Company Page (especially CleanDesk B2B), Yell, FreeIndex, Thomson Local, Yelp UK, and Scoot honestly as a UK cost-guide & quote-comparison service. Skip paid bulk directory packages and skip Google Business Profile for pure lead-gen sites.
+- **RoxJaya (Jakarta) quick free backlinks:** Strava Club (*RoxJaya Jakarta*), Instagram/TikTok/Facebook/YouTube bios, Luma/Eventbrite/Meetup community event listings, genuine Google Business Profile if operating from a real Jakarta venue, and partner Jakarta gym websites.
+- **Blue-sky growth plays for the 3 live UK hubs:**
+  1. **"Trojan Horse" embeddable calculators:** Offer free embeddable widgets of the SepticCheck GBR checker and CleanDesk cost estimator to rural estate agents, conveyancers, and commercial property brokers (`Powered by ...` link back + warm mid-transaction enquiries).
+  2. **Reverse social listening:** Monitor UK Reddit, LinkedIn, and homeowner/rural forums for live cost/compliance questions and answer helpfully with a link to the relevant free calculator.
+  3. **Annual "UK Price Index" reports:** Once calculators collect 500+ anonymised UK inputs, publish annual town/county cost reports to attract trade-press, local-news, and AI-search citations.
+
+### F. Candidate for Hub #4 (Hold Until Hubs #1–#3 Generate Real Revenue)
+- **UK Commercial EPC / MEES Compliance & Retrofit Lookup Tool:** Plugs into the free official UK government Commercial EPC Open Data API so commercial landlords can enter a postcode, view their live EPC rating and compliance risk, estimate upgrade costs (£15k–£100k+ commercial LED, HVAC, solar, insulation), and request 3 vetted local quotes (£100–£250+ commercial enquiry value; far less crowded than residential boiler/solar grant sites).
+- **Sequencing rule:** Do **not** build Hub #4 yet — prove the enquiry-to-paying-partner loop on Hubs #1–#3 first, then use this exact same Express/Postgres platform to build Hub #4 with a genuine live-data moat.
+
+
 
 

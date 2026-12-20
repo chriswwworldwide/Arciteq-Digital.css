@@ -7,24 +7,27 @@ Strategy record and build-ready handover from the 12 Dec 2026 review session (af
 ## 1. Strategic Background — What We Weighed (For Future Reference)
 
 ### A. PawVigil (Pet Products Dropshipping)
+
 - **Status:** Fixed and live on `https://pawvigil.com/` (`www.` 301s to apex, 29-URL sitemap submitted, SSR canonicals/titles/descriptions live, 9 guides indexed/refreshing).
 - **Decision:** Leave ticking over at ~£0 marginal cost while it seasons, **not** the primary commercial focus. UK pet search is crowded with high-authority players offering next-day delivery (Amazon Prime, Pets at Home, Zooplus, Tractive, Ruffwear) on low-ticket items (£15–£45).
 
 ### B. High-Ticket UK Dropshipping (Checked & Kept as a Secondary Option)
+
 We tested whether moving from low-ticket AliExpress dropshipping to **high-ticket (£100–£1,500+) UK-supplied authorised-dealer dropshipping** in weak-website niches could beat PawVigil. Live UK SERP, market-size, and supplier checks shortlisted two viable dropshipping runners-up and ruled out four others:
 
-| Candidate | Live UK Verdict | Verified UK Suppliers | Est. 24-Mo Net (Organic) |
-| :--- | :--- | :--- | :--- |
-| **Home Access & Independent Living** *(£90–£350 ramps, bath lifts, grab kits — skip £1k+ sit-in scooters)* | **Best dropship option.** Weakest competitor sites (`mobilitysmart.co.uk` showed live `"Only %1 left"`), zero Amazon on £100+ ramps, ~£1.1B UK market growing ~8.8% CAGR (Grand View Research / ONS 18.6% 65+), non-discretionary. | Aidapt, Drive Medical UK, Performance Health, Tenura, T-Sport Power | ~£17k–£24k |
-| **Timber Garden Structures & Raised Beds** *(£150–£600 beds, planters, benches + £949+ pergolas)* | **Easiest UK dropship logistics.** Dated sites with live typos (`gardenparadise.net`, `summergreenhouses.com`), zero Amazon on 40–200 kg timber, £742M UK outdoor structures market (~3.1% CAGR, GlobalData). Seasonal Oct–Jan dip. | Forest Garden (250k+ direct/yr), Zest (140+ SKUs), Mercia, Broadfield, GM8 Group, Living Wholesale (0 MOQ aluminium pergolas) | ~£13k–£18k |
-| **Home Office & Ergonomics** *(broadened from Acoustic Panels)* | **Ruled out as #1.** Acoustic panels alone hit a Chirpi pallet-only catch; broader Home Office has deep supply (Dynamic Office 11k SKUs) but strong DTC (`desko.co.uk`), review sites (`expertreviews.co.uk`), and Amazon Prime (`SIHOO`, `MAIDeSITe`). | Dynamic Office Solutions, Online Ergonomics | ~£8k–£11k |
-| **Sauna & Cold Plunge** | **Ruled out as #1.** Thin UK dropship depth (2–3 suppliers; KOVE requires Shopify Collective at 8.5–15% margin). | Outdoor Living 365, Pro-Line Direct | ~£8k–£15k |
-| **Also ruled out:** Caravan/Motorhome (Halfords/Amazon), Pond Spares (tiny AOV), Beekeeping (beloved UK manufacturers), Electric Media-Wall Fires (B&Q + 65 kg glass breakage/returns), Rainwater Tanks (narrow B2B groundworks). | | | |
+| Candidate                                                                                                                                                                                                                         | Live UK Verdict                                                                                                                                                                                                                                         | Verified UK Suppliers                                                                                                         | Est. 24-Mo Net (Organic) |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------- | :----------------------- |
+| **Home Access & Independent Living** _(£90–£350 ramps, bath lifts, grab kits — skip £1k+ sit-in scooters)_                                                                                                                        | **Best dropship option.** Weakest competitor sites (`mobilitysmart.co.uk` showed live `"Only %1 left"`), zero Amazon on £100+ ramps, ~£1.1B UK market growing ~8.8% CAGR (Grand View Research / ONS 18.6% 65+), non-discretionary.                      | Aidapt, Drive Medical UK, Performance Health, Tenura, T-Sport Power                                                           | ~£17k–£24k               |
+| **Timber Garden Structures & Raised Beds** _(£150–£600 beds, planters, benches + £949+ pergolas)_                                                                                                                                 | **Easiest UK dropship logistics.** Dated sites with live typos (`gardenparadise.net`, `summergreenhouses.com`), zero Amazon on 40–200 kg timber, £742M UK outdoor structures market (~3.1% CAGR, GlobalData). Seasonal Oct–Jan dip.                     | Forest Garden (250k+ direct/yr), Zest (140+ SKUs), Mercia, Broadfield, GM8 Group, Living Wholesale (0 MOQ aluminium pergolas) | ~£13k–£18k               |
+| **Home Office & Ergonomics** _(broadened from Acoustic Panels)_                                                                                                                                                                   | **Ruled out as #1.** Acoustic panels alone hit a Chirpi pallet-only catch; broader Home Office has deep supply (Dynamic Office 11k SKUs) but strong DTC (`desko.co.uk`), review sites (`expertreviews.co.uk`), and Amazon Prime (`SIHOO`, `MAIDeSITe`). | Dynamic Office Solutions, Online Ergonomics                                                                                   | ~£8k–£11k                |
+| **Sauna & Cold Plunge**                                                                                                                                                                                                           | **Ruled out as #1.** Thin UK dropship depth (2–3 suppliers; KOVE requires Shopify Collective at 8.5–15% margin).                                                                                                                                        | Outdoor Living 365, Pro-Line Direct                                                                                           | ~£8k–£15k                |
+| **Also ruled out:** Caravan/Motorhome (Halfords/Amazon), Pond Spares (tiny AOV), Beekeeping (beloved UK manufacturers), Electric Media-Wall Fires (B&Q + 65 kg glass breakage/returns), Rainwater Tanks (narrow B2B groundworks). |                                                                                                                                                                                                                                                         |                                                                                                                               |                          |
 
 **Why we pivoted past dropshipping to UK Local Lead-Gen:**
+
 - Dropshipping requires upfront UK business registration to unlock trade accounts, carries 25–40% gross margins (Stripe fees, returns, delivery damage), and still faces showroom/price-comparison friction.
 - Chris also tested pitching HYROX coaching platforms (~15 coaches approached, 0 conversions so far) because solo coaches view websites as an upfront cost.
-- **UK Regional Local Lead-Gen** solves both problems: ~90% margins, zero stock/suppliers/returns, **zero business registration required to launch and season**, and warm sales (*"I already have 3 live enquiries in your area — take them free to test"*).
+- **UK Regional Local Lead-Gen** solves both problems: ~90% margins, zero stock/suppliers/returns, **zero business registration required to launch and season**, and warm sales (_"I already have 3 live enquiries in your area — take them free to test"_).
 
 ---
 
@@ -34,12 +37,12 @@ Every candidate was scored on: (1) Job value £2k–£25k+, (2) Proven lead hung
 
 ### Live UK Search Demand & Google Ads Benchmarks (Oct–Nov 2026 Data)
 
-| Niche | UK Monthly Searches (Core Terms) | Google Ads CPC | Est. Paid Cost / Enquiry | Live SERP Findings | Score |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. Commercial Office Cleaning** | `commercial cleaning` 2,400–2,900/mo, `office cleaning` 1,600–1,900/mo, `office cleaning london` 1,900/mo, `contract cleaning` 880/mo | £7–£13/click | **£140–£260** | Very weak local sites (`voilasolutions.co.uk` in Reading had broken heading caps and 2021 COVID-19 text; zero cost calculators). Recurring £6k–£24k/yr B2B contracts; 30–50 firms per town. | **9.0 / 10** |
-| **2. Septic Tank & Sewage Treatment Upgrades** | `septic tank installation` 1,000/mo, `replacement` 320/mo, `survey/inspection` 800/mo, `sewage treatment plant` 260/mo (+ 7,300/mo `emptying`) | £7.50–£16.80/click | **£102–£230** | Thin generic national lead-gen sites (`septic-tank-services.org.uk`, `sewage-treatment-system.co.uk`) already hold `#1` and `#2` in Oxfordshire on £8k–£25k legally mandatory rural upgrades. | **8.8 / 10** |
-| **3. Conservatory Warm-Roof Replacement** | `conservatory roof replacement near me` 1,000/mo (+ cost/tiled/county variants) | £12.03 avg (up to £17.51) | **£120–£220** | A North West firm ranks `#1` in Kent because local Kent installers have weak SEO; dearest keyword in UK roofing. Seasonal Nov–Jan dip. | **8.5 / 10** |
-| **Ruled out for first wave:** Mobility Wet Rooms Dorset (8.2 — two lead-gen sites already #2–#3), Resin Driveways Cheshire (7.2 — modern local calculators already live), Damp Proofing Kent (7.0 — modern 2026 cost guides already live). | | | | | |
+| Niche                                                                                                                                                                                                                                      | UK Monthly Searches (Core Terms)                                                                                                               | Google Ads CPC            | Est. Paid Cost / Enquiry | Live SERP Findings                                                                                                                                                                            | Score        |
+| :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------ | :----------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------- |
+| **1. Commercial Office Cleaning**                                                                                                                                                                                                          | `commercial cleaning` 2,400–2,900/mo, `office cleaning` 1,600–1,900/mo, `office cleaning london` 1,900/mo, `contract cleaning` 880/mo          | £7–£13/click              | **£140–£260**            | Very weak local sites (`voilasolutions.co.uk` in Reading had broken heading caps and 2021 COVID-19 text; zero cost calculators). Recurring £6k–£24k/yr B2B contracts; 30–50 firms per town.   | **9.0 / 10** |
+| **2. Septic Tank & Sewage Treatment Upgrades**                                                                                                                                                                                             | `septic tank installation` 1,000/mo, `replacement` 320/mo, `survey/inspection` 800/mo, `sewage treatment plant` 260/mo (+ 7,300/mo `emptying`) | £7.50–£16.80/click        | **£102–£230**            | Thin generic national lead-gen sites (`septic-tank-services.org.uk`, `sewage-treatment-system.co.uk`) already hold `#1` and `#2` in Oxfordshire on £8k–£25k legally mandatory rural upgrades. | **8.8 / 10** |
+| **3. Conservatory Warm-Roof Replacement**                                                                                                                                                                                                  | `conservatory roof replacement near me` 1,000/mo (+ cost/tiled/county variants)                                                                | £12.03 avg (up to £17.51) | **£120–£220**            | A North West firm ranks `#1` in Kent because local Kent installers have weak SEO; dearest keyword in UK roofing. Seasonal Nov–Jan dip.                                                        | **8.5 / 10** |
+| **Ruled out for first wave:** Mobility Wet Rooms Dorset (8.2 — two lead-gen sites already #2–#3), Resin Driveways Cheshire (7.2 — modern local calculators already live), Damp Proofing Kent (7.0 — modern 2026 cost guides already live). |                                                                                                                                                |                           |                          |                                                                                                                                                                                               |              |
 
 ---
 
@@ -50,22 +53,24 @@ Every candidate was scored on: (1) Job value £2k–£25k+, (2) Proven lead hung
 Therefore, we launch **all three niches together** as **three separate `.co.uk` regional hub domains** on our existing multi-tenant Express/Postgres server (~£30 total domain cost), starting each with **10 genuinely distinct South East England town/county pages** (then expanding to 20–30 pages on the same seasoned domains in Months 9–18):
 
 1. **Hub 1 — Commercial Office Cleaning (South East):**
-   - *Wave 1 (10 distinct business hubs — high SME/business-park density, skipping brutal central London):* Reading, Guildford, Milton Keynes, Oxford, Slough/Windsor, Brighton & Hove, Basingstoke, Maidstone, Crawley/Gatwick, Southampton.
-   - *Wave 2 expansion (Months 9–18, 10–15 hubs):* Cambridge, Bristol, Bracknell, Farnborough, Watford, St Albans, Chelmsford, Tunbridge Wells, Portsmouth, Leeds, Manchester, Birmingham.
-   - *Key conversion wedge:* Strict **B2B-only Office Cleaning Cost Calculator** (sq ft / desk count / visits per week / washrooms / company email) to block domestic house-cleaning noise.
+   - _Wave 1 (10 distinct business hubs — high SME/business-park density, skipping brutal central London):_ Reading, Guildford, Milton Keynes, Oxford, Slough/Windsor, Brighton & Hove, Basingstoke, Maidstone, Crawley/Gatwick, Southampton.
+   - _Wave 2 expansion (Months 9–18, 10–15 hubs):_ Cambridge, Bristol, Bracknell, Farnborough, Watford, St Albans, Chelmsford, Tunbridge Wells, Portsmouth, Leeds, Manchester, Birmingham.
+   - _Key conversion wedge:_ Strict **B2B-only Office Cleaning Cost Calculator** (sq ft / desk count / visits per week / washrooms / company email) to block domestic house-cleaning noise.
 2. **Hub 2 — Septic Tank & Sewage Treatment (South East / Southern rural counties):**
-   - *Wave 1 (10 rural counties — high off-mains rural housing stock, older properties, strong homeowner wealth):* Oxfordshire, Hampshire, Kent, East & West Sussex, Surrey, Berkshire, Buckinghamshire, Wiltshire, Dorset, Essex.
-   - *Wave 2 expansion (Months 9–18, 10–15 rural counties):* Devon, Somerset, Cornwall, Gloucestershire/Cotswolds, Norfolk, Suffolk, Herefordshire, Shropshire, North Yorkshire, Cambridgeshire.
-   - *Key conversion wedge:* Factually accurate **UK Environment Agency General Binding Rules Compliance & Upgrade Cost Checker** (discharge to watercourse vs drainage field, property bedrooms, tank age).
+   - _Wave 1 (10 rural counties — high off-mains rural housing stock, older properties, strong homeowner wealth):_ Oxfordshire, Hampshire, Kent, East & West Sussex, Surrey, Berkshire, Buckinghamshire, Wiltshire, Dorset, Essex.
+   - _Wave 2 expansion (Months 9–18, 10–15 rural counties):_ Devon, Somerset, Cornwall, Gloucestershire/Cotswolds, Norfolk, Suffolk, Herefordshire, Shropshire, North Yorkshire, Cambridgeshire.
+   - _Key conversion wedge:_ Factually accurate **UK Environment Agency General Binding Rules Compliance & Upgrade Cost Checker** (discharge to watercourse vs drainage field, property bedrooms, tank age).
 3. **Hub 3 — Conservatory Warm-Roof Replacement (South East counties):**
-   - *Wave 1 (10 affluent commuter/homeowner counties — heavy 1990s–2010s polycarbonate conservatory stock, high disposable income):* Kent, Surrey, East & West Sussex, Hampshire, Berkshire, Oxfordshire, Buckinghamshire, Essex, Hertfordshire, Dorset.
-   - *Wave 2 expansion (Months 9–18, 10–15 counties):* Cheshire, Yorkshire, Somerset, Gloucestershire, Cambridgeshire, Norfolk, Suffolk, Warwickshire, Worcestershire, Bedfordshire.
-   - *Key conversion wedge:* **Conservatory Warm-Roof Cost Calculator** (style: Lean-To/Victorian/Edwardian/Gable, dimensions in m, roof type: lightweight tiled / hybrid / thermal glass) showing honest **£5k–£11k ballpark ranges BEFORE the quote form** to filter out low-budget tyre-kickers.
+   - _Wave 1 (10 affluent commuter/homeowner counties — heavy 1990s–2010s polycarbonate conservatory stock, high disposable income):_ Kent, Surrey, East & West Sussex, Hampshire, Berkshire, Oxfordshire, Buckinghamshire, Essex, Hertfordshire, Dorset.
+   - _Wave 2 expansion (Months 9–18, 10–15 counties):_ Cheshire, Yorkshire, Somerset, Gloucestershire, Cambridgeshire, Norfolk, Suffolk, Warwickshire, Worcestershire, Bedfordshire.
+   - _Key conversion wedge:_ **Conservatory Warm-Roof Cost Calculator** (style: Lean-To/Victorian/Edwardian/Gable, dimensions in m, roof type: lightweight tiled / hybrid / thermal glass) showing honest **£5k–£11k ballpark ranges BEFORE the quote form** to filter out low-budget tyre-kickers.
 
 **Geographic rule of thumb:** Avoid tiny villages (too little search volume) and central London head terms (heavy national/agency competition) in Wave 1. Target affluent **80k–350k population commuter hubs** (for Office Cleaning) and **affluent rural/suburban counties** (for Septic and Conservatory Roofs).
 
 ### Indicative Combined 3-Site Profit Curve (Organic SEO Only, £0 Ad Spend, ~25% Realism Haircut)
-*Estimates, not guarantees — priced at roughly half of Google Ads cost (£75/lead Office Cleaning, £95/lead Septic, £80/lead Conservatory, converting busiest areas to £450–£650/mo retainers):*
+
+_Estimates, not guarantees — priced at roughly half of Google Ads cost (£75/lead Office Cleaning, £95/lead Septic, £80/lead Conservatory, converting busiest areas to £450–£650/mo retainers):_
+
 - **Months 1–3:** -£30 to £0 (all 3 domains indexing simultaneously)
 - **Months 4–6:** £450–£1,200/mo (first enquiries land; send 2–3 free test leads per area before billing)
 - **Months 7–9:** £1,800–£3,400/mo
@@ -74,6 +79,7 @@ Therefore, we launch **all three niches together** as **three separate `.co.uk` 
 - **Months 19–24:** £6,000–£10,500/mo (**~£65k–£110k** cumulative 24-month net; indicative exit value ~25×–32× monthly net)
 
 ### Compliance & Registration Notes
+
 - **To launch & season (Months 1–4):** No UK company registration needed.
 - **Once revenue starts:** UK sole trader (free via HMRC once >£1,000/yr) or UK Ltd (~£50, cleaner for B2B invoices & eventual sale); VAT only at £90k threshold; **ICO data protection fee (~£40–£52/yr)** once collecting personal lead data; explicit **GDPR quote-matching consent checkbox** and plain-English Privacy Policy on every form (never pretend to be an installer).
 
@@ -84,6 +90,7 @@ Therefore, we launch **all three niches together** as **three separate `.co.uk` 
 The new session should build a **reusable, multi-tenant `leadgen` vertical/chassis** on this existing Express + Postgres codebase without breaking PawVigil, PupStart, Station 9, or any coaching tenant.
 
 ### Must-Have Advantages to Engineer In From Day One
+
 1. **Multi-tenant host routing & canonical discipline (learnings from PR #125/#126):**
    - Add `vertical: "leadgen"` support in `data/tenants.json` and `server/tenancy.js` with dedicated apex host routing (`example.co.uk/` serves the lead-gen homepage; `www.` 301s to apex; localhost/demo preview paths work cleanly without clobbering Station 9 or PawVigil).
    - Server-side rendered (SSR) `<title>`, `<meta name="description">`, `<link rel="canonical">`, Open Graph, and JSON-LD structured data (`Service`, `FAQPage`, `BreadcrumbList`, `WebApplication` for the calculator) on **every** page — zero client-side-only SEO metadata.
@@ -92,7 +99,7 @@ The new session should build a **reusable, multi-tenant `leadgen` vertical/chass
    - Location pages MUST be driven by rich, structured per-town/county JSON data (not `{town}` find-and-replace): unique local pricing bands, local commercial parks / rural housing stock / geology or conservation notes, local council / Environment Agency context, area-specific FAQs, and nearby postcodes.
 3. **High-converting interactive calculator → multi-step qualifying lead form:**
    - Instant, no-reload ballpark cost / compliance result on mobile & desktop (touch-friendly, Core Web Vitals: LCP < 2.0s, CLS < 0.1, INP < 200ms).
-   - Multi-step quote form captures: postcode, project scope/calculator inputs, timeframe, contact details, **and explicit GDPR matching consent checkbox** (*"I agree to my enquiry being shared with up to 3 vetted local specialists to provide quotes"*).
+   - Multi-step quote form captures: postcode, project scope/calculator inputs, timeframe, contact details, **and explicit GDPR matching consent checkbox** (_"I agree to my enquiry being shared with up to 3 vetted local specialists to provide quotes"_).
    - Honeypot + rate limiting to block form spam.
 4. **Postgres lead storage, partner routing & owner alerts (reuse existing Postgres + Resend/email stack):**
    - Store every enquiry in Postgres with `tenant_id`, `location_slug`, `calculator_payload`, `lead_score` (auto-flag B2B company email / realistic budget / urgent timeframe), `status` (`new`, `sent_to_partner`, `billed`, `archived`), and `consent_timestamp`.
@@ -102,6 +109,7 @@ The new session should build a **reusable, multi-tenant `leadgen` vertical/chass
    - Zero fake reviews, zero invented local street addresses, zero claims of being the installer.
 
 ### Recommended Build Order in the New Session
+
 1. **Task 1:** Design & confirm the `leadgen` vertical routing, Postgres lead schema, and reusable `leadgen-chassis/` architecture (preserving all existing tenants).
 2. **Task 2:** Build Hub #1 (**Commercial Office Cleaning — South East**, 10 distinct hubs + B2B calculator + 4–6 authority guides + SSR SEO + sitemap + lead capture/Desk).
 3. **Task 3:** Build Hub #2 (**Septic Tank & Sewage Treatment — South East**, 10 rural counties + gov.uk General Binding Rules compliance & cost checker + guides).
@@ -115,6 +123,7 @@ The new session should build a **reusable, multi-tenant `leadgen` vertical/chass
 Once a site is live and its sitemap is submitted in Google Search Console, the code handles technical SEO — these three lightweight, £0 actions build the real-world authority that locks in `#1–#3` rankings without tripping spam filters.
 
 ### A. Free UK Business Listings & Brand Citations (Months 1–2, ~1 hour per site)
+
 Goal: establish each brand as a real, verifiable UK online comparison/quote service so Google trusts the new `.co.uk` domain faster. **Rule:** Never invent a fake local street address or create fake Google Business Profile pins; list each site honestly as a **UK online service / quote-matching brand**.
 
 - **Core free UK brand profiles (do for all 3 sites):**
@@ -127,45 +136,50 @@ Goal: establish each brand as a real, verifiable UK online comparison/quote serv
 - **Consistency rule:** Use the exact same brand name, `.co.uk` URL, contact email, and short description on every profile.
 
 ### B. Sharing the Interactive Calculators to Earn Natural Links (Months 2–4)
+
 Generic blog posts rarely earn links; **free, no-login UK calculators** do, because people actually bookmark and reference them. Share them helpfully (never spammy link-drops):
 
 - **Hub #1 — Commercial Office Cleaning (B2B Cost Calculator):**
-  - Share in **UKBusinessForums** (`ukbusinessforums.co.uk`), **r/UKBusiness**, and LinkedIn posts answering real questions on SME office move / facilities budgeting (*"realistic weekly office cleaning cost for a 20-person South East office"*).
+  - Share in **UKBusinessForums** (`ukbusinessforums.co.uk`), **r/UKBusiness**, and LinkedIn posts answering real questions on SME office move / facilities budgeting (_"realistic weekly office cleaning cost for a 20-person South East office"_).
   - Offer a short 1-paragraph email to **regional serviced-office blogs, commercial letting agents, and South East business-park guides** pointing to the free office-cleaning budget calculator as a resource for incoming tenants.
 - **Hub #2 — Septic Tank & Sewage Treatment (General Binding Rules Compliance & Cost Checker):**
   - Offer the free **General Binding Rules checker** to **rural UK estate agents, rural conveyancing solicitors, and country-property blogs** (septic compliance stalls rural house sales every week — agents love a plain-English tool they can send sellers).
   - Answer genuine homeowner questions on **r/HousingUK**, **r/DIYUK**, and **MoneySavingExpert forums** with accurate gov.uk rules and link the checker only where directly helpful.
 - **Hub #3 — Conservatory Warm-Roof Replacement (Warm-Roof Cost Calculator):**
-  - Answer genuine homeowner budget/building-regs questions on **DIYnot**, **MoneySavingExpert Home & Garden**, and **r/DIYUK** (where people regularly ask *"what does a tiled conservatory roof actually cost?"*).
+  - Answer genuine homeowner budget/building-regs questions on **DIYnot**, **MoneySavingExpert Home & Garden**, and **r/DIYUK** (where people regularly ask _"what does a tiled conservatory roof actually cost?"_).
   - Share the honest cost breakdown + building-control checklist with local homeowner / renovation blogs.
 
 ### C. Objective Wave-Expansion Gates (How to Know When to Launch Wave 2 & Wave 3)
+
 **Never dump 40–50 new town pages onto a fresh domain.** Only unlock the next region (8–10 genuinely distinct, deeply written pages) when the site clears **all three measurable gates**:
 
-| Gate | Exact Metric to Check | Pass Threshold Before Launching Next Wave |
-| :--- | :--- | :--- |
-| **1. Indexing Health** *(Google Search Console → Pages)* | % of Wave 1 pages indexed + exclusion reasons | **≥ 80% of Wave 1 pages indexed** (at least 8 of 10 local pages + calculator + homepage), with **zero** manual actions and no growing *"Crawled — currently not indexed"* pile. |
-| **2. Search Traction** *(Google Search Console → Performance)* | Impressions & average position on town/cost queries | Steady weekly impressions across **≥ 6 of the 10 South East pages**, with core cost/town queries climbing into **positions 1–20** (and first organic clicks arriving). |
-| **3. Conversion Proof** *(Lead Desk / Postgres)* | Real qualified UK enquiries | At least **3–5 genuine, qualified enquiries** received via the calculator/form — proving real buyers trust the page and complete the form before you clone the layout into new regions. |
+| Gate                                                           | Exact Metric to Check                               | Pass Threshold Before Launching Next Wave                                                                                                                                               |
+| :------------------------------------------------------------- | :-------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Indexing Health** _(Google Search Console → Pages)_       | % of Wave 1 pages indexed + exclusion reasons       | **≥ 80% of Wave 1 pages indexed** (at least 8 of 10 local pages + calculator + homepage), with **zero** manual actions and no growing _"Crawled — currently not indexed"_ pile.         |
+| **2. Search Traction** _(Google Search Console → Performance)_ | Impressions & average position on town/cost queries | Steady weekly impressions across **≥ 6 of the 10 South East pages**, with core cost/town queries climbing into **positions 1–20** (and first organic clicks arriving).                  |
+| **3. Conversion Proof** _(Lead Desk / Postgres)_               | Real qualified UK enquiries                         | At least **3–5 genuine, qualified enquiries** received via the calculator/form — proving real buyers trust the page and complete the form before you clone the layout into new regions. |
 
 **Rollout cadence once Gates 1–3 pass (typically Month 4–6 for the fastest site):**
+
 1. **Wave 2 (Region #2 — 8–10 deeply written pages):** Add the strongest second region for that niche (e.g. **South West** for Septic; **East of England** or **South West** for CleanDesk & Conservatory Roofs) on the **same `.co.uk` domain**, then resubmit `/sitemap.xml`.
 2. **Wait 6–8 weeks & re-check Gate 1:** Confirm Wave 2 pages index cleanly before adding **Wave 3** (Midlands), then **Wave 4** (North West & Yorkshire).
 3. **If a site stalls at Gate 1 (pages stuck unindexed after 90 days):** Do **not** add more towns — instead, deepen the existing 10 pages with stronger local specifics, add 2–3 helpful guides, and build 3–5 more UK citations/mentions first.
 
 ### D. Optimal Sector-by-Sector UK Regional Rollout Order (Weakest Competition + Highest Demand First)
+
 Having a UK-wide `.co.uk` domain does **not** mean chasing brutal national or Central London head terms on Day 1. We keep targeting **weak mid-sized town/county + cost/calculator searches** across England while compounding all authority onto one domain — in the exact regional order that hits the softest competition and strongest demand first for each sector:
 
-| Wave | 1. Commercial Office Cleaning | 2. Septic & Sewage Treatment | 3. Conservatory Warm Roofs |
-| :--- | :--- | :--- | :--- |
-| **Wave 1** *(Launch first)* | **South East** *(10 business-park hubs — live)* | **South East / Southern** *(10 rural counties)* | **South East** *(10 affluent commuter counties)* |
-| **Wave 2** *(Best early weak spot)* | **East of England** *(Cambridge, Chelmsford, St Albans, Norwich, Ipswich, Watford — high contract values, softer SEO than London/Midlands)* | **South West** *(Devon, Cornwall, Somerset, Cotswolds/Glos — highest off-mains rural stock in England, weak local groundworks SEO)* | **South West** *(Somerset, Devon, Glos, Wiltshire, Bath — affluent homeowner/retiree conservatory stock, softer SEO than North West)* |
-| **Wave 3** | **South West** *(Bristol outskirts, Bath, Exeter, Swindon, Cheltenham, Bournemouth)* | **East Anglia / East** *(Norfolk, Suffolk, Cambs, Lincs, Herts — huge rural cottage stock, very weak SEO)* | **East of England** *(Cambs, Suffolk, Norfolk, Beds, Northants)* |
-| **Wave 4** | **Midlands** *(Warwick, Solihull, Coventry, Nottingham, Leicester, Northampton — slightly heavier agency SEO)* | **Rural Midlands & North Yorkshire** *(Herefordshire, Shropshire, Cheshire, Derbyshire, North Yorks — stays under England's EA rules)* | **Midlands** *(Warwickshire, Worcs, Leics, Notts, Staffs)* |
-| **Wave 5** *(Seasoned domain)* | **North West & Yorkshire** *(Chester, York, Harrogate, Leeds/Manchester outskirts)* | **Scotland & Wales** *(only later — separate SEPA/NRW compliance rules)* | **North West & Yorkshire** *(Cheshire, York, Harrogate — saved last because several aggressive UK warm-roof brands are based in the North West)* |
+| Wave                                | 1. Commercial Office Cleaning                                                                                                               | 2. Septic & Sewage Treatment                                                                                                           | 3. Conservatory Warm Roofs                                                                                                                       |
+| :---------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Wave 1** _(Launch first)_         | **South East** _(10 business-park hubs — live)_                                                                                             | **South East / Southern** _(10 rural counties)_                                                                                        | **South East** _(10 affluent commuter counties)_                                                                                                 |
+| **Wave 2** _(Best early weak spot)_ | **East of England** _(Cambridge, Chelmsford, St Albans, Norwich, Ipswich, Watford — high contract values, softer SEO than London/Midlands)_ | **South West** _(Devon, Cornwall, Somerset, Cotswolds/Glos — highest off-mains rural stock in England, weak local groundworks SEO)_    | **South West** _(Somerset, Devon, Glos, Wiltshire, Bath — affluent homeowner/retiree conservatory stock, softer SEO than North West)_            |
+| **Wave 3**                          | **South West** _(Bristol outskirts, Bath, Exeter, Swindon, Cheltenham, Bournemouth)_                                                        | **East Anglia / East** _(Norfolk, Suffolk, Cambs, Lincs, Herts — huge rural cottage stock, very weak SEO)_                             | **East of England** _(Cambs, Suffolk, Norfolk, Beds, Northants)_                                                                                 |
+| **Wave 4**                          | **Midlands** _(Warwick, Solihull, Coventry, Nottingham, Leicester, Northampton — slightly heavier agency SEO)_                              | **Rural Midlands & North Yorkshire** _(Herefordshire, Shropshire, Cheshire, Derbyshire, North Yorks — stays under England's EA rules)_ | **Midlands** _(Warwickshire, Worcs, Leics, Notts, Staffs)_                                                                                       |
+| **Wave 5** _(Seasoned domain)_      | **North West & Yorkshire** _(Chester, York, Harrogate, Leeds/Manchester outskirts)_                                                         | **Scotland & Wales** _(only later — separate SEPA/NRW compliance rules)_                                                               | **North West & Yorkshire** _(Cheshire, York, Harrogate — saved last because several aggressive UK warm-roof brands are based in the North West)_ |
 
 **Cross-portfolio timing rules:**
-1. **Get all three Wave 1 sites live first (Dec 2026 – Jan 2027):** Especially **Conservatory Warm Roofs**, so it finishes indexing *before* the **March–August** homeowner search peak.
+
+1. **Get all three Wave 1 sites live first (Dec 2026 – Jan 2027):** Especially **Conservatory Warm Roofs**, so it finishes indexing _before_ the **March–August** homeowner search peak.
 2. **Let Search Console pick who gets Wave 2 first:** Whichever site clears Gates 1–3 first gets its Wave 2 region immediately rather than expanding blindly on a calendar.
 
 ---
@@ -173,17 +187,21 @@ Having a UK-wide `.co.uk` domain does **not** mean chasing brutal national or Ce
 ## 6. Paid Acquisition Strategy — Optional Microsoft/Bing Ads Seed Sprint
 
 ### Why We Do NOT Run Ongoing Google Search Ads
+
 - Live UK Google Ads clicks in these three niches cost **£7–£17.50/click**, which translates to **£110–£220 per enquiry** — higher than our **£75–£95/lead** partner sale price.
 - Trying to arbitrage permanent Google Ads traffic erodes the ~90% organic margin and creates negative unit economics. **Default paid spend on Google Ads: £0.**
 
 ### The Sweet Spot: One-Off £300–£450 Microsoft/Bing Ads Seed Sprint per Site (Months 2–3)
+
 If we want to pull the first paying retainers forward by **2–3 months** and test real conversion rates before Wave 2, **Microsoft / Bing Ads** is the highest-leverage minimal spend:
+
 - **40–60% cheaper UK clicks** than Google (typically **£2–£5/click** → **~£35–£65 per enquiry**).
 - **Exact UK buyer demographics:** Windows/Edge office desktops (office & facilities managers for **CleanDesk UK**) and older UK homeowners (rural **Septic** and **Conservatory Roof** buyers).
 
 ### Exact Sprint Rules & Rollout Sequence
+
 1. **Start at £0 ads** until all three UK-wide domains are live, indexed cleanly, and calculator/lead-desk flows are verified.
-2. **Test CleanDesk UK first (£300–£400 total cap):** Run **£10–£15/day for 30 days** pointed straight at the South East cost calculator on exact/phrase-match long-tail cost queries (*"office cleaning cost Reading"*, *"commercial office cleaning quotes Guildford"*, etc.) — never broad national terms.
+2. **Test CleanDesk UK first (£300–£400 total cap):** Run **£10–£15/day for 30 days** pointed straight at the South East cost calculator on exact/phrase-match long-tail cost queries (_"office cleaning cost Reading"_, _"commercial office cleaning quotes Guildford"_, etc.) — never broad national terms.
 3. **Target outcomes from the 30-day sprint:**
    - Generate **5–12 real enquiries in Month 2–3** (instead of waiting until Month 5–6).
    - Validate calculator completion and form conversion rates with real UK buyers before building Wave 2.
@@ -192,29 +210,33 @@ If we want to pull the first paying retainers forward by **2–3 months** and te
 5. **Switch off after 30 days:** Pause the sprint once live conversion is proven (only retaining any individual Bing keyword staying consistently under **~£45/lead**) so free organic SEO carries the business at ~90% margin.
 
 ### Updated 24-Month Combined Net Profit Arc (3 UK-Wide Domains, Gated 4–5 Regions)
-*Scenarios are estimates, not guarantees (~25% realism haircut assuming 1 breakout, 1 solid, 1 slower; Bing-seeded column already deducts the £1,200 total ad sprint across all 3 sites):*
 
-| Period (from Dec 2026) | Organic Only (£0 Ads) | With £1,200 Bing Seed Sprint (Mo 2–3) | What Changes |
-| :--- | :--- | :--- | :--- |
-| **Months 1–3** (Jan–Mar '27) | -£30 to £0 | **-£1,230 to -£500** *(net)* | 15–35 early leads across the 3 sites; forms conversion-tuned; first 1–2 retainers signed early. |
-| **Months 4–6** (Apr–Jun '27) | £500–£1,400/mo | **£1,400–£2,800/mo** | First SE retainers already active as organic kicks in; ad sprint paid back by Month 4. |
-| **Months 7–9** (Jul–Sep '27) | £2,000–£3,800/mo | **£2,800–£4,800/mo** | Wave 2 (South West / East of England) launches ~2 months sooner on seasoned domains. |
-| **Months 10–12** (Oct–Dec '27) | £3,500–£6,200/mo | **£4,200–£7,200/mo** | Wave 3 (Midlands) rolls out on top 2 sites; ads off except any <£45/lead Bing winners. |
-| **Months 13–18** (Jan–Jun '28) | £5,500–£10,000/mo | **£6,000–£10,800/mo** | Wave 4 (North West & Yorkshire) rolls out; mostly free organic SEO at ~90% margin. |
-| **Months 19–24** (Jul–Dec '28) | £8,000–£14,500/mo | **£8,500–£15,500/mo** | 3 mature England-wide hubs (~100–160 qualified leads/mo combined). |
-| **Est. 24-Month Cumulative Net** | **~£85k–£145k** | **~£95k–£160k** | **~£10k–£15k extra net profit** for £1,200 upfront — main win is speed and certainty in Months 2–6. |
+_Scenarios are estimates, not guarantees (~25% realism haircut assuming 1 breakout, 1 solid, 1 slower; Bing-seeded column already deducts the £1,200 total ad sprint across all 3 sites):_
+
+| Period (from Dec 2026)           | Organic Only (£0 Ads) | With £1,200 Bing Seed Sprint (Mo 2–3) | What Changes                                                                                        |
+| :------------------------------- | :-------------------- | :------------------------------------ | :-------------------------------------------------------------------------------------------------- |
+| **Months 1–3** (Jan–Mar '27)     | -£30 to £0            | **-£1,230 to -£500** _(net)_          | 15–35 early leads across the 3 sites; forms conversion-tuned; first 1–2 retainers signed early.     |
+| **Months 4–6** (Apr–Jun '27)     | £500–£1,400/mo        | **£1,400–£2,800/mo**                  | First SE retainers already active as organic kicks in; ad sprint paid back by Month 4.              |
+| **Months 7–9** (Jul–Sep '27)     | £2,000–£3,800/mo      | **£2,800–£4,800/mo**                  | Wave 2 (South West / East of England) launches ~2 months sooner on seasoned domains.                |
+| **Months 10–12** (Oct–Dec '27)   | £3,500–£6,200/mo      | **£4,200–£7,200/mo**                  | Wave 3 (Midlands) rolls out on top 2 sites; ads off except any <£45/lead Bing winners.              |
+| **Months 13–18** (Jan–Jun '28)   | £5,500–£10,000/mo     | **£6,000–£10,800/mo**                 | Wave 4 (North West & Yorkshire) rolls out; mostly free organic SEO at ~90% margin.                  |
+| **Months 19–24** (Jul–Dec '28)   | £8,000–£14,500/mo     | **£8,500–£15,500/mo**                 | 3 mature England-wide hubs (~100–160 qualified leads/mo combined).                                  |
+| **Est. 24-Month Cumulative Net** | **~£85k–£145k**       | **~£95k–£160k**                       | **~£10k–£15k extra net profit** for £1,200 upfront — main win is speed and certainty in Months 2–6. |
 
 ---
 
 ## 7. Launch Timing & Automated Freshness Cadence (Months 1–6)
 
 ### Launch Now, Drip-Feed Authority Guides (Not Towns)
+
 - **Launch immediately once the core CRO PR lands:** Do not delay registering `.co.uk` domains and submitting `/sitemap.xml` to add more pages first — every week waited delays Google's 3–6 month domain-seasoning clock.
 - **Day-1 launch footprint per hub:** Homepage + interactive calculator + **10 deeply written South East pages** + **3–4 core authority guides** + Privacy/Terms.
 - **What drips automatically during Months 1–4:** **1–2 genuinely helpful, pre-verified authority guides per month** (every 2–3 weeks) linking back to the calculator and South East pages. **Never** drip extra town/region pages early — Wave 2 regions stay locked behind Section 5C Gates 1–3.
 
 ### Optimal Zero-Maintenance Automation: Scheduled `publishAt` Guide Queue
+
 Rather than running an unattended live AI writer (which risks thin content or inaccurate UK legal/Environment Agency claims), each hub pre-queues **6–8 thoroughly researched, human-reviewed guides** in `guides.json` using an ISO `publishAt` date:
+
 - **3–4 guides live on Day 1** (`publishAt` omitted or in the past).
 - **4–6 guides scheduled** to unlock automatically **every 14–21 days** over Months 1–4 (e.g. Weeks 3, 6, 9, 12, 16, 20).
 - **Automatic runtime behaviour when `now >= guide.publishAt`:**
@@ -222,29 +244,31 @@ Rather than running an unattended live AI writer (which risks thin content or in
   2. Guide appears automatically on `/guides/`, homepage featured guides, and `/sitemap.xml` with its exact `<lastmod>` date.
   3. Zero manual deploys, zero hallucination risk, and a clean natural freshness signal to Google & Bing while the domain seasons.
 - **Seasonal / annual refresh hooks (hands-off):**
-  - **April UK National Living Wage / pricing-band review** (especially for CleanDesk UK — UK cleaning rates re-price every April, making an *"April 2027 UK Office Cleaning Rate Update"* guide a natural high-intent search spike).
+  - **April UK National Living Wage / pricing-band review** (especially for CleanDesk UK — UK cleaning rates re-price every April, making an _"April 2027 UK Office Cleaning Rate Update"_ guide a natural high-intent search spike).
   - **Optional IndexNow ping** (free Bing/Yandex instant indexing endpoint) whenever a newly scheduled guide becomes live.
 
 ### Example 4-Month Scheduled Guide Drip (CleanDesk UK)
+
 1. **Day 1 (Live):** South East Office Cleaning Pricing Guide, TUPE Contractor Switching Guide, COSHH/RAMS/Insurance Checklist, Hybrid 3×/Week Cleaning Schedule Guide.
-2. **Week 3 (Auto):** *Office Handover & End-of-Lease Commercial Cleaning Checklist (UK Tenants)*.
-3. **Week 6 (Auto):** *What Should Be in a Commercial Office Cleaning SLA & Specification?*.
-4. **Week 9 (Auto):** *Washroom Hygiene, Consumables & Duty-of-Care Rules for UK Offices*.
-5. **Week 12 (Auto):** *2027 UK National Living Wage Impact on Office Cleaning Contract Rates*.
-6. **Week 16 (Auto):** *Key-Holding, Alarm Protocols & DBS Vetting for Out-of-Hours Office Cleaners*.
+2. **Week 3 (Auto):** _Office Handover & End-of-Lease Commercial Cleaning Checklist (UK Tenants)_.
+3. **Week 6 (Auto):** _What Should Be in a Commercial Office Cleaning SLA & Specification?_.
+4. **Week 9 (Auto):** _Washroom Hygiene, Consumables & Duty-of-Care Rules for UK Offices_.
+5. **Week 12 (Auto):** _2027 UK National Living Wage Impact on Office Cleaning Contract Rates_.
+6. **Week 16 (Auto):** _Key-Holding, Alarm Protocols & DBS Vetting for Out-of-Hours Office Cleaners_.
 
 ---
 
 ## 8. Live Launch Record & Post-Launch Operating Plan (20 December 2026)
 
 ### A. Live Infrastructure & Search Engine Verification (Completed 20 Dec 2026)
+
 All three Wave 1 UK hubs are live over HTTPS on existing **Railway Hobby** infrastructure (£0 extra monthly hosting; unused Render `Pawsense` Postgres service deleted, saving $10.50/month):
 
-| Site | Live URL | Railway Service (`main`) | Sitemap | Search Consoles |
-| :--- | :--- | :--- | :--- | :--- |
-| **CleanDesk UK** | `https://cleandeskuk.co.uk/` | `station9-demos` | 22 URLs | Google & Bing verified + submitted |
-| **SepticCheck UK** | `https://septiccheckuk.co.uk/` | `roxjaya-web` | 22 URLs | Google & Bing verified + submitted |
-| **WarmRoof UK** | `https://warmroofuk.co.uk/` | `Arciteq-Digital.css` | 22 URLs | Google & Bing verified + submitted |
+| Site               | Live URL                       | Railway Service (`main`) | Sitemap | Search Consoles                    |
+| :----------------- | :----------------------------- | :----------------------- | :------ | :--------------------------------- |
+| **CleanDesk UK**   | `https://cleandeskuk.co.uk/`   | `station9-demos`         | 22 URLs | Google & Bing verified + submitted |
+| **SepticCheck UK** | `https://septiccheckuk.co.uk/` | `roxjaya-web`            | 22 URLs | Google & Bing verified + submitted |
+| **WarmRoof UK**    | `https://warmroofuk.co.uk/`    | `Arciteq-Digital.css`    | 22 URLs | Google & Bing verified + submitted |
 
 - **DNS & Railway Hobby slot discipline:** Apex domains point via Namecheap `ALIAS` + `_railway-verify` `TXT` to Railway; `www.` redirects use Namecheap 301 `URL Redirect Record`s (including `roxjaya.com` and `pawvigil.com`), keeping all 6 live sites within Railway Hobby's 2-domain-per-service cap with zero regressions.
 - **Database & email wiring:** All three Railway services connect to Railway Postgres (`DATABASE_TRANSPORT=railway-private`) and Resend (`RESEND_API_KEY`, `ALERT_EMAIL_FROM`, `ADMIN_API_KEY`).
@@ -252,11 +276,13 @@ All three Wave 1 UK hubs are live over HTTPS on existing **Railway Hobby** infra
 - **Monitoring cadence:** Check Google Search Console and Bing Webmaster Tools using the **Weekly** view once a week (Daily is noisy at low volume). Note: Safari, Chrome, and Firefox default to Google; Edge, Yahoo, DuckDuckGo, Ecosia, and ChatGPT Search pull from Bing — covering ~99% of UK search.
 
 ### B. Partner-Closing & Pricing Playbook (Avoid Early Retainer Burn)
-- **Pitch live jobs, never empty promises:** Do not cold-pitch monthly retainers before enquiries exist. Wait until real enquiries arrive, then approach 2–3 local firms with a live job in hand (*"I have a real local enquiry asking for quotes this week — want the first one free as a taster?"*).
-- **Use pay-per-enquiry only during early testing:** Never sell a fixed monthly retainer until organic volume or self-funding paid volume is steady. With pay-per-enquiry (*"no retainer, no contract — pay £X only for genuine local enquiries"*), pausing ads while SEO matures creates zero angry suppliers.
+
+- **Pitch live jobs, never empty promises:** Do not cold-pitch monthly retainers before enquiries exist. Wait until real enquiries arrive, then approach 2–3 local firms with a live job in hand (_"I have a real local enquiry asking for quotes this week — want the first one free as a taster?"_).
+- **Use pay-per-enquiry only during early testing:** Never sell a fixed monthly retainer until organic volume or self-funding paid volume is steady. With pay-per-enquiry (_"no retainer, no contract — pay £X only for genuine local enquiries"_), pausing ads while SEO matures creates zero angry suppliers.
 - **Speed & exclusivity:** Forward enquiries within a few hours before they go cold; cap sharing at max 3 firms (or 1 exclusive firm at a higher fee); charge only for genuine, reachable, in-scope enquiries. Keep all public site wording focused on free quote comparison (never "selling leads").
 
 ### C. Early January 2027 Microsoft/Bing Ads Test Plan (Seasonality & Promo)
+
 - **Pre-flight gate (Monday 4 January 2027):** Do **not** run ads over Christmas week while UK offices and installers are shut. In early January: (1) confirm sitemaps are indexed in Google & Bing, and (2) submit one live test enquiry to verify instant delivery to `chriswworldwide@outlook.com`.
 - **Microsoft Advertising promo:** Bing Webmaster Tools offers **$500 free ad credit when spending $250** (~£200 out of pocket → ~£590–£600 total clicks; verify exact UK £ threshold and 30-day window before signing up, and only claim the week campaigns are ready to launch). Spend across multiple sites inside one Microsoft Advertising account counts together toward the threshold.
 - **January seasonal split (recommended: 60% CleanDesk UK / 40% SepticCheck UK; skip WarmRoof for test #1):**
@@ -266,22 +292,23 @@ All three Wave 1 UK hubs are live over HTTPS on existing **Railway Hobby** infra
 - **Execution rule:** Target just **1–2 tight postcodes/towns per hub** at £10–£15/day, then pour the $500 free credit behind whichever hub produces cheaper, higher-quality enquiries. If paid ads clear a profit on pay-per-enquiry (e.g. £25–£35 ad cost vs £80–£150 partner revenue), keep profitable campaigns running while organic SEO matures; otherwise pause after the credit and let organic SEO season at £0 cost.
 
 ### D. Product & UX Guardrails (Chatbots)
+
 - **Skip free-typing AI chatbots for now:** The interactive calculators already replace reading walls of text, and an open AI chat bubble risks mobile slowdown, lower form conversion, and hallucinated Environment Agency / Building Regulations advice.
 - **Revisit only at 100+ visitors/month:** If added later, prefer a zero-AI-cost **3–4 click guided button helper** (especially on SepticCheck UK) that routes straight into the pre-filled quote form.
 
 ### E. Authority Building, Free Citations & Blue-Sky Growth Plays (Months 2–12+)
+
 - **Domain-age reality:** On-page quality, speed, and calculators already beat typical Page 2 UK local contractor sites, but 0-day-old domains start behind 5–10 year old domains on backlinks. Expected organic timeline: Weeks 1–4 indexing, Months 3–6 first organic enquiries (SepticCheck fastest, CleanDesk second, WarmRoof slowest).
 - **Free UK directory citations (~30 mins/site):** Add LinkedIn Company Page (especially CleanDesk B2B), Yell, FreeIndex, Thomson Local, Yelp UK, and Scoot honestly as a UK cost-guide & quote-comparison service. Skip paid bulk directory packages and skip Google Business Profile for pure lead-gen sites.
-- **RoxJaya (Jakarta) quick free backlinks:** Strava Club (*RoxJaya Jakarta*), Instagram/TikTok/Facebook/YouTube bios, Luma/Eventbrite/Meetup community event listings, genuine Google Business Profile if operating from a real Jakarta venue, and partner Jakarta gym websites.
+- **RoxJaya (Jakarta) quick free backlinks:** Strava Club (_RoxJaya Jakarta_), Instagram/TikTok/Facebook/YouTube bios, Luma/Eventbrite/Meetup community event listings, genuine Google Business Profile if operating from a real Jakarta venue, and partner Jakarta gym websites.
 - **Blue-sky growth plays for the 3 live UK hubs:**
   1. **"Trojan Horse" embeddable calculators:** Offer free embeddable widgets of the SepticCheck GBR checker and CleanDesk cost estimator to rural estate agents, conveyancers, and commercial property brokers (`Powered by ...` link back + warm mid-transaction enquiries).
   2. **Reverse social listening:** Monitor UK Reddit, LinkedIn, and homeowner/rural forums for live cost/compliance questions and answer helpfully with a link to the relevant free calculator.
   3. **Annual "UK Price Index" reports:** Once calculators collect 500+ anonymised UK inputs, publish annual town/county cost reports to attract trade-press, local-news, and AI-search citations.
 
-### F. Candidate for Hub #4 (Hold Until Hubs #1–#3 Generate Real Revenue)
-- **UK Commercial EPC / MEES Compliance & Retrofit Lookup Tool:** Plugs into the free official UK government Commercial EPC Open Data API so commercial landlords can enter a postcode, view their live EPC rating and compliance risk, estimate upgrade costs (£15k–£100k+ commercial LED, HVAC, solar, insulation), and request 3 vetted local quotes (£100–£250+ commercial enquiry value; far less crowded than residential boiler/solar grant sites).
-- **Sequencing rule:** Do **not** build Hub #4 yet — prove the enquiry-to-paying-partner loop on Hubs #1–#3 first, then use this exact same Express/Postgres platform to build Hub #4 with a genuine live-data moat.
+### F. Candidates for Hub #4+ (Hold Until Hubs #1–#3 Generate Real Revenue)
 
-
-
-
+- **Top candidate — UK Commercial EPC / MEES Compliance & Retrofit Lookup Tool:** Plugs into the free official UK government Commercial EPC Open Data API so commercial landlords can enter a postcode, view their live EPC rating and compliance risk, estimate upgrade costs (£15k–£100k+ commercial LED, HVAC, solar, insulation), and request 3 vetted local quotes (£100–£250+ commercial enquiry value; far less crowded than residential boiler/solar grant sites).
+- **Strong runner-up — UK Air Conditioning & Air-to-Air Heat Pumps (Residential & Commercial):** Growing UK climate tailwind (overheating lofts, new-builds, home offices + winter heating via air-to-air heat pumps). Typical installs run £2k–£6.5k residential (1–3 rooms) and £5k–£50k+ commercial + annual F-Gas servicing; fits a **BTU Sizing & Install Cost Calculator** cleanly. Watch-outs: heavy May–August heatwave seasonality and WarmRoof-level competition from Checkatrade/Bark/regional HVAC firms (if ever built, launch in Jan/Feb to index before summer).
+- **Lower-priority / ruled out:** Private-sector bulk commercial document archive scanning (£2k–£15k jobs, smaller UK search volume, shredding dominated by Shred-it/Iron Mountain/Restore) sits well behind the two above; **NHS GP Lloyd George record digitisation ruled out** (procured via ICB/CCS/NHS SBS frameworks and a tiny accredited supplier pool, not Google search).
+- **Sequencing rule:** Do **not** build Hub #4 yet — prove the enquiry-to-paying-partner loop on Hubs #1–#3 first, then expand on this exact same Express/Postgres platform.

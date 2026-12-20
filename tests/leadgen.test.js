@@ -16,6 +16,7 @@ import {
   validateLeadgenEnquiry,
   isBusinessEmail,
   formatOwnerAlertEmail,
+  formatOwnerWhatsappAlert,
   formatPartnerForwardEmail,
   formatBuyerConfirmationEmail,
   sanitizeAttribution,
@@ -40,6 +41,7 @@ import {
 import { canonicalHostRedirect } from "../server/middleware.js";
 import {
   createLeadgenRouter,
+  sendCallMeBotWhatsApp,
   validateLeadgenForward,
   processLeadgenScheduledGuideEvents,
   runWeeklyLeadgenDigest,
@@ -2615,6 +2617,134 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
     } finally {
       if (prevCronSecret === undefined) delete process.env.CRON_SECRET;
       else process.env.CRON_SECRET = prevCronSecret;
+    }
+  });
+
+  it("formats and sends optional CallMeBot WhatsApp lead alerts non-blockingly", async () => {
+    const msg = formatOwnerWhatsappAlert({
+      site: { brandName: "CleanDesk UK", calculatorType: "office-cleaning" },
+      enquiry: {
+        lead_score: 88,
+        postcode: "RG1 3EU",
+        estimate_low: 650,
+        estimate_high: 890,
+        contact_name: "Jane Doe",
+        company_name: "Thames Valley Tech",
+        phone: "07700900123",
+        email: "jane@thamesvalleytech.co.uk",
+      },
+      refId: "CD-1234",
+      deskUrl: "https://cleandeskuk.co.uk/desk/",
+    });
+    expect(msg).toContain("New CleanDesk UK lead [CD-1234]");
+    expect(msg).toContain("Score: 88/100 | RG1 3EU");
+    expect(msg).toContain("Est: £650–£890/mo");
+    expect(msg).toContain("Jane Doe (Thames Valley Tech)");
+    expect(msg).toContain("Tel: 07700900123");
+    expect(msg).toContain("Desk: https://cleandeskuk.co.uk/desk/");
+
+    const skipped = await sendCallMeBotWhatsApp({
+      phone: "",
+      apikey: "abc",
+      text: "hello",
+    });
+    expect(skipped).toEqual({ sent: false, skipped: true });
+
+    const calls = [];
+    const okRes = await sendCallMeBotWhatsApp({
+      phone: "+44 7700-900123",
+      apikey: "secret123",
+      text: "New lead",
+      fetchImpl: async (url, opts) => {
+        calls.push({ url, opts });
+        return { ok: true, status: 200 };
+      },
+    });
+    expect(okRes).toEqual({ sent: true, status: 200 });
+    expect(calls).toHaveLength(1);
+    const parsed = new URL(calls[0].url);
+    expect(parsed.origin + parsed.pathname).toBe(
+      "https://api.callmebot.com/whatsapp.php",
+    );
+    expect(parsed.searchParams.get("phone")).toBe("+447700900123");
+    expect(parsed.searchParams.get("apikey")).toBe("secret123");
+    expect(parsed.searchParams.get("text")).toBe("New lead");
+
+    const failRes = await sendCallMeBotWhatsApp({
+      phone: "447700900123",
+      apikey: "secret123",
+      text: "New lead",
+      fetchImpl: async () => ({ ok: false, status: 503 }),
+    });
+    expect(failRes).toEqual({ sent: false, status: 503 });
+
+    const prevPhone = process.env.WHATSAPP_ALERT_PHONE;
+    const prevKey = process.env.WHATSAPP_ALERT_APIKEY;
+    process.env.WHATSAPP_ALERT_PHONE = "+447700900123";
+    process.env.WHATSAPP_ALERT_APIKEY = "test-key-999";
+
+    const whatsappCalls = [];
+    const app = express();
+    app.use(express.json());
+    app.use(
+      createLeadgenRouter({
+        requireDeskAccess: async () => null,
+        submissionLimiter: { check: () => ({ ok: true }) },
+        findRecentEnquiry: async () => null,
+        insertEnquiry: async (tenantId, enquiry) => ({
+          id: "22222222-3333-4444-5555-666666666666",
+          tenant_id: tenantId,
+          ...enquiry,
+        }),
+        sendEmail: async () => ({ sent: true }),
+        sendWhatsApp: async (payload) => {
+          whatsappCalls.push(payload);
+          throw new Error("Simulated CallMeBot timeout");
+        },
+        enableWeeklyDigestScheduler: false,
+      }),
+    );
+
+    try {
+      await withServer(app, async (request) => {
+        const res = await request("/api/leadgen/enquiry", {
+          method: "POST",
+          headers: {
+            Host: "cleandeskuk.co.uk",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            tenant_id: "cleandeskuk",
+            locationSlug: "reading",
+            premisesType: "office",
+            postcode: "RG1 3EU",
+            timeframe: "within-30-days",
+            companyName: "Thames Valley Tech",
+            contactName: "Jane Doe",
+            email: "jane@thamesvalleytech.co.uk",
+            phone: "07700 900123",
+            gdprConsent: true,
+            calculator: {
+              sizeMode: "desks",
+              desks: 25,
+              visitsPerWeek: 3,
+              washrooms: 2,
+              kitchens: 1,
+            },
+          }),
+        });
+        expect(res.status).toBe(201);
+        expect(whatsappCalls).toHaveLength(1);
+        expect(whatsappCalls[0].phone).toBe("+447700900123");
+        expect(whatsappCalls[0].apikey).toBe("test-key-999");
+        expect(whatsappCalls[0].text).toContain("New CleanDesk UK lead");
+        expect(whatsappCalls[0].text).toContain("RG1 3EU");
+      });
+    } finally {
+      if (prevPhone === undefined) delete process.env.WHATSAPP_ALERT_PHONE;
+      else process.env.WHATSAPP_ALERT_PHONE = prevPhone;
+      if (prevKey === undefined) delete process.env.WHATSAPP_ALERT_APIKEY;
+      else process.env.WHATSAPP_ALERT_APIKEY = prevKey;
     }
   });
 });

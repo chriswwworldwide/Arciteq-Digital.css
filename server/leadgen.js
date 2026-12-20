@@ -26,6 +26,7 @@ import {
 import {
   validateLeadgenEnquiry,
   formatOwnerAlertEmail,
+  formatOwnerWhatsappAlert,
   formatPartnerForwardEmail,
   formatBuyerConfirmationEmail,
   getIsoWeekKey,
@@ -577,6 +578,40 @@ export async function runWeeklyLeadgenDigest({
   };
 }
 
+export async function sendCallMeBotWhatsApp({
+  phone,
+  apikey,
+  text,
+  fetchImpl = globalThis.fetch,
+  timeoutMs = 5000,
+} = {}) {
+  const cleanPhone = String(phone || "").replace(/[^\d+]/g, "");
+  const cleanKey = String(apikey || "").trim();
+  const cleanText = String(text || "").trim();
+  if (
+    !cleanPhone ||
+    !cleanKey ||
+    !cleanText ||
+    typeof fetchImpl !== "function"
+  ) {
+    return { sent: false, skipped: true };
+  }
+  const params = new URLSearchParams({
+    phone: cleanPhone,
+    text: cleanText,
+    apikey: cleanKey,
+  });
+  const url = `https://api.callmebot.com/whatsapp.php?${params.toString()}`;
+  const res = await fetchImpl(url, {
+    method: "GET",
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) {
+    return { sent: false, status: res.status };
+  }
+  return { sent: true, status: res.status };
+}
+
 export function createLeadgenRouter({
   requireDeskAccess,
   submissionLimiter,
@@ -584,6 +619,7 @@ export function createLeadgenRouter({
   findRecentEnquiry = findRecentLeadgenEnquiry,
   insertEnquiry = insertLeadgenEnquiry,
   sendEmail = sendAlertEmail,
+  sendWhatsApp = sendCallMeBotWhatsApp,
   getNow = () => new Date(),
   fetchImpl = globalThis.fetch,
   loadPack = (slug) => loadLeadgenSite(ROOT_DIR, slug),
@@ -688,6 +724,9 @@ export function createLeadgenRouter({
       const saved = await insertEnquiry(tenantId, checked.enquiry);
       const refId = formatShortRef(saved.id);
 
+      const base = trustedBaseUrlForTenant(tenantId);
+      const deskUrl = `${base}/desk/`;
+
       // Instant owner alert email via existing Resend/sendmail stack (non-blocking).
       const notifyTo = String(
         tenant.leadgen?.alertEmail ||
@@ -696,8 +735,6 @@ export function createLeadgenRouter({
           "",
       ).trim();
       if (notifyTo) {
-        const base = trustedBaseUrlForTenant(tenantId);
-        const deskUrl = `${base}/desk/`;
         const emailPayload = formatOwnerAlertEmail({
           site: pack.site,
           enquiry: checked.enquiry,
@@ -711,6 +748,39 @@ export function createLeadgenRouter({
           }),
         ).catch((err) => {
           console.error("Leadgen owner alert email failed", err);
+        });
+      }
+
+      // Optional instant owner WhatsApp ping via CallMeBot (non-blocking).
+      const whatsappPhone = String(
+        process.env.WHATSAPP_ALERT_PHONE || "",
+      ).trim();
+      const whatsappApikey = String(
+        process.env.WHATSAPP_ALERT_APIKEY || "",
+      ).trim();
+      if (
+        whatsappPhone &&
+        whatsappApikey &&
+        typeof sendWhatsApp === "function"
+      ) {
+        const text = formatOwnerWhatsappAlert({
+          site: pack.site,
+          enquiry: checked.enquiry,
+          refId,
+          deskUrl,
+        });
+        Promise.resolve(
+          sendWhatsApp({
+            phone: whatsappPhone,
+            apikey: whatsappApikey,
+            text,
+            fetchImpl,
+          }),
+        ).catch((err) => {
+          console.error(
+            "Leadgen owner WhatsApp alert failed",
+            err instanceof Error ? err.message : "unknown error",
+          );
         });
       }
 

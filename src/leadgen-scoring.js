@@ -480,6 +480,34 @@ export function formatOwnerAlertEmail({ site, enquiry, deskUrl }) {
   return { subject, body: lines.join("\n") };
 }
 
+export function formatOwnerWhatsappAlert({
+  site,
+  enquiry,
+  refId = "",
+  deskUrl = "",
+}) {
+  const brand = site?.brandName || "Lead-Gen Hub";
+  const est = getEstimateLabels(site);
+  const refTag = refId ? ` [${refId}]` : "";
+  const contact = enquiry.company_name
+    ? `${enquiry.contact_name} (${enquiry.company_name})`
+    : enquiry.contact_name || "Unknown contact";
+  const contactBits = [
+    enquiry.phone ? `Tel: ${enquiry.phone}` : "",
+    enquiry.email ? `Email: ${enquiry.email}` : "",
+  ].filter(Boolean);
+
+  const lines = [
+    `New ${brand} lead${refTag}`,
+    `Score: ${enquiry.lead_score}/100 | ${enquiry.postcode}`,
+    `Est: £${enquiry.estimate_low}–£${enquiry.estimate_high}${est.shortSuffix}`,
+    `Contact: ${contact}`,
+    ...(contactBits.length ? [contactBits.join(" | ")] : []),
+    ...(deskUrl ? [`Desk: ${deskUrl}`] : []),
+  ];
+  return lines.join("\n");
+}
+
 export function formatPartnerForwardEmail({ site, enquiry, partner }) {
   const brand = site?.brandName || "Lead-Gen Hub";
   const b2bOnly = site?.b2bOnly !== false;

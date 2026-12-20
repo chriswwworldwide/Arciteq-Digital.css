@@ -489,21 +489,13 @@ export function formatOwnerWhatsappAlert({
   const brand = site?.brandName || "Lead-Gen Hub";
   const est = getEstimateLabels(site);
   const refTag = refId ? ` [${refId}]` : "";
-  const contact = enquiry.company_name
-    ? `${enquiry.contact_name} (${enquiry.company_name})`
-    : enquiry.contact_name || "Unknown contact";
-  const contactBits = [
-    enquiry.phone ? `Tel: ${enquiry.phone}` : "",
-    enquiry.email ? `Email: ${enquiry.email}` : "",
-  ].filter(Boolean);
+  const area = enquiry.location_slug || "uk";
 
   const lines = [
     `New ${brand} lead${refTag}`,
-    `Score: ${enquiry.lead_score}/100 | ${enquiry.postcode}`,
+    `Area: ${area} | Score: ${enquiry.lead_score}/100`,
     `Est: £${enquiry.estimate_low}–£${enquiry.estimate_high}${est.shortSuffix}`,
-    `Contact: ${contact}`,
-    ...(contactBits.length ? [contactBits.join(" | ")] : []),
-    ...(deskUrl ? [`Desk: ${deskUrl}`] : []),
+    ...(deskUrl ? [`Open Lead Desk: ${deskUrl}`] : []),
   ];
   return lines.join("\n");
 }

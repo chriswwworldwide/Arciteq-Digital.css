@@ -2625,6 +2625,7 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       site: { brandName: "CleanDesk UK", calculatorType: "office-cleaning" },
       enquiry: {
         lead_score: 88,
+        location_slug: "reading",
         postcode: "RG1 3EU",
         estimate_low: 650,
         estimate_high: 890,
@@ -2637,11 +2638,14 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       deskUrl: "https://cleandeskuk.co.uk/desk/",
     });
     expect(msg).toContain("New CleanDesk UK lead [CD-1234]");
-    expect(msg).toContain("Score: 88/100 | RG1 3EU");
+    expect(msg).toContain("Area: reading | Score: 88/100");
     expect(msg).toContain("Est: £650–£890/mo");
-    expect(msg).toContain("Jane Doe (Thames Valley Tech)");
-    expect(msg).toContain("Tel: 07700900123");
-    expect(msg).toContain("Desk: https://cleandeskuk.co.uk/desk/");
+    expect(msg).toContain("Open Lead Desk: https://cleandeskuk.co.uk/desk/");
+    expect(msg).not.toContain("Jane Doe");
+    expect(msg).not.toContain("Thames Valley Tech");
+    expect(msg).not.toContain("07700900123");
+    expect(msg).not.toContain("jane@thamesvalleytech.co.uk");
+    expect(msg).not.toContain("RG1 3EU");
 
     const skipped = await sendCallMeBotWhatsApp({
       phone: "",
@@ -2657,7 +2661,7 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       text: "New lead",
       fetchImpl: async (url, opts) => {
         calls.push({ url, opts });
-        return { ok: true, status: 200 };
+        return { ok: true, status: 200, text: async () => "Message queued." };
       },
     });
     expect(okRes).toEqual({ sent: true, status: 200 });
@@ -2670,13 +2674,33 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
     expect(parsed.searchParams.get("apikey")).toBe("secret123");
     expect(parsed.searchParams.get("text")).toBe("New lead");
 
+    const invalidKeyRes = await sendCallMeBotWhatsApp({
+      phone: "+447700900123",
+      apikey: "bad-key",
+      text: "New lead",
+      fetchImpl: async () => ({
+        ok: true,
+        status: 201,
+        text: async () => "APIKey is invalid.",
+      }),
+    });
+    expect(invalidKeyRes).toEqual({
+      sent: false,
+      status: 201,
+      reason: "callmebot_rejected",
+    });
+
     const failRes = await sendCallMeBotWhatsApp({
       phone: "447700900123",
       apikey: "secret123",
       text: "New lead",
-      fetchImpl: async () => ({ ok: false, status: 503 }),
+      fetchImpl: async () => ({
+        ok: false,
+        status: 503,
+        text: async () => "Service Unavailable",
+      }),
     });
-    expect(failRes).toEqual({ sent: false, status: 503 });
+    expect(failRes).toEqual({ sent: false, status: 503, reason: "http_error" });
 
     const prevPhone = process.env.WHATSAPP_ALERT_PHONE;
     const prevKey = process.env.WHATSAPP_ALERT_APIKEY;
@@ -2738,7 +2762,9 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
         expect(whatsappCalls[0].phone).toBe("+447700900123");
         expect(whatsappCalls[0].apikey).toBe("test-key-999");
         expect(whatsappCalls[0].text).toContain("New CleanDesk UK lead");
-        expect(whatsappCalls[0].text).toContain("RG1 3EU");
+        expect(whatsappCalls[0].text).toContain("Area: reading");
+        expect(whatsappCalls[0].text).not.toContain("RG1 3EU");
+        expect(whatsappCalls[0].text).not.toContain("Jane Doe");
       });
     } finally {
       if (prevPhone === undefined) delete process.env.WHATSAPP_ALERT_PHONE;

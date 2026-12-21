@@ -2177,7 +2177,7 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       const home = await request("/", { host });
       expect(home.status).toBe(200);
       expect(home.body).toContain(
-        "<title>Conservatory Warm-Roof Replacement UK",
+        "<title>Conservatory Roof Replacement Cost Calculator UK",
       );
       expect(home.body).toContain('value="kent"');
       expect(home.body).toContain("WarmRoof UK");
@@ -2296,9 +2296,9 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
     });
 
     // 1. WarmRoof custom UI & region keys render instead of fallbacks
-    expect(warmHome).toContain("UK Conservatory Warm-Roof Calculator");
+    expect(warmHome).toContain("UK Conservatory Roof Replacement Calculator");
     expect(warmHome).toContain(
-      "United Kingdom Conservatory Warm-Roof Cost Calculator",
+      "United Kingdom Conservatory Roof Replacement Cost Calculator",
     );
     expect(warmHome).toContain(
       "See straight away whether Building Control sign-off and a structural load check of your existing window frames are required.",
@@ -2337,7 +2337,7 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       "Off-Mains Drainage & Sewage Treatment Quote Comparison",
     );
     expect(warmHome).toContain(
-      "Conservatory Warm-Roof Replacement Quote Comparison",
+      "Conservatory Roof Replacement Quote Comparison",
     );
 
     // 3. Per-hub theme CSS variables, SepticCheck inline SVG compliance diagram, WarmRoof style SVG picker & optional heroImage

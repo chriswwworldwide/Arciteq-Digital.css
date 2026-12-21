@@ -2297,3 +2297,86 @@ export function renderLeadgenDeskPage({
     extraScripts: ["/leadgen-chassis/desk.js"],
   });
 }
+
+export function renderLeadgenLlmsTxt({
+  pack,
+  basePath = "",
+  origin = "",
+  now = new Date(),
+}) {
+  const { site, locations = [], guides = [] } = pack;
+  const cleanOrigin = String(origin || "").replace(/\/+$/, "");
+  const cleanBase = String(basePath || "").replace(/\/+$/, "");
+  const fullUrl = (path) => `${cleanOrigin}${cleanBase}${path}`;
+  const liveRegions = (site.regions || []).filter((r) => r.status === "live");
+  const liveGuides = sortLiveGuidesNewestFirst(getLiveGuides(guides, now));
+
+  const formatRate = (loc) => {
+    const p = loc?.pricing || {};
+    if (typeof p.hourlyLow === "number" && typeof p.hourlyHigh === "number") {
+      return `£${p.hourlyLow.toFixed(2)}–£${p.hourlyHigh.toFixed(2)}/hr + VAT`;
+    }
+    if (typeof p.projectLow === "number" && typeof p.projectHigh === "number") {
+      return `£${p.projectLow.toLocaleString("en-GB")}–£${p.projectHigh.toLocaleString("en-GB")} installed`;
+    }
+    return "";
+  };
+
+  const lines = [
+    `# ${site.brandName || "UK Lead-Gen Hub"}`,
+    "",
+    `> ${site.metaDescription || site.heroSubtitle || site.serviceName || ""}`,
+    "",
+    `Service: ${site.serviceName || site.serviceLabel || ""}`,
+    `Coverage: ${site.countryName || "United Kingdom"}${liveRegions.length ? ` (Live Wave 1: ${liveRegions.map((r) => r.name).join(", ")})` : ""}`,
+    `Model: Independent UK pricing benchmark and quote comparison. With explicit UK GDPR consent, enquiries are shared with up to 3 vetted local specialists covering the postcode.`,
+    "",
+    "## Key Tools & Pages",
+    `- [Homepage](${fullUrl("/")}) — ${site.homeTitle || site.brandName}`,
+    `- [Cost Calculator](${fullUrl("/calculator/")}) — Interactive 2026/27 UK price benchmark calculator`,
+    `- [UK Coverage Areas](${fullUrl("/areas/")}) — Live regional and local pricing hubs`,
+    ...liveRegions.map(
+      (r) =>
+        `- [${r.name} Hub](${fullUrl(`/${r.slug}/`)}) — ${r.seoDescription || r.summary || ""}`,
+    ),
+    `- [UK Guides](${fullUrl("/guides/")}) — Plain-English 2026/27 UK cost, compliance, and buyer guides`,
+    `- [XML Sitemap](${cleanOrigin}/sitemap.xml)`,
+  ];
+
+  if (locations.length) {
+    lines.push("", "## Live UK Coverage & 2026/27 Pricing Benchmarks");
+    for (const loc of locations) {
+      const rate = formatRate(loc);
+      const postcodes =
+        Array.isArray(loc.postcodes) && loc.postcodes.length
+          ? ` (${loc.postcodes.slice(0, 6).join(", ")}${loc.postcodes.length > 6 ? "…" : ""})`
+          : "";
+      const county =
+        loc.county && loc.county !== loc.name ? `, ${loc.county}` : "";
+      lines.push(
+        `- [${loc.name}${county}](${fullUrl(`/areas/${loc.slug}/`)})${postcodes}${rate ? `: ${rate}` : ""}`,
+      );
+    }
+  }
+
+  if (liveGuides.length) {
+    lines.push("", "## UK Guides");
+    for (const g of liveGuides) {
+      const summary = g.summary || g.metaDescription || "";
+      lines.push(
+        `- [${g.title}](${fullUrl(`/guides/${g.slug}/`)})${summary ? ` — ${summary}` : ""}`,
+      );
+    }
+  }
+
+  if (Array.isArray(site.homeFaqs) && site.homeFaqs.length) {
+    lines.push("", "## Key UK FAQs");
+    for (const faq of site.homeFaqs) {
+      if (!faq?.q || !faq?.a) continue;
+      lines.push(`- **${faq.q}** ${faq.a}`);
+    }
+  }
+
+  lines.push("");
+  return lines.join("\n");
+}

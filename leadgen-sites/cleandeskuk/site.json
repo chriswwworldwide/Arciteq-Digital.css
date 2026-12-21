@@ -10,9 +10,9 @@
   "b2bOnly": true,
   "updatedAt": "2026-12-12",
   "contactEmail": "enquiries@cleandeskuk.co.uk",
-  "serviceName": "UK Commercial Office Cleaning Quote Comparison",
-  "serviceLabel": "Commercial office cleaning",
-  "specialistLabel": "vetted local commercial office cleaning specialists",
+  "serviceName": "UK Commercial & Office Cleaning Quote Comparison",
+  "serviceLabel": "Commercial & Office Cleaning",
+  "specialistLabel": "vetted local commercial and office cleaning specialists",
   "outOfRegionNotice": "Thank you — your commercial brief is logged. Your postcode is outside our currently live South East England hubs, so we have recorded your specification for upcoming Wave 2 regional coverage rather than promising immediate local quotes.",
   "ui": {
     "faviconBg": "#0f2136",
@@ -24,19 +24,19 @@
     },
     "navCtaLabel": "Get 3 B2B Quotes",
     "areasNavLabel": "UK Areas",
-    "footerCalcLabel": "Office Cleaning Cost Calculator",
+    "footerCalcLabel": "Commercial & Office Cleaning Cost Calculator",
     "footerAreasLabel": "UK Business Hubs",
     "footerGuidesLabel": "B2B Cleaning Guides",
     "calculatorEyebrow": "Commercial B2B Cost Estimator",
-    "calculatorTitleSuffix": "Office Cleaning Calculator",
-    "areasHeading": "UK Commercial Office Cleaning Hubs",
+    "calculatorTitleSuffix": "Commercial & Office Cleaning Calculator",
+    "areasHeading": "UK Commercial & Office Cleaning Hubs",
     "areasDek": "Select your UK region and town for local hourly rates, named business park coverage, access notes, and vetted commercial cleaning quotes.",
-    "regionHeadingPrefix": "Commercial Office Cleaning in"
+    "regionHeadingPrefix": "Commercial & Office Cleaning in"
   },
-  "homeTitle": "Commercial Office Cleaning UK — 2026/27 Cost Calculator & B2B Quotes | CleanDesk UK",
-  "metaDescription": "Benchmark 2026/27 UK commercial office cleaning costs with our instant B2B calculator and compare up to 3 vetted local contractors — live now across 10 South East England business hubs.",
+  "homeTitle": "Commercial & Office Cleaning UK — 2026/27 Cost Calculator & B2B Quotes | CleanDesk UK",
+  "metaDescription": "Benchmark 2026/27 UK commercial cleaning and office cleaning costs with our instant B2B calculator and compare up to 3 vetted local contractors — live now across 10 South East England business hubs.",
   "heroEyebrow": "UK Commercial B2B Workspaces · Live Now in South East England",
-  "heroTitle": "Benchmark your UK office cleaning cost, then compare up to 3 vetted local contractors",
+  "heroTitle": "Benchmark your UK commercial & office cleaning cost, then compare up to 3 vetted local contractors",
   "heroSubtitle": "Built for UK office and facilities managers. Calculate a realistic monthly contract range by square footage or desk count before sharing your specification once — launching across 10 South East England business hubs.",
   "trustPoints": [
     "Strictly B2B commercial offices — no domestic noise",
@@ -79,8 +79,8 @@
       "hourlyLow": 19.5,
       "hourlyHigh": 28.0,
       "summary": "Our Wave 1 launch region covering 10 major commercial corridors outside central London — from Thames Valley Park and Milton Keynes to Brighton, Crawley/Gatwick, and Southampton.",
-      "seoTitle": "Commercial Office Cleaning South East England — 10 Local Hubs & Rates | CleanDesk UK",
-      "seoDescription": "Compare 2026/27 commercial office cleaning rates across 10 South East England hubs including Reading, Guildford, Milton Keynes, Oxford, Brighton, and Southampton."
+      "seoTitle": "Commercial & Office Cleaning South East England — 10 Local Hubs & Rates | CleanDesk UK",
+      "seoDescription": "Compare 2026/27 commercial cleaning and office cleaning rates across 10 South East England hubs including Reading, Guildford, Milton Keynes, Oxford, Brighton, and Southampton."
     },
     {
       "slug": "south-west",

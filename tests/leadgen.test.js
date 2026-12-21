@@ -2773,4 +2773,43 @@ describe("scheduled publishAt drip publishing, Desk queue & IndexNow (shared cha
       else process.env.WHATSAPP_ALERT_APIKEY = prevKey;
     }
   });
+
+  it("serves dynamic /llms.txt across all 3 UK leadgen hubs with benchmarks and live guides only", async () => {
+    const app = express();
+    app.use(express.json());
+    app.use(
+      createLeadgenRouter({
+        getNow: () => new Date("2026-12-20T12:00:00Z"),
+        db: { query: async () => ({ rows: [] }) },
+        sendEmail: async () => ({ sent: true }),
+      }),
+    );
+
+    await withServer(app, async (request) => {
+      const clean = await request("/llms.txt", { host: "cleandeskuk.co.uk" });
+      expect(clean.status).toBe(200);
+      expect(clean.headers["content-type"]).toContain("text/plain");
+      expect(clean.body).toContain("# CleanDesk UK");
+      expect(clean.body).toContain("https://cleandeskuk.co.uk/calculator/");
+      expect(clean.body).toContain("Reading, Berkshire");
+      expect(clean.body).toContain("/hr + VAT");
+
+      const septic = await request("/llms.txt", {
+        host: "septiccheckuk.co.uk",
+      });
+      expect(septic.status).toBe(200);
+      expect(septic.body).toContain("# SepticCheck UK");
+      expect(septic.body).toContain("https://septiccheckuk.co.uk/calculator/");
+      expect(septic.body).toContain("installed");
+
+      const warm = await request("/llms.txt", { host: "warmroofuk.co.uk" });
+      expect(warm.status).toBe(200);
+      expect(warm.body).toContain("# WarmRoof UK");
+      expect(warm.body).toContain("https://warmroofuk.co.uk/calculator/");
+      expect(warm.body).toContain("conservatory-warm-roof-cost-uk-2026");
+      expect(warm.body).not.toContain(
+        "velux-roof-windows-solid-conservatory-roof-guide",
+      );
+    });
+  });
 });

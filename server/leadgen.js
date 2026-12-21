@@ -42,6 +42,7 @@ import {
   renderLeadgenGuidePage,
   renderLeadgenLegalPage,
   renderLeadgenDeskPage,
+  renderLeadgenLlmsTxt,
 } from "../src/leadgen-render.js";
 import {
   findRecentLeadgenEnquiry,
@@ -103,6 +104,12 @@ function serveLeadgenRoute(
     clean === `/${indexNowKey}.txt`
   ) {
     return res.type("text/plain; charset=utf-8").send(indexNowKey);
+  }
+
+  if (clean === "/llms.txt") {
+    return res
+      .type("text/plain; charset=utf-8")
+      .send(renderLeadgenLlmsTxt({ pack, basePath, origin, now }));
   }
 
   const sendHtml = (html, { noindex = false } = {}) => {

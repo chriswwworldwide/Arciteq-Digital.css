@@ -75,6 +75,76 @@ const realIp = (req) => {
   return cleanStr(req.ip || "", 60);
 };
 
+const PORTFOLIO_PAGES = new Map([
+  ["portfolio", { path: "/portfolio.html", label: "Chris Wood's portfolio" }],
+  ["portfolio-portswigger", { path: "/portfolio-portswigger.html", label: "the PortSwigger portfolio" }],
+  ["portfolio-yougov", { path: "/portfolio-yougov.html", label: "the YouGov portfolio" }],
+  ["portfolio-electric-twin", { path: "/portfolio-electric-twin.html", label: "the Electric Twin portfolio" }],
+  ["chris-wood", { path: "/chris-wood.html", label: "the general portfolio" }],
+  ["portfolio-polyai", { path: "/portfolio-polyai.html", label: "the PolyAI portfolio" }],
+  ["portfolio-mindtheproduct", { path: "/portfolio-mindtheproduct.html", label: "the Mind the Product portfolio" }],
+  ["portfolio-stacks", { path: "/portfolio-stacks.html", label: "the Stacks portfolio" }],
+  ["portfolio-aifind", { path: "/portfolio-aifind.html", label: "the AI Find portfolio" }],
+  ["chris-wood-portfolio-t-magazine", { path: "/chris-wood-portfolio-t-magazine.html", label: "the T Magazine Hong Kong portfolio" }],
+]);
+
+const PORTFOLIO_TARGETS = new Map([
+  ["#editorial-work", "Editorial work section"],
+  ["#voice-system", "Voice system section"],
+  ["#platform", "Platform section"],
+  ["https://www.scmp.com/magazines/post-magazine/long-reads/article/3247902/how-ai-development-fostered-digital-sweatshop-and-why-it-matters-technologys-future", "AI digital sweatshop feature"],
+  ["https://www.scmp.com/magazines/post-magazine/long-reads/article/3230746/quantum-computing-could-give-ai-rocket-fuel-it-needs-become-transformative-its-not-there-yet", "Quantum computing feature"],
+  ["https://www.scmp.com/magazines/post-magazine/long-reads/article/3200976/ai-rewriting-rules-creativity-what-does-mean-human-imagination", "AI and creativity feature"],
+  ["https://www.scmp.com/author/chris-wood", "Bylined writing archive"],
+  ["https://roxjaya.com/roxjaya/news.html", "Roxjaya voice and news example"],
+  ["https://roxjaya.com/roxjaya/", "Roxjaya coaching website"],
+  ["https://www.station9studio.co.uk/", "Station 9 interactive builder"],
+  ["https://www.station9studio.co.uk/faisalpma/", "Faisal PMA concept demo"],
+  ["https://pawvigil.com/", "PawVigil store"],
+  ["https://pawvigil.com/index.html", "PawVigil store"],
+  ["https://www.linkedin.com/in/chris-wood-26a753347", "LinkedIn profile"],
+  ["#fit", "Advert fit section"],
+  ["#worked-example", "Worked example section"],
+  ["https://gaia.co.uk/systems/electric-underfloor-heating/gaia-decoupling-membrane-system-onto-concrete-subfloor/", "Gaia concrete-subfloor source page"],
+  ["https://gaia.co.uk/systems/electric-underfloor-heating/gaia-decoupling-membrane-system-onto-timber-subfloor/", "Gaia timber-subfloor source page"],
+  ["https://gaia.co.uk/systems/electric-underfloor-heating/", "Gaia electric underfloor heating source page"],
+  ["https://www.specificationonline.co.uk/articles/2020-03-12/gaia/gaia-underfloor-heating-launches-decoupling-membrane-and-heating-cable-system-to-the-projects-market-", "Gaia launch release source"],
+  ["#archive", "Post Magazine archive section"],
+  ["#commercial", "POST EDIT commercial partnerships section"],
+  ["#launches", "Seven magazine launches section"],
+  ["#ninety-days", "First 90 days section"],
+  ["https://www.scmp.com/magazines/post-magazine/fashion/article/2176910/dressing-picasso-and-warhol-art-and-fashion-collide", "Dressing up for Picasso and Warhol (Bologna shoot)"],
+  ["https://www.scmp.com/magazines/post-magazine/fashion/series/3255239/2024-fashion-issue", "The 2024 Fashion Issue"],
+  ["https://www.scmp.com/magazines/post-magazine/fashion/series/3193535/fall-2022-fashion-issue", "Fall 2022 Fashion Issue"],
+  ["https://www.scmp.com/magazines/post-magazine/fashion/article/3193550/return-elegance-and-glamour-polished-empowering", "Balenciaga couture & Truman Capote's swans"],
+  ["https://www.scmp.com/magazines/post-magazine/fashion/article/3205541/fashion-designer-simone-rocha-her-antique-jewellery-top-hong-kong-finds-skincare-picks-and-favourite", "Simone Rocha profile"],
+  ["https://www.scmp.com/magazines/post-magazine/fashion/article/3209375/take-piece-aman-you-head-aman-essentials-its-new-skincare-line-popularity-hospitality-brand-and", "Aman Essentials skincare launch"],
+  ["https://www.scmp.com/magazines/post-magazine/design-interiors/article/3212020/hong-kong-beachfront-home-curvy-calming-and-ready-future-needs-its-young-family", "Bean Buro Repulse Bay residence"],
+  ["https://www.scmp.com/magazines/post-magazine/design-interiors/article/3162773/how-seeing-1960s-avant-garde-project", "Benny Lee on Archigram"],
+  ["https://www.scmp.com/magazines/post-magazine/design-interiors/article/3155436/why-tokyo-sushi-bar-star-exhibit-m-museum", "Shiro Kuramata's Kiyotomo at M+"],
+  ["https://www.scmp.com/magazines/post-magazine/design-interiors/article/3213704/simplest-dumbest-materials-how-art-gallery-conversion-painted-matt-silver-stands-out-blending", "Kiang Malingue silver gallery conversion"],
+  ["https://www.scmp.com/magazines/post-magazine/design-interiors/article/3240049/alchemy-alexander-lamont-designer-whos-reimagined-luxury-sophisticated-casual-era-seen-mandarin", "Alexander Lamont at Mandarin Oriental HK"],
+  ["https://www.scmp.com/magazines/post-magazine/series/3199114/art-issue-2022", "The Art Issue 2022"],
+  ["https://www.scmp.com/magazines/post-magazine/arts-music/article/3223899/how-poetics-space-gaston-bachelard-changed-hong-kong-contemporary-artists-life", "Tap Chan on The Poetics of Space"],
+  ["https://www.scmp.com/magazines/post-magazine/arts-music/article/3186603/how-scandinavian-artist-olafur-eliassons-large", "Nelson Chow on Olafur Eliasson"],
+  ["https://www.scmp.com/magazines/post-magazine/arts-music/article/3213903/pi-li-head-art-tai-kwun-hong-kong-studying-fine-arts-beijing-taking-film-cannes-festival-and", "Pi Li profile (Tai Kwun)"],
+  ["https://www.scmp.com/magazines/post-magazine/arts-music/article/3213884/11-must-see-exhibitions-during-hong-kongs-art-basel-week-resilience-voices-ukraine-hkwalls-street", "11 must-see Art Basel HK exhibitions"],
+  ["https://www.scmp.com/magazines/post-magazine/travel/article/3261365/best-luxury-accommodation-bhutan-thimphu-paro-punakha-and-gangtey-valley", "Luxury lodges in Bhutan"],
+  ["https://www.scmp.com/magazines/post-magazine/travel/article/3223510/5-best-japanese-inns-or-ryokans-traditional-temple-stay-monks-six-star-ski-resort-24-hour-service", "Japan's contemporary ryokans"],
+  ["https://www.scmp.com/magazines/post-magazine/travel/article/3184328/lake-como-villa-once-hosted-winston-churchill-now", "Passalacqua Lake Como villa hotel"],
+  ["https://www.scmp.com/magazines/post-magazine/travel/article/3182929/chef-samuel-lee-sum-being-hongkonger-paris-passing", "Chef Samuel Lee Sum at Shangri-La Paris"],
+  ["https://www.scmp.com/magazines/post-magazine/travel/article/3251909/bad-night-good-night-train-low-points-and-highlights-planet-friendly-tour-europe-rail", "Good Night Train European rail tour"],
+  ["https://www.scmp.com/magazines/post-magazine/food-drink/article/3208232/5-top-drinks-trends-2023-extra-dirty-martinis-classic-cocktails-grower-champagne-are-and-lets-forget", "Lorenzo Antinori on drinks & grower champagne"],
+  ["https://www.scmp.com/magazines/post-magazine/food-drink/article/3204384/best-new-restaurants-worst-closures-2022-and-talk-town-hong-kong-year-two-halves-diners-and-owners", "Charmaine Mok on HK fine dining"],
+  ["https://www.scmp.com/magazines/post-magazine/food-drink/article/3264208/what-washoku-japanese-cuisine-unesco-heritage-list-it-depends-who-you-ask", "Japanese washoku culinary heritage"],
+  ["https://www.scmp.com/magazines/post-magazine/food-drink/article/3203514/i-believe-sensory-power-music-ryuichi-sakamoto-translating-essence-krug-champagne-symphonic-score", "Ryuichi Sakamoto on Krug champagne score"],
+  ["https://www.scmp.com/magazines/post-magazine/food-drink/article/3227137/asias-best-sommelier-della-tang-shenzhens-ensue-her-meteoric-rise-wine-industry-and-why-its", "Asia's Best Sommelier Della Tang"],
+  ["https://www.scmp.com/magazines/post-magazine/fashion/article/3187677/post-edit-ndeg1-de-chanel-skincares-magic-lies-red", "POST EDIT: N°1 de Chanel"],
+  ["https://www.scmp.com/magazines/post-magazine/arts-music/article/3199154/inside-hong-kong-palace-museums-astonishing-first-special-exhibition-one-fit-king", "POST EDIT: Hong Kong Palace Museum"],
+  ["https://www.scmp.com/magazines/post-magazine/long-reads/article/3244316/post-edit-cathay-cargo-leads-world-fast-and-safe-air-transport-goods", "POST EDIT: Cathay Cargo"],
+  ["https://www.scmp.com/presented/lifestyle/topics/towards-sustainable-world/article/3166989/china-left-behind-children", "HSBC open-access feature"],
+]);
+
 const VALID_SLUGS = new Set([
   "marcdean",
   "faisalpma",
@@ -440,6 +510,58 @@ export function createPitchRouter({ adminApiKey }) {
       !/^[a-zA-Z0-9_-]{8,64}$/.test(req.body.sid)
     )
       return res.status(400).json({ ok: false });
+    const portfolioPage = PORTFOLIO_PAGES.get(slug);
+    if (portfolioPage) {
+      const target = req.body?.target;
+      if (
+        (event !== "view" && event !== "link_click") ||
+        (event === "view" && target !== undefined) ||
+        (event === "link_click" && !PORTFOLIO_TARGETS.has(target))
+      )
+        return res.status(400).json({ ok: false });
+
+      const ua = cleanStr(req.headers["user-agent"], 200);
+      const ip = realIp(req);
+      if (
+        isSelfVisitor(ip, ua) ||
+        BOT_UA.test(ua) ||
+        /prefetch/i.test(ua)
+      ) {
+        return res.json({ ok: true, ignored: true });
+      }
+      if (await ensureTable()) {
+        await logEvent({
+          slug,
+          event,
+          sessionId,
+          path: target || portfolioPage.path,
+        });
+      }
+      const label =
+        event === "view"
+          ? `opened ${portfolioPage.label}`
+          : `clicked ${PORTFOLIO_TARGETS.get(target)}`;
+      enqueueAlert(async () => {
+        const result = await sendAlertEmail({
+          to: cleanStr(
+            process.env.PITCH_NOTIFY_TO || "chriswworldwide@outlook.com",
+          ),
+          subject: `Portfolio: ${label}`,
+          body: [
+            `Event: ${label}`,
+            `Page: https://www.station9studio.co.uk${portfolioPage.path}`,
+            target ? `Destination: ${target}` : null,
+            `Anonymous session: ${sessionId}`,
+            `Time: ${new Date().toISOString()}`,
+            "Visitor identity and employer are not verified.",
+          ]
+            .filter(Boolean)
+            .join("\n"),
+        });
+        if (!result?.ok) console.warn("[portfolio-alert] send failed:", result);
+      }, `${slug}:${ip}:${event}:${target || ""}`);
+      return res.json({ ok: true });
+    }
     if (!VALID_SLUGS.has(slug) || !VALID_EVENTS.has(event)) {
       return res.status(400).json({ ok: false });
     }

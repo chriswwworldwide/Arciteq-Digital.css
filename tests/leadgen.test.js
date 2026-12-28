@@ -1,5 +1,7 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import http from "node:http";
+import { runInNewContext } from "node:vm";
 import express from "express";
 import {
   loadLeadgenSite,
@@ -11,7 +13,10 @@ import {
   getScheduledGuides,
   isGuideLive,
 } from "../src/leadgen-config.js";
-import { runLeadgenCalculator } from "../src/leadgen-calculator.js";
+import {
+  calculateSolarBatteryEstimate,
+  runLeadgenCalculator,
+} from "../src/leadgen-calculator.js";
 import {
   validateLeadgenEnquiry,
   isBusinessEmail,
@@ -94,6 +99,220 @@ async function withServer(app, fn) {
     await new Promise((r) => server.close(r));
   }
 }
+
+describe("leadgen mobile navigation", () => {
+  it("collapses the menu only when a nav link is selected", () => {
+    const handlers = {};
+    const navBtn = {
+      addEventListener: (_type, handler) => (handlers.toggle = handler),
+      setAttribute: vi.fn(),
+    };
+    const nav = {
+      addEventListener: (_type, handler) => (handlers.navClick = handler),
+      classList: { toggle: vi.fn(() => true), remove: vi.fn() },
+    };
+    runInNewContext(
+      readFileSync(
+        new URL("../leadgen-chassis/app.js", import.meta.url),
+        "utf8",
+      ),
+      {
+        document: {
+          querySelector: () => navBtn,
+          getElementById: () => nav,
+          querySelectorAll: () => [],
+        },
+        window: { location: { pathname: "/integralsolar/" } },
+        sessionStorage: { getItem: () => null, setItem: () => {} },
+        URLSearchParams,
+      },
+    );
+
+    handlers.toggle();
+    handlers.navClick({ target: { closest: () => null } });
+    expect(nav.classList.remove).not.toHaveBeenCalled();
+    expect(navBtn.setAttribute).toHaveBeenLastCalledWith(
+      "aria-expanded",
+      "true",
+    );
+
+    const closest = vi.fn(() => ({ href: "#roof-survey" }));
+    handlers.navClick({ target: { closest } });
+    expect(closest).toHaveBeenCalledWith("a[href]");
+    expect(nav.classList.remove).toHaveBeenCalledWith("is-open");
+    expect(navBtn.setAttribute).toHaveBeenLastCalledWith(
+      "aria-expanded",
+      "false",
+    );
+  });
+});
+
+describe("Integral Solar preview", () => {
+  it("calculates a default price, generation, savings and payback and updates the selected scope", () => {
+    const defaults = calculateSolarBatteryEstimate();
+    expect(defaults).toMatchObject({
+      inputs: {
+        systemSizeKw: 4.8,
+        batteryKwh: 10,
+        roofAspect: "south",
+        evCharger: false,
+        propertyType: "semi-detached",
+      },
+      estimate: { low: 8500, high: 11500, unit: "project" },
+      panelCount: 11,
+      annualGenerationKwh: 4320,
+      annualSavings: { low: 609, high: 996 },
+      paybackYears: { low: 9, high: 19 },
+    });
+    const solarOnly = runLeadgenCalculator("solar-battery", {
+      systemSizeKw: "3.6",
+      batteryKwh: "0",
+      roofAspect: "east-west",
+    });
+    expect(solarOnly.inputs.batteryKwh).toBe(0);
+    expect(solarOnly.estimate.low).toBeLessThan(defaults.estimate.low);
+    expect(solarOnly.annualGenerationKwh).toBe(2722);
+    const larger = calculateSolarBatteryEstimate({
+      systemSizeKw: 8,
+      batteryKwh: 15,
+      roofAspect: "flat",
+      evCharger: true,
+      propertyType: "detached",
+    });
+    expect(larger.estimate.high).toBeGreaterThan(defaults.estimate.high);
+    expect(larger.surveyHeadline).toContain("flat-roof");
+    expect(
+      calculateSolarBatteryEstimate({
+        batteryKwh: "",
+        systemSizeKw: 100,
+        roofAspect: "__proto__",
+        propertyType: [],
+      }),
+    ).toEqual(defaults);
+  });
+
+  it("renders the Wallasey default estimate on the server and serves live local content", async () => {
+    const pack = loadLeadgenSite(ROOT, "integralsolar");
+    const wallasey = pack.locationMap.get("wallasey");
+    const expected = calculateSolarBatteryEstimate({}, wallasey.pricing);
+    const app = express();
+    app.use(createLeadgenRouter());
+    const gb = (value) => value.toLocaleString("en-GB");
+    await withServer(app, async (request) => {
+      const home = await request("/integralsolar/");
+      expect(home.status).toBe(200);
+      expect(home.body).toContain('value="wallasey" selected');
+      expect(home.body).toContain("Request a free roof survey");
+      expect(home.body).toContain('content="noindex, nofollow"');
+      expect(home.body).toContain(
+        `data-solar-result="price">£${gb(expected.estimate.low)}–£${gb(expected.estimate.high)}</div>`,
+      );
+      expect(home.body).toContain(`${gb(expected.annualGenerationKwh)} kWh/yr`);
+      expect(home.body).toContain(
+        `£${gb(expected.annualSavings.low)}–£${gb(expected.annualSavings.high)}/yr`,
+      );
+      expect(home.body).toContain(expected.surveyHeadline);
+      const local = await request("/integralsolar/areas/heswall/");
+      expect(local.status).toBe(200);
+      expect(local.body).toContain('value="heswall" selected');
+      expect(local.body).toContain('data-solar-result="price">£8,900–£12,300');
+      for (const page of [home, local]) {
+        expect(page.body).toContain('data-survey-cta href="#roof-survey"');
+        expect(page.body).toContain('id="roof-survey" data-lg-form');
+      }
+      for (const path of [
+        "/integralsolar/calculator/",
+        "/integralsolar/wirral-merseyside/",
+      ]) {
+        const page = await request(path);
+        expect(page.status).toBe(200);
+        expect(page.body).toContain('data-survey-cta href="#roof-survey"');
+        expect(page.body).toContain('id="roof-survey" data-lg-form');
+      }
+      const guide = await request(
+        "/integralsolar/guides/solar-vat-smart-export-guarantee/",
+      );
+      expect(guide.status).toBe(200);
+      expect(guide.body).toContain("HMRC: VAT on energy-saving materials");
+      expect(guide.body).toContain(
+        'data-survey-cta href="/integralsolar/calculator/#roof-survey"',
+      );
+    });
+  });
+
+  it("validates a roof survey request without storing it or sending notifications", async () => {
+    const findRecentEnquiry = vi.fn();
+    const insertEnquiry = vi.fn();
+    const sendEmail = vi.fn();
+    const sendWhatsApp = vi.fn();
+    const app = express();
+    app.use(express.json());
+    app.use(
+      createLeadgenRouter({
+        findRecentEnquiry,
+        insertEnquiry,
+        sendEmail,
+        sendWhatsApp,
+      }),
+    );
+    const body = {
+      tenant_id: "integralsolar",
+      locationSlug: "wallasey",
+      postcode: "CH45 2PB",
+      contactName: "Preview Tester",
+      email: "preview@example.com",
+      phone: "07700 900123",
+      gdprConsent: true,
+      calculator: {
+        systemSizeKw: "6",
+        batteryKwh: "5",
+        roofAspect: "flat",
+        evCharger: true,
+      },
+    };
+    await withServer(app, async (request) => {
+      const submit = (payload) =>
+        request("/api/leadgen/enquiry", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Referer: "http://localhost/integralsolar/",
+          },
+          body: JSON.stringify(payload),
+        });
+      const missingConsent = await submit({ ...body, gdprConsent: false });
+      expect(missingConsent.status).toBe(400);
+      expect(JSON.parse(missingConsent.body).error).toContain(
+        "roof survey request",
+      );
+      const response = await submit(body);
+      expect(response.status).toBe(200);
+      expect(JSON.parse(response.body)).toMatchObject({
+        ok: true,
+        preview: true,
+        ref: "PREVIEW",
+        estimate: calculateSolarBatteryEstimate(body.calculator).estimate,
+      });
+      for (const postcode of ["CH46 0AB", "CH49 6JZ"]) {
+        const local = await submit({ ...body, postcode });
+        expect(local.status).toBe(200);
+        expect(JSON.parse(local.body).confirmationMessage).toContain(
+          "Your roof survey request passed the preview checks.",
+        );
+      }
+      const outside = await submit({ ...body, postcode: "RG1 3EU" });
+      expect(JSON.parse(outside.body).confirmationMessage).toContain("outside");
+    });
+    for (const sideEffect of [
+      findRecentEnquiry,
+      insertEnquiry,
+      sendEmail,
+      sendWhatsApp,
+    ]) {
+      expect(sideEffect).not.toHaveBeenCalled();
+    }
+  });
+});
 
 describe("leadgen config & anti-doorway validation (Hub #1)", () => {
   it("loads cleandeskuk with 1 live region, 4 planned regions, 10 distinct South East hubs, 5 Day-1 live guides and 5 scheduled 2027 guides", () => {

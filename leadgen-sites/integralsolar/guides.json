@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "wallasey-solar-battery-cost",
+    "title": "Wallasey & Wirral Solar and Battery Cost Guide (2026/27)",
+    "category": "Costs & savings",
+    "publishAt": "2026-12-28",
+    "readMinutes": 4,
+    "summary": "Compare installed prices, energy savings and what to ask for in a written quote.",
+    "sections": [
+      {
+        "heading": "Start with the roof and your electricity use",
+        "paragraphs": [
+          "The Wallasey calculator starts at £8,500–£11,500 installed for a 4.8 kW array with a 10 kWh battery. Solar alone starts lower, but the right size depends on usable roof space and how much power you use during and after daylight.",
+          "Use a recent electricity bill to find annual consumption in kWh. Half-hourly meter readings, if available, can show how much of that demand occurs during the day. Ask for two designs, with and without a battery, using the same tariff assumptions."
+        ]
+      },
+      {
+        "heading": "Compare the full installed price",
+        "bullets": [
+          "Ask whether the price includes scaffolding, the inverter, network paperwork, monitoring, and any consumer unit work.",
+          "Compare usable battery capacity rather than just headline capacity, as well as the battery warranty and power rating.",
+          "Check annual generation, how much you’ll use on site and how much will be exported. Ask whether the quoted savings include export payments."
+        ]
+      }
+    ],
+    "relatedGuides": [
+      "solar-vat-smart-export-guarantee",
+      "wirral-roof-survey-checklist"
+    ]
+  },
+  {
+    "slug": "solar-vat-smart-export-guarantee",
+    "title": "0% VAT & the Smart Export Guarantee: A Homeowner’s Guide",
+    "category": "VAT & export",
+    "publishAt": "2026-12-28",
+    "readMinutes": 4,
+    "summary": "Find out when the UK solar VAT relief applies and how to compare export tariffs.",
+    "sections": [
+      {
+        "heading": "How 0% VAT works for home solar",
+        "paragraphs": [
+          "In Great Britain the temporary 0% VAT rate applies to qualifying installed energy-saving materials in residential accommodation through 31 March 2027. Qualifying home battery installations are included. Under current rules the rate is set to return to 5% from 1 April 2027. Ask the installer to itemise any charger, repairs or unrelated works that may be taxed separately."
+        ],
+        "sources": [
+          {
+            "label": "HMRC: VAT on energy-saving materials",
+            "url": "https://www.gov.uk/guidance/vat-on-energy-saving-materials-and-heating-equipment-notice-7086"
+          }
+        ]
+      },
+      {
+        "heading": "Get paid for eligible electricity you export",
+        "paragraphs": [
+          "Under the Smart Export Guarantee, participating suppliers pay eligible small generators for metered exports. Rates and tariff terms vary. Check the export rate, any import tariff requirement and how the supplier treats electricity discharged from a battery."
+        ],
+        "bullets": [
+          "Ask for the installation and certification paperwork the export supplier needs.",
+          "Check that your meter can provide the export readings required.",
+          "Compare the import and export tariffs together before assuming the highest export rate means the lowest bill."
+        ],
+        "sources": [
+          {
+            "label": "Ofgem: Smart Export Guarantee",
+            "url": "https://www.ofgem.gov.uk/environmental-and-social-schemes/smart-export-guarantee-seg"
+          }
+        ]
+      }
+    ],
+    "relatedGuides": ["wallasey-solar-battery-cost"]
+  },
+  {
+    "slug": "wirral-roof-survey-checklist",
+    "title": "Wirral Roof Survey & Coastal Wind-Load Checklist",
+    "category": "Roof surveys",
+    "publishAt": "2026-12-28",
+    "readMinutes": 4,
+    "summary": "Prepare for a Wallasey roof survey, from tile condition and shading to scaffold access and wind loading.",
+    "sections": [
+      {
+        "heading": "Before the visit",
+        "bullets": [
+          "Gather ground-level roof photos, a recent electricity bill and any known information about roof age, repairs or leaks.",
+          "Point out overhead cables, shared alleys, pavement access and chimneys that cast shade.",
+          "Tell the surveyor if you are considering a battery or an EV charger so the survey includes the consumer unit and cable route."
+        ]
+      },
+      {
+        "heading": "Ask how the roof design deals with wind and weather",
+        "paragraphs": [
+          "Near the Mersey or Dee, ask the installer how the roof height, position and exposure affect wind uplift and how the mounting system handles it. For flat roofs, discuss structural loading and drainage as well as ballast or fixings. Check any planning restrictions early, particularly for listed buildings and protected areas."
+        ],
+        "sources": [
+          {
+            "label": "Planning Portal: Solar panel planning permission",
+            "url": "https://www.planningportal.co.uk/permission/common-projects/solar-panels/planning-permission/"
+          }
+        ]
+      }
+    ],
+    "relatedGuides": ["wallasey-solar-battery-cost"]
+  }
+]

@@ -297,7 +297,12 @@ export async function processLeadgenScheduledGuideEvents({
   claimEvent = claimLeadgenEvent,
   releaseEvent = releaseLeadgenEvent,
 } = {}) {
-  if (!tenant || !pack || !Array.isArray(pack.guides)) {
+  if (
+    !tenant ||
+    !pack ||
+    pack.site?.previewOnly ||
+    !Array.isArray(pack.guides)
+  ) {
     return { indexNowPinged: [], queueEmptyAlertSent: false };
   }
   const tenantId = String(
@@ -464,7 +469,7 @@ export async function runWeeklyLeadgenDigest({
     const tenantId = String(tenant.tenant_id || "").trim();
     const slug = getLeadgenSlug(tenant);
     const pack = loadPack(slug);
-    if (!pack) continue;
+    if (!pack || pack.site?.previewOnly) continue;
     if (!fallbackRecipient) {
       fallbackRecipient = String(
         tenant?.leadgen?.alertEmail || pack.site?.alertEmail || "",
@@ -711,6 +716,21 @@ export function createLeadgenRouter({
         postcode: checked.enquiry.postcode,
       });
       const estimateUnit = pack.site?.estimateUnit || "month";
+      if (pack.site.previewOnly === true) {
+        return res.json({
+          ok: true,
+          preview: true,
+          ref: "PREVIEW",
+          confirmationMessage: inLiveRegion
+            ? "Your roof survey request passed the preview checks. No appointment was booked, and your details were not saved or sent."
+            : `This postcode is outside the ${pack.site.regionName || "local"} survey area. This preview did not save or send your details.`,
+          estimate: {
+            low: checked.enquiry.estimate_low,
+            high: checked.enquiry.estimate_high,
+            unit: estimateUnit,
+          },
+        });
+      }
       const outOfRegionMessage =
         pack.site?.outOfRegionNotice ||
         "Thank you — your enquiry is logged. Your postcode is outside our currently live regional hubs, so we have recorded your brief for upcoming Wave 2 regional coverage rather than promising immediate local quotes.";

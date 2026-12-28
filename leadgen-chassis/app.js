@@ -12,6 +12,11 @@
       const open = nav.classList.toggle("is-open");
       navBtn.setAttribute("aria-expanded", String(open));
     });
+    nav.addEventListener("click", (event) => {
+      if (!event.target.closest("a[href]")) return;
+      nav.classList.remove("is-open");
+      navBtn.setAttribute("aria-expanded", "false");
+    });
   }
 
   // Capture paid/organic attribution on first page load and persist across
@@ -106,6 +111,41 @@
 
   // Pluggable client-side calculator registry keyed by site.calculatorType.
   const CALCULATORS = {
+    "solar-battery": {
+      load: () => import("./solar-battery.js"),
+      readInputs(shell, cfg) {
+        const selected = (name) =>
+          shell.querySelector(`[name="${name}"]:checked`)?.value;
+        const area = shell.querySelector("#lg-area");
+        const option = area?.selectedOptions[0];
+        return {
+          locationSlug: area?.value || cfg.defaultLocationSlug,
+          pricing: {
+            projectLow: option?.dataset.low ?? cfg.hourlyLow,
+            projectHigh: option?.dataset.high ?? cfg.hourlyHigh,
+          },
+          calculator: {
+            systemSizeKw: selected("systemSizeKw"),
+            batteryKwh: selected("batteryKwh"),
+            roofAspect: shell.querySelector("#lg-roofAspect")?.value,
+            propertyType: shell.querySelector("#lg-propertyType")?.value,
+            evCharger: shell.querySelector('[name="evCharger"]')?.checked,
+          },
+        };
+      },
+      recalc(shell, cfg, values, solar) {
+        const formatted = solar.formatSolarBatteryResult(
+          solar.calculateSolarBatteryEstimate(
+            values.calculator,
+            values.pricing,
+          ),
+        );
+        shell.querySelectorAll("[data-solar-result]").forEach((el) => {
+          const text = formatted[el.dataset.solarResult];
+          if (el.textContent !== text) el.textContent = text;
+        });
+      },
+    },
     "office-cleaning": {
       readInputs(shell, cfg) {
         const premisesEl = shell.querySelector("#lg-premises");
@@ -611,7 +651,7 @@
     },
   };
 
-  document.querySelectorAll("[data-lg-calc]").forEach((shell) => {
+  document.querySelectorAll("[data-lg-calc]").forEach(async (shell) => {
     let cfg = {};
     try {
       cfg = JSON.parse(shell.getAttribute("data-lg-calc") || "{}");
@@ -621,6 +661,7 @@
 
     const calcImpl =
       CALCULATORS[cfg.calculatorType] || CALCULATORS["project-estimate"];
+    const calculatorModule = calcImpl.load ? await calcImpl.load() : undefined;
 
     const form = shell.querySelector("[data-lg-form]");
     const confirmCard = shell.querySelector("[data-lg-confirm]");
@@ -629,7 +670,7 @@
 
     function recalc() {
       const v = calcImpl.readInputs(shell, cfg);
-      calcImpl.recalc(shell, cfg, v);
+      calcImpl.recalc(shell, cfg, v, calculatorModule);
     }
 
     // Touch-friendly segmented toggle (By desks | By sq ft)
@@ -790,9 +831,11 @@
           : "Saved on file";
 
       if (titleEl) {
-        titleEl.textContent = data.duplicate
-          ? "Enquiry already logged"
-          : "Enquiry received";
+        titleEl.textContent = data.preview
+          ? "Roof survey preview complete"
+          : data.duplicate
+            ? "Enquiry already logged"
+            : "Enquiry received";
       }
       if (refEl) refEl.textContent = refText;
       if (estEl) estEl.textContent = estText;
@@ -803,7 +846,7 @@
             ? "Thank you — your enquiry is logged. Your postcode is outside our currently live regional hubs, so we have recorded your brief for upcoming Wave 2 regional coverage."
             : "We've sent a confirmation email with your saved estimate and specification.");
       }
-      if (stepsEl) {
+      if (stepsEl && !data.preview) {
         const steps = data.outOfRegion
           ? [
               "We've emailed a copy of your saved specification and guide range.",

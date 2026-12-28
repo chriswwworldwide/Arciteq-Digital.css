@@ -1,0 +1,135 @@
+{
+  "slug": "integralsolar",
+  "tenantId": "integralsolar",
+  "brandName": "Integral Solar Solutions",
+  "brandMark": "IS",
+  "domain": "integralsolar.co.uk",
+  "officialContactUrl": "https://integralsolar.co.uk/contact",
+  "countryName": "United Kingdom",
+  "regionName": "Wallasey & Wirral",
+  "activeRegionSlug": "wirral-merseyside",
+  "defaultLocationSlug": "wallasey",
+  "serviceLabel": "Home Solar & Battery Storage",
+  "serviceType": "Solar energy system installation",
+  "calculatorType": "solar-battery",
+  "estimateUnit": "project",
+  "b2bOnly": false,
+  "previewOnly": true,
+  "updatedAt": "2026-12-28",
+  "homeTitle": "Solar Panels & Battery Storage in Wallasey | Integral Solar Solutions",
+  "metaDescription": "Compare home solar and battery options for Wallasey and the Wirral. Get an instant installed cost and savings estimate, then try the free roof survey request.",
+  "heroEyebrow": "Wallasey · New Brighton · Across the Wirral",
+  "heroTitle": "What could solar save your Wallasey home?",
+  "heroSubtitle": "See the cost of solar panels and battery storage, how much electricity your roof could generate, and what a free roof survey would check.",
+  "calculatorPageDek": "Compare panels, battery sizes and EV charging with a local installed-price guide, then try the roof survey request.",
+  "defaultPricing": { "projectLow": 8500, "projectHigh": 11500 },
+  "ui": {
+    "theme": {
+      "navy": "#0f2744",
+      "accent": "#047857",
+      "accentHover": "#065f46",
+      "accentSoft": "#d1fae5"
+    },
+    "faviconBg": "#047857",
+    "serviceType": "Home solar and battery installation",
+    "navCtaLabel": "Request a roof survey",
+    "heroCalculatorCta": "Calculate my solar cost",
+    "areasNavLabel": "Wirral Areas",
+    "calculatorEyebrow": "Instant solar estimate",
+    "calculatorTitleSuffix": "Solar & Battery Calculator",
+    "calculatorTitle": "Solar & Battery Cost Calculator",
+    "areaCardAction": "solar guide",
+    "areasHeading": "Solar across Wallasey & Wirral",
+    "areasDek": "Explore installed cost guides and roof survey considerations for your part of the Wirral.",
+    "homeAreasHeading": "Local solar guides for the Wirral",
+    "homeAreasDek": "Compare guide prices for a 4.8 kW solar system with a 10 kWh battery, and see what your local roof survey would check.",
+    "homeGuidesHeading": "Get solar-ready",
+    "homeGuidesDek": "Straightforward guides to installed costs, export tariffs and what happens at a roof survey.",
+    "guidesIndexHeading": "Solar & Battery Guides",
+    "guidesIndexDek": "Understand home solar costs, export payments and roof checks before you invest.",
+    "guideCtaHeading": "Try the Wallasey solar calculator",
+    "guideCtaDek": "Compare different system and battery sizes before requesting a roof survey.",
+    "guideCtaButton": "Get an instant estimate →",
+    "localHubsHeading": "Wirral solar areas",
+    "consentError": "Please confirm you agree to use these details to test the roof survey request.",
+    "booking": {
+      "heading": "Request a free roof survey",
+      "progressLabel": "Roof survey request progress",
+      "postcodePlaceholder": "e.g. CH45 2PB",
+      "startLabel": "Continue with this postcode →",
+      "helperNote": "Booking preview · Use test details only.",
+      "submitLabel": "Submit roof survey request",
+      "reassurance": "This preview does not book a visit or save or send your details.",
+      "vettingTitle": "What the roof survey covers"
+    },
+    "homeHowItWorks": [
+      {
+        "title": "Compare your options",
+        "body": "Try different panel sizes, battery capacities and roof directions. See the installed range without giving your details."
+      },
+      {
+        "title": "See what the survey checks",
+        "body": "Roof condition, usable space, shading, wind exposure and your electricity use all inform the system design."
+      },
+      {
+        "title": "Request a free roof survey",
+        "body": "Enter a postcode, preferred timing and contact details to try Integral Solar’s survey request. No appointment is booked in the preview."
+      }
+    ]
+  },
+  "trustPoints": [
+    "Instant estimate, no details needed",
+    "Local roof survey",
+    "Solar, battery & EV options"
+  ],
+  "vettingPoints": [
+    "Roof space, pitch and shading",
+    "Scaffolding, wind exposure and mounting",
+    "Battery location and electrical checks"
+  ],
+  "situationOptions": [
+    { "value": "new-solar", "label": "New solar installation" },
+    { "value": "solar-battery", "label": "Explore solar and battery savings" },
+    {
+      "value": "battery-upgrade",
+      "label": "Ask about a battery for my existing panels"
+    },
+    { "value": "ev-charging", "label": "Discuss plans for an EV charger" }
+  ],
+  "gdprConsentText": "I agree to use the details entered to test Integral Solar Solutions’ roof survey request in this preview. The details will not be saved or sent.",
+  "independenceNotice": "Wallasey solar and battery calculator and roof survey booking preview for Integral Solar Solutions.",
+  "legalOverrides": {
+    "whoWeAre": "This is a preview of a Wallasey solar and battery calculator and survey request for Integral Solar Solutions.",
+    "whatWeCollect": "The form validates test details such as name, email, phone and postcode. Please do not enter real personal information.",
+    "lawfulBasis": "Your consent allows the preview to process the submitted details to validate the test request. It does not forward the details to anyone.",
+    "retention": "The preview does not retain submitted contact details or create a booking.",
+    "termsService": "This preview provides indicative solar estimates and demonstrates how a roof survey request would work. It does not create an appointment or installation contract.",
+    "termsEstimates": "Prices, electricity generation and savings are estimates, not guarantees or a written quotation. A site survey and review of your electricity use would be needed before a firm quote.",
+    "termsScope": "The calculator is intended for residential solar installations in Wallasey and surrounding Wirral areas."
+  },
+  "regions": [
+    {
+      "slug": "wirral-merseyside",
+      "name": "Wallasey & Wirral",
+      "status": "live",
+      "projectLow": 8500,
+      "projectHigh": 11500,
+      "summary": "Solar and battery guidance for Wallasey and nearby Wirral homes.",
+      "seoDescription": "Explore home solar estimates and local roof survey considerations in Wallasey and across the Wirral."
+    }
+  ],
+  "homeFaqs": [
+    {
+      "q": "How much do solar panels and a battery cost in Wallasey?",
+      "a": "The calculator starts with a 4.8 kW solar array and 10 kWh battery at £8,500–£11,500 installed. Try a smaller array, no battery or another area to see how the estimate changes. A survey is needed for a firm price."
+    },
+    {
+      "q": "Can I get solar on an east- or west-facing roof?",
+      "a": "Yes, if enough roof space gets usable sunlight. East-facing panels produce more in the morning and west-facing panels later in the day. Shading and roof pitch also matter."
+    },
+    {
+      "q": "Does submitting this form book a visit?",
+      "a": "No. It shows how a roof survey request would work. For an actual enquiry, use Integral Solar’s official contact page linked below."
+    }
+  ]
+}

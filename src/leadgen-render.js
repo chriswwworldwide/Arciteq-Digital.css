@@ -3,7 +3,18 @@
 // home, calculator, areas index, distinct town/county page, guides index,
 // authority guide, privacy, terms, and Lead Desk (noindex).
 
-import { ADDON_MONTHLY_GBP } from "./leadgen-calculator.js";
+import {
+  ADDON_MONTHLY_GBP,
+  calculateSolarBatteryEstimate,
+} from "./leadgen-calculator.js";
+import {
+  SOLAR_BATTERY_SIZES,
+  SOLAR_DEFAULTS,
+  SOLAR_PROPERTY_TYPES,
+  SOLAR_ROOF_ASPECTS,
+  SOLAR_SYSTEM_SIZES,
+  formatSolarBatteryResult,
+} from "../leadgen-chassis/solar-battery.js";
 import { getLiveGuides, getScheduledGuides } from "./leadgen-config.js";
 
 function sortLiveGuidesNewestFirst(liveGuides) {
@@ -698,7 +709,79 @@ function renderConservatoryRoofResult({ pricing }) {
           </div>`;
 }
 
+function renderSolarBatteryInputs({ ui, areaOptions, activeAreaName }) {
+  const choices = (name, label, values, format) => `
+    <fieldset class="lg-choice-fieldset">
+      <legend class="lg-label">${label}</legend>
+      <div class="lg-radio-row">
+        ${values.map((value) => `<label class="lg-radio-chip"><input type="radio" name="${name}" value="${value}"${value === SOLAR_DEFAULTS[name] ? " checked" : ""} /><span>${format(value)}</span></label>`).join("")}
+      </div>
+    </fieldset>`;
+  const select = (name, label, options) => `
+    <div class="lg-field">
+      <label for="lg-${name}">${label}</label>
+      <select id="lg-${name}" name="${name}">
+        ${Object.entries(options)
+          .map(
+            ([value, option]) =>
+              `<option value="${value}"${value === SOLAR_DEFAULTS[name] ? " selected" : ""}>${esc(option.label)}</option>`,
+          )
+          .join("")}
+      </select>
+    </div>`;
+
+  return `
+    <div class="lg-eyebrow">${esc(ui.calculatorEyebrow)}</div>
+    <h2 class="lg-calc-title">${esc(activeAreaName)} ${esc(ui.calculatorTitleSuffix)}</h2>
+    ${choices("systemSizeKw", "Solar panel system", SOLAR_SYSTEM_SIZES, (value) => `${value} kW`)}
+    ${choices("batteryKwh", "Battery storage", SOLAR_BATTERY_SIZES, (value) => (value ? `${value} kWh` : "No battery"))}
+    <div class="lg-field-grid">
+      ${select("roofAspect", "Roof direction", SOLAR_ROOF_ASPECTS)}
+      ${select("propertyType", "Property type", SOLAR_PROPERTY_TYPES)}
+    </div>
+    <label class="lg-radio-chip">
+      <input type="checkbox" name="evCharger" />
+      <span>Include an EV charger</span>
+    </label>
+    <div class="lg-field">
+      <label for="lg-area">Survey area</label>
+      <select id="lg-area" name="locationSlug">${areaOptions}</select>
+    </div>`;
+}
+
+function renderSolarBatteryResult({ pricing }) {
+  const result = formatSolarBatteryResult(
+    calculateSolarBatteryEstimate(SOLAR_DEFAULTS, pricing),
+  );
+  const value = (key) =>
+    `<span data-solar-result="${key}">${esc(result[key])}</span>`;
+  return `
+    <div class="lg-calc-result" data-lg-result aria-live="polite">
+      <div class="lg-result-label">Estimated installed cost</div>
+      <div class="lg-price-band" data-solar-result="price">${esc(result.price)}</div>
+      <p class="lg-small lg-muted">${value("panels")} · Includes 0% VAT where eligible</p>
+      <div class="lg-result-meta">
+        <div><strong>Solar generation</strong>${value("generation")}</div>
+        <div><strong>Bill &amp; export savings</strong>${value("savings")}</div>
+        <div><strong>Simple payback</strong>${value("payback")}</div>
+      </div>
+      <p class="lg-small lg-muted">A guide, not a quote. Savings depend on shading, energy use and tariffs. Payback excludes finance, maintenance and future replacements.</p>
+      <div class="lg-gbr-verdict is-check">
+        <div class="lg-gbr-verdict-title">${value("headline")}</div>
+        <p class="lg-gbr-verdict-body">${value("detail")}</p>
+      </div>
+    </div>`;
+}
+
 const CALCULATOR_RENDERERS = new Map([
+  [
+    "solar-battery",
+    {
+      renderInputs: renderSolarBatteryInputs,
+      renderResult: renderSolarBatteryResult,
+      notesLabel: "Anything we should know about the roof? (optional)",
+    },
+  ],
   [
     "office-cleaning",
     {
@@ -783,6 +866,12 @@ function renderCalculatorWidget({
   const renderer =
     CALCULATOR_RENDERERS.get(calculatorType) ||
     CALCULATOR_RENDERERS.get("project-estimate");
+  const formLabels = site.ui?.booking || {};
+  const activeLocation =
+    location ||
+    (site.defaultLocationSlug
+      ? locations?.find((item) => item.slug === site.defaultLocationSlug)
+      : null);
 
   const fallbackPricing = (region?.hourlyLow != null &&
   region?.hourlyHigh != null
@@ -791,10 +880,10 @@ function renderCalculatorWidget({
       ? { projectLow: region.projectLow, projectHigh: region.projectHigh }
       : null) ||
     site.defaultPricing || { hourlyLow: 20, hourlyHigh: 26 };
-  const pricing = location?.pricing || fallbackPricing;
-  const activeSlug = location?.slug || "";
+  const pricing = activeLocation?.pricing || fallbackPricing;
+  const activeSlug = activeLocation?.slug || "";
   const activeAreaName =
-    location?.name ||
+    activeLocation?.name ||
     region?.name ||
     site.countryName ||
     site.regionName ||
@@ -887,9 +976,12 @@ function renderCalculatorWidget({
           "Verified local regional teams",
           "Matched to up to 3 specialists max",
         ];
+  const vettingTitle = esc(
+    formLabels.vettingTitle || "How we vet local partners",
+  );
   const vettingStripHtml = `
-      <div class="lg-vetting-strip" aria-label="How we vet local partners">
-        <div class="lg-vetting-title">How we vet local partners</div>
+      <div class="lg-vetting-strip" aria-label="${vettingTitle}">
+        <div class="lg-vetting-title">${vettingTitle}</div>
         <ul class="lg-vetting-list">
           ${vettingPoints
             .map((pt) => {
@@ -915,21 +1007,21 @@ function renderCalculatorWidget({
         <div class="lg-card lg-calc-result-card">
           ${resultHtml}
 
-          <form class="lg-quote-form" data-lg-form novalidate>
-            <div class="lg-step-bar" aria-label="Quote request progress">
+          <form class="lg-quote-form"${formLabels.heading ? ' id="roof-survey"' : ""} data-lg-form novalidate>
+            <div class="lg-step-bar" aria-label="${esc(formLabels.progressLabel || "Quote request progress")}">
               <span class="is-active" data-step-dot="1">1. Scope</span>
               <span data-step-dot="2">2. Timing</span>
               <span data-step-dot="3">${esc(renderer.step3Label || "3. Details")}</span>
             </div>
 
             <div class="lg-step" data-step="1">
-              <h3 class="lg-form-heading">Get up to 3 like-for-like local quotes</h3>
+              <h3 class="lg-form-heading">${esc(formLabels.heading || "Get up to 3 like-for-like local quotes")}</h3>
               <div class="lg-field">
                 <label for="lg-postcode">${esc(renderer.postcodeLabel || "Postcode")} <span aria-hidden="true">*</span></label>
-                <input id="lg-postcode" name="postcode" type="text" placeholder="e.g. RG1 3EU" autocomplete="postal-code" required />
+                <input id="lg-postcode" name="postcode" type="text" placeholder="${esc(formLabels.postcodePlaceholder || "e.g. RG1 3EU")}" autocomplete="postal-code" required />
               </div>
-              <button type="button" class="lg-btn lg-btn-primary lg-btn-block" data-next-step="2">Check local availability →</button>
-              <p class="lg-helper-note">Takes 30 seconds · 100% free</p>
+              <button type="button" class="lg-btn lg-btn-primary lg-btn-block" data-next-step="2">${esc(formLabels.startLabel || "Check local availability →")}</button>
+              <p class="lg-helper-note">${esc(formLabels.helperNote || "Takes 30 seconds · 100% free")}</p>
             </div>
 
             <div class="lg-step" data-step="2" hidden>
@@ -997,9 +1089,9 @@ function renderCalculatorWidget({
 
               <div class="lg-btn-row">
                 <button type="button" class="lg-btn lg-btn-ghost" data-prev-step="2">← Back</button>
-                <button type="submit" class="lg-btn lg-btn-primary" data-lg-submit>Request up to 3 quotes</button>
+                <button type="submit" class="lg-btn lg-btn-primary" data-lg-submit>${esc(formLabels.submitLabel || "Request up to 3 quotes")}</button>
               </div>
-              <p class="lg-reassurance">100% free, no obligation · Max 3 local firms · No spam calls</p>
+              <p class="lg-reassurance">${esc(formLabels.reassurance || "100% free, no obligation · Max 3 local firms · No spam calls")}</p>
             </div>
 
             <p class="lg-form-status" data-lg-status role="status" aria-live="polite"></p>
@@ -1009,10 +1101,10 @@ function renderCalculatorWidget({
             <div class="lg-confirm-icon" aria-hidden="true">✓</div>
             <h3 class="lg-confirm-title" data-confirm-title>Enquiry received</h3>
             <p class="lg-confirm-meta">
-              Reference: <strong data-confirm-ref>—</strong> · Saved estimate: <strong data-confirm-estimate>—</strong>
+              Reference: <strong data-confirm-ref>—</strong> · ${site.previewOnly ? "Estimate" : "Saved estimate"}: <strong data-confirm-estimate>—</strong>
             </p>
             <p class="lg-confirm-msg" data-confirm-message></p>
-            <div class="lg-confirm-next">
+            <div class="lg-confirm-next"${site.previewOnly ? " hidden" : ""}>
               <div class="lg-confirm-next-title">What happens next</div>
               <ol class="lg-confirm-steps" data-confirm-steps>
                 <li>We've emailed a copy of your specification and guide range.</li>
@@ -1155,12 +1247,18 @@ function renderLayout({
   bodyHtml,
   jsonLd = [],
   noindex = false,
+  hasCalculator = false,
   extraScripts = [],
 }) {
   const canonicalUrl = `${origin}${canonicalPath}`;
   const brand = site.brandName || "CleanDesk UK";
   const brandMark = site.brandMark || "CD";
   const ui = getSiteUi(site);
+  const hasSurvey = Boolean(site.ui?.booking?.heading);
+  const calculatorHref = joinPrefix(basePath, "/calculator/");
+  const surveyHref = hasSurvey
+    ? `${hasCalculator ? "" : calculatorHref}#roof-survey`
+    : calculatorHref;
   const faviconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='${ui.faviconBg}'/><text x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='#ffffff'>${esc(brandMark).slice(0, 3)}</text></svg>`;
   const faviconHref = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
   const themeStyleTag = buildThemeStyleTag(site);
@@ -1185,7 +1283,7 @@ function renderLayout({
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}" />
     <link rel="canonical" href="${esc(canonicalUrl)}" />
-    ${noindex ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow" />'}
+    ${noindex || site.previewOnly ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow" />'}
     <meta property="og:site_name" content="${esc(brand)}" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
@@ -1213,7 +1311,7 @@ function renderLayout({
           <a href="${esc(joinPrefix(basePath, "/calculator/"))}">Cost Calculator</a>
           <a href="${esc(joinPrefix(basePath, "/areas/"))}">${esc(ui.areasNavLabel)}</a>
           <a href="${esc(joinPrefix(basePath, "/guides/"))}">Guides &amp; Pricing</a>
-          <a class="lg-btn lg-btn-primary lg-btn-sm" href="${esc(joinPrefix(basePath, "/calculator/"))}">${esc(ui.navCtaLabel)}</a>
+          <a class="lg-btn lg-btn-primary lg-btn-sm"${hasSurvey ? " data-survey-cta" : ""} href="${esc(surveyHref)}">${esc(ui.navCtaLabel)}</a>
         </nav>
       </div>
     </header>
@@ -1242,7 +1340,7 @@ function renderLayout({
             <li><a href="${esc(joinPrefix(basePath, "/privacy/"))}">Privacy Policy &amp; GDPR</a></li>
             <li><a href="${esc(joinPrefix(basePath, "/terms/"))}">Terms of Use</a></li>
           </ul>
-          <p class="lg-small">Enquiries: <a href="mailto:${esc(site.contactEmail || "enquiries@cleandeskuk.co.uk")}">${esc(site.contactEmail || "enquiries@cleandeskuk.co.uk")}</a></p>
+          <p class="lg-small">${site.previewOnly && site.officialContactUrl ? `<a href="${esc(site.officialContactUrl)}">Visit the official contact page</a>` : `Enquiries: <a href="mailto:${esc(site.contactEmail || "enquiries@cleandeskuk.co.uk")}">${esc(site.contactEmail || "enquiries@cleandeskuk.co.uk")}</a>`}</p>
         </div>
       </div>
     </footer>
@@ -1269,7 +1367,7 @@ export function renderLeadgenHome({
         </div>
         <p class="lg-small lg-muted">${esc(loc.postcodes.join(", "))} · ${esc(getLocalHighlights(loc).slice(0, 2).join(", "))}</p>
         <p>${esc(loc.cardSummary)}</p>
-        <span class="lg-link-arrow">View ${esc(loc.name)} rates &amp; quotes →</span>
+        <span class="lg-link-arrow">View ${esc(loc.name)} ${site.ui?.areaCardAction ? esc(site.ui.areaCardAction) : "rates &amp; quotes"} →</span>
       </a>`,
     )
     .join("");
@@ -1312,6 +1410,7 @@ export function renderLeadgenHome({
           <div class="lg-eyebrow">${esc(site.heroEyebrow || "United Kingdom")}</div>
           <h1>${esc(site.heroTitle)}</h1>
           <p class="lg-hero-dek">${esc(site.heroSubtitle)}</p>
+          ${site.ui?.heroCalculatorCta ? `<p><a class="lg-btn lg-btn-primary" href="#calculator">${esc(site.ui.heroCalculatorCta)}</a></p>` : ""}
           <div class="lg-trust-pills">
             ${(site.trustPoints || [])
               .map((pt) => `<span>${esc(pt)}</span>`)
@@ -1388,6 +1487,7 @@ export function renderLeadgenHome({
     basePath,
     origin,
     canonicalPath: "/",
+    hasCalculator: true,
     title: site.homeTitle || site.metaTitle || site.brandName,
     description: site.metaDescription,
     bodyHtml,
@@ -1441,6 +1541,7 @@ export function renderLeadgenCalculatorPage({ pack, basePath, origin }) {
     basePath,
     origin,
     canonicalPath: "/calculator/",
+    hasCalculator: true,
     title: `${ui.footerCalcLabel} (UK) | ${site.brandName}`,
     description:
       site.calculatorPageDek ||
@@ -1631,6 +1732,7 @@ export function renderLeadgenRegionPage({ pack, region, basePath, origin }) {
     basePath,
     origin,
     canonicalPath: `/${region.slug}/`,
+    hasCalculator: true,
     title:
       region.seoTitle ||
       `${ui.serviceLabel} ${region.name} | ${site.brandName}`,
@@ -1714,8 +1816,7 @@ export function renderLeadgenLocationPage({
         <p class="lg-hero-dek">${esc(location.heroSummary)}</p>
         <div class="lg-trust-pills">
           ${priceBadge ? `<span>Local benchmark: ${esc(priceBadge)}</span>` : ""}
-          <span>${b2bOnly ? "Strict B2B commercial quotes" : "UK homeowner &amp; property quotes"}</span>
-          <span>Up to 3 vetted local firms</span>
+          ${site.previewOnly ? "<span>Home solar and battery storage</span><span>Roof survey booking preview</span>" : `<span>${b2bOnly ? "Strict B2B commercial quotes" : "UK homeowner &amp; property quotes"}</span><span>Up to 3 vetted local firms</span>`}
         </div>
       </div>
     </section>
@@ -1812,6 +1913,7 @@ export function renderLeadgenLocationPage({
     basePath,
     origin,
     canonicalPath: `/areas/${location.slug}/`,
+    hasCalculator: true,
     title:
       location.metaTitle ||
       `${serviceLabel} ${location.name} — 2026/27 Costs & Quotes | ${site.brandName}`,
@@ -1909,6 +2011,13 @@ export function renderLeadgenGuidePage({
             ? `<ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
             : ""
         }
+        ${(s.sources || [])
+          .filter((source) => /^https:\/\//i.test(source.url))
+          .map(
+            (source) =>
+              `<p><a href="${esc(source.url)}">${esc(source.label)}</a></p>`,
+          )
+          .join("")}
       </section>`,
     )
     .join("");
@@ -2026,6 +2135,11 @@ export function renderLeadgenLegalPage({ pack, kind, basePath, origin }) {
   const canonicalPath = isPrivacy ? "/privacy/" : "/terms/";
   const email =
     site.contactEmail || `enquiries@${site.slug || "example"}.co.uk`;
+  const officialContactLink =
+    site.previewOnly && site.officialContactUrl
+      ? `<a href="${esc(site.officialContactUrl)}">the official ${esc(site.brandName)} contact page</a>`
+      : "";
+  const emailLink = `<a href="mailto:${esc(email)}">${esc(email)}</a>`;
   const isB2b = site.b2bOnly !== false;
   const country = site.countryName || "United Kingdom";
   const serviceLabel =
@@ -2084,16 +2198,16 @@ export function renderLeadgenLegalPage({ pack, kind, basePath, origin }) {
       <h2>Lawful basis &amp; how we share your enquiry</h2>
       <p>${esc(lawfulBasisText)}</p>
       <h2>Retention &amp; your rights</h2>
-      <p>${esc(retentionText)} Under UK GDPR you may request access, correction, or erasure of your data at any time by emailing <a href="mailto:${esc(email)}">${esc(email)}</a>. You also have the right to complain to the UK Information Commissioner's Office (ICO).</p>`
+      <p>${esc(retentionText)} ${officialContactLink ? `For privacy questions, use ${officialContactLink}.` : `Under UK GDPR you may request access, correction, or erasure of your data at any time by emailing ${emailLink}.`} You also have the right to complain to the UK Information Commissioner's Office (ICO).</p>`
     : `
-      <h2>Independent comparison &amp; quote-matching service</h2>
+      <h2>${site.previewOnly ? "Calculator and roof survey preview" : "Independent comparison &amp; quote-matching service"}</h2>
       <p>${esc(termsServiceText)}</p>
       <h2>Indicative estimates only</h2>
       <p>${esc(termsEstimatesText)}</p>
       <h2>${esc(termsScopeHeading)}</h2>
       <p>${esc(termsScopeText)}</p>
       <h2>Contact</h2>
-      <p>For questions about these terms or directory listings, email <a href="mailto:${esc(email)}">${esc(email)}</a>.</p>`;
+      <p>${officialContactLink ? `For an actual solar enquiry, use ${officialContactLink}.` : `For questions about these terms or directory listings, email ${emailLink}.`}</p>`;
 
   const bodyHtml = `
     <section class="lg-subhero">
@@ -2329,7 +2443,9 @@ export function renderLeadgenLlmsTxt({
     "",
     `Service: ${site.serviceName || site.serviceLabel || ""}`,
     `Coverage: ${site.countryName || "United Kingdom"}${liveRegions.length ? ` (Live Wave 1: ${liveRegions.map((r) => r.name).join(", ")})` : ""}`,
-    `Model: Independent UK pricing benchmark and quote comparison. With explicit UK GDPR consent, enquiries are shared with up to 3 vetted local specialists covering the postcode.`,
+    site.previewOnly
+      ? `Model: ${site.independenceNotice} Preview submissions are not stored or forwarded.`
+      : `Model: Independent UK pricing benchmark and quote comparison. With explicit UK GDPR consent, enquiries are shared with up to 3 vetted local specialists covering the postcode.`,
     "",
     "## Key Tools & Pages",
     `- [Homepage](${fullUrl("/")}) — ${site.homeTitle || site.brandName}`,

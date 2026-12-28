@@ -4,6 +4,8 @@
 // calculatorType ("septic-compliance", "conservatory-roof") without changing
 // the shared chassis.
 
+import { calculateSolarBatteryEstimate } from "../leadgen-chassis/solar-battery.js";
+
 const PREMISES_MULTIPLIER = {
   office: 1.0,
   coworking: 1.08,
@@ -422,6 +424,7 @@ const CALCULATOR_REGISTRY = new Map([
   ["project-estimate", calculateProjectEstimate],
   ["septic-gbr", calculateSepticGbrEstimate],
   ["conservatory-roof", calculateConservatoryRoofEstimate],
+  ["solar-battery", calculateSolarBatteryEstimate],
 ]);
 
 export function registerLeadgenCalculator(calculatorType, fn) {
@@ -443,4 +446,4 @@ export function runLeadgenCalculator(calculatorType, input, options) {
   };
 }
 
-export { ADDON_MONTHLY_GBP };
+export { ADDON_MONTHLY_GBP, calculateSolarBatteryEstimate };

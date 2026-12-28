@@ -6872,6 +6872,23 @@
         "brandName": "WarmRoof UK",
         "tagline": "UK conservatory warm-roof replacement cost calculator, Building Regulations guidance, and up to 3 vetted local installer quotes."
       }
+    },
+    {
+      "tenant_id": "integralsolar",
+      "vertical": "leadgen",
+      "canonicalHost": "integralsolar.co.uk",
+      "hostnames": ["integralsolar.localhost"],
+      "currency": "gbp",
+      "language": "en-GB",
+      "deskLock": true,
+      "leadgen": {
+        "slug": "integralsolar",
+        "alertEmail": "chriswworldwide@outlook.com"
+      },
+      "seo": {
+        "brandName": "Integral Solar Solutions",
+        "tagline": "Wallasey and Wirral home solar and battery cost calculator and free roof survey."
+      }
     }
   ]
 }

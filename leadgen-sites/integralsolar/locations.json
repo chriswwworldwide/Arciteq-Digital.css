@@ -1,0 +1,113 @@
+[
+  {
+    "slug": "wallasey",
+    "region": "wirral-merseyside",
+    "name": "Wallasey",
+    "county": "Merseyside",
+    "postcodes": ["CH44", "CH45"],
+    "pricing": { "projectLow": 8500, "projectHigh": 11500 },
+    "localHighlights": [
+      "New Brighton",
+      "Liscard",
+      "Egremont",
+      "Seacombe",
+      "Wallasey Village"
+    ],
+    "cardSummary": "Solar for coastal roofs, older terraces and Wallasey Village semis.",
+    "heroSummary": "Price solar and battery storage in CH44 and CH45, from the New Brighton seafront to Liscard, Egremont, Seacombe and Wallasey Village.",
+    "metaDescription": "See Wallasey solar and battery installed guide prices for CH44 and CH45, and learn what a coastal roof survey would check.",
+    "localOverview": "Seafront roofs around New Brighton can face higher wind exposure. Terraces in Liscard, Egremont and Seacombe may have chimney shading or less space for panels. Wallasey Village semis can offer more usable roof area, but the condition of tiles, roof timbers and fixings still needs checking.",
+    "accessNotes": "Tell the surveyor if rear access is shared or a pavement scaffold might be needed.",
+    "nearbySlugs": ["birkenhead-oxton", "west-kirby-hoylake"],
+    "faqs": [
+      {
+        "q": "Does living near the seafront rule out solar?",
+        "a": "Not automatically. The survey needs to account for wind uplift, roof condition and the mounting manufacturer’s coastal guidance."
+      }
+    ]
+  },
+  {
+    "slug": "west-kirby-hoylake",
+    "region": "wirral-merseyside",
+    "name": "West Kirby & Hoylake",
+    "county": "Merseyside",
+    "postcodes": ["CH47", "CH48"],
+    "pricing": { "projectLow": 8800, "projectHigh": 12000 },
+    "localHighlights": ["West Kirby", "Hoylake", "Meols"],
+    "cardSummary": "Allow for exposed Dee-facing roofs and check local planning restrictions.",
+    "heroSummary": "Compare solar options from Hoylake and Meols to West Kirby and its Dee-facing streets.",
+    "metaDescription": "Solar panel and battery cost estimates for West Kirby, Hoylake and Meols, with advice on roof mounting and planning.",
+    "localOverview": "Properties near the Dee and the open coast may need a closer look at wind exposure and fixing design. Older homes with dominant street-facing roof slopes may also need a planning check before choosing the array layout.",
+    "accessNotes": "Share any existing conservation-area or listed-building information before a visit.",
+    "nearbySlugs": ["wallasey", "heswall"],
+    "faqs": [
+      {
+        "q": "Will a street-facing array need planning permission?",
+        "a": "It depends on the property and location. Ask Wirral Council about restrictions before installation, especially for listed buildings or homes in a conservation area."
+      }
+    ]
+  },
+  {
+    "slug": "heswall",
+    "region": "wirral-merseyside",
+    "name": "Heswall",
+    "county": "Merseyside",
+    "postcodes": ["CH60", "CH61"],
+    "pricing": { "projectLow": 8900, "projectHigh": 12300 },
+    "localHighlights": ["Heswall", "Pensby", "Thingwall"],
+    "cardSummary": "Compare larger arrays against tree shading and roof geometry.",
+    "heroSummary": "Explore solar and battery sizing for Heswall and the surrounding Pensby and Thingwall areas.",
+    "metaDescription": "Estimate the installed cost of home solar and batteries in Heswall and learn how roof design and tree shading affect the result.",
+    "localOverview": "Larger detached homes can have room for more panels, but hipped roofs and mature trees can break up the usable area. An array split across two roof faces may make better use of the space and spread generation through the day.",
+    "accessNotes": "Note any sloping driveway, conservatory or extension below the roof where scaffold legs might go.",
+    "nearbySlugs": ["west-kirby-hoylake", "bebington-bromborough"],
+    "faqs": [
+      {
+        "q": "Should I fill the entire roof with panels?",
+        "a": "Not necessarily. Ask to compare generation and likely self-use for a smaller array against the cost and export value of adding more panels."
+      }
+    ]
+  },
+  {
+    "slug": "birkenhead-oxton",
+    "region": "wirral-merseyside",
+    "name": "Birkenhead & Oxton",
+    "county": "Merseyside",
+    "postcodes": ["CH41", "CH42", "CH43"],
+    "pricing": { "projectLow": 8400, "projectHigh": 11700 },
+    "localHighlights": ["Birkenhead", "Oxton", "Prenton"],
+    "cardSummary": "Plan for slate roofs, chimneys and terrace access.",
+    "heroSummary": "Compare solar installed costs for Birkenhead terraces, Oxton’s older houses and Prenton homes.",
+    "metaDescription": "Estimate the cost of home solar and battery storage in Birkenhead, Oxton and Prenton. Find out what the survey checks on older roofs.",
+    "localOverview": "Older terraces can be limited by roof width and chimney shadows. Roofs with ageing slates or repairs may need a condition check before the installer specifies suitable fixings. Ask about planning constraints for protected properties.",
+    "accessNotes": "Mention shared entries, narrow alleys and whether the scaffold could require permission to use neighbouring land.",
+    "nearbySlugs": ["wallasey", "bebington-bromborough"],
+    "faqs": [
+      {
+        "q": "Can solar go on a slate roof?",
+        "a": "Often, if the slate and underlying roof are sound. A survey can identify a suitable fixing method and any repairs needed before installation."
+      }
+    ]
+  },
+  {
+    "slug": "bebington-bromborough",
+    "region": "wirral-merseyside",
+    "name": "Bebington & Bromborough",
+    "county": "Merseyside",
+    "postcodes": ["CH62", "CH63"],
+    "pricing": { "projectLow": 8600, "projectHigh": 11800 },
+    "localHighlights": ["Bebington", "Bromborough", "Port Sunlight", "Eastham"],
+    "cardSummary": "Check battery and charger cable routes as well as the roof.",
+    "heroSummary": "Explore home solar, battery storage and EV charging options in Bebington, Bromborough, Port Sunlight and Eastham.",
+    "metaDescription": "Estimate solar, battery and EV charger costs for Bebington and Bromborough, and prepare for a roof and electrical survey.",
+    "localOverview": "For homes with driveways, allow for the cable run from the consumer unit to the charger. Older and protected properties around Port Sunlight should check heritage and planning constraints early; garages or rear roof faces may offer alternatives, subject to approval.",
+    "accessNotes": "Have photos of the consumer unit, garage and intended charger position ready to help the surveyor plan cable routes.",
+    "nearbySlugs": ["birkenhead-oxton", "heswall"],
+    "faqs": [
+      {
+        "q": "Can a charger be installed at the same time as solar?",
+        "a": "Often. The installer needs to check the electrical supply, cable route and whether the charger can use surplus solar generation."
+      }
+    ]
+  }
+]

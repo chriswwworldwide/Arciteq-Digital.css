@@ -148,6 +148,15 @@ a:hover {
   color: var(--lg-accent);
 }
 
+.lg-nav a[data-survey-cta] {
+  color: #fff;
+}
+
+#roof-survey,
+.lg-hero:has(a[href="#calculator"]) + #calculator {
+  scroll-margin-top: 5rem;
+}
+
 /* Hero */
 .lg-hero,
 .lg-subhero {

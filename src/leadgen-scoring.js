@@ -179,6 +179,7 @@ export function validateLeadgenEnquiry(body, { site, location } = {}) {
   if (!consentAccepted) {
     return {
       error:
+        site?.ui?.consentError ||
         "Please confirm consent so we can share your enquiry with up to 3 vetted local specialists.",
     };
   }
@@ -330,6 +331,13 @@ function formatScopeLines(
   spec = {},
   { forPartner = false } = {},
 ) {
+  if (calculatorType === "solar-battery") {
+    return [
+      `Solar: ${spec.systemSizeKw ?? "?"} kW | Battery: ${spec.batteryKwh ?? "?"} kWh | EV charger: ${spec.evCharger ? "Yes" : "No"}`,
+      `Property: ${spec.propertyType || "Unknown"} | Roof: ${spec.roofAspect || "Unknown"}`,
+    ];
+  }
+
   if (calculatorType === "office-cleaning") {
     const lines = forPartner
       ? [

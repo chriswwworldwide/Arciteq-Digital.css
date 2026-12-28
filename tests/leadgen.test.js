@@ -167,11 +167,27 @@ describe("Integral Solar preview", () => {
       expect(local.status).toBe(200);
       expect(local.body).toContain('value="heswall" selected');
       expect(local.body).toContain('data-solar-result="price">£8,900–£12,300');
+      for (const page of [home, local]) {
+        expect(page.body).toContain('data-survey-cta href="#roof-survey"');
+        expect(page.body).toContain('id="roof-survey" data-lg-form');
+      }
+      for (const path of [
+        "/integralsolar/calculator/",
+        "/integralsolar/wirral-merseyside/",
+      ]) {
+        const page = await request(path);
+        expect(page.status).toBe(200);
+        expect(page.body).toContain('data-survey-cta href="#roof-survey"');
+        expect(page.body).toContain('id="roof-survey" data-lg-form');
+      }
       const guide = await request(
         "/integralsolar/guides/solar-vat-smart-export-guarantee/",
       );
       expect(guide.status).toBe(200);
       expect(guide.body).toContain("HMRC: VAT on energy-saving materials");
+      expect(guide.body).toContain(
+        'data-survey-cta href="/integralsolar/calculator/#roof-survey"',
+      );
     });
   });
 

@@ -1247,12 +1247,18 @@ function renderLayout({
   bodyHtml,
   jsonLd = [],
   noindex = false,
+  hasCalculator = false,
   extraScripts = [],
 }) {
   const canonicalUrl = `${origin}${canonicalPath}`;
   const brand = site.brandName || "CleanDesk UK";
   const brandMark = site.brandMark || "CD";
   const ui = getSiteUi(site);
+  const hasSurvey = Boolean(site.ui?.booking?.heading);
+  const calculatorHref = joinPrefix(basePath, "/calculator/");
+  const surveyHref = hasSurvey
+    ? `${hasCalculator ? "" : calculatorHref}#roof-survey`
+    : calculatorHref;
   const faviconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='${ui.faviconBg}'/><text x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='#ffffff'>${esc(brandMark).slice(0, 3)}</text></svg>`;
   const faviconHref = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
   const themeStyleTag = buildThemeStyleTag(site);
@@ -1305,7 +1311,7 @@ function renderLayout({
           <a href="${esc(joinPrefix(basePath, "/calculator/"))}">Cost Calculator</a>
           <a href="${esc(joinPrefix(basePath, "/areas/"))}">${esc(ui.areasNavLabel)}</a>
           <a href="${esc(joinPrefix(basePath, "/guides/"))}">Guides &amp; Pricing</a>
-          <a class="lg-btn lg-btn-primary lg-btn-sm"${site.ui?.booking?.heading ? " data-survey-cta" : ""} href="${esc(joinPrefix(basePath, "/calculator/"))}${site.ui?.booking?.heading ? "#roof-survey" : ""}">${esc(ui.navCtaLabel)}</a>
+          <a class="lg-btn lg-btn-primary lg-btn-sm"${hasSurvey ? " data-survey-cta" : ""} href="${esc(surveyHref)}">${esc(ui.navCtaLabel)}</a>
         </nav>
       </div>
     </header>
@@ -1481,6 +1487,7 @@ export function renderLeadgenHome({
     basePath,
     origin,
     canonicalPath: "/",
+    hasCalculator: true,
     title: site.homeTitle || site.metaTitle || site.brandName,
     description: site.metaDescription,
     bodyHtml,
@@ -1534,6 +1541,7 @@ export function renderLeadgenCalculatorPage({ pack, basePath, origin }) {
     basePath,
     origin,
     canonicalPath: "/calculator/",
+    hasCalculator: true,
     title: `${ui.footerCalcLabel} (UK) | ${site.brandName}`,
     description:
       site.calculatorPageDek ||
@@ -1724,6 +1732,7 @@ export function renderLeadgenRegionPage({ pack, region, basePath, origin }) {
     basePath,
     origin,
     canonicalPath: `/${region.slug}/`,
+    hasCalculator: true,
     title:
       region.seoTitle ||
       `${ui.serviceLabel} ${region.name} | ${site.brandName}`,
@@ -1904,6 +1913,7 @@ export function renderLeadgenLocationPage({
     basePath,
     origin,
     canonicalPath: `/areas/${location.slug}/`,
+    hasCalculator: true,
     title:
       location.metaTitle ||
       `${serviceLabel} ${location.name} — 2026/27 Costs & Quotes | ${site.brandName}`,

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import http from "node:http";
 import { runInNewContext } from "node:vm";
 import express from "express";
+import * as solarModule from "../leadgen-chassis/solar-battery.js";
 import {
   loadLeadgenSite,
   buildLeadgenSitemapPaths,
@@ -172,6 +173,13 @@ describe("Integral Solar preview", () => {
     expect(solarOnly.inputs.batteryKwh).toBe(0);
     expect(solarOnly.estimate.low).toBeLessThan(defaults.estimate.low);
     expect(solarOnly.annualGenerationKwh).toBe(2722);
+    expect(
+      calculateSolarBatteryEstimate({ roofAspect: "not-sure" }),
+    ).toMatchObject({
+      inputs: { roofAspect: "not-sure" },
+      annualGenerationKwh: 3974,
+      estimate: defaults.estimate,
+    });
     const larger = calculateSolarBatteryEstimate({
       systemSizeKw: 8,
       batteryKwh: 15,
@@ -203,7 +211,26 @@ describe("Integral Solar preview", () => {
       expect(home.status).toBe(200);
       expect(home.body).toContain('value="wallasey" selected');
       expect(home.body).toContain("Request a free roof survey");
+      expect(home.body).toContain("Book your free roof survey");
       expect(home.body).toContain('content="noindex, nofollow"');
+      expect(home.body).toContain(
+        'data-solar-result="price">£8,500–£11,500</div>',
+      );
+      expect(home.body).toContain("Typical 3-bedroom home");
+      expect(home.body).toContain("4.8 kW · About 11 panels");
+      expect(home.body).toContain("Typical evening and overnight use");
+      expect(home.body).toContain('value="not-sure">Not sure');
+      expect(home.body).toContain("Updates automatically");
+      expect(home.body).toMatch(
+        /lg-calc-result-card[\s\S]+?<\/div>\s*<\/div>\s*<\/div>\s*<div class="lg-card lg-survey-card">\s*<form/,
+      );
+      expect(home.body).toContain(
+        'data-solar-result="summary">4.8 kW solar · 10 kWh battery · No electric car charger · £8,500–£11,500</span>',
+      );
+      expect(home.body).toContain("2. Timing &amp; notes");
+      expect(home.body).not.toContain('name="situation"');
+      expect(home.body).not.toContain("Current situation");
+      expect(home.body).toContain('placeholder="0151 ... or 07..."');
       expect(home.body).toContain(
         `data-solar-result="price">£${gb(expected.estimate.low)}–£${gb(expected.estimate.high)}</div>`,
       );
@@ -238,6 +265,110 @@ describe("Integral Solar preview", () => {
         'data-survey-cta href="/integralsolar/calculator/#roof-survey"',
       );
     });
+  });
+
+  it("carries the live solar setup into the survey without a separate scope choice", async () => {
+    const source = readFileSync(
+      new URL("../leadgen-chassis/app.js", import.meta.url),
+      "utf8",
+    ).replace('import("./solar-battery.js")', "Promise.resolve(solarModule)");
+    const fields = new Map();
+    const handlers = new Map();
+    const priceWrite = vi.fn();
+    const price = {
+      get textContent() {
+        return "£8,500–£11,500";
+      },
+      set textContent(value) {
+        priceWrite(value);
+      },
+      dataset: { solarResult: "price" },
+    };
+    const summary = { textContent: "", dataset: { solarResult: "summary" } };
+    const status = { classList: { remove() {}, add() {} } };
+    const postcode = { value: "" };
+    const next = {
+      addEventListener: (type, callback) =>
+        handlers.set(`next:${type}`, callback),
+      getAttribute: () => "2",
+    };
+    const form = {
+      addEventListener: (type, callback) => handlers.set(type, callback),
+      querySelector: () => postcode,
+      querySelectorAll: (selector) =>
+        selector === "[data-next-step]" ? [next] : [],
+    };
+    const shell = {
+      getAttribute: () =>
+        JSON.stringify({
+          tenantId: "integralsolar",
+          calculatorType: "solar-battery",
+          postcodePlaceholder: "e.g. CH45 2PB",
+        }),
+      addEventListener: (type, callback) => handlers.set(type, callback),
+      querySelector: (selector) =>
+        ({
+          "[data-lg-form]": form,
+          "[data-lg-status]": status,
+        })[selector] || fields.get(selector),
+      querySelectorAll: (selector) =>
+        selector === "[data-solar-result]" ? [price, summary] : [],
+    };
+    const fetch = vi.fn(async () => ({
+      ok: false,
+      json: async () => ({ error: "Test validation error" }),
+    }));
+    runInNewContext(source, {
+      solarModule,
+      document: {
+        querySelector: () => null,
+        getElementById: () => null,
+        querySelectorAll: () => [shell],
+      },
+      window: { location: { pathname: "/integralsolar/" } },
+      sessionStorage: { getItem: () => null, setItem: () => {} },
+      URLSearchParams,
+      FormData: class {
+        get(name) {
+          return name === "postcode" ? postcode.value : null;
+        }
+      },
+      fetch,
+    });
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(priceWrite).not.toHaveBeenCalled();
+    handlers.get("next:click")();
+    expect(status.textContent).toBe(
+      "Please enter a valid UK postcode (e.g. CH45 2PB).",
+    );
+    expect(fetch).not.toHaveBeenCalled();
+    postcode.value = "CH45 2PB";
+    handlers.get("next:click")();
+    expect(status.textContent).toBe("");
+
+    for (const [batteryKwh, evCharger, situation] of [
+      ["0", true, "new-solar"],
+      ["10", false, "solar-battery"],
+    ]) {
+      fields.set('[name="batteryKwh"]:checked', { value: batteryKwh });
+      fields.set('[name="evCharger"]', { checked: evCharger });
+      handlers.get("change")();
+      expect(summary.textContent).toContain(
+        evCharger ? "With electric car charger" : "No electric car charger",
+      );
+      expect(summary.textContent).toContain(
+        batteryKwh === "0" ? "No battery" : "10 kWh battery",
+      );
+      await handlers.get("submit")({ preventDefault() {} });
+      const [, request] = fetch.mock.lastCall;
+      expect(JSON.parse(request.body)).toMatchObject({
+        situation,
+        calculator: { batteryKwh, evCharger },
+      });
+      expect(status.textContent).toBe("Test validation error");
+    }
   });
 
   it("validates a roof survey request without storing it or sending notifications", async () => {

@@ -385,6 +385,56 @@ a:hover {
   margin: 0.35rem 0 0.4rem;
 }
 
+.lg-solar-choice-hint {
+  margin: 0 0 0.45rem;
+}
+
+.lg-solar-choices small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--lg-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.lg-solar-result-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+}
+
+.lg-solar-result-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.lg-solar-update-badge {
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  background: var(--lg-accent-soft);
+  color: var(--lg-navy);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.lg-solar-calc .lg-survey-card {
+  margin-top: 1.5rem;
+  border-top: 3px solid var(--lg-accent);
+}
+
+.lg-survey-card .lg-form-heading {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.lg-solar-summary {
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: var(--lg-alt);
+  font-size: 0.88rem;
+}
+
 .lg-field-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

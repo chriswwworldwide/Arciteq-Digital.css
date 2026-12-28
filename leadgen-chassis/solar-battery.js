@@ -1,11 +1,41 @@
 export const SOLAR_SYSTEM_SIZES = [3.6, 4.8, 6, 8];
 export const SOLAR_BATTERY_SIZES = [0, 5, 10, 15];
 
+export const SOLAR_SYSTEM_OPTIONS = {
+  3.6: {
+    title: "Small home (1–2 bedrooms)",
+    detail: "3.6 kW · About 8 panels",
+  },
+  4.8: { title: "Typical 3-bedroom home", detail: "4.8 kW · About 11 panels" },
+  6: { title: "Larger 3–4-bedroom home", detail: "6 kW · About 14 panels" },
+  8: {
+    title: "4+ bedrooms or high energy use",
+    detail: "8 kW · About 18 panels",
+  },
+};
+
+export const SOLAR_BATTERY_OPTIONS = {
+  0: { title: "No battery", detail: "Use solar as it’s made" },
+  5: { title: "Small battery (5 kWh)", detail: "Light evening use" },
+  10: {
+    title: "Medium battery (10 kWh)",
+    detail: "Typical evening and overnight use",
+  },
+  15: {
+    title: "Large battery (15 kWh)",
+    detail: "Higher electricity use after dark",
+  },
+};
+
 export const SOLAR_ROOF_ASPECTS = {
   south: { label: "South", yieldFactor: 1 },
   "south-east-west": { label: "South-east or south-west", yieldFactor: 0.94 },
   "east-west": { label: "East or west", yieldFactor: 0.84 },
   flat: { label: "Flat roof", yieldFactor: 0.88 },
+  "not-sure": {
+    label: "Not sure (we’ll check at the survey)",
+    yieldFactor: 0.92,
+  },
 };
 
 export const SOLAR_PROPERTY_TYPES = {
@@ -123,13 +153,21 @@ export function calculateSolarBatteryEstimate(input = {}, options = {}) {
 export function formatSolarBatteryResult(result) {
   const number = (n) => n.toLocaleString("en-GB");
   const money = ({ low, high }) => `£${number(low)}–£${number(high)}`;
+  const { systemSizeKw, batteryKwh, evCharger } = result.inputs;
+  const price = money(result.estimate);
   return {
-    price: money(result.estimate),
+    price,
     panels: `About ${result.panelCount} panels`,
     generation: `${number(result.annualGenerationKwh)} kWh/yr`,
     savings: `${money(result.annualSavings)}/yr`,
     payback: `${result.paybackYears.low}–${result.paybackYears.high} years`,
     headline: result.surveyHeadline,
     detail: result.surveyDetail,
+    summary: [
+      `${systemSizeKw} kW solar`,
+      batteryKwh ? `${batteryKwh} kWh battery` : "No battery",
+      evCharger ? "With electric car charger" : "No electric car charger",
+      price,
+    ].join(" · "),
   };
 }

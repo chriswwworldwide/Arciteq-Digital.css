@@ -89,9 +89,12 @@
   ],
   "situationOptions": [
     { "value": "new-solar", "label": "New solar installation" },
-    { "value": "solar-battery", "label": "Solar panels and battery" },
-    { "value": "battery-upgrade", "label": "Add to existing solar" },
-    { "value": "ev-charging", "label": "Include EV charging" }
+    { "value": "solar-battery", "label": "Explore solar and battery savings" },
+    {
+      "value": "battery-upgrade",
+      "label": "Ask about a battery for my existing panels"
+    },
+    { "value": "ev-charging", "label": "Discuss plans for an EV charger" }
   ],
   "gdprConsentText": "I agree to use the details entered to test Integral Solar Solutions’ roof survey request in this preview. The details will not be saved or sent.",
   "independenceNotice": "Wallasey solar and battery calculator and roof survey booking preview for Integral Solar Solutions.",

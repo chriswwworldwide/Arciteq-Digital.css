@@ -244,6 +244,13 @@ describe("Integral Solar preview", () => {
         ref: "PREVIEW",
         estimate: calculateSolarBatteryEstimate(body.calculator).estimate,
       });
+      for (const postcode of ["CH46 0AB", "CH49 6JZ"]) {
+        const local = await submit({ ...body, postcode });
+        expect(local.status).toBe(200);
+        expect(JSON.parse(local.body).confirmationMessage).toContain(
+          "Your roof survey request passed the preview checks.",
+        );
+      }
       const outside = await submit({ ...body, postcode: "RG1 3EU" });
       expect(JSON.parse(outside.body).confirmationMessage).toContain("outside");
     });

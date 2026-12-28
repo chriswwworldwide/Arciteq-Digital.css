@@ -12,6 +12,11 @@
       const open = nav.classList.toggle("is-open");
       navBtn.setAttribute("aria-expanded", String(open));
     });
+    nav.addEventListener("click", (event) => {
+      if (!event.target.closest("a[href]")) return;
+      nav.classList.remove("is-open");
+      navBtn.setAttribute("aria-expanded", "false");
+    });
   }
 
   // Capture paid/organic attribution on first page load and persist across

@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import http from "node:http";
+import { runInNewContext } from "node:vm";
 import express from "express";
 import {
   loadLeadgenSite,
@@ -97,6 +99,53 @@ async function withServer(app, fn) {
     await new Promise((r) => server.close(r));
   }
 }
+
+describe("leadgen mobile navigation", () => {
+  it("collapses the menu only when a nav link is selected", () => {
+    const handlers = {};
+    const navBtn = {
+      addEventListener: (_type, handler) => (handlers.toggle = handler),
+      setAttribute: vi.fn(),
+    };
+    const nav = {
+      addEventListener: (_type, handler) => (handlers.navClick = handler),
+      classList: { toggle: vi.fn(() => true), remove: vi.fn() },
+    };
+    runInNewContext(
+      readFileSync(
+        new URL("../leadgen-chassis/app.js", import.meta.url),
+        "utf8",
+      ),
+      {
+        document: {
+          querySelector: () => navBtn,
+          getElementById: () => nav,
+          querySelectorAll: () => [],
+        },
+        window: { location: { pathname: "/integralsolar/" } },
+        sessionStorage: { getItem: () => null, setItem: () => {} },
+        URLSearchParams,
+      },
+    );
+
+    handlers.toggle();
+    handlers.navClick({ target: { closest: () => null } });
+    expect(nav.classList.remove).not.toHaveBeenCalled();
+    expect(navBtn.setAttribute).toHaveBeenLastCalledWith(
+      "aria-expanded",
+      "true",
+    );
+
+    const closest = vi.fn(() => ({ href: "#roof-survey" }));
+    handlers.navClick({ target: { closest } });
+    expect(closest).toHaveBeenCalledWith("a[href]");
+    expect(nav.classList.remove).toHaveBeenCalledWith("is-open");
+    expect(navBtn.setAttribute).toHaveBeenLastCalledWith(
+      "aria-expanded",
+      "false",
+    );
+  });
+});
 
 describe("Integral Solar preview", () => {
   it("calculates a default price, generation, savings and payback and updates the selected scope", () => {

@@ -8,10 +8,12 @@ import {
   calculateSolarBatteryEstimate,
 } from "./leadgen-calculator.js";
 import {
+  SOLAR_BATTERY_OPTIONS,
   SOLAR_BATTERY_SIZES,
   SOLAR_DEFAULTS,
   SOLAR_PROPERTY_TYPES,
   SOLAR_ROOF_ASPECTS,
+  SOLAR_SYSTEM_OPTIONS,
   SOLAR_SYSTEM_SIZES,
   formatSolarBatteryResult,
 } from "../leadgen-chassis/solar-battery.js";
@@ -710,11 +712,12 @@ function renderConservatoryRoofResult({ pricing }) {
 }
 
 function renderSolarBatteryInputs({ ui, areaOptions, activeAreaName }) {
-  const choices = (name, label, values, format) => `
-    <fieldset class="lg-choice-fieldset">
+  const choices = (name, label, values, options, hint) => `
+    <fieldset class="lg-choice-fieldset lg-solar-choices" aria-describedby="lg-${name}-hint">
       <legend class="lg-label">${label}</legend>
+      <p class="lg-small lg-muted lg-solar-choice-hint" id="lg-${name}-hint">${hint}</p>
       <div class="lg-radio-row">
-        ${values.map((value) => `<label class="lg-radio-chip"><input type="radio" name="${name}" value="${value}"${value === SOLAR_DEFAULTS[name] ? " checked" : ""} /><span>${format(value)}</span></label>`).join("")}
+        ${values.map((value) => `<label class="lg-radio-chip"><input type="radio" name="${name}" value="${value}"${value === SOLAR_DEFAULTS[name] ? " checked" : ""} /><span>${esc(options[value].title)}<small>${esc(options[value].detail)}</small></span></label>`).join("")}
       </div>
     </fieldset>`;
   const select = (name, label, options) => `
@@ -733,39 +736,48 @@ function renderSolarBatteryInputs({ ui, areaOptions, activeAreaName }) {
   return `
     <div class="lg-eyebrow">${esc(ui.calculatorEyebrow)}</div>
     <h2 class="lg-calc-title">${esc(activeAreaName)} ${esc(ui.calculatorTitleSuffix)}</h2>
-    ${choices("systemSizeKw", "Solar panel system", SOLAR_SYSTEM_SIZES, (value) => `${value} kW`)}
-    ${choices("batteryKwh", "Battery storage", SOLAR_BATTERY_SIZES, (value) => (value ? `${value} kWh` : "No battery"))}
+    <p class="lg-small lg-muted">Pick what sounds closest to your home — your estimate updates automatically.</p>
+    ${choices("systemSizeKw", "Solar panel size", SOLAR_SYSTEM_SIZES, SOLAR_SYSTEM_OPTIONS, "More panels can generate more electricity. These home sizes are a starting point.")}
+    ${choices("batteryKwh", "Battery size (optional)", SOLAR_BATTERY_SIZES, SOLAR_BATTERY_OPTIONS, "A battery stores spare solar electricity to use later, for example after dark.")}
     <div class="lg-field-grid">
       ${select("roofAspect", "Roof direction", SOLAR_ROOF_ASPECTS)}
       ${select("propertyType", "Property type", SOLAR_PROPERTY_TYPES)}
     </div>
+    <div class="lg-field">
+      <label for="lg-area">Nearest town</label>
+      <select id="lg-area" name="locationSlug">${areaOptions}</select>
+    </div>
     <label class="lg-radio-chip">
       <input type="checkbox" name="evCharger" />
-      <span>Include an EV charger</span>
-    </label>
-    <div class="lg-field">
-      <label for="lg-area">Survey area</label>
-      <select id="lg-area" name="locationSlug">${areaOptions}</select>
-    </div>`;
+      <span>Include an electric car charger (optional)</span>
+    </label>`;
+}
+
+function getDefaultSolarResult(pricing) {
+  return formatSolarBatteryResult(
+    calculateSolarBatteryEstimate(SOLAR_DEFAULTS, pricing),
+  );
 }
 
 function renderSolarBatteryResult({ pricing }) {
-  const result = formatSolarBatteryResult(
-    calculateSolarBatteryEstimate(SOLAR_DEFAULTS, pricing),
-  );
+  const result = getDefaultSolarResult(pricing);
   const value = (key) =>
     `<span data-solar-result="${key}">${esc(result[key])}</span>`;
   return `
     <div class="lg-calc-result" data-lg-result aria-live="polite">
-      <div class="lg-result-label">Estimated installed cost</div>
-      <div class="lg-price-band" data-solar-result="price">${esc(result.price)}</div>
-      <p class="lg-small lg-muted">${value("panels")} · Includes 0% VAT where eligible</p>
-      <div class="lg-result-meta">
-        <div><strong>Solar generation</strong>${value("generation")}</div>
-        <div><strong>Bill &amp; export savings</strong>${value("savings")}</div>
-        <div><strong>Simple payback</strong>${value("payback")}</div>
+      <div class="lg-solar-result-header">
+        <h3 class="lg-result-label">Estimated installation cost</h3>
+        <span class="lg-solar-update-badge">Updates automatically</span>
       </div>
-      <p class="lg-small lg-muted">A guide, not a quote. Savings depend on shading, energy use and tariffs. Payback excludes finance, maintenance and future replacements.</p>
+      <div class="lg-price-band" data-solar-result="price">${esc(result.price)}</div>
+      <p class="lg-small lg-muted">${value("panels")} · 0% VAT on eligible home solar and batteries</p>
+      <div class="lg-result-meta">
+        <div><strong>Electricity generated</strong>${value("generation")}</div>
+        <div><strong>Est. yearly savings</strong>${value("savings")}</div>
+        <div><strong>Estimated payback</strong>${value("payback")}</div>
+      </div>
+      <p class="lg-small lg-muted">Savings include lower bills and possible payments for spare electricity sent to the grid.</p>
+      <p class="lg-small lg-muted">Payback is how long those savings could take to cover the installation cost. This is a guide, not a quote, and excludes finance, maintenance and replacements.</p>
       <div class="lg-gbr-verdict is-check">
         <div class="lg-gbr-verdict-title">${value("headline")}</div>
         <p class="lg-gbr-verdict-body">${value("detail")}</p>
@@ -779,7 +791,9 @@ const CALCULATOR_RENDERERS = new Map([
     {
       renderInputs: renderSolarBatteryInputs,
       renderResult: renderSolarBatteryResult,
-      notesLabel: "Anything we should know about the roof? (optional)",
+      notesLabel: "Anything you’d like the survey to check? (optional)",
+      notesPlaceholder: "e.g. There’s a large tree that shades the roof",
+      timeframeLabel: "When are you thinking about getting solar?",
     },
   ],
   [
@@ -863,6 +877,7 @@ function renderCalculatorWidget({
   const ui = getSiteUi(site);
   const b2bOnly = site.b2bOnly !== false;
   const calculatorType = site.calculatorType || "office-cleaning";
+  const isSolar = calculatorType === "solar-battery";
   const renderer =
     CALCULATOR_RENDERERS.get(calculatorType) ||
     CALCULATOR_RENDERERS.get("project-estimate");
@@ -918,6 +933,9 @@ function renderCalculatorWidget({
       Number(pricing.hourlyHigh ?? pricing.projectHigh ?? pricing.high) || 26,
     defaultLocationSlug,
     consentText,
+    ...(isSolar && formLabels.postcodePlaceholder
+      ? { postcodePlaceholder: formLabels.postcodePlaceholder }
+      : {}),
   };
 
   const inputsHtml = renderer.renderInputs({
@@ -997,25 +1015,24 @@ function renderCalculatorWidget({
         </ul>
       </div>`;
 
-  return `
-    <div class="lg-calc-shell${compact ? " lg-calc-compact" : ""}" data-lg-calc='${esc(JSON.stringify(widgetConfig))}'>
-      <div class="lg-calc-grid">
-        <div class="lg-card lg-calc-inputs">
-          ${inputsHtml}
-        </div>
-
-        <div class="lg-card lg-calc-result-card">
-          ${resultHtml}
-
+  const enquiryHtml = `
           <form class="lg-quote-form"${formLabels.heading ? ' id="roof-survey"' : ""} data-lg-form novalidate>
+            ${
+              isSolar
+                ? `
+              <h3 class="lg-form-heading">${esc(formLabels.heading || "Book your free roof survey")}</h3>
+              <p>Happy with your estimate? Your choices carry over. Start with your postcode.</p>
+              <p class="lg-solar-summary"><strong>Selected setup:</strong> <span data-solar-result="summary">${esc(getDefaultSolarResult(pricing).summary)}</span></p>`
+                : ""
+            }
             <div class="lg-step-bar" aria-label="${esc(formLabels.progressLabel || "Quote request progress")}">
-              <span class="is-active" data-step-dot="1">1. Scope</span>
-              <span data-step-dot="2">2. Timing</span>
-              <span data-step-dot="3">${esc(renderer.step3Label || "3. Details")}</span>
+              <span class="is-active" data-step-dot="1">${isSolar ? "1. Postcode" : "1. Scope"}</span>
+              <span data-step-dot="2">${isSolar ? "2. Timing &amp; notes" : "2. Timing"}</span>
+              <span data-step-dot="3">${esc(isSolar ? "3. Your details" : renderer.step3Label || "3. Details")}</span>
             </div>
 
             <div class="lg-step" data-step="1">
-              <h3 class="lg-form-heading">${esc(formLabels.heading || "Get up to 3 like-for-like local quotes")}</h3>
+              ${isSolar ? "" : `<h3 class="lg-form-heading">${esc(formLabels.heading || "Get up to 3 like-for-like local quotes")}</h3>`}
               <div class="lg-field">
                 <label for="lg-postcode">${esc(renderer.postcodeLabel || "Postcode")} <span aria-hidden="true">*</span></label>
                 <input id="lg-postcode" name="postcode" type="text" placeholder="${esc(formLabels.postcodePlaceholder || "e.g. RG1 3EU")}" autocomplete="postal-code" required />
@@ -1025,17 +1042,21 @@ function renderCalculatorWidget({
             </div>
 
             <div class="lg-step" data-step="2" hidden>
-              <fieldset class="lg-choice-fieldset">
+              ${
+                isSolar
+                  ? ""
+                  : `<fieldset class="lg-choice-fieldset">
                 <legend class="lg-label">Current situation</legend>
                 <div class="lg-radio-grid">${situationChipsHtml}</div>
-              </fieldset>
+              </fieldset>`
+              }
               <div class="lg-field">
                 <label for="lg-timeframe">${esc(renderer.timeframeLabel || "Preferred timeframe")}</label>
                 <select id="lg-timeframe" name="timeframe">
-                  <option value="asap">As soon as possible (within 14 days)</option>
-                  <option value="within-30-days" selected>Within 30 days</option>
+                  <option value="asap">${isSolar ? "As soon as possible" : "As soon as possible (within 14 days)"}</option>
+                  <option value="within-30-days"${isSolar ? "" : " selected"}>Within 30 days</option>
                   <option value="1-3-months">1–3 months</option>
-                  <option value="budgeting">Budgeting / research</option>
+                  <option value="budgeting"${isSolar ? " selected" : ""}>${isSolar ? "Just looking for now" : "Budgeting / research"}</option>
                 </select>
               </div>
               <div class="lg-field">
@@ -1044,7 +1065,7 @@ function renderCalculatorWidget({
               </div>
               <div class="lg-btn-row">
                 <button type="button" class="lg-btn lg-btn-ghost" data-prev-step="1">← Back</button>
-                <button type="button" class="lg-btn lg-btn-primary" data-next-step="3">Continue to contact →</button>
+                <button type="button" class="lg-btn lg-btn-primary" data-next-step="3">${isSolar ? "Continue to your details" : "Continue to contact"} →</button>
               </div>
             </div>
 
@@ -1060,7 +1081,7 @@ function renderCalculatorWidget({
               </div>
               <div class="lg-field">
                 <label for="lg-phone">UK phone number <span aria-hidden="true">*</span></label>
-                <input id="lg-phone" name="phone" type="tel" autocomplete="tel" placeholder="0118 ... or 07..." required />
+                <input id="lg-phone" name="phone" type="tel" autocomplete="tel" placeholder="${esc(formLabels.phonePlaceholder || "0118 ... or 07...")}" required />
               </div>
 
               <fieldset class="lg-choice-fieldset">
@@ -1113,9 +1134,21 @@ function renderCalculatorWidget({
               </ol>
             </div>
             <button type="button" class="lg-confirm-reset" data-confirm-reset>Calculate another estimate</button>
-          </div>
+          </div>`;
+
+  return `
+    <div class="lg-calc-shell${compact ? " lg-calc-compact" : ""}${isSolar ? " lg-solar-calc" : ""}" data-lg-calc='${esc(JSON.stringify(widgetConfig))}'>
+      <div class="lg-calc-grid">
+        <div class="lg-card lg-calc-inputs">
+          ${inputsHtml}
+        </div>
+
+        <div class="lg-card lg-calc-result-card">
+          ${resultHtml}
+          ${isSolar ? "" : enquiryHtml}
         </div>
       </div>
+      ${isSolar ? `<div class="lg-card lg-survey-card">${enquiryHtml}</div>` : ""}
       ${vettingStripHtml}
     </div>`;
 }

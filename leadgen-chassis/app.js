@@ -793,7 +793,7 @@
               : compact;
           if (!UK_POSTCODE_RE.test(pc) && !UK_OUTWARD_RE.test(pc)) {
             setStatus(
-              "Please enter a valid UK postcode (e.g. RG1 3EU).",
+              `Please enter a valid UK postcode (${cfg.postcodePlaceholder || "e.g. RG1 3EU"}).`,
               "is-error",
             );
             return;
@@ -890,7 +890,12 @@
         premisesType: calc.premisesType,
         postcode: String(fd.get("postcode") || "").trim(),
         timeframe: String(fd.get("timeframe") || "within-30-days"),
-        situation: String(fd.get("situation") || "").trim(),
+        situation:
+          cfg.calculatorType === "solar-battery"
+            ? Number(calc.calculator.batteryKwh) > 0
+              ? "solar-battery"
+              : "new-solar"
+            : String(fd.get("situation") || "").trim(),
         preferredContact: String(
           fd.get("preferredContact") || "email-first",
         ).trim(),

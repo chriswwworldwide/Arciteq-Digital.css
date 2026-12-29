@@ -385,6 +385,28 @@ a:hover {
   margin: 0.35rem 0 0.4rem;
 }
 
+.lg-solar-calc .lg-calc-grid {
+  gap: 0;
+  align-items: stretch;
+  overflow: hidden;
+  padding: 0;
+}
+
+.lg-solar-calc .lg-calc-inputs,
+.lg-solar-calc .lg-calc-result-card {
+  padding: 1.35rem;
+}
+
+.lg-solar-calc .lg-calc-result-card {
+  --lg-solar-result-bg: color-mix(
+    in srgb,
+    var(--lg-accent-soft) 35%,
+    var(--lg-surface)
+  );
+  background: var(--lg-solar-result-bg);
+  border-inline-start: 1px solid var(--lg-border);
+}
+
 .lg-solar-choice-hint {
   margin: 0 0 0.45rem;
 }
@@ -1347,6 +1369,11 @@ a:hover {
   .lg-footer-grid,
   .lg-hero-grid {
     grid-template-columns: 1fr;
+  }
+
+  .lg-solar-calc .lg-calc-result-card {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--lg-border);
   }
 
   .lg-roof-style-grid {

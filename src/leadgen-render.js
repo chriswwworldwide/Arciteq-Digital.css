@@ -1021,7 +1021,7 @@ function renderCalculatorWidget({
               isSolar
                 ? `
               <h3 class="lg-form-heading">${esc(formLabels.heading || "Book your free roof survey")}</h3>
-              <p>Happy with your estimate? Your choices carry over. Start with your postcode.</p>
+              <p>Your Calculator choices above are already entered below.</p>
               <p class="lg-solar-summary"><strong>Selected setup:</strong> <span data-solar-result="summary">${esc(getDefaultSolarResult(pricing).summary)}</span></p>`
                 : ""
             }
@@ -1138,12 +1138,12 @@ function renderCalculatorWidget({
 
   return `
     <div class="lg-calc-shell${compact ? " lg-calc-compact" : ""}${isSolar ? " lg-solar-calc" : ""}" data-lg-calc='${esc(JSON.stringify(widgetConfig))}'>
-      <div class="lg-calc-grid">
-        <div class="lg-card lg-calc-inputs">
+      <div class="lg-calc-grid${isSolar ? " lg-card" : ""}">
+        <div class="${isSolar ? "" : "lg-card "}lg-calc-inputs">
           ${inputsHtml}
         </div>
 
-        <div class="lg-card lg-calc-result-card">
+        <div class="${isSolar ? "" : "lg-card "}lg-calc-result-card">
           ${resultHtml}
           ${isSolar ? "" : enquiryHtml}
         </div>

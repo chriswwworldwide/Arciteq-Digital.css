@@ -17,11 +17,11 @@
   "previewOnly": true,
   "updatedAt": "2026-12-28",
   "homeTitle": "Solar Panels & Battery Storage in Wallasey | Integral Solar Solutions",
-  "metaDescription": "Compare home solar and battery options for Wallasey and the Wirral. Get an instant installed cost and savings estimate, then try the free roof survey request.",
+  "metaDescription": "Compare home solar and battery options for Wallasey and the Wirral. Get an instant estimate of installation costs and savings.",
   "heroEyebrow": "Wallasey · New Brighton · Across the Wirral",
   "heroTitle": "What could solar save your Wallasey home?",
   "heroSubtitle": "See what solar panels might cost and save. Start with a setup for a typical home, then change it to suit yours. No contact details needed for an estimate.",
-  "calculatorPageDek": "Pick panels and an optional battery or electric car charger. See the cost and possible savings straight away, then try the free roof survey form if you like.",
+  "calculatorPageDek": "Pick panels and an optional battery or electric car charger. See the cost and possible savings straight away. A roof survey can help you decide what’s right for your home.",
   "defaultPricing": { "projectLow": 8500, "projectHigh": 11500 },
   "ui": {
     "theme": {
@@ -44,6 +44,7 @@
     "homeAreasHeading": "Local solar guides for the Wirral",
     "homeAreasDek": "Find guide prices and see what a roof survey would check near you.",
     "homeGuidesHeading": "Get solar-ready",
+    "homeGuidesAndFaqBeforeAreas": true,
     "homeGuidesDek": "Find out what solar costs, how you could get paid for spare electricity and what happens at a roof survey.",
     "guidesIndexHeading": "Solar & Battery Guides",
     "guidesIndexDek": "Understand home solar costs, export payments and roof checks before you invest.",
@@ -51,16 +52,16 @@
     "guideCtaDek": "Compare different system and battery sizes before requesting a roof survey.",
     "guideCtaButton": "Get an instant estimate →",
     "localHubsHeading": "Wirral solar areas",
-    "consentError": "Please confirm you agree to use these details to test the roof survey request.",
+    "consentError": "Please confirm you agree to the use of your details to check your roof survey request.",
     "booking": {
       "heading": "Book your free roof survey",
       "progressLabel": "Roof survey request progress",
       "postcodePlaceholder": "e.g. CH45 2PB",
       "phonePlaceholder": "0151 ... or 07...",
       "startLabel": "Continue with this postcode →",
-      "helperNote": "Booking preview · Use test details only.",
+      "helperNote": "",
       "submitLabel": "Submit roof survey request",
-      "reassurance": "This preview does not book a visit or save or send your details.",
+      "reassurance": "",
       "vettingTitle": "What the roof survey covers"
     },
     "homeHowItWorks": [
@@ -74,7 +75,7 @@
       },
       {
         "title": "Request a free roof survey",
-        "body": "Your calculator choices carry over. Enter a postcode, timing and test contact details to try it out. The preview won’t book a visit."
+        "body": "Your calculator choices carry over to the survey form, so you only need to add your postcode, timing and contact details."
       }
     ]
   },
@@ -88,8 +89,8 @@
     "How panels could be fitted safely",
     "Where an optional battery could go"
   ],
-  "gdprConsentText": "I agree to use the details entered to test Integral Solar Solutions’ roof survey request in this preview. The details will not be saved or sent.",
-  "independenceNotice": "Wallasey solar and battery calculator and roof survey booking preview for Integral Solar Solutions.",
+  "gdprConsentText": "I agree to the details I enter being used to check my roof survey request.",
+  "independenceNotice": "Home solar and battery estimates for Wallasey and the Wirral from Integral Solar Solutions.",
   "legalOverrides": {
     "whoWeAre": "This is a preview of a Wallasey solar and battery calculator and survey request for Integral Solar Solutions.",
     "whatWeCollect": "The form validates test details such as name, email, phone and postcode. Please do not enter real personal information.",
@@ -120,8 +121,8 @@
       "a": "Yes, if enough roof space gets usable sunlight. East-facing panels produce more in the morning and west-facing panels later in the day. Shading and roof pitch also matter."
     },
     {
-      "q": "Does submitting this form book a visit?",
-      "a": "No. It shows how a roof survey request would work. For an actual enquiry, use Integral Solar’s official contact page linked below."
+      "q": "What happens after I request a roof survey?",
+      "a": "The next step is to arrange a visit with the installer. At the survey, they’ll check your roof’s condition, space and shading and talk through how much electricity you use. A written quote can then set out the recommended panels, any battery options and the installation cost."
     }
   ]
 }

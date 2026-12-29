@@ -168,7 +168,7 @@ export function getScheduledGuides(guides, now = new Date()) {
 }
 
 export function buildLeadgenSitemapPaths(pack, now = new Date()) {
-  if (!pack) return [];
+  if (!pack || pack.site?.previewOnly) return [];
   const updated = String(pack.site?.updatedAt || "").slice(0, 10);
   const liveGuides = getLiveGuides(pack.guides, now);
   const dateCandidates = [updated];

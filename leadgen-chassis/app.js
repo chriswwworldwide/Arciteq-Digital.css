@@ -133,17 +133,34 @@
           },
         };
       },
-      recalc(shell, cfg, values, solar) {
+      recalc(shell, _cfg, values, solar) {
         const formatted = solar.formatSolarBatteryResult(
           solar.calculateSolarBatteryEstimate(
             values.calculator,
             values.pricing,
           ),
         );
+        let estimateChanged = false;
         shell.querySelectorAll("[data-solar-result]").forEach((el) => {
           const text = formatted[el.dataset.solarResult];
-          if (el.textContent !== text) el.textContent = text;
+          if (el.textContent === text) return;
+          el.textContent = text;
+          if (el.dataset.solarResult !== "summary") estimateChanged = true;
         });
+        if (
+          estimateChanged &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          shell.querySelector(".lg-calc-result-card")?.animate(
+            {
+              backgroundColor: [
+                "var(--lg-accent-soft)",
+                "var(--lg-solar-result-bg)",
+              ],
+            },
+            { duration: 650, easing: "ease-out" },
+          );
+        }
       },
     },
     "office-cleaning": {

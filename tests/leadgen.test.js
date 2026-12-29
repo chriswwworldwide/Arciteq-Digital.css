@@ -212,6 +212,9 @@ describe("Integral Solar preview", () => {
       expect(home.body).toContain('value="wallasey" selected');
       expect(home.body).toContain("Request a free roof survey");
       expect(home.body).toContain("Book your free roof survey");
+      expect(home.body).toContain(
+        "Your Calculator choices above are already entered below.",
+      );
       expect(home.body).toContain('content="noindex, nofollow"');
       expect(home.body).toContain(
         'data-solar-result="price">£8,500–£11,500</div>',
@@ -221,6 +224,9 @@ describe("Integral Solar preview", () => {
       expect(home.body).toContain("Typical evening and overnight use");
       expect(home.body).toContain('value="not-sure">Not sure');
       expect(home.body).toContain("Updates automatically");
+      expect(home.body).toMatch(
+        /<div class="lg-calc-grid lg-card">\s*<div class="lg-calc-inputs">[\s\S]+?<div class="lg-calc-result-card">/,
+      );
       expect(home.body).toMatch(
         /lg-calc-result-card[\s\S]+?<\/div>\s*<\/div>\s*<\/div>\s*<div class="lg-card lg-survey-card">\s*<form/,
       );
@@ -275,11 +281,15 @@ describe("Integral Solar preview", () => {
     const fields = new Map();
     const handlers = new Map();
     const priceWrite = vi.fn();
+    const animate = vi.fn();
+    const motion = { matches: false };
+    let priceText = "£8,500–£11,500";
     const price = {
       get textContent() {
-        return "£8,500–£11,500";
+        return priceText;
       },
       set textContent(value) {
+        priceText = value;
         priceWrite(value);
       },
       dataset: { solarResult: "price" },
@@ -310,6 +320,7 @@ describe("Integral Solar preview", () => {
         ({
           "[data-lg-form]": form,
           "[data-lg-status]": status,
+          ".lg-calc-result-card": { animate },
         })[selector] || fields.get(selector),
       querySelectorAll: (selector) =>
         selector === "[data-solar-result]" ? [price, summary] : [],
@@ -325,7 +336,11 @@ describe("Integral Solar preview", () => {
         getElementById: () => null,
         querySelectorAll: () => [shell],
       },
-      window: { location: { pathname: "/integralsolar/" } },
+      window: {
+        location: { pathname: "/integralsolar/" },
+        matchMedia: (query) =>
+          query === "(prefers-reduced-motion: reduce)" ? motion : {},
+      },
       sessionStorage: { getItem: () => null, setItem: () => {} },
       URLSearchParams,
       FormData: class {
@@ -339,6 +354,7 @@ describe("Integral Solar preview", () => {
     await Promise.resolve();
 
     expect(priceWrite).not.toHaveBeenCalled();
+    expect(animate).not.toHaveBeenCalled();
     handlers.get("next:click")();
     expect(status.textContent).toBe(
       "Please enter a valid UK postcode (e.g. CH45 2PB).",
@@ -354,7 +370,10 @@ describe("Integral Solar preview", () => {
     ]) {
       fields.set('[name="batteryKwh"]:checked', { value: batteryKwh });
       fields.set('[name="evCharger"]', { checked: evCharger });
+      motion.matches = batteryKwh === "10";
+      handlers.get("input")();
       handlers.get("change")();
+      expect(animate).toHaveBeenCalledTimes(1);
       expect(summary.textContent).toContain(
         evCharger ? "With electric car charger" : "No electric car charger",
       );

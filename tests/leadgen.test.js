@@ -209,6 +209,19 @@ describe("Integral Solar preview", () => {
     await withServer(app, async (request) => {
       const home = await request("/integralsolar/");
       expect(home.status).toBe(200);
+      expect(home.body).toMatch(
+        /<h2>Get solar-ready<\/h2>[\s\S]+?<h2 id="faq-heading">Home Solar &amp; Battery Storage FAQs<\/h2>[\s\S]+?<h2>Local solar guides for the Wirral<\/h2>/,
+      );
+      expect(home.body).toContain(
+        "<summary>What happens after I request a roof survey?</summary>",
+      );
+      expect(home.body).toContain("A written quote can then set out");
+      expect(home.body).not.toContain(
+        "Does submitting this form book a visit?",
+      );
+      expect(home.body).not.toMatch(/booking preview|test (contact )?details/i);
+      expect(home.body).not.toContain('class="lg-helper-note"');
+      expect(home.body).not.toContain('class="lg-reassurance"');
       expect(home.body).toContain('value="wallasey" selected');
       expect(home.body).toContain("Request a free roof survey");
       expect(home.body).toContain("Book your free roof survey");
@@ -270,6 +283,26 @@ describe("Integral Solar preview", () => {
       expect(guide.body).toContain(
         'data-survey-cta href="/integralsolar/calculator/#roof-survey"',
       );
+    });
+  });
+
+  it("keeps the Integral Solar preview out of tenant and shared sitemaps", async () => {
+    const app = express();
+    app.use(createLeadgenRouter());
+    app.use(createSeoRouter());
+    await withServer(app, async (request) => {
+      const host = "integralsolar.localhost";
+      const home = await request("/", { host });
+      expect(home.status).toBe(200);
+      expect(home.body).toContain('content="noindex, nofollow"');
+      const tenantSitemap = await request("/sitemap.xml", { host });
+      expect(tenantSitemap.status).toBe(200);
+      expect(tenantSitemap.body).not.toContain("<loc>");
+      const sharedSitemap = await request("/sitemap.xml");
+      expect(sharedSitemap.status).toBe(200);
+      expect(sharedSitemap.body).not.toContain("integralsolar");
+      const previewSitemap = await request("/integralsolar/sitemap.xml");
+      expect(previewSitemap.status).toBe(404);
     });
   });
 

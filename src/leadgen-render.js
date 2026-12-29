@@ -1038,7 +1038,7 @@ function renderCalculatorWidget({
                 <input id="lg-postcode" name="postcode" type="text" placeholder="${esc(formLabels.postcodePlaceholder || "e.g. RG1 3EU")}" autocomplete="postal-code" required />
               </div>
               <button type="button" class="lg-btn lg-btn-primary lg-btn-block" data-next-step="2">${esc(formLabels.startLabel || "Check local availability →")}</button>
-              <p class="lg-helper-note">${esc(formLabels.helperNote || "Takes 30 seconds · 100% free")}</p>
+              ${formLabels.helperNote === "" ? "" : `<p class="lg-helper-note">${esc(formLabels.helperNote || "Takes 30 seconds · 100% free")}</p>`}
             </div>
 
             <div class="lg-step" data-step="2" hidden>
@@ -1112,7 +1112,7 @@ function renderCalculatorWidget({
                 <button type="button" class="lg-btn lg-btn-ghost" data-prev-step="2">← Back</button>
                 <button type="submit" class="lg-btn lg-btn-primary" data-lg-submit>${esc(formLabels.submitLabel || "Request up to 3 quotes")}</button>
               </div>
-              <p class="lg-reassurance">${esc(formLabels.reassurance || "100% free, no obligation · Max 3 local firms · No spam calls")}</p>
+              ${formLabels.reassurance === "" ? "" : `<p class="lg-reassurance">${esc(formLabels.reassurance || "100% free, no obligation · Max 3 local firms · No spam calls")}</p>`}
             </div>
 
             <p class="lg-form-status" data-lg-status role="status" aria-live="polite"></p>
@@ -1436,6 +1436,21 @@ export function renderLeadgenHome({
   const complianceDiagramHtml =
     site.calculatorType === "septic-gbr" ? renderSepticComplianceDiagram() : "";
 
+  const areasSection = `
+    <section class="lg-section">
+      <div class="lg-container">
+        <div class="lg-section-head">
+          <div>
+            <h2>${esc(ui.homeAreasHeading)}</h2>
+            <p class="lg-muted">${esc(ui.homeAreasDek)}</p>
+          </div>
+          <a class="lg-btn lg-btn-ghost" href="${esc(joinPrefix(basePath, pack.liveRegions?.[0] ? `/${pack.liveRegions[0].slug}/` : "/areas/"))}">${esc(ui.homeAreasCta)}</a>
+        </div>
+        <div class="lg-grid-3">${areaCards}</div>
+      </div>
+    </section>`;
+  const guidesAndFaqBeforeAreas = site.ui?.homeGuidesAndFaqBeforeAreas;
+
   const bodyHtml = `
     <section class="lg-hero${heroImageHtml ? " lg-hero-with-media" : ""}">
       <div class="lg-container${heroImageHtml ? " lg-hero-grid" : ""}">
@@ -1470,18 +1485,7 @@ export function renderLeadgenHome({
       </div>
     </section>
 
-    <section class="lg-section">
-      <div class="lg-container">
-        <div class="lg-section-head">
-          <div>
-            <h2>${esc(ui.homeAreasHeading)}</h2>
-            <p class="lg-muted">${esc(ui.homeAreasDek)}</p>
-          </div>
-          <a class="lg-btn lg-btn-ghost" href="${esc(joinPrefix(basePath, pack.liveRegions?.[0] ? `/${pack.liveRegions[0].slug}/` : "/areas/"))}">${esc(ui.homeAreasCta)}</a>
-        </div>
-        <div class="lg-grid-3">${areaCards}</div>
-      </div>
-    </section>
+    ${guidesAndFaqBeforeAreas ? "" : areasSection}
 
     <section class="lg-section lg-section-alt">
       <div class="lg-container">
@@ -1496,7 +1500,8 @@ export function renderLeadgenHome({
       </div>
     </section>
 
-    ${faq.html}`;
+    ${faq.html}
+    ${guidesAndFaqBeforeAreas ? areasSection : ""}`;
 
   const serviceSchema = {
     "@context": "https://schema.org",
